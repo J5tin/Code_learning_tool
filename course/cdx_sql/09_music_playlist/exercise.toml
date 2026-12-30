@@ -1,0 +1,25 @@
+title = "Codédex SQL 9: Music Playlist"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/09-music-playlist"]
+lesson = '''
+A new table: playlist, with id, title, artist, album, year, duration (in seconds) and
+plays. Always look at a table before you ask it things.
+'''
+task = '''
+Show everything in playlist.
+'''
+hints = [
+  "It is the first statement you learned.",
+  "Only the table's name is different.",
+  "SELECT * FROM playlist;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["playlist"]
+wants = ["SELECT * FROM playlist"]

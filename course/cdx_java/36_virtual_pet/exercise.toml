@@ -1,0 +1,44 @@
+title = "Codédex 36: Virtual Pet"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/36-virtual-pet"]
+lesson = '''
+Methods inside a class work on the object they are called on, and can change its fields.
+'''
+task = '''
+Write a class Pet with a String name and an int hunger. The constructor takes the name;
+hunger starts at 5. Give it three methods without parameters:
+
+- feed()      hunger goes down by 1, but never below 0
+- play()      hunger goes up by 1
+- status()    returns text such as:  Mochi has hunger 5
+
+None of them is static. In main, make a pet, feed it, play with it, and print status().
+'''
+hints = [
+  "feed and play are void. status returns a String.",
+  "In feed, check first: if (hunger > 0)",
+  "String status() { return name + \" has hunger \" + hunger; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = ".+ has hunger \\d+", message = "Print the pet's status from main."}]
+
+[[codedex.calls]]
+code = "new Pet(\"A\").status()"
+gives = "A has hunger 5"
+
+[[codedex.calls]]
+code = "Pet p = new Pet(\"B\"); p.feed(); p.feed(); p.play(); System.out.print(p.status())"
+prints = "B has hunger 4"
+
+[[codedex.calls]]
+code = "Pet p = new Pet(\"C\"); for (int i = 0; i < 9; i++) { p.feed(); } System.out.print(p.hunger)"
+prints = "0"

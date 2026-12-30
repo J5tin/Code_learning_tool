@@ -1,0 +1,28 @@
+title = "Codédex Node 2: Getting Started"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/02-getting-started"]
+lesson = '''
+In your own terminal,  node --version  shows which Node.js you have, and  node index.js  runs
+a file. The checker runs your index.js in the same way.
+'''
+task = '''
+Print a line of text, and below it the version of Node.js. The version is in
+process.version.
+'''
+hints = [
+  "process is always there. You do not need to import it.",
+  "Print two lines with console.log.",
+  "console.log(process.version);",
+]
+needs = [
+  {pattern = "process\\.version", message = "Take the version from process.version."},
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*[A-Za-z].*\\n.*v\\d+\\.\\d+\\.\\d+", message = "Print a line of text, and then the version."}]

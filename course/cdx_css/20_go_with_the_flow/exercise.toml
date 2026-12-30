@@ -1,0 +1,37 @@
+title = "Codédex CSS 20: Go with the Flow"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/20-go-with-the-flow"]
+lesson = '''
+Boxes normally flow from top to bottom, in the order of the HTML. That is position: static, and
+every element has it unless you say otherwise. In the next tasks you change it.
+'''
+task = '''
+Style notification: position static, width 50%, margin auto, and a background-color of your
+choice. Look where it stands: between the header and the first section.
+'''
+hints = [
+  "notification is an id.",
+  "static is the default, but write it down here, so that you can change it next time.",
+  "position: static;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "rules.some((rule) => rule.own?.some(([name, value]) => name === \"position\" && value === \"static\")) && css(\"#notification\", \"position\") === \"static\""
+message = "Set the position of notification to static."
+
+[[codedex.page]]
+code = "css(\"#notification\", \"width\") === \"50%\" && css(\"#notification\", \"margin-left\") === \"auto\" && css(\"#notification\", \"margin-right\") === \"auto\""
+message = "Give it a width of 50% and a margin of auto."
+
+[[codedex.page]]
+code = "css(\"#notification\", \"background-color\") !== \"transparent\""
+message = "Give it a background-color."

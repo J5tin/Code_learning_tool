@@ -1,0 +1,33 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+    return items[0] + items[-1]
+
+Answer 1: nope
+
+----- 2 -----
+    total = 0
+    for x in items:
+      total += x
+
+Answer 2: O(n)
+
+----- 3 -----
+    if 7 in items:
+      print('yes')
+
+Answer 3: O(n)
+
+----- 4 -----
+    for x in items:
+      print(x)
+    for x in items:
+      print(x * 2)
+
+Answer 4: O(n)
+
+----- 5 -----
+    for i in range(10):
+      print(i)
+
+Answer 5: O(1)

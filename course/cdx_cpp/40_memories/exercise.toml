@@ -1,0 +1,27 @@
+title = "Codédex C++ 40: Memories"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/40-memories"]
+lesson = '''
+Every variable lives at an address in memory. & gives that address, usually printed as a
+number like 0x7ffd3c.
+'''
+task = '''
+Make an int called memory with the value 7. Print its value, and on the next line its
+address.
+'''
+hints = [
+  "The address of memory is &memory",
+  "The address may be different on each run. That is normal.",
+  "std::cout << &memory << \"\\n\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A7\\n0x[0-9a-f]+\\s*\\Z", message = "Print 7, then the address with &"}]

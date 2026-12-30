@@ -1,0 +1,30 @@
+title = "Codédex Python 28: D.R.Y."
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/28-dry"]
+lesson = '''
+"Don't repeat yourself": functions let you use the same code again. Python comes with
+many. You have met print, input, int, min and max. pow(a, b) is a to the power b.
+'''
+task = '''
+Using built-in functions, print:
+- the larger of 3 and 5
+- the smaller of -1 and 7
+- 2 to the power 6
+'''
+hints = [
+  "max and min also take separate values: max(3, 5)",
+  "You can put one function call inside another: print(max(3, 5))",
+  "print(pow(2, 6))",
+]
+needs = [
+  {pattern = "max\\([\\s\\S]*min\\([\\s\\S]*pow\\(", message = "Use max, min and pow, in that order."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A5\\n-1\\n64\\s*\\Z", message = "It should print 5, -1 and 64."}]

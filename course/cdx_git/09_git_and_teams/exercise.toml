@@ -1,0 +1,40 @@
+title = "Codédex Git 9: Git & Teams"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/git-github/09-git-and-teams"]
+lesson = '''
+Others push to the same repo. git pull fetches their commits and puts them into your branch.
+Do it before you start to work.
+'''
+task = '''
+A teammate has pushed a commit to main. The repo sandbox is on the branch mei-tan/edit. Go
+to main, and pull.
+'''
+hints = [
+  "git pull works on the branch you are on.",
+  "So first git checkout main.",
+  "git pull  or  git pull origin main",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+setup = "git init -q --bare .github/team/sandbox.git; git clone -q https://github.com/team/sandbox.git sandbox 2>/dev/null; cd sandbox; echo \"# Sandbox\" > README.md; git add .; git commit -qm \"Start\"; git push -q -u origin main; git checkout -q -b mei-tan/edit; git clone -q https://github.com/team/sandbox.git /tmp/mate; cd /tmp/mate; echo \"Hello from Sam\" > sam.txt; git add .; git commit -qm \"Add a hello from Sam\"; git push -q"
+
+[[codedex.after]]
+code = "git -C sandbox log -1 --format=%s main"
+pattern = "^Add a hello from Sam$"
+message = "Your main does not have the new commit yet."
+
+[[codedex.after]]
+code = "git -C sandbox symbolic-ref --short HEAD"
+pattern = "^main$"
+message = "You should be on main."
+
+[[codedex.after]]
+code = "git -C sandbox log -1 --format=%s mei-tan/edit"
+pattern = "^Start$"
+message = "Pull on main, not on your own branch."

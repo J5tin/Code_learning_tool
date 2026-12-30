@@ -1,0 +1,40 @@
+title = "Codédex HTML 10: Craigslist Ad"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/10-craigslist-ad"]
+lesson = '''
+A comment is for people who read the code. The browser does not show it:
+
+    <!-- like this -->
+
+width="250" sets the width of an img in pixels.
+'''
+task = '''
+Write an ad for something strange, as a complete page: an h2, an img with a width, a p, and a
+ul with at least one condition. Write at least two comments that say what a part is for.
+'''
+hints = [
+  "A comment starts with <!-- and ends with -->",
+  "The width goes into the img tag, next to src.",
+  "<img src=\"...\" alt=\"...\" width=\"250\">",
+]
+needs = [
+  {pattern = "<!--\\s*\\S[\\s\\S]*?-->[\\s\\S]*<!--\\s*\\S[\\s\\S]*?-->", message = "Write at least two comments.", raw = true},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"h2\") !== \"\""
+message = "Write what you sell in an h2."
+
+[[codedex.page]]
+code = "$$(\"img\").some((img) => img.src && /^\\d+/.test(img.width))"
+message = "Show a picture with a src and a width."
+
+[[codedex.page]]
+code = "$$(\"p\").some((p) => text(p)) && $$(\"ul > li\").length >= 1"
+message = "Add a p, and a ul with at least one li."

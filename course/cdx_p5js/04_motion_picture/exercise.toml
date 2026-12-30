@@ -1,0 +1,44 @@
+title = "Codédex p5.js 4: Motion Picture"
+kind = "output"
+main = "sketch"
+edit = "sketch.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/p5js/04-motion-picture"]
+lesson = '''
+random(255) gives a random number below 255. color(...) makes a color that you can keep in a variable:
+
+    let paint = color(255, 40, 62);
+    background(paint);
+
+While a key is down, keyIsPressed is true and key tells which one it is.
+'''
+task = '''
+Keep a color in the variable bgColor, white at first, and paint the background with it in every frame. While
+the key r is held down, bgColor gets a new random color in each frame.
+'''
+hints = [
+  "Give bgColor its first value in setup, because color only works there and later.",
+  "if (keyIsPressed && key === \"r\") { ... }",
+  "bgColor = color(random(256), random(256), random(256));",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "T.frames(2), T.back === \"255,255,255\""
+message = "At first, the background should be white, from bgColor."
+
+[[codedex.page]]
+code = "T.press(\"r\"), T.frames(1), T.one = T.back, T.frames(1), T.one !== \"255,255,255\" && T.back !== T.one"
+message = "While r is down, each frame should have a new random color."
+
+[[codedex.page]]
+code = "T.one = T.back, T.release(\"r\"), T.frames(1), T.two = T.back, T.frames(3), T.two === T.one && T.back === T.one"
+message = "After you let go of r, the color should stay."
+
+[[codedex.page]]
+code = "T.press(\"a\"), T.frames(3), T.back === T.one"
+message = "Other keys should change nothing."

@@ -1,0 +1,50 @@
+title = "Codédex Phaser 5: WASD"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/05-wasd"]
+lesson = '''
+Phaser knows the arrow keys:
+
+    cursors = this.input.keyboard.createCursorKeys();       in create
+    if (cursors.left.isDown) { ... }                        in update
+
+To move a thing, change its x and y. y grows downwards. Things that create and update share are variables
+outside of both.
+'''
+task = '''
+Show the star at 400, 300, and move it with the four arrow keys, by 3 pixels in each frame. It should be able to
+move diagonally as well.
+'''
+hints = [
+  "let player; and let cursors; go at the top.",
+  "player = this.add.image(400, 300, \"star\");",
+  "For diagonal moves, left/right and up/down need separate ifs.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.page]]
+code = "T.seen(\"star\").length === 1 && T.seen(\"star\")[0].x === 400 && T.seen(\"star\")[0].y === 300"
+message = "Show the star at 400, 300."
+
+[[codedex.page]]
+code = "T.frames(3), T.seen(\"star\")[0].x === 400"
+message = "Without a key, the star should stay."
+
+[[codedex.page]]
+code = "T.press(\"right\"), T.frames(10), T.release(\"right\"), T.press(\"left\"), T.frames(4), T.release(\"left\"), T.seen(\"star\")[0].x === 418"
+message = "The left and right arrow should move the star by 3 pixels in each frame."
+
+[[codedex.page]]
+code = "T.press(\"up\"), T.press(\"right\"), T.frames(5), T.release(), T.seen(\"star\")[0].y === 285 && T.seen(\"star\")[0].x === 433"
+message = "Up and right together should move the star diagonally."
+
+[[codedex.page]]
+code = "T.press(\"down\"), T.frames(5), T.release(), T.seen(\"star\")[0].y === 300"
+message = "The down arrow should move the star down."

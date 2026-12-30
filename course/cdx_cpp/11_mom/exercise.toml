@@ -1,0 +1,36 @@
+title = "Codédex C++ 11: Month over Month"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/11-mom"]
+lesson = '''
+std::cin >> x reads a value from the keyboard into x. The arrows point into the variable.
+'''
+task = '''
+Ask for the sales of two months (doubles) and print the change in percent:
+
+    (month2 - month1) / month1 * 100
+
+    Enter month1: 80
+    Enter month2: 100
+    The MoM change is 25%
+'''
+hints = [
+  "Declare month1, then std::cin >> month1;",
+  "Do the same for month2, then calculate.",
+  "double change = (month2 - month1) / month1 * 100;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "80\n100\n"
+match = [{pattern = "change is 25%", message = "From 80 to 100 is a change of 25%."}]
+
+[[codedex.checks]]
+stdin = "200\n150.5\n"
+match = [{pattern = "change is -24\\.75%", message = "From 200 to 150.5 is a change of -24.75%."}]

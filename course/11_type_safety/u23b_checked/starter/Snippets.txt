@@ -1,0 +1,44 @@
+Each snippet is separate. Will it compile and run (ok), fail to compile
+(error), or compile but throw an exception when run (crash)?
+
+A:
+    void f() {
+      throw new Exception("x");
+    }
+
+B:
+    void f() {
+      throw new IllegalStateException("x");
+    }
+
+C:
+    void f() throws Exception {
+      throw new Exception("x");
+    }
+    void g() {
+      try {
+        f();
+      } catch (Exception e) {
+        System.out.println("handled");
+      }
+    }
+
+D:
+    void f() throws java.io.IOException {
+    }
+    void g() {
+      try {
+        f();
+      } catch (Exception e) {
+      } catch (java.io.IOException e) {
+      }
+    }
+
+E:
+    static class A {
+      void f() { }
+    }
+    static class B extends A {
+      @Override
+      void f() throws Exception { }
+    }

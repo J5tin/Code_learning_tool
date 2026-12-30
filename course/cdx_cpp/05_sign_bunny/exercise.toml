@@ -1,0 +1,34 @@
+title = "Codédex C++ 5: Sign Bunny"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/05-sign-bunny"]
+lesson = '''
+A backslash in text starts a special code such as \n. To print one backslash, write two.
+'''
+task = '''
+Start with a comment that has today's date. Then print a bunny that holds a sign with
+your own message to the world:
+
+    |--------------|
+    |  THANK YOU   |
+    |--------------|
+    (\__/) ||
+    (o.o)  ||
+    /    \/
+'''
+hints = [
+  "Copy the lines one by one, with \\n at the end of each.",
+  "Every \\ in the picture becomes \\\\ in your code.",
+  "std::cout << \"(\\\\__/) ||\\n\";",
+]
+needs = [
+  {pattern = "//.*\\d", message = "Start with a comment that has today's date.", raw = true},
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\n.*\\w.*\\n(.*\\n)*\\(\\\\_+/\\)", message = "Print the sign, then the ears:  (\\__/)"}, {pattern = "\\A(.*\\n){5}", message = "The sign and the bunny need at least five lines."}]

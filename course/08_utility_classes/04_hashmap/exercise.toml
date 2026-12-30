@@ -1,0 +1,31 @@
+title = 'Looking things up'
+kind = "test"
+main = "VotesTest"
+edit = "Votes.java"
+starter_fails = "tests"
+links = ["https://www.codedex.io/java/42-coin-exhange"]
+lesson = '''
+A HashMap stores pairs: a key and its value.
+
+    import java.util.HashMap;
+
+    HashMap<String, Integer> ages = new HashMap<>();
+    ages.put("Mei", 20);            add, or replace
+    ages.get("Mei")                 20
+    ages.get("Zoe")                 null, not there
+    ages.getOrDefault("Zoe", 0)     0 instead of null
+    for (String name : ages.keySet()) { ... }
+
+Storing null in an int crashes, so getOrDefault is often the safe choice.
+'''
+task = '''
+    vote(name)       adds one vote for the name
+    votesFor(name)   that name's votes, 0 if none
+    winner()         the name with the most votes, or "nobody" if there are none
+                     (there will not be a tie)
+'''
+hints = [
+  'A new count is the old count (or 0) plus 1.',
+  'votes.put(name, votes.getOrDefault(name, 0) + 1);',
+  'winner: loop over keySet() and remember the best name so far, starting from "nobody".',
+]

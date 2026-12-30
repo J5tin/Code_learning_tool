@@ -1,0 +1,45 @@
+title = "Codédex Matplotlib 3: The Canvas"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/03-the-canvas"]
+lesson = '''
+plt.figure() starts a new, empty picture. With figsize you choose its size in inches:
+
+    plt.figure(figsize=(8, 4))
+'''
+task = '''
+The median price of a home in the USA was $64,600 in 1980, 122,900 in 1990, 169,000 in 2000,
+221,800 in 2010 and 336,900 in 2020. Make the arrays decades and home_prices, start a figure of
+8 by 5 inches, and draw the prices.
+'''
+hints = [
+  "Write the numbers without commas: 64600",
+  "plt.figure comes before plt.plot.",
+  "plt.figure(figsize=(8, 5))",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.calls]]
+code = "[int(n) for n in decades], [int(n) for n in home_prices]"
+gives = "([1980, 1990, 2000, 2010, 2020], [64600, 122900, 169000, 221800, 336900])"
+
+[[codedex.calls]]
+code = "print([float(n) for n in plt.gcf().get_size_inches()])"
+match = "8\\.0, 5\\.0"
+message = "The figure should be 8 by 5 inches."
+
+[[codedex.calls]]
+code = "print([int(n) for n in plt.gca().lines[0].get_ydata()] == [int(n) for n in home_prices])"
+prints = "True"
+
+[[codedex.calls]]
+code = "print([int(x) for x in plt.gca().lines[0].get_xdata(orig=True)] == [int(d) for d in decades])"
+match = "True"
+message = "The x axis should show the decades."

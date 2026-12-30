@@ -1,0 +1,36 @@
+title = "Codédex C# 20: Disappearing Act"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/20-disappearing-act"]
+lesson = '''
+A counter is a variable that grows in the loop: level++ adds one.
+'''
+task = '''
+Print  You fade further. Level 1  and read a line. As long as it is not  come back  do it
+again, with a level that is one higher each time.
+'''
+hints = [
+  "Start with an empty input: string input = \"\";",
+  "In the loop: print, add one to the level, read.",
+  "while (input != \"come back\")",
+]
+needs = [
+  {pattern = "while\\s*\\(", message = "Use a while loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "no\nno\ncome back\n"
+match = [{pattern = "\\AYou fade further\\. Level 1\\s*You fade further\\. Level 2\\s*You fade further\\. Level 3\\s*\\Z", message = "After two times no, it should have printed the levels 1, 2 and 3."}]
+
+[[codedex.checks]]
+stdin = "wait\ncome back\n"
+match = [{pattern = "\\AYou fade further\\. Level 1\\s*You fade further\\. Level 2\\s*\\Z", message = "Any answer but  come back  goes on."}]
+
+[[codedex.checks]]
+stdin = "come back\n"
+match = [{pattern = "\\AYou fade further\\. Level 1\\s*\\Z", message = "After  come back  it should stop."}]

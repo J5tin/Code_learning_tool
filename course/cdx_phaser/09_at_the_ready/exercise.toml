@@ -1,0 +1,38 @@
+title = "Codédex Phaser 9: At the Ready"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/09-at-the-ready"]
+lesson = '''
+play("walk", true) lets an animation go on if it is running already. Without true, it would start again in every frame, and
+you would only see its first picture. player.anims.stop() stops it, and player.setFrame(4) shows one picture.
+'''
+task = '''
+With the left arrow, the hero moves 3 pixels a frame to the left and plays walk-left; with the right arrow, the same to the
+right. Without a key, the animation stops and frame 4 is shown.
+'''
+hints = [
+  "if, else if and else in update.",
+  "player.anims.play(\"walk-left\", true);",
+  "In the else: player.anims.stop(); player.setFrame(4);",
+]
+needs = [
+  {pattern = "play\\([^)]*,\\s*true\\s*\\)", message = "Give play the second value true, or it starts again in each frame."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.press(\"left\"), T.frames(5), player.x === 385 && player.playing === \"walk-left\""
+message = "With the left arrow, the hero should move and play walk-left."
+
+[[codedex.page]]
+code = "T.release(), T.press(\"right\"), T.frames(5), player.x === 400 && player.playing === \"walk-right\""
+message = "With the right arrow, the hero should move and play walk-right."
+
+[[codedex.page]]
+code = "T.release(), T.frames(1), player.playing === null && player.frameNumber === 4"
+message = "Without a key, the animation should stop and frame 4 should show."

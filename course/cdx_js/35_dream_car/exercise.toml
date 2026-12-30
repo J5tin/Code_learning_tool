@@ -1,0 +1,40 @@
+title = "Codédex JS 35: Dream Car"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/35-dream-car"]
+lesson = '''
+A property is used like a variable: car.year. A boolean property fits right into an if.
+'''
+task = '''
+Make an object car with model, year, color and used (a boolean). Print one sentence that
+fits it, ending in used or new:
+
+    I want a red 2023 Tesla that is used.
+'''
+hints = [
+  "if (car.used) { ... } else { ... }",
+  "Join the sentence from the properties, so that it changes with the object.",
+  "`I want a ${car.color} ${car.year} ${car.model} that is used.`",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AI want an? .+ \\d+ .+ that is (used|new)\\.\\s*\\Z", message = "Print a sentence such as  I want a red 2023 Tesla that is used."}]
+
+[[codedex.swaps]]
+set = {used = "true"}
+match = [{pattern = "that is used\\.\\s*\\Z", message = "The sentence should end with  used."}]
+
+[[codedex.swaps]]
+set = {used = "false"}
+match = [{pattern = "that is new\\.\\s*\\Z", message = "The sentence should end with  new."}]
+
+[[codedex.calls]]
+code = "typeof car.used"
+gives = "'boolean'"

@@ -1,0 +1,198 @@
+title = 'Exam drill: streams, laziness and monad laws'
+kind = "quiz"
+main = "Quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/35-stream.html", "https://nus-cs2030s.github.io/2627-s1/33-lazy.html", "https://nus-cs2030s.github.io/2627-s1/37-monad.html"]
+lesson = '''
+Nothing in a stream happens until a terminal operation asks. Then, in an ordinary
+pipeline, one element at a time goes through all the steps. (sorted is different:
+it must collect everything before it can pass anything on.)
+
+The monad laws, for any value x, monad m and functions f, g:
+
+    left identity     of(x).flatMap(f)          same as  f(x)
+    right identity    m.flatMap(x -> of(x))     same as  m
+    associativity     m.flatMap(f).flatMap(g)   same as  m.flatMap(x -> f(x).flatMap(g))
+
+To break a law, you need only one example. Try odd values and unusual contexts.
+'''
+task = '''
+Answer the questions in quiz.txt. When letters are listed, write every letter
+that fits, or X if none do.
+'''
+hints = [
+  'A stream of streams has as many elements as there are inner streams. distinct sees different objects.',
+  'For a law, work out both sides with a small number, then compare the whole object, not only its value.',
+  "In 7, of adds 1 to the count. What does left identity then do to f's count?",
+]
+
+[[questions]]
+name = "1"
+answer = '4'
+ask = '''
+What does this give?
+
+    Stream.iterate(1, x -> x + 1)
+        .map(i -> Stream.of(1, 1, i))
+        .limit(4)
+        .distinct()
+        .count()
+'''
+why = 'map gives a stream of streams. After limit there are 4 separate Stream objects, all different.'
+by = "prints"
+proof = '''
+
+%%
+System.out.println(Stream.iterate(1, x -> x + 1).map(i -> Stream.of(1, 1, i)).limit(4).distinct().count());
+'''
+
+[[questions]]
+name = "2"
+answer = '2'
+ask = '''
+The same with flatMap:
+
+    Stream.iterate(1, x -> x + 1)
+        .flatMap(i -> Stream.of(1, 1, i))
+        .limit(6)
+        .distinct()
+        .count()
+'''
+why = 'flatMap joins them: 1 1 1 1 1 2. The first six hold only two different numbers.'
+by = "prints"
+proof = '''
+
+%%
+System.out.println(Stream.iterate(1, x -> x + 1).flatMap(i -> Stream.of(1, 1, i)).limit(6).distinct().count());
+'''
+
+[[questions]]
+name = "3"
+answer = 'BD'
+ask = '''
+Which of these end?
+
+A: Stream.generate(() -> 0).distinct().count()
+B: Stream.generate(() -> 0).anyMatch(x -> x == 0)
+C: Stream.generate(() -> 0).allMatch(x -> x == 0)
+D: Stream.generate(() -> 0).takeWhile(x -> x > 5).count()
+'''
+why = 'anyMatch stops at the first yes, and takeWhile at the first no. A and C keep looking for something that never comes.'
+choose = true
+
+[[questions]]
+name = "4"
+answer = 'f1 f2 m2 f3 f4 m4'
+ask = '''
+What does this print? Everything is on one line.
+
+    Stream.of(1, 2, 3, 4, 5, 6)
+        .filter(x -> { System.out.print("f" + x + " "); return x % 2 == 0; })
+        .map(x -> { System.out.print("m" + x + " "); return x * 10; })
+        .limit(2)
+        .forEach(x -> { });
+'''
+why = 'Each element goes all the way through before the next one starts. After two results, limit stops the stream.'
+by = "prints"
+proof = '''
+
+%%
+Stream.of(1, 2, 3, 4, 5, 6).filter(x -> { System.out.print("f" + x + " "); return x % 2 == 0; }).map(x -> { System.out.print("m" + x + " "); return x * 10; }).limit(2).forEach(x -> { });
+'''
+
+[[questions]]
+name = "5"
+answer = '26'
+ask = '''
+What does this give?
+
+    Stream.of(1, 2, 3, 4).reduce(0, (a, x) -> 2 * a + x)
+'''
+why = '0 becomes 1, then 4, then 11, then 26. The order matters, so this may not be used in parallel.'
+by = "prints"
+proof = '''
+
+%%
+System.out.println(Stream.of(1, 2, 3, 4).reduce(0, (a, x) -> 2 * a + x));
+'''
+
+[[questions]]
+name = "6"
+answer = 'AB'
+ask = '''
+    class Clip {                                    // keeps numbers from going below 0
+      private final int v;
+      private Clip(int v) { this.v = v; }
+      static Clip of(int v) { return new Clip(v); }
+      Clip flatMap(Function<Integer, Clip> f) { return f.apply(Math.max(0, this.v)); }
+    }
+
+Which laws does Clip break?  A: left identity   B: right identity   C: associativity
+
+A law must hold for EVERY Clip, including Clip.of(-1).
+Write every letter that fits.
+'''
+why = 'Left: of(-1).flatMap(f) gives f(0), not f(-1). Right breaks too: of(-1).flatMap(Clip::of) gives 0. Associativity holds, since both sides clip at the same places.'
+choose = true
+by = "prints"
+proof = '''
+class Clip { final int v; Clip(int v) { this.v = v; } static Clip of(int v) { return new Clip(v); }
+  Clip flatMap(Function<Integer, Clip> f) { return f.apply(Math.max(0, this.v)); } }
+%%
+String broken = ""; Function<Integer, Clip> f = x -> Clip.of(x - 2), g = x -> Clip.of(x * 3 + 1);
+boolean a = false, b = false, c = false;
+for (int i = -5; i < 6; i++) { a |= Clip.of(i).flatMap(f).v != f.apply(i).v; b |= Clip.of(i).flatMap(Clip::of).v != i;
+c |= Clip.of(i).flatMap(f).flatMap(g).v != Clip.of(i).flatMap(x -> f.apply(x).flatMap(g)).v; }
+System.out.println((a ? "A" : "") + (b ? "B" : "") + (c ? "C" : ""));
+'''
+
+[[questions]]
+name = "7"
+answer = 'AB'
+ask = '''
+    class Steps {                                   // counts the steps taken
+      final int v;
+      final int n;
+      Steps(int v, int n) { this.v = v; this.n = n; }
+      static Steps of(int v) { return new Steps(v, 1); }
+      Steps flatMap(Function<Integer, Steps> f) {
+        Steps next = f.apply(this.v);
+        return new Steps(next.v, this.n + next.n);
+      }
+    }
+
+Which laws does Steps break?  A: left identity   B: right identity   C: associativity
+'''
+why = 'of already counts 1, so wrapping adds a step: both identity laws fail on n. Adding is associative. Starting of at 0 would fix it.'
+choose = true
+by = "prints"
+proof = '''
+class Steps { final int v; final int n; Steps(int v, int n) { this.v = v; this.n = n; } static Steps of(int v) { return new Steps(v, 1); }
+  Steps flatMap(Function<Integer, Steps> f) { Steps next = f.apply(this.v); return new Steps(next.v, this.n + next.n); }
+  boolean eq(Steps o) { return v == o.v && n == o.n; } }
+%%
+Function<Integer, Steps> f = x -> new Steps(x - 2, 3), g = x -> new Steps(x * 3, 5); boolean a = false, b = false, c = false;
+for (int i = -5; i < 6; i++) { Steps m = new Steps(i, 2); a |= !Steps.of(i).flatMap(f).eq(f.apply(i)); b |= !m.flatMap(Steps::of).eq(m);
+c |= !m.flatMap(f).flatMap(g).eq(m.flatMap(x -> f.apply(x).flatMap(g))); }
+System.out.println((a ? "A" : "") + (b ? "B" : "") + (c ? "C" : ""));
+'''
+
+[[questions]]
+name = "8"
+answer = '3'
+ask = '''
+How many times is "work" printed?
+
+    Producer<Integer> s = () -> { System.out.println("work"); return 1; };
+    Lazy<Integer> a = Lazy.of(s);
+    Lazy<Integer> b = Lazy.of(s);
+    int total = a.get() + a.get() + b.get() + s.produce();
+'''
+why = 'a does the work once and remembers. b is a separate Lazy, so it works once itself. The bare producer works every time.'
+by = "prints"
+proof = '''
+class Lazy<T> { Supplier<T> s; T v; boolean d; static <T> Lazy<T> of(Supplier<T> s) { Lazy<T> l = new Lazy<>(); l.s = s; return l; } T get() { if (!d) { v = s.get(); d = true; } return v; } }
+%%
+int[] n = {0}; Supplier<Integer> s = () -> { n[0]++; return 1; }; Lazy<Integer> a = Lazy.of(s); Lazy<Integer> b = Lazy.of(s); int total = a.get() + a.get() + b.get() + s.get(); System.out.println(n[0]);
+'''

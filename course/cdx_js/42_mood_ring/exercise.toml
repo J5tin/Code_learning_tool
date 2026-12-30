@@ -1,0 +1,32 @@
+title = "Codédex JS 42: Mood Ring"
+kind = "output"
+main = "script"
+edit = "script.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/42-mood-ring"]
+lesson = '''
+The script runs when the page loads, so a random number gives a new look each time.
+'''
+task = '''
+When the page loads, give the element stone a random backgroundColor, out of at least five
+colors of your choice.
+'''
+hints = [
+  "Put the colors in an array.",
+  "Pick a random position with Math.floor(Math.random() * colors.length).",
+  "document.getElementById(\"stone\").style.backgroundColor = ...",
+]
+needs = [
+  {pattern = "Math\\.random", message = "Pick the color at random."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "$(\"#stone\").style.backgroundColor !== \"\""
+message = "The stone should get a color when the page loads."
+
+[[codedex.page]]
+code = "(() => { const seen = new Set(); const random = Math.random; for (let i = 0; i < 100; i++) { Math.random = () => i / 100; reload(); seen.add($(\"#stone\").style.backgroundColor); } Math.random = random; return seen.size >= 5 && !seen.has(\"\") && !seen.has(\"undefined\"); })()"
+message = "Over many visits, at least five different colors should come up, and always one."

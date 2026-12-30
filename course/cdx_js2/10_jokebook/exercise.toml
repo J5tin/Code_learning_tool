@@ -1,0 +1,62 @@
+title = "Codédex JS+ 10: Jokebook"
+kind = "output"
+main = "script"
+edit = "script.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-javascript/10-jokebook"]
+lesson = '''
+fetch(address) asks a server for data and gives a promise. The answer needs one more step
+to become an object:
+
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) throw new Error("No luck");
+        return response.json();
+      })
+      .then((data) => { ... })
+      .catch((error) => { ... });
+
+Without a connection, fetch goes to catch by itself. But when the server answers with an
+error, you only see it in response.ok, which is then false.
+
+(The checker answers in place of the real server.)
+'''
+task = '''
+On a click on getJokeBtn, fetch a joke from the address in the file. The data has a setup
+and a delivery. Show both in the element jokeContainer. If something goes wrong, show this
+there:
+
+    Failed to fetch joke
+'''
+hints = [
+  "Put the fetch in a function, and give that function to addEventListener.",
+  "jokeContainer.innerHTML = `<p>${data.setup}</p><p>${data.delivery}</p>`;",
+  "catch comes at the end of the chain.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+answers = {"jokeapi.dev" = {setup = "Why do Java programmers wear glasses?", delivery = "Because they do not C#."}}
+
+[[codedex.page]]
+code = "asked.length === 0"
+message = "Fetch only after a click, not when the page loads."
+
+[[codedex.page]]
+code = "($(\"#getJokeBtn\").click(), await wait(50), text(\"#jokeContainer\").includes(\"wear glasses?\"))"
+message = "After a click, the setup should be in jokeContainer."
+
+[[codedex.page]]
+code = "text(\"#jokeContainer\").includes(\"do not C#.\")"
+message = "The delivery should be there too."
+
+[[codedex.page]]
+code = "(window.offline = true, $(\"#getJokeBtn\").click(), await wait(50), text(\"#jokeContainer\").includes(\"Failed to fetch joke\"))"
+message = "When the fetch fails, it should say  Failed to fetch joke"
+
+[[codedex.page]]
+code = "(window.offline = false, window.broken = true, $(\"#jokeContainer\").innerHTML = \"\", $(\"#getJokeBtn\").click(), await wait(50), text(\"#jokeContainer\").includes(\"Failed to fetch joke\"))"
+message = "When the server answers with an error (response.ok is false), it should say  Failed to fetch joke"

@@ -1,0 +1,47 @@
+title = "Codédex Phaser 15: Just Passing Through"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/15-just-passing-through"]
+lesson = '''
+With this.physics.add, a thing gets a body: it can fall and bump.
+
+    this.physics.add.sprite(100, 100, "ball");      falls
+    const walls = this.physics.add.staticGroup();   a group of things that never move
+    walls.create(400, 500, "wall");
+
+If you make a thing in a static group larger, call refreshBody() after it.
+'''
+task = '''
+Switch on Arcade Physics with a gravity of 500. Add the hero as player at 100, 300, with a body, and a static group ground with
+the platform at 400, 568, at twice its size. Watch: the hero falls right through the ground. That is the next task.
+'''
+hints = [
+  "physics goes in the config, next to width and scene.",
+  "player = this.physics.add.sprite(100, 300, \"hero\");",
+  "ground.create(400, 568, \"platform\").setScale(2).refreshBody();",
+]
+needs = [
+  {pattern = "refreshBody\\(\\s*\\)", message = "Call refreshBody() after setScale, or the body keeps its old size."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.config_.physics?.default === \"arcade\" && T.config_.physics.arcade?.gravity?.y === 500"
+message = "Switch on arcade physics in the config, with a gravity of 500 for y."
+
+[[codedex.page]]
+code = "player.body && !player.body.still && player.x === 100 && player.y === 300"
+message = "Add the hero at 100, 300 with this.physics.add.sprite."
+
+[[codedex.page]]
+code = "T.seen(\"platform\").length === 1 && T.seen(\"platform\")[0].body?.still && T.seen(\"platform\")[0].y === 568 && T.seen(\"platform\")[0].scaleX === 2"
+message = "Put the platform in a static group, at 400, 568, with a scale of 2."
+
+[[codedex.page]]
+code = "T.frames(60), player.y > 400 && T.seen(\"platform\")[0].y === 568"
+message = "The hero should fall, and the ground should stay."

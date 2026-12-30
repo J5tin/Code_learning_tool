@@ -1,0 +1,50 @@
+title = "Codédex Python+ 12: Hola"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-python/12-hola"]
+lesson = '''
+A function can return another function. The inner one remembers the values of the outer one:
+
+    def adder(n):
+      def add(x):
+        return x + n
+      return add
+
+    add5 = adder(5)
+    add5(2)            7
+'''
+task = '''
+Write translator(language), which returns a function. That function takes a word and
+returns its translation, or  Translation not available  if there is none. Capitals in the
+word do not matter. Use the dictionary in the file.
+
+Print the Spanish word for hello and the French word for goodbye.
+'''
+hints = [
+  "Define translate_word(word) inside translator, and return it without brackets.",
+  "word.lower() makes small letters.",
+  "translations[language].get(word.lower(), 'Translation not available')",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "hola\\n.*au revoir\\s*\\Z", message = "It should print hola and au revoir."}]
+
+[[codedex.calls]]
+code = "translator('italian')('HELLO')"
+gives = "'ciao'"
+
+[[codedex.calls]]
+code = "translator('spanish')('tonight')"
+gives = "'Translation not available'"
+
+[[codedex.calls]]
+code = "(lambda a, b: (a('hello'), b('hello')))(translator('french'), translator('italian'))"
+gives = "('bonjour', 'ciao')"

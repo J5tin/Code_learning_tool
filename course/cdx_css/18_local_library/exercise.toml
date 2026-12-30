@@ -1,0 +1,44 @@
+title = "Codédex CSS 18: Local Library"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/18-local-library"]
+lesson = '''
+The chapter on boxes in one task. background-size: cover makes a picture fill its box.
+'''
+task = '''
+Style the page of a library:
+1. *: margin 0, padding 0, box-sizing border-box
+2. header: height 200px, the background-image books.jpg, and background-size cover
+3. nav-item (a class): border 3px solid purple, border-radius 5px, padding 5px, margin 10px
+4. welcome (an id): margin 0 at the top and bottom, 5em left and right
+
+(There is no books.jpg on your disk: save a picture of your own under that name to see it.)
+'''
+hints = [
+  "Four rules in all.",
+  "margin with two values: the first is for top and bottom.",
+  "#welcome { margin: 0 5em; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "/^0(px)?$/.test(css(\"h1\", \"margin-top\")) && css(\"h1\", \"box-sizing\") === \"border-box\""
+message = "Start with the rule for *."
+
+[[codedex.page]]
+code = "css(\"header\", \"height\") === \"200px\" && css(\"header\", \"background-image\").includes(\"books.jpg\") && css(\"header\", \"background-size\") === \"cover\""
+message = "The header needs a height of 200px, the picture books.jpg, and background-size cover."
+
+[[codedex.page]]
+code = "$$(\".nav-item\").every((a) => sides(a, \"border\", \"3px\", \"solid\", \"purple\") && css(a, \"border-radius\") === \"5px\" && sides(a, \"padding\", \"5px\") && sides(a, \"margin\", \"10px\"))"
+message = "nav-item needs the border  3px solid purple, border-radius 5px, padding 5px and margin 10px."
+
+[[codedex.page]]
+code = "css(\"#welcome\", \"margin-left\") === \"5em\" && css(\"#welcome\", \"margin-right\") === \"5em\" && /^0(px)?$/.test(css(\"#welcome\", \"margin-top\"))"
+message = "welcome needs a margin of 0 at the top and 5em at the sides."

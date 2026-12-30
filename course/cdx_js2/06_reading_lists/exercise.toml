@@ -1,0 +1,47 @@
+title = "Codédex JS+ 6: Reading Lists"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-javascript/06-reading-lists"]
+lesson = '''
+[...books, book] makes a new array and leaves the old one as it was. You will meet the same
+idea in CS2030S: do not change, but make anew.
+'''
+task = '''
+Books are objects with title and author. Write two arrow functions:
+
+- addNewBook(books, ...newBooks) returns a new array with all of them. The array books does
+  not change.
+- showList(name, books) prints the name with a colon, then each book:
+
+      Want to Read:
+      Dune by Frank Herbert
+
+Make a list, add two books to it at once, and show it.
+'''
+hints = [
+  "Spread both arrays into a new one.",
+  "In showList, loop with for...of and use a template literal.",
+  "const addNewBook = (books, ...newBooks) => [...books, ...newBooks];",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+:\\n.+ by .+\\n.+ by .+", message = "Show a list with at least two books."}]
+
+[[codedex.calls]]
+code = "addNewBook([1], 2, 3)"
+gives = "[ 1, 2, 3 ]"
+
+[[codedex.calls]]
+code = "(() => { const old = [1]; addNewBook(old, 2); return old; })()"
+gives = "[ 1 ]"
+
+[[codedex.calls]]
+code = "showList(\"Now\", [{ title: \"A\", author: \"B\" }])"
+prints = "Now:\nA by B"

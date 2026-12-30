@@ -1,0 +1,34 @@
+title = "Codédex Python 5: Snail Mail"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/05-snail-mail"]
+lesson = '''
+A quote inside quotes ends the text too early. Put a backslash before it, or use the
+other kind of quotes:
+
+    print('I don\'t know')
+    print("I don't know")
+'''
+task = '''
+Write a letter to your future self. Print at least five lines, with:
+- today's date (with the year)
+- how you feel now
+- what you want to achieve by learning to code
+- a message to the older, wiser you
+- your favourite emoji
+'''
+hints = [
+  "One print for each line. print() alone makes an empty line.",
+  "Use double quotes around text that has an apostrophe in it.",
+  "print('30 December 2026')",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(.*\\n){4}.*", message = "Write at least five lines."}, {pattern = "(19|20)\\d\\d", message = "Put today's date in the letter, with the year."}, {pattern = "[^\\x00-\\u2bff]", message = "Add your favourite emoji."}]

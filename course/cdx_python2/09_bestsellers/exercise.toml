@@ -1,0 +1,37 @@
+title = "Codédex Python+ 9: Bestsellers"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-python/09-bestsellers"]
+lesson = '''
+A CSV file is a table as text. The csv module cuts each line into a list of texts:
+
+    import csv
+    with open('a.csv') as file:
+      reader = csv.reader(file)
+      next(reader)                 skips the header
+      for row in reader: ...
+'''
+task = '''
+books.csv has the columns title, author, year and sales (in millions). Find the book with
+the most sales. Write a new file best.csv with two rows: the header title,author,sales and
+the values of that book. Print its title.
+'''
+hints = [
+  "Every value is text. Compare numbers with float(row[3]).",
+  "Keep the best row so far in a variable, as when you look for a maximum.",
+  "writer = csv.writer(file); writer.writerow(['title', 'author', 'sales'])   (open with newline='')",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "^The Bridge Keeper\\s*$", message = "The best seller is The Bridge Keeper, with 120 million."}]
+
+[[codedex.calls]]
+code = "open('best.csv').read().split() == 'title,author,sales The Bridge Keeper,Tom Birch,120'.split()"
+gives = "True"

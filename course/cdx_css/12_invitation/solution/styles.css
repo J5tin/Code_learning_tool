@@ -1,0 +1,15 @@
+#invite-wrapper {
+  width: 25%;
+  padding: 25px;
+  background-color: violet;
+  color: white;
+}
+
+h1 {
+  font-family: Lobster, cursive;
+  text-align: center;
+}
+
+#itinerary {
+  text-align: center;
+}

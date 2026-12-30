@@ -1,0 +1,26 @@
+title = "Codédex NumPy 8: Walking Steps"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/numpy/08-walking-steps"]
+lesson = '''
+np.min, np.max, np.sum and np.average each make one number out of an array.
+'''
+task = '''
+Print the lowest number of steps, the highest, the sum, and the average, in this order.
+'''
+hints = [
+  "Four lines with print.",
+  "print(np.min(steps))",
+  "The average is about 4337.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\b164\\n.*\\b9193\\n.*\\b30361\\n.*\\b4337\\.\\d+\\s*\\Z", message = "It should print 164, 9193, 30361 and about 4337.29."}]

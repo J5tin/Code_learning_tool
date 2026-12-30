@@ -1,0 +1,13 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+What is a part of a React page called, such as a like button?
+
+Answer 1: nope
+
+----- 2 -----
+The number of likes changes. Who updates the page?
+A: you, with document.getElementById and textContent
+B: React, because the data of the component changed
+
+Answer 2: B

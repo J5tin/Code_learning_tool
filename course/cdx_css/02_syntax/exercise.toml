@@ -1,0 +1,42 @@
+title = "Codédex CSS 2: Syntax"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/02-syntax"]
+lesson = '''
+A rule has a selector, and declarations in curly brackets. A declaration is a property, a
+colon, a value and a semicolon:
+
+    h2 {
+      color: green;
+    }
+
+A comment looks like this: /* note */
+'''
+task = '''
+The file has a rule for the body. Add two: h1 gets the color #facc15, and a gets #a78bfa.
+'''
+hints = [
+  "#facc15 is a color, written as a number. Copy it with the #.",
+  "Write the new rules below the one for body, not inside it.",
+  "a { color: #a78bfa; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.page]]
+code = "css(\"body\", \"color\") === \"#eee\""
+message = "Keep the rule for the body."
+
+[[codedex.page]]
+code = "css(\"h1\", \"color\") === \"#facc15\""
+message = "Give h1 the color #facc15"
+
+[[codedex.page]]
+code = "css(\"a\", \"color\") === \"#a78bfa\""
+message = "Give a the color #a78bfa"

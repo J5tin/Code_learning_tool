@@ -1,0 +1,79 @@
+title = "Codédex DSA 14: Constant and linear"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/data-structures-and-algorithms/14-constant-and-linear-algorithms"]
+lesson = '''
+O(1): no loop over the input. A position in a list, append, and looking up a key in a
+dictionary are all O(1) (the last two on average).
+
+O(n): one pass over the input. Watch for hidden loops: in, min, max, sum and a slice all
+walk through the list, at least in the worst case. (items[:2] copies only two items, so that
+one is O(1).)
+'''
+task = '''
+Answer the questions in quiz.txt for a list called items with n items. Write O(1) or O(n).
+'''
+hints = [
+  "Ask: does the work grow when the list gets longer?",
+  "min has to look at every item, although you do not see a loop.",
+  "Two loops one after the other are 2n steps, not n times n.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+    return items[0] + items[-1]
+'''
+answer = "O(1)"
+also = []
+why = "Two positions, however long the list is."
+
+[[questions]]
+name = "2"
+ask = '''
+    total = 0
+    for x in items:
+      total += x
+'''
+answer = "O(n)"
+also = []
+why = "One step for each item."
+
+[[questions]]
+name = "3"
+ask = '''
+    if 7 in items:
+      print('yes')
+'''
+answer = "O(n)"
+also = []
+why = "in on a list is a linear search."
+
+[[questions]]
+name = "4"
+ask = '''
+    for x in items:
+      print(x)
+    for x in items:
+      print(x * 2)
+'''
+answer = "O(n)"
+also = []
+why = "n + n is 2n, and the 2 is dropped."
+
+[[questions]]
+name = "5"
+ask = '''
+    for i in range(10):
+      print(i)
+'''
+answer = "O(1)"
+also = []
+why = "Always 10 rounds. It does not depend on the list."
+
+[codedex]
+seen = "none"

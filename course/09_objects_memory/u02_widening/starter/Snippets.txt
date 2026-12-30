@@ -1,0 +1,27 @@
+Each snippet is separate. Will it compile and run (ok), fail to compile
+(error), or compile but throw an exception when run (crash)?
+
+A:
+    int i = 7;
+    double d = i;
+
+B:
+    long big = 7;
+    int i = big;
+
+C:
+    long big = 7;
+    float f = big;
+
+D:
+    short a = 1;
+    short b = 2;
+    short c = a + b;
+
+E:
+    char c = 'A';
+    int i = c;
+
+F:
+    int i = 1;
+    boolean b = i;

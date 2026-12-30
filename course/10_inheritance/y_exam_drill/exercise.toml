@@ -1,0 +1,214 @@
+title = 'Exam drill: which method runs?'
+kind = "quiz"
+main = "Quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/15-dynamic-dispatch.html", "https://nus-cs2030s.github.io/2627-s1/13-overloading.html", "https://nus-cs2030s.github.io/2627-s1/16-lsp.html"]
+lesson = '''
+Never guess these. Do two steps, on paper:
+
+1. While compiling: take the target's COMPILE-TIME type. List its methods with
+   that name, including inherited ones. Keep those that accept the arguments'
+   compile-time types. Choose the most specific, and write down its descriptor,
+   such as  void feed(Cat).
+2. While running: start at the target's RUN-TIME class and look upwards for
+   that exact descriptor. The first one found runs.
+
+New overloads in the child are invisible in step 1. That is the usual trap.
+'''
+task = '''
+Answer the questions in quiz.txt. When letters are listed, write every letter
+that fits, or X if none do.
+'''
+hints = [
+  "In 1 to 3, k has compile-time type Keeper, so only Keeper's methods count in step 1. What does the cast in 4 change?",
+  "Parameters do not take part in step 2. Only the target's run-time class does.",
+  'For 7 and 8, ask what a caller who knows only the parent was promised.',
+]
+
+[[questions]]
+name = "1"
+answer = 'feed(Animal)'
+ask = '''
+Questions 1 to 5 use these classes. Kitten <: Cat <: Animal.
+
+    class Keeper {
+      void feed(Object x) { System.out.println("1"); }
+      void feed(Animal x) { System.out.println("2"); }
+    }
+
+    class CatKeeper extends Keeper {
+      void feed(Animal x) { System.out.println("3"); }
+      void feed(Cat x)    { System.out.println("4"); }
+      void feed(Kitten x) { System.out.println("5"); }
+    }
+
+    // inside main:
+    Keeper k = new CatKeeper();
+    Kitten kitten = new Kitten();
+    Object thing = kitten;
+
+For  k.feed(kitten)  which method is chosen while compiling?
+Answer in the form feed(TYPE).
+'''
+why = 'k is a Keeper, so only feed(Object) and feed(Animal) are candidates. Both accept a Kitten, and Animal is more specific.'
+
+[[questions]]
+name = "2"
+answer = '3'
+ask = '''
+What does  k.feed(kitten)  print?
+'''
+why = 'Java looks for feed(Animal), starting at CatKeeper, which overrides it. feed(Kitten) was never a candidate.'
+by = "prints"
+proof = '''
+class Animal { } class Cat extends Animal { } class Kitten extends Cat { }
+class Keeper {
+  void feed(Object x) { System.out.println("1"); }
+  void feed(Animal x) { System.out.println("2"); }
+}
+class CatKeeper extends Keeper {
+  void feed(Animal x) { System.out.println("3"); }
+  void feed(Cat x) { System.out.println("4"); }
+  void feed(Kitten x) { System.out.println("5"); }
+}
+%%
+Keeper k = new CatKeeper(); k.feed(new Kitten());
+'''
+
+[[questions]]
+name = "3"
+answer = '1'
+ask = '''
+What does  k.feed(thing)  print?
+'''
+why = 'thing is an Object while compiling, so only feed(Object) fits. CatKeeper does not override it.'
+by = "prints"
+proof = '''
+class Animal { } class Cat extends Animal { } class Kitten extends Cat { }
+class Keeper {
+  void feed(Object x) { System.out.println("1"); }
+  void feed(Animal x) { System.out.println("2"); }
+}
+class CatKeeper extends Keeper {
+  void feed(Animal x) { System.out.println("3"); }
+  void feed(Cat x) { System.out.println("4"); }
+  void feed(Kitten x) { System.out.println("5"); }
+}
+%%
+Keeper k = new CatKeeper(); Object thing = new Kitten(); k.feed(thing);
+'''
+
+[[questions]]
+name = "4"
+answer = '5'
+ask = '''
+What does  ((CatKeeper) k).feed(kitten)  print?
+'''
+why = 'The cast makes the compile-time type CatKeeper, so all its overloads are candidates now.'
+by = "prints"
+proof = '''
+class Animal { } class Cat extends Animal { } class Kitten extends Cat { }
+class Keeper {
+  void feed(Object x) { System.out.println("1"); }
+  void feed(Animal x) { System.out.println("2"); }
+}
+class CatKeeper extends Keeper {
+  void feed(Animal x) { System.out.println("3"); }
+  void feed(Cat x) { System.out.println("4"); }
+  void feed(Kitten x) { System.out.println("5"); }
+}
+%%
+Keeper k = new CatKeeper(); ((CatKeeper) k).feed(new Kitten());
+'''
+
+[[questions]]
+name = "5"
+answer = '2'
+ask = '''
+What does  new Keeper().feed((Animal) kitten)  print?
+'''
+why = 'The run-time class is Keeper itself, so its own feed(Animal) runs.'
+by = "prints"
+proof = '''
+class Animal { } class Cat extends Animal { } class Kitten extends Cat { }
+class Keeper {
+  void feed(Object x) { System.out.println("1"); }
+  void feed(Animal x) { System.out.println("2"); }
+}
+%%
+new Keeper().feed((Animal) new Kitten());
+'''
+
+[[questions]]
+name = "6"
+answer = 'BC'
+ask = '''
+    class Pair {
+      void put(Integer a, Object b) { }
+      void put(Object a, Integer b) { }
+    }
+
+Which of these compile?
+
+A: new Pair().put(1, 2);
+B: new Pair().put(1, "x");
+C: new Pair().put("x", 2);
+D: new Pair().put("x", "y");
+'''
+why = 'In A both methods fit and neither is more specific, so the call is ambiguous. In D neither fits.'
+choose = true
+by = "compiles"
+proof = '''
+class Pair {
+  void put(Integer a, Object b) { }
+  void put(Object a, Integer b) { }
+}
+%%
+A: new Pair().put(1, 2);
+B: new Pair().put(1, "x");
+C: new Pair().put("x", 2);
+D: new Pair().put("x", "y");
+'''
+
+[[questions]]
+name = "7"
+answer = 'BC'
+ask = '''
+A Timer promises: "set(n) accepts any n from 1 to 60. Afterwards, left() returns n."
+Which subclasses break Liskov's principle?
+
+A: LongTimer accepts any n from 1 to 600.
+B: ShortTimer throws an exception when n is above 30.
+C: KindTimer adds a minute, so left() returns n + 1.
+D: LoudTimer also prints n when it is set.
+'''
+why = 'B refuses an input that was promised to work, and C gives a different result. Accepting more, or doing something extra that no promise forbids, is fine.'
+choose = true
+
+[[questions]]
+name = "8"
+answer = 'AC'
+ask = '''
+    class Loader {
+      Number load() throws java.io.IOException { return 0; }
+    }
+
+Which of these may appear in a subclass as an override of load?
+
+A: Integer load() { return 1; }
+B: Object load() throws java.io.IOException { return 1; }
+C: Number load() throws java.io.FileNotFoundException { return 1; }
+D: Number load() throws Exception { return 1; }
+'''
+why = 'An override may return a subtype, and may throw fewer or narrower checked exceptions. B returns more widely and D throws more widely.'
+choose = true
+by = "compiles"
+proof = '''
+class Loader { Number load() throws java.io.IOException { return 0; } }
+%%
+A: class S extends Loader { @Override Integer load() { return 1; } }
+B: class S extends Loader { @Override Object load() throws java.io.IOException { return 1; } }
+C: class S extends Loader { @Override Number load() throws java.io.FileNotFoundException { return 1; } }
+D: class S extends Loader { @Override Number load() throws Exception { return 1; } }
+'''

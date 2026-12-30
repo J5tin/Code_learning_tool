@@ -1,0 +1,54 @@
+title = "Codédex GenAI 19: The Confident Wrong Answer"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/gen-ai/19-the-confident-wrong-answer"]
+lesson = '''
+A model writes what sounds likely. If it does not know, it often still writes something, in the
+same sure tone. An invented answer is called a hallucination. Counting letters is hard for it
+too, because it sees tokens and not letters.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "Count the letters yourself, or let Python do it: \"strawberry\".count(\"r\")",
+  "The tone of an answer says nothing about whether it is right.",
+  "Which answer can you check in another source?",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+How many times is the letter r in strawberry?
+'''
+answer = "3"
+also = ["three"]
+why = "st-r-awbe-r-r-y: three."
+
+[[questions]]
+name = "2"
+ask = '''
+What is an answer called that a model has made up?
+'''
+answer = "hallucination"
+also = ["a hallucination"]
+why = "That is a hallucination."
+
+[[questions]]
+name = "3"
+ask = '''
+A model gives you the title of a book, with author and page. What do you do?
+A: quote it, it is very detailed
+B: look whether the book exists
+'''
+answer = "B"
+also = []
+why = "Details can be invented as easily as the rest."
+choose = true
+
+[codedex]
+seen = "solution"

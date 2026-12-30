@@ -1,0 +1,57 @@
+title = "Codédex Phaser 21: Final Round"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/phaser/21-final-round"]
+lesson = '''
+A level becomes a game with a goal, a danger and an end: points, lives, enemies, and a way to win or lose. This chapter adds
+them one by one.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "Which variable must be there for as long as the game runs?",
+  "What changes often and must be seen all the time?",
+  "A check that is made in every frame goes in update.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+A variable starts at 0 and grows with each star. What is it usually called?
+'''
+answer = "score"
+also = ["the score", "points"]
+why = "It is the score."
+
+[[questions]]
+name = "2"
+ask = '''
+Where does the text with the score change?
+A: in preload
+B: in the function that runs when a star is touched
+C: in the config
+'''
+answer = "B"
+also = []
+why = "It changes together with the score."
+choose = true
+
+[[questions]]
+name = "3"
+ask = '''
+The hero has no lives left. What should happen to the keys?
+A: they do nothing until the game starts again
+B: nothing special
+'''
+answer = "A"
+also = []
+why = "After the end, the hero should not walk on."
+choose = true
+
+[codedex]
+seen = "solution"

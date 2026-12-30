@@ -1,0 +1,46 @@
+title = "Codédex JS 40: The DOM"
+kind = "output"
+main = "script"
+edit = "script.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/40-the-dom"]
+lesson = '''
+The browser turns a page into a tree of objects: the DOM (document object model). document
+is the top of it. Some ways to reach and change elements:
+
+    document.getElementById("title")       the element with that id
+    document.querySelector(".price")       the first one that fits a CSS selector
+    element.innerText = "New";             changes its text
+'''
+task = '''
+Look at index.html. In script.js:
+1. change the text of the element with the id title to  I changed the page!
+2. change the text of the first element with the class note to  Me too!
+3. set the color of the title to blue
+'''
+hints = [
+  "getElementById wants the id without #.",
+  "querySelector wants a CSS selector, so with a dot for a class.",
+  "document.getElementById(\"title\").style.color = \"blue\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.page]]
+code = "text(\"#title\") === \"I changed the page!\""
+message = "The title should say  I changed the page!"
+
+[[codedex.page]]
+code = "text($$(\".note\")[0]) === \"Me too!\""
+message = "The first note should say  Me too!"
+
+[[codedex.page]]
+code = "text($$(\".note\")[1]) === \"Leave me alone\""
+message = "The second note should stay as it was."
+
+[[codedex.page]]
+code = "css(\"#title\", \"color\") === \"blue\""
+message = "The title should be blue."

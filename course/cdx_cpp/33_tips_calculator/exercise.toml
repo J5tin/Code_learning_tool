@@ -1,0 +1,43 @@
+title = "Codédex C++ 33: Tips Calculator"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/33-tips-calculator"]
+lesson = '''
+A small menu function and a function that calculates work well together.
+'''
+task = '''
+Write two functions:
+
+- void tips_menu() prints the choices:  1) 15%   2) 20%   3) 25%
+- double tips_calculator(double total, int choice) returns the total including the tip.
+  For any other choice there is no tip.
+
+In main, show the menu and print the total for 50 dollars with choice 2, which is 60.
+'''
+hints = [
+  "In tips_calculator, set a double rate with if / else if, starting at 0.",
+  "total + total * rate",
+  "if (choice == 1) { rate = 0.15; } ...",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "15%[\\s\\S]*20%[\\s\\S]*25%[\\s\\S]*60\\s*\\Z", message = "Show the menu, then 60."}]
+
+[[codedex.calls]]
+code = "tips_calculator(100, 1)"
+gives = "115"
+
+[[codedex.calls]]
+code = "tips_calculator(10, 3)"
+gives = "12.5"
+
+[[codedex.calls]]
+code = "tips_calculator(80, 7)"
+gives = "80"

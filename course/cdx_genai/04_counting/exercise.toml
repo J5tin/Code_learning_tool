@@ -1,0 +1,38 @@
+title = "Codédex GenAI 4: Counting"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/04-counting"]
+lesson = '''
+To predict, count: which token came after each bigram, and how often? A dictionary in a
+dictionary holds that:
+
+    {"the cat": {"sat": 2, "ran": 1}}
+'''
+task = '''
+Write a function count_next_tokens(tokens) that returns such a dictionary for all bigrams that
+have a next token. Print it for the tokens in the file.
+'''
+hints = [
+  "You need three positions, so the range stops at len(tokens) - 2.",
+  "If the bigram is new, first give it an empty dictionary: counts[bigram] = {}",
+  "counts[bigram][next_token] = counts[bigram].get(next_token, 0) + 1",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "'the cat': \\{('sat': 2, 'ran': 1|'ran': 1, 'sat': 2)\\}", message = "After \"the cat\" comes \"sat\" twice and \"ran\" once."}]
+
+[[codedex.calls]]
+code = "count_next_tokens([\"a\", \"b\", \"a\", \"b\", \"a\"])"
+gives = "{'a b': {'a': 2}, 'b a': {'b': 1}}"
+
+[[codedex.calls]]
+code = "count_next_tokens([\"a\", \"b\"])"
+gives = "{}"

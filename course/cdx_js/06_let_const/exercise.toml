@@ -1,0 +1,39 @@
+title = "Codédex JS 6: Let & Const"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/06-let-const"]
+lesson = '''
+A variable has no type in its declaration. let can change later, const cannot:
+
+    let score = 0;
+    const name = "Mei";
+
+Use const unless you know that the value will change.
+'''
+task = '''
+Make two variables with const, firstName and lastName, and two with let, bio and
+currentLocation. Give each a text, and print the four, one on each line.
+'''
+hints = [
+  "const firstName = \"Mei\";",
+  "Print a variable by its name, without quotes.",
+  "console.log(firstName);",
+]
+needs = [
+  {pattern = "const\\s+firstName\\b", message = "Declare firstName with const."},
+  {pattern = "const\\s+lastName\\b", message = "Declare lastName with const."},
+  {pattern = "let\\s+bio\\b", message = "Declare bio with let."},
+  {pattern = "let\\s+currentLocation\\b", message = "Declare currentLocation with let."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A[^\\S\\n]*\\S.*\\n[^\\S\\n]*\\S.*\\n[^\\S\\n]*\\S.*\\n[^\\S\\n]*\\S.*\\s*\\Z", message = "Print the four variables, one on each line."}]
+
+[[codedex.calls]]
+code = "typeof firstName + typeof lastName + typeof bio + typeof currentLocation"
+gives = "'stringstringstringstring'"

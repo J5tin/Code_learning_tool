@@ -1,0 +1,26 @@
+Each snippet is separate. Will it compile and run (ok), fail to compile
+(error), or compile but throw an exception when run (crash)?
+
+A:
+    Animal a = new Puppy();
+
+B:
+    Animal a = new Dog();
+    a.bark();
+
+C:
+    Animal a = new Dog();
+    Dog d = a;
+
+D:
+    Animal a = new Animal();
+    Dog d = (Dog) a;
+
+E:
+    Animal a = new Puppy();
+    Dog d = (Dog) a;
+    d.bark();
+
+F:
+    Dog d = new Dog();
+    Cat c = (Cat) d;

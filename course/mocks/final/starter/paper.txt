@@ -1,0 +1,232 @@
+FINAL                                                120 minutes, 60 marks
+
+Write each answer after its "Answer N:" line. When letters are listed, write
+every letter that fits, or X if none do. If code does not compile, answer N/A.
+Spaces never matter, but capitals do.
+
+1. (2 marks) Which of these happen while the program runs, and not while it is compiled?
+
+A: choosing which override of a method to use
+B: choosing which overload of a method to use
+C: inferring types
+D: erasing types
+
+Answer 1: 
+
+2. (3 marks)     class F { void a() { System.out.print("F1 "); this.b(); } void b() { System.out.print("F2 "); } }
+    class G extends F { void b() { System.out.print("G2 "); super.b(); } }
+
+    F f = new G();
+    f.a();
+
+What does this print?
+
+Answer 2: 
+
+3. (3 marks) P and Q are unrelated interfaces. F implements P. G extends F and implements Q. class Pair<S, T> { } has a constructor
+Pair(S first, T second). Which assignments to this variable compile?
+
+    Pair<? super G, ? extends P> pair;
+
+A: pair = new Pair<Q, Q>(new G(), new G());
+B: pair = new Pair<F, G>(new F(), new G());
+C: pair = new Pair<G, P>(new F(), new G());
+D: pair = new Pair<String, F>("x", new F());
+E: pair = new Pair<Object, F>("x", new F());
+
+Answer 3: 
+
+4. (2 marks)     class Box<T extends Number> {
+      static <T> Box<T> of(T value) { ... }
+    }
+
+This does not compile. The T of the method of needs a bound. Which bound allows the most types?
+
+Answer 4: 
+
+5. (2 marks) Which of these make a class immutable, or keep it so?
+
+A: copying an array that is given to the constructor
+B: making every method static
+C: returning a new object instead of changing a field
+D: declaring a List field final, and returning that list from a getter
+
+Answer 5: 
+
+6. (3 marks)     class Out {
+      int n = 1;
+      Function<Integer, Integer> make(int k) {
+        int j = 10;
+        return x -> x + n + k + j;
+      }
+    }
+
+    // inside main:
+    Out out = new Out();
+    Function<Integer, Integer> f = out.make(0);
+    out.n = 2;
+    System.out.println(f.apply(0));
+
+What does this print?
+
+Answer 6: 
+
+7. (3 marks)     interface Two<T> { T f(T a, T b); }
+    class C {
+      C join(C other) { return this; }
+      static C pick(C a, C b) { return b; }
+      static C only(C a) { return a; }
+    }
+    C c = new C();
+
+Which of these compile?
+
+A: Two<C> t = C::only;
+B: Two<C> t = C::join;
+C: Two<C> t = c::join;
+D: Two<C> t = C::pick;
+
+Answer 7: 
+
+8. (3 marks) This Lazy remembers its value until reset() makes it forget. What does this print?
+
+    int[] n = {5};
+    Lazy<Integer> lazy = Lazy.of(() -> { System.out.print("work "); return n[0]; });
+    n[0] = 5;
+    System.out.print(lazy.get() + " ");
+    n[0] = 7;
+    System.out.print(lazy.get() + " ");
+    lazy.reset();
+    System.out.print(lazy.get() + " ");
+
+Answer 8: 
+
+9. (2 marks) How many times is the lambda  x -> x + 1  run?
+
+    InfiniteList.iterate(0, x -> x + 1).get(5)
+
+Here iterate(init, f) keeps init as a ready value and works out each later element
+from the one before, only when asked. Finished elements are remembered.
+
+Answer 9: 
+
+10. (2 marks)     Stream.iterate(1, x -> x * 2).filter(x -> x > 10).limit(3).count()
+
+What does this give?
+
+Answer 10: 
+
+11. (3 marks)     Stream.of(1, 2, 3).map(x -> Stream.of(x, x)).reduce(0, (a, b) -> a + b)
+
+What does this give?
+
+Answer 11: 
+
+12. (3 marks) What does this print?
+
+    List<Integer> all = List.of(1, 2, 3);
+    System.out.println(all.stream()
+        .flatMap(x -> Stream.iterate(x, y -> y <= 3, y -> y + 1).map(y -> 4 - x))
+        .limit(5)
+        .toList());
+
+Answer 12: 
+
+13. (3 marks) Which of these keep a parallel stream correct?
+
+    List<Integer> out = new ArrayList<>();     // for option D
+
+A: nums.parallelStream().map(x -> x + 1).toList()
+B: nums.parallelStream().reduce(0, (a, b) -> a - b)
+C: nums.parallelStream().filter(x -> x > 2).count()
+D: nums.parallelStream().forEach(x -> out.add(x))
+
+Answer 13: 
+
+14. (3 marks)     class Pair {                         // a value and a flag
+      final int v;
+      final boolean ok;
+      Pair(int v, boolean ok) { this.v = v; this.ok = ok; }
+      static Pair of(int v) { return new Pair(v, true); }
+      Pair flatMap(Function<Integer, Pair> f) {
+        Pair p = f.apply(this.v);
+        return new Pair(p.v, p.ok ^ this.ok);        // true when exactly one is true
+      }
+    }
+
+What does  Pair.of(2).flatMap(x -> new Pair(x + 1, true))  give, compared with
+new Pair(3, true)?
+
+A: the same     B: a different v     C: a different ok
+
+Answer 14: 
+
+15. (3 marks) To make Pair in question 14 obey all three laws without touching flatMap, what
+should of give as the flag: true or false?
+
+Answer 15: 
+
+16. (3 marks)     Maybe.some(4)
+        .map(x -> x * 2)
+        .filter(x -> x < 5)
+        .flatMap(x -> Maybe.some(x + 1))
+
+A Maybe prints as [value] or []. What does this give?
+
+Answer 16: 
+
+17. (3 marks) busy() takes a different, unknown time on each call. Each job calls busy() and
+then prints its letter.
+
+    a = runAsync(A);
+    b = a.thenRunAsync(B);
+    c = runAsync(C);
+    allOf(b, c).join();
+
+How many different outputs are possible?
+
+Answer 17: 
+
+18. (3 marks)     a = runAsync(A);
+    b = runAsync(B);
+    anyOf(a, b).thenRun(C).join();       // C prints its letter too
+    // main ends here
+
+Which outputs are possible?  A: CAB   B: AC   C: ABC   D: AB
+
+Answer 18: 
+
+19. (3 marks)     CompletableFuture<Integer> x = CompletableFuture.supplyAsync(() -> 5);
+
+Which of these gives a CompletableFuture<Integer> holding 6, without blocking?
+
+A: x.join() + 1
+B: x.thenApply(n -> CompletableFuture.completedFuture(n + 1))
+C: x.thenRun(() -> 6)
+D: x.thenCompose(n -> CompletableFuture.completedFuture(n + 1))
+
+Answer 19: 
+
+20. (2 marks) Two threads each run  count++  1000 times on the same int field. Afterwards count is 1874.
+Why?
+
+A: int is too small   B: ++ reads, adds and writes, and the threads interleave
+C: one thread was never started   D: the compiler removed some of the additions
+
+Answer 20: 
+
+21. (2 marks) Which of these are true for Thread?
+
+A: start() returns at once, and the thread's work happens alongside.
+B: join() waits until the thread has finished.
+C: A thread that finished can be started again.
+D: A thread hands back a result through the return value of run().
+
+Answer 21: 
+
+22. (4 marks) Transformer<T, R> has one method,  R transform(T t).  Using Transformer, write the
+most flexible type for fn in Maybe<T>:
+
+    <R> Maybe<R> flatMap(______ fn)
+
+Answer 22: 

@@ -1,0 +1,56 @@
+title = "Codédex CSS 3: Selectors Pt. 1"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/03-selectors-1"]
+lesson = '''
+A selector says which elements a rule is about:
+
+    p           all p elements
+    .line       all elements with class="line"
+    #roses      the element with id="roses"
+'''
+task = '''
+The page has a poem. Set for the body:
+
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+    background-color: #f0f0f0;
+
+grid with place-items: center puts everything in the middle, one below the other. More on
+that comes later.
+
+Then use ids: roses gets the background-color red, and violets violet.
+'''
+hints = [
+  "Look in index.html for the ids.",
+  "An id has # in CSS, but not in HTML.",
+  "#roses { background-color: red; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "css(\"body\", \"display\") === \"grid\" && css(\"body\", \"place-items\") === \"center\""
+message = "Set display and place-items for the body."
+
+[[codedex.page]]
+code = "css(\"body\", \"font-family\") === \"georgia, serif\" && css(\"body\", \"background-color\") === \"#f0f0f0\""
+message = "Set font-family and background-color for the body."
+
+[[codedex.page]]
+code = "css(\"#roses\", \"background-color\") === \"red\""
+message = "Give roses the background-color red."
+
+[[codedex.page]]
+code = "css(\"#violets\", \"background-color\") === \"violet\""
+message = "Give violets the background-color violet."
+
+[[codedex.page]]
+code = "$$(\".line\").slice(2).every((p) => css(p, \"background-color\") === \"transparent\")"
+message = "The other lines should have no background."

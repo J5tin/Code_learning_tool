@@ -1,0 +1,31 @@
+title = "Codédex CLI 11: Copy That"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/command-line/11-copy-that"]
+lesson = '''
+cp copies: the original stays. First what, then where to.
+
+    cp notes.txt backup/
+'''
+task = '''
+You are in recipe. Make a folder called favorites, copy american-food/ny-pizza.txt into
+it, and list what is in favorites.
+'''
+hints = [
+  "mkdir, cp, ls.",
+  "ls can look into another folder: ls favorites",
+  "cp american-food/ny-pizza.txt favorites/",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+place = "recipe4"
+start = "recipe"
+files = [{path = "recipe/favorites/ny-pizza.txt", is = "Dough"}, {path = "recipe/american-food/ny-pizza.txt", is = "Dough"}]
+
+[[codedex.checks]]
+match = [{pattern = "^ny-pizza\\.txt", message = "List what is in favorites."}]

@@ -1,0 +1,36 @@
+title = "Codédex C++ 4: Ouija Board"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/04-ouija-board"]
+lesson = '''
+// starts a comment, as in Java.
+'''
+task = '''
+Print a Ouija board: a frame with YES and NO, the letters A to M on one line, N to Z on
+the next, and the digits 1234567890 below. Seven statements will do it. Start with this
+comment:  // This is an Ouija Board!
+
+    -------------------------
+    |   YES           NO    |
+    |                       |
+    |     ABCDEFGHIJKLM     |
+    |     NOPQRSTUVWXYZ     |
+    |      1234567890       |
+    -------------------------
+'''
+hints = [
+  "One cout for each line, with \\n at the end.",
+  "You can choose how the frame looks.",
+  "std::cout << \"|     ABCDEFGHIJKLM     |\\n\";",
+]
+needs = [
+  {pattern = "(?i)//\\s*This is an? Ouija Board", message = "Add the comment  // This is an Ouija Board!", raw = true},
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "YES.*NO.*\\n(.*\\n)*.*ABCDEFGHIJKLM.*\\n.*NOPQRSTUVWXYZ.*\\n.*1234567890", message = "The board needs YES and NO, two lines of letters and a line of digits."}]

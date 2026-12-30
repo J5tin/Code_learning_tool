@@ -1,0 +1,44 @@
+title = "Codédex JS 43: Chill Pill"
+kind = "output"
+main = "script"
+edit = "script.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/43-chill-pill"]
+lesson = '''
+addEventListener calls your function each time something happens to an element:
+
+    button.addEventListener("click", function () {
+      console.log("Clicked!");
+    });
+'''
+task = '''
+Make an array of at least four calming quotes. Each click on the element quote-button shows
+a random one in quote-text, and gives the element wrapper a new random background color out
+of at least three.
+'''
+hints = [
+  "Find the three elements first, with getElementById.",
+  "Everything that should happen on a click goes inside the function.",
+  "quoteText.innerText = quotes[Math.floor(Math.random() * quotes.length)];",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"#quote-text\") === \"\""
+message = "Before the first click, there should be no quote."
+
+[[codedex.page]]
+code = "($(\"#quote-button\").click(), text(\"#quote-text\") !== \"\")"
+message = "A click on the button should show a quote."
+
+[[codedex.page]]
+code = "css(\"#wrapper\", \"background-color\") !== \"transparent\""
+message = "A click should also color the wrapper."
+
+[[codedex.page]]
+code = "(() => { const seen = new Set(), looks = new Set(); for (let i = 0; i < 300; i++) { $(\"#quote-button\").click(); seen.add(text(\"#quote-text\")); looks.add(css(\"#wrapper\", \"background-color\")); } return seen.size >= 4 && looks.size >= 3 && !seen.has(\"undefined\"); })()"
+message = "Many clicks should show at least four quotes and three colors."

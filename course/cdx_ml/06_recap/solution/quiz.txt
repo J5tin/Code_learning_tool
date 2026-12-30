@@ -1,0 +1,21 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+Predict tomorrow's temperature, from the weather of the last ten years.
+
+Answer 1: regression
+
+----- 2 -----
+Decide whether an email is spam, from emails that people have marked.
+
+Answer 2: classification
+
+----- 3 -----
+Sort customers into groups that shop alike. Nobody knows the groups yet.
+
+Answer 3: clustering
+
+----- 4 -----
+Recognize which of ten digits somebody has written.
+
+Answer 4: classification

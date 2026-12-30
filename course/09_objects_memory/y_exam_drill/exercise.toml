@@ -1,0 +1,216 @@
+title = 'Exam drill: memory, types and the compiler'
+kind = "quiz"
+main = "Quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/10-stack-heap.html", "https://nus-cs2030s.github.io/2627-s1/01-compiler.html", "https://nus-cs2030s.github.io/2627-s1/02-type.html"]
+lesson = '''
+Quizzes ask you to run code in your head, without a computer. Draw it first:
+
+- One frame for each method that has been called and has not returned yet.
+- Each frame holds its parameters and local variables. A non-static method,
+  private or not, also has "this".
+- Each object is drawn once on the heap, with its fields.
+
+Forgetting "this" is one of the most common mistakes.
+'''
+task = '''
+Answer the questions in quiz.txt. When letters are listed, write every letter
+that fits, such as AC, or X if none do.
+'''
+hints = [
+  "For 1 to 3, draw main's frame, then one frame each for add and log.",
+  'In 4, look at what the method does with its result, and what main does with it.',
+  '5 to 7 ask only whether it compiles. A program can compile and then crash.',
+]
+
+[[questions]]
+name = "1"
+answer = '3'
+ask = '''
+Questions 1 to 3 use this program. Java has just reached Line A.
+
+    class Counter {
+      private int total = 0;
+
+      public void add(int n) {
+        this.total += n;
+        this.log();
+      }
+
+      private void log() {
+        // Line A
+      }
+    }
+
+    // inside  public static void main(String[] args):
+    Counter c = new Counter();
+    Counter d = c;
+    d.add(5);
+
+How many frames are on the stack?
+'''
+why = 'main called add, and add called log. None of them has returned.'
+by = "prints"
+proof = '''
+class Counter {
+  void add(int n) { this.log(); }
+  private void log() { long frames = StackWalker.getInstance().walk(s -> s.count()); System.out.println(frames); }
+}
+%%
+Counter c = new Counter(); Counter d = c; d.add(5);
+'''
+
+[[questions]]
+name = "2"
+answer = '4'
+ask = '''
+At Line A, how many variables on the stack point to the Counter object?
+'''
+why = 'c and d in main, this in add, and this in log. Private methods have a this too.'
+
+[[questions]]
+name = "3"
+answer = '6'
+ask = '''
+At Line A, how many variables are on the stack altogether? Count args and every this.
+'''
+why = 'main has args, c and d. add has this and n. log has this.'
+
+[[questions]]
+name = "4"
+answer = '10'
+ask = '''
+What does this print?
+
+    class Purse {
+      private final int coins;
+      Purse(int coins) { this.coins = coins; }
+      Purse plus(int more) { return new Purse(this.coins + more); }
+      int count() { return this.coins; }
+    }
+
+    // inside main:
+    Purse purse = new Purse(10);
+    purse.plus(5);
+    purse.plus(5);
+    System.out.println(purse.count());
+'''
+why = 'plus makes a new Purse each time, and main throws it away. purse never changes.'
+by = "prints"
+proof = '''
+class Purse {
+  private final int coins;
+  Purse(int coins) { this.coins = coins; }
+  Purse plus(int more) { return new Purse(this.coins + more); }
+  int count() { return this.coins; }
+}
+%%
+Purse purse = new Purse(10); purse.plus(5); purse.plus(5); System.out.println(purse.count());
+'''
+
+[[questions]]
+name = "5"
+answer = 'BC'
+ask = '''
+Which of these compile? Consider each one alone.
+
+A: int x = 5.0;
+B: double d = 5;
+C: String s = null; s.length();
+D: Object o = "tea"; o.length();
+'''
+why = 'A narrows a double. In D the compile-time type is Object, which has no length. C compiles, then crashes when run.'
+choose = true
+by = "compiles"
+proof = '''
+
+%%
+A: int x = 5.0;
+B: double d = 5;
+C: String s = null; s.length();
+D: Object o = "tea"; o.length();
+'''
+
+[[questions]]
+name = "6"
+answer = 'A'
+ask = '''
+    class Safe {
+      private int code;
+      Safe(int code) { this.code = code; }
+      boolean sameAs(Safe other) { return this.code == other.code; }
+    }
+
+Which of these compile inside the main method of another class?
+
+A: new Safe(1).sameAs(new Safe(2));
+B: int c = new Safe(1).code;
+C: Safe s = new Safe();
+'''
+why = "private belongs to the class, so Safe may read another Safe's code, but other classes may not. Writing a constructor removes the default one."
+choose = true
+by = "compiles"
+proof = '''
+class Safe {
+  private int code;
+  Safe(int code) { this.code = code; }
+  boolean sameAs(Safe other) { return this.code == other.code; }
+}
+%%
+A: new Safe(1).sameAs(new Safe(2));
+B: int c = new Safe(1).code;
+C: Safe s = new Safe();
+'''
+
+[[questions]]
+name = "7"
+answer = 'BD'
+ask = '''
+    class Shop {
+      static int shops = 0;
+      int stock = 0;
+      static void open() { shops++; }
+      void refill() { stock++; shops++; }
+    }
+
+Which of these compile inside the main method of another class?
+
+A: Shop.refill();
+B: Shop.open();
+C: Shop.stock = 3;
+D: new Shop().refill();
+'''
+why = 'refill and stock belong to an object, so they need one. open belongs to the class.'
+choose = true
+by = "compiles"
+proof = '''
+class Shop {
+  static int shops = 0;
+  int stock = 0;
+  static void open() { shops++; }
+  void refill() { stock++; shops++; }
+}
+%%
+A: Shop.refill();
+B: Shop.open();
+C: Shop.stock = 3;
+D: new Shop().refill();
+'''
+
+[[questions]]
+name = "8"
+answer = 'Integer'
+ask = '''
+    Number n = 3;
+    Object o = (Number) n;
+
+What is the run-time type of o?
+'''
+why = 'A cast changes only the compile-time type. The object was made as an Integer and stays one.'
+by = "prints"
+proof = '''
+
+%%
+Number n = 3; Object o = (Number) n; System.out.println(o.getClass().getSimpleName());
+'''

@@ -1,0 +1,48 @@
+title = "Codédex DSA 7: Linear Search"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/07-linear-search"]
+lesson = '''
+Linear search checks the items one by one. It works on any list, sorted or not. You only
+know that something is missing after you have seen everything.
+'''
+task = '''
+Write linear_search(input_list, target_value). It returns True if the value is in the
+list and False if not. Do not use in to test for it: write the loop yourself.
+
+Print the result for an address that is in email_list, one that is not, and an empty list.
+'''
+hints = [
+  "Return True as soon as you find it.",
+  "return False goes after the loop, not in an else inside it.",
+  "for item in input_list:  if item == target_value:  return True",
+]
+needs = [
+  {pattern = "for\\s|while\\s", message = "Write the loop yourself."},
+  {pattern = "\\b(if|return)\\b[^\\n:]*\\bin\\s+input_list", message = "Compare the items yourself, without in.", absent = true},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\ATrue\\nFalse\\nFalse\\s*\\Z", message = "It should print True, False, False."}]
+
+[[codedex.calls]]
+code = "linear_search([3, 1, 2], 2)"
+gives = "True"
+
+[[codedex.calls]]
+code = "linear_search([3, 1, 2], 3)"
+gives = "True"
+
+[[codedex.calls]]
+code = "linear_search([3, 1, 2], 4)"
+gives = "False"
+
+[[codedex.calls]]
+code = "linear_search([], 4)"
+gives = "False"

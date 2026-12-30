@@ -1,0 +1,17 @@
+body {
+  background: linear-gradient(skyblue, green);
+  margin: 0;
+}
+
+main, header, footer {
+  width: 70%;
+  margin: auto;
+}
+
+header, footer {
+  text-align: center;
+}
+
+section {
+  text-align: right;
+}

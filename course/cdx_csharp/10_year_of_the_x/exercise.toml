@@ -1,0 +1,50 @@
+title = "Codédex C# 10: Year of the X"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/10-year-of-the-x"]
+lesson = '''
+Console.ReadLine() waits for a line from the user. It gives a string (or null, when there is
+nothing left to read), so a number needs int.Parse:
+
+    int age = int.Parse(Console.ReadLine());
+'''
+task = '''
+The Chinese zodiac repeats every 12 years. Ask for the year of birth, and print in how many
+years, counted from 2026, that animal has its year again. If 2026 is such a year, print 0.
+
+    What year were you born?
+    2004
+    Your zodiac year comes again in 2 year(s)!
+'''
+hints = [
+  "(2026 - birthYear) % 12 says how many years ago it was last that animal's turn.",
+  "12 minus that number is the wait, but 12 should become 0: use % 12 once more.",
+  "(12 - (2026 - birthYear) % 12) % 12",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "2004\n"
+match = [{pattern = "in 2 year\\(s\\)!\\s*\\Z", message = "Someone born in 2004 waits 2 years."}]
+
+[[codedex.checks]]
+stdin = "2002\n"
+match = [{pattern = "in 0 year\\(s\\)!\\s*\\Z", message = "Someone born in 2002 has their year in 2026."}]
+
+[[codedex.checks]]
+stdin = "2003\n"
+match = [{pattern = "in 1 year\\(s\\)!\\s*\\Z", message = "Someone born in 2003 waits 1 year."}]
+
+[[codedex.checks]]
+stdin = "2001\n"
+match = [{pattern = "in 11 year\\(s\\)!\\s*\\Z", message = "Someone born in 2001 waits 11 years."}]
+
+[[codedex.checks]]
+stdin = "1990\n"
+match = [{pattern = "in 0 year\\(s\\)!\\s*\\Z", message = "Someone born in 1990 has their year in 2026."}]

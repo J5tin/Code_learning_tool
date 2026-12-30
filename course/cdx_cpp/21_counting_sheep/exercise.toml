@@ -1,0 +1,32 @@
+title = "Codédex C++ 21: Counting Sheep"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/21-counting-sheep"]
+lesson = '''
+for (int i = 1; i <= 3; i++) is the same as in Java.
+'''
+task = '''
+Count to 50 with a for loop, then fall asleep:
+
+    1 sheep
+    2 sheep
+    ...
+    50 sheep
+    Zzz
+'''
+hints = [
+  "Start at 1, and include 50.",
+  "Zzz comes after the loop.",
+  "std::cout << i << \" sheep\\n\";",
+]
+needs = [
+  {pattern = "for\\s*\\(", message = "Use a for loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A1 sheep\\n2 sheep\\n(\\d+ sheep\\n){47}50 sheep\\n.+\\s*\\Z", message = "Count from 1 to 50 sheep, then one last line."}]

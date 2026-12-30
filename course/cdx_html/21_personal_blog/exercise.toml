@@ -1,0 +1,68 @@
+title = "Codédex HTML 21: Personal Blog"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/html/21-personal-blog"]
+lesson = '''
+A div says nothing about what is in it. Semantic elements do:
+
+    header      the top of the page, with its title
+    nav         the links to get around the site
+    main        what this page is about
+    section     a part of it, with a heading
+    article     a piece that makes sense on its own, such as a post
+    footer      the end, with names and dates
+
+They look the same, but search engines and screen readers understand them.
+In this chapter you build a blog with them.
+'''
+task = '''
+Answer the questions in quiz.txt with the name of the element, without < and >.
+'''
+hints = [
+  "The names say what they are for.",
+  "There is only one main on a page.",
+  "A blog post would also make sense on its own, outside the page.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Which element holds the most important links of a site?
+'''
+answer = "nav"
+also = []
+why = "nav is short for navigation."
+
+[[questions]]
+name = "2"
+ask = '''
+Which one holds the content that this page is about?
+'''
+answer = "main"
+also = []
+why = "Every page has one main."
+
+[[questions]]
+name = "3"
+ask = '''
+Which one fits a single blog post?
+'''
+answer = "article"
+also = []
+why = "An article makes sense on its own."
+
+[[questions]]
+name = "4"
+ask = '''
+Which one holds the copyright line at the bottom?
+'''
+answer = "footer"
+also = []
+why = "A footer closes a page, or a part of it."
+
+[codedex]
+seen = "none"

@@ -1,0 +1,44 @@
+title = "Codédex Git 3: Git Commands"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/git-github/03-git-commands"]
+lesson = '''
+Three commands connect a folder to a repo on GitHub:
+
+    git init                          turns this folder into a repo
+    git remote add origin ADDRESS     origin is the usual name for the repo on GitHub
+    git branch -M main                calls the current branch main
+'''
+task = '''
+You start in your home folder, which has a folder terminal-game. Go into it, make it a repo,
+and connect it to  https://github.com/mei-tan/terminal-game.git  The branch should be called
+main.
+'''
+hints = [
+  "cd terminal-game  comes first.",
+  "Then the three commands of the lesson, in that order.",
+  "git remote add origin https://github.com/mei-tan/terminal-game.git",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+setup = "mkdir terminal-game; echo 'print(\"Ready?\")' > terminal-game/game.py"
+
+[[codedex.after]]
+code = "git -C terminal-game rev-parse --show-toplevel"
+pattern = "/terminal-game$"
+message = "terminal-game should be a repo of its own. Did you go into it before git init?"
+
+[[codedex.after]]
+code = "git -C terminal-game config remote.origin.url"
+pattern = "^https://github\\.com/mei-tan/terminal-game(\\.git)?$"
+message = "origin should be  https://github.com/mei-tan/terminal-game.git"
+
+[[codedex.after]]
+code = "git -C terminal-game symbolic-ref --short HEAD"
+pattern = "^main$"
+message = "The branch should be called main."

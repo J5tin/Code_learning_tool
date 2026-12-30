@@ -1,0 +1,49 @@
+title = "Codédex Lua 13: Inventory"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/13-inventory"]
+lesson = '''
+#items is the number of items in a list, so this visits them all:
+
+    for i = 1, #items do ... items[i] ... end
+'''
+task = '''
+Count the blocks with a rarity of 5 or more, in a variable rare_count. Print one of:
+
+    You have valuable items!        more than 3 rare ones
+    You have some rare blocks.      1 to 3
+    No rare blocks found.           none
+'''
+hints = [
+  "Start rare_count at 0, before the loop.",
+  "Each block is a table, so its rarity is blocks[i].rarity",
+  "After the loop: if rare_count > 3 then ... elseif rare_count >= 1 then ... else ... end",
+]
+needs = [
+  {pattern = "for\\b", message = "Count them in a loop."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AYou have valuable items!\\s*\\Z", message = "Four blocks are rare, so it should print  You have valuable items!"}]
+
+[[codedex.swaps]]
+set = {blocks = "{{name = \"b0\", rarity = 5}, {name = \"b1\", rarity = 9}, {name = \"b2\", rarity = 1}, {name = \"b3\", rarity = 7}}"}
+match = [{pattern = "\\AYou have some rare blocks\\.\\s*\\Z", message = "It should print  You have some rare blocks."}]
+
+[[codedex.swaps]]
+set = {blocks = "{{name = \"b0\", rarity = 4}, {name = \"b1\", rarity = 5}}"}
+match = [{pattern = "\\AYou have some rare blocks\\.\\s*\\Z", message = "It should print  You have some rare blocks."}]
+
+[[codedex.swaps]]
+set = {blocks = "{{name = \"b0\", rarity = 4}, {name = \"b1\", rarity = 1}}"}
+match = [{pattern = "\\ANo rare blocks found\\.\\s*\\Z", message = "It should print  No rare blocks found."}]
+
+[[codedex.calls]]
+code = "rare_count"
+gives = "4"

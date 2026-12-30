@@ -1,0 +1,4 @@
+one 0x12ff
+two 0xffffffffffff0000
+three 0xffffffff00000007
+four 0x1000

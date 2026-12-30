@@ -1,0 +1,48 @@
+title = "Codédex React 24: Animal Rescue"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/24-animal-rescue"]
+lesson = '''
+Many fields do not need many states. One object will do, if each field has a name:
+
+    const [form, setForm] = useState({ name: "", email: "" });
+
+    function handleChange(e) {
+      setForm({ ...form, [e.target.name]: e.target.value });
+    }
+
+...form copies the old values, and [e.target.name] changes the one that belongs to the field.
+'''
+task = '''
+Make a form with an input name, an input email, a select pet with the values cat and dog, and a textarea
+notes. All four use one state and one handleChange. On submit, prevent the default, log the object with
+console.log, and empty the form (pet goes back to cat).
+'''
+hints = [
+  "name=\"email\" on the input is what e.target.name gives.",
+  "select and textarea also take value and onChange.",
+  "Keep the empty form in a constant: const empty = { name: \"\", email: \"\", pet: \"cat\", notes: \"\" };",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "[\"input[name=name]\", \"input[name=email]\", \"select[name=pet]\", \"textarea[name=notes]\"].every((f) => $(\"form \" + f))"
+message = "The form needs the fields name, email, pet and notes, each with that name."
+
+[[codedex.page]]
+code = "(await type(\"[name=name]\", \"Mei\"), await type(\"[name=email]\", \"m@x.com\"), await type(\"[name=pet]\", \"dog\"), await type(\"[name=notes]\", \"I have a garden\"), $(\"[name=name]\").value + $(\"[name=pet]\").value) === \"Meidog\""
+message = "Typing in one field should not change the others. Did you copy the old values with ...form?"
+
+[[codedex.page]]
+code = "(await submit(\"form\"), (() => { const o = JSON.parse(logged.at(-1) ?? \"{}\"); return o.name === \"Mei\" && o.email === \"m@x.com\" && o.pet === \"dog\" && o.notes === \"I have a garden\"; })())"
+message = "On submit, log the object with all four values."
+
+[[codedex.page]]
+code = "$(\"[name=name]\").value === \"\" && $(\"[name=pet]\").value === \"cat\" && $(\"[name=notes]\").value === \"\""
+message = "After the submit, the form should be empty again."

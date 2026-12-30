@@ -1,0 +1,41 @@
+title = "Codédex Phaser 17: Punch a Higher Floor"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/17-punch-a-higher-floor"]
+lesson = '''
+A body has a velocity in pixels per second: player.setVelocityY(-300) sends it up, and gravity brings it back.
+
+Only who stands on something can jump: player.body.touching.down is true then.
+'''
+task = '''
+With the up arrow, the hero jumps with a velocity of -330, but only from the ground, not in the air.
+'''
+hints = [
+  "Two conditions, with && between them.",
+  "cursors.up.isDown and player.body.touching.down",
+  "Up is negative.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.frames(120), T.one = player.y, player.body.touching.down"
+message = "The hero should land first."
+
+[[codedex.page]]
+code = "T.press(\"up\"), T.frames(10), player.y < T.one - 30"
+message = "With the up arrow, the hero should jump."
+
+[[codedex.page]]
+code = "T.frames(5), T.one = player.body.velocity.y, T.frames(3), player.body.velocity.y > T.one"
+message = "In the air, the hero should not be able to jump again."
+
+[[codedex.page]]
+code = "T.release(), T.frames(120), player.body.touching.down && player.body.velocity.y < 20"
+message = "The hero should come down again."

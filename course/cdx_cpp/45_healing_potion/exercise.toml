@@ -1,0 +1,38 @@
+title = "Codédex C++ 45: Healing Potion"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/45-healing-potion"]
+lesson = '''
+Through a pointer to an object, -> reaches a member: hero->health is short for
+(*hero).health.
+'''
+task = '''
+Write a class Hero with public members name (string) and health (int), and a constructor
+that takes both. Write a function void drink_potion(Hero* hero) that adds 30 to the
+health, but never above 100, and does nothing for nullptr.
+
+In main, let a hero with 60 health drink twice, and print the health after each: 90, 100.
+'''
+hints = [
+  "Test for nullptr first and return.",
+  "hero->health += 30;  and then an if for more than 100.",
+  "drink_potion(&hero);",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A90\\n100\\s*\\Z", message = "It should print 90 and then 100."}]
+
+[[codedex.calls]]
+code = "Hero h(\"A\", 1); drink_potion(&h); std::cout << h.name << h.health"
+prints = "A31"
+
+[[codedex.calls]]
+code = "drink_potion(nullptr); std::cout << \"fine\""
+prints = "fine"

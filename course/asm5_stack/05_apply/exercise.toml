@@ -1,0 +1,24 @@
+title = 'Stage review: a function as an argument'
+kind = "test"
+main = "apply.s"
+edit = "apply.s"
+starter_fails = "compile"
+links = []
+lesson = '''
+A function's name is a label, and a label is an address. So a function can be
+passed like any number, and called through a register:
+
+    call r12
+
+This is what is really behind Java's lambdas and map.
+'''
+task = '''
+Write apply.s from a blank file. apply(numbers, count, fn) replaces every long in
+the array with fn of it. It returns nothing. Like any function, fn may destroy the
+registers it is allowed to.
+'''
+hints = [
+  'Three things must survive each call: where you are, how many are left, and fn.',
+  'Push rbx, r12 and r13 and move the arguments there. That is three pushes, so rsp is a multiple of 16.',
+  'The body: mov rdi, [rbx] / call r13 / mov [rbx], rax / add rbx, 8 / dec r12. Test r12 at the top, for a count of 0.',
+]

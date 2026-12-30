@@ -1,0 +1,46 @@
+PRACTICAL 2, PAPER B: ATTEMPTS AND FLIGHTS           120 minutes, 40 marks
+
+Marks are taken off for style (up to 4) and for compiler warnings. You need
+neither casts nor @SuppressWarnings.
+
+
+Question 1 (24 marks): Attempt.java
+
+An Attempt<T> is either a success, which holds a value, or a failure, which holds
+a reason (a String). Transformer.java and Producer.java are given. Work out the
+types yourself, and make every method as flexible as you can.
+
+(a) 8 marks. Make Attempt an abstract generic class with two private static
+    nested classes, Success and Failure, that extend it. Outside code can make
+    them only with these class methods:
+
+      success(value)      failure(reason)
+
+    Each has  orElse(other): the value of a success, or other for a failure.
+    They are shown as  Success: 5  and  Failure: too late
+
+(b) 8 marks. Add
+
+      of(producer)   a class method that runs the producer at once. If that
+                     throws a RuntimeException, the result is a failure with the
+                     exception's message.
+      map(fn)        applies fn to a success, and leaves a failure as it is. If
+                     fn throws a RuntimeException, the result is a failure too.
+
+(c) 8 marks. Add
+
+      flatMap(fn)    like map, for an fn that returns an Attempt itself
+      recover(fn)    turns a failure into a success by applying fn to the
+                     reason, and leaves a success as it is
+
+    If fn throws a RuntimeException, the result is a failure with its message.
+
+    Attempt must obey the monad laws, as long as nothing throws.
+
+
+Question 2 (16 marks, 4 each): Q2a.java to Q2d.java
+
+Each file has a working method on a list of flights. Rewrite each as a single
+return statement, with no loops, no if or ?:, and no lambda with a { block }.
+Otherwise that question gets 0. Flight.java is given. No two flights in a list are
+equal, and no flight stops twice at the same airport.

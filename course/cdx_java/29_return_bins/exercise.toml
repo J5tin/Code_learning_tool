@@ -1,0 +1,38 @@
+title = "Codédex 29: Return Bins"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/29-return-bins"]
+lesson = '''
+A void method does something but gives nothing back, so it has no return value. Arrays
+can be parameters too.
+'''
+task = '''
+Write a void method returnBin that takes a String array and prints a numbered list:
+
+    Items to Return
+    ---------------
+    1. Apple Watch
+    2. Wallet
+    3. Laptop
+
+Call it from main with your own array of at least three items.
+'''
+hints = [
+  "public static void returnBin(String[] items)",
+  "Positions start at 0 but the list starts at 1, so print i + 1.",
+  "System.out.println((i + 1) + \". \" + items[i]);  The brackets make Java add before it joins.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "Items to Return\\n-+\\n1\\. .+\\n2\\. .+\\n3\\. .+", message = "Print the title, a line of dashes, and at least three numbered items."}]
+
+[[codedex.calls]]
+code = "Main.returnBin(new String[] {\"Hat\"})"
+prints = "Items to Return\n---------------\n1. Hat"

@@ -1,0 +1,37 @@
+title = "Codédex Java+ 9: Scoreboard"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/intermediate-java/09-scoreboard"]
+lesson = '''
+Not every field needs a setter. If points can only be added, offer a method that does just
+that.
+'''
+task = '''
+Give Scoreboard the getters getScore() and getHighScore(), and a method addPoints(int).
+The high score always follows the best score so far. Points may be negative; then the
+high score stays.
+'''
+hints = [
+  "Change score first, then compare.",
+  "There are no setters.",
+  "score += points; if (score > highScore) { highScore = score; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A30 \\(best 50\\)\\s*\\Z", message = "It should print  30 (best 50)"}]
+
+[[codedex.calls]]
+code = "var b = new Scoreboard(); b.addPoints(5); b.addPoints(-5); b.addPoints(4); System.out.print(b.getHighScore())"
+prints = "5"
+
+[[codedex.calls]]
+code = "var b = new Scoreboard(); b.addPoints(5); b.addPoints(1); System.out.print(b.getHighScore())"
+prints = "6"

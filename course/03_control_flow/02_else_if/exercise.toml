@@ -1,0 +1,69 @@
+title = 'Order matters'
+kind = "output"
+main = "Grade"
+edit = "Grade.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/12-cat-owner"]
+lesson = '''
+Chain choices with else if. Java checks from the top and runs only the first
+one that is true:
+
+    if (n > 100) {
+      ...
+    } else if (n > 10) {
+      ...            here n is 11 to 100
+    } else {
+      ...
+    }
+
+So put the strictest condition first.
+'''
+task = '''
+Everyone who passes gets a C. Reorder the conditions so that 80 and above gives
+A, 65 and above gives B, 50 and above gives C, and anything lower gives F.
+'''
+hints = [
+  'Follow a mark of 90 from the top. Which condition is true first?',
+  'The highest boundary must be checked first.',
+  'Order: >= 80, then >= 65, then >= 50, then else.',
+]
+
+[[cases]]
+stdin = '''
+90
+'''
+stdout = '''
+A
+'''
+
+[[cases]]
+stdin = '''
+80
+'''
+stdout = '''
+A
+'''
+
+[[cases]]
+stdin = '''
+65
+'''
+stdout = '''
+B
+'''
+
+[[cases]]
+stdin = '''
+50
+'''
+stdout = '''
+C
+'''
+
+[[cases]]
+stdin = '''
+49
+'''
+stdout = '''
+F
+'''

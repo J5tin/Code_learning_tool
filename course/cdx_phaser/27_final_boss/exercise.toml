@@ -1,0 +1,56 @@
+title = "Codédex Phaser 27: Final Boss"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/27-final-boss"]
+lesson = '''
+The last task is a whole small game. Plan it before you write: what is on the screen, what can touch what, and when does it end?
+'''
+task = '''
+Write a game with these parts (the names matter to the checker):
+- a ground, and the hero as player at 100, 450, which walks and jumps
+- a boss at 600, 480, three times as large, without gravity
+- a star at a click: it starts at the hero and flies to the right with a velocity of 400, without gravity
+- a star that hits the boss disappears, and takes 1 of its 5 health. A label shows  Boss: 5
+- at 0, the boss disappears, gameOver is true, and the label says  You Win!
+'''
+hints = [
+  "stars is a group. In the click: const star = stars.create(player.x, player.y, \"star\");",
+  "this.physics.add.overlap(boss, stars, hurt); first comes the boss, then the star.",
+  "boss.body.allowGravity = false, and the same for each star.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.words() === \"Boss: 5\" && T.seen(\"boss\")[0]?.scaleX === 3 && T.seen(\"star\").length === 0"
+message = "At the start, show the boss at three times its size and the label  Boss: 5"
+
+[[codedex.page]]
+code = "T.frames(60), boss.y === 480 && player.body.touching.down"
+message = "The hero should stand on the ground, and the boss should not fall."
+
+[[codedex.page]]
+code = "T.press(\"right\"), T.frames(10), T.release(), T.frames(1), player.x > 115"
+message = "The arrow keys should move the hero."
+
+[[codedex.page]]
+code = "T.one = player.y, T.press(\"up\"), T.frames(10), T.two = player.y, T.release(), T.frames(130), T.two < T.one - 20 && Math.abs(player.y - T.one) < 3"
+message = "With the up arrow, the hero should jump, and land again."
+
+[[codedex.page]]
+code = "T.click(1, 1), T.frames(15), T.seen(\"star\").length === 1 && Math.abs(T.seen(\"star\")[0].x - player.x - 100) < 12 && Math.abs(T.seen(\"star\")[0].y - player.y) < 3"
+message = "A click should send a star from the hero to the right, with a velocity of 400, without falling."
+
+[[codedex.page]]
+code = "T.frames(90), T.seen(\"star\").length === 0 && health === 4 && T.words() === \"Boss: 4\""
+message = "A star that hits the boss should disappear, and take 1 of its health."
+
+[[codedex.page]]
+code = "[1, 2, 3, 4].forEach(() => { T.click(1, 1); T.frames(100); }), T.seen(\"boss\").length === 0 && gameOver === true && /You Win!/.test(T.words())"
+message = "After five hits, the boss should be gone, gameOver true, and the label  You Win!"

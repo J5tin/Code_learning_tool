@@ -1,0 +1,36 @@
+title = "Codédex JS 11: Coin Flip"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/11-coin-flip"]
+lesson = '''
+The block after if runs when the condition is true, and the block after else when it is not:
+
+    if (score > 5) {
+      console.log("Win");
+    } else {
+      console.log("Try again");
+    }
+
+Math.random() gives a random number from 0 up to, but
+not including, 1.
+'''
+task = '''
+Flip a coin: print Heads or Tails, each about half of the time.
+'''
+hints = [
+  "Store the random number in a variable first.",
+  "Half of the numbers are above 0.5.",
+  "if (num > 0.5) { ... } else { ... }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+times = 24
+match = [{pattern = "\\A(Heads|Tails)\\s*\\Z", message = "Each run should print either Heads or Tails."}]
+some = ["Heads", "Tails"]

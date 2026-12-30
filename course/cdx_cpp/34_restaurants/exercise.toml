@@ -1,0 +1,39 @@
+title = "Codédex C++ 34: Restaurants"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "compile"
+links = ["https://www.codedex.io/cpp/34-restaurants"]
+lesson = '''
+A C++ class ends with a semicolon after its last bracket. Its members are private unless
+you write public: above them.
+
+    class Pet {
+    public:
+      std::string name;
+      int age;
+    };
+'''
+task = '''
+Write a class Restaurant with these public members:
+
+    std::string name, std::string category, double rating, std::string price, bool delivery
+
+In main, make one with  Restaurant place;  Nothing needs to be printed yet.
+
+(Codédex adds public: only in a later task, but it does no harm here.)
+'''
+hints = [
+  "Do not forget public: and the semicolon at the end.",
+  "There is no new:  Restaurant place;",
+  "class Restaurant { public: ... };",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.calls]]
+code = "Restaurant r; r.name = \"A\"; r.category = \"B\"; r.rating = 4.5; r.price = \"$\"; r.delivery = true; std::cout << r.name << r.category << r.rating << r.price << r.delivery"
+prints = "AB4.5$true"

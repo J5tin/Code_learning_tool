@@ -1,0 +1,60 @@
+title = "Codédex JS+ 12: Cosmic Birthday"
+kind = "output"
+main = "script"
+edit = "script.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-javascript/12-cosmic-birthday"]
+lesson = '''
+NASA shows an astronomy picture of the day. The value of an input field is a text:
+element.value. A date field gives it as year-month-day, such as 2004-07-19, and texts in
+that form can be compared with < directly.
+'''
+task = '''
+On a click on fetchBtn, read the date in the element birthday.
+
+- Before 1995-06-16 there were no pictures: show  Please choose a date from June 16, 1995
+  in error-message, and do not fetch.
+- Otherwise empty error-message, fetch the url plus the date, and show in apod-container an
+  img with data.hdurl as its src, and an h2 with data.title.
+- If response.ok is false, show  Could not load the picture  in error-message.
+'''
+hints = [
+  "const birthday = document.getElementById(\"birthday\").value;",
+  "Write an async function, and return early when the date is too old.",
+  "container.innerHTML = `<img src=\"${data.hdurl}\" alt=\"${data.title}\"><h2>${data.title}</h2>`;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+answers = {"2004-07-19" = {title = "Saturn at Night", hdurl = "https://example.com/saturn.jpg"}}
+
+[[codedex.page]]
+code = "($(\"#birthday\").value = \"1990-01-01\", $(\"#fetchBtn\").click(), await wait(50), text(\"#error-message\") === \"Please choose a date from June 16, 1995\")"
+message = "A date in 1990 should give the message about June 16, 1995."
+
+[[codedex.page]]
+code = "asked.length === 0"
+message = "For a date that is too old, do not fetch."
+
+[[codedex.page]]
+code = "($(\"#birthday\").value = \"2004-07-19\", $(\"#fetchBtn\").click(), await wait(50), asked.some((url) => url.endsWith(\"2004-07-19\")))"
+message = "For a good date, fetch the url with the date at the end."
+
+[[codedex.page]]
+code = "$(\"#apod-container img\")?.src === \"https://example.com/saturn.jpg\""
+message = "Show the picture, with data.hdurl as its src."
+
+[[codedex.page]]
+code = "text(\"#apod-container h2\") === \"Saturn at Night\""
+message = "Show data.title in an h2."
+
+[[codedex.page]]
+code = "text(\"#error-message\") === \"\""
+message = "For a good date, error-message should be empty."
+
+[[codedex.page]]
+code = "($(\"#birthday\").value = \"2010-01-01\", $(\"#fetchBtn\").click(), await wait(50), text(\"#error-message\") === \"Could not load the picture\")"
+message = "When response.ok is false, show  Could not load the picture"

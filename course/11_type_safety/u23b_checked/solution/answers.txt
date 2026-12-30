@@ -1,0 +1,5 @@
+A: error
+B: ok
+C: ok
+D: error
+E: error

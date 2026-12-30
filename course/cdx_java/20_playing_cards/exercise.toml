@@ -1,0 +1,35 @@
+title = "Codédex 20: Playing Cards"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/20-playing-cards"]
+lesson = '''
+A loop, an if and a break together: search until you find something, then stop.
+'''
+task = '''
+A deck should have cards 1 to 52, but number 32 is wrong. Go through the deck:
+
+    Card 1
+    Card 2
+    ...
+    Card 31
+    An incorrect card was found in item 32
+
+Stop there: cards 33 to 52 are not printed.
+'''
+hints = [
+  "Loop from 1 to 52 and check for 32 inside the loop.",
+  "At 32 print the message and break. Otherwise print the card.",
+  "if (i == 32) { ...; break; } else { System.out.println(\"Card \" + i); }",
+]
+needs = [
+  {pattern = "\\bbreak\\s*;", message = "Leave the loop with break."},
+  {pattern = "52", message = "Loop over the whole deck, 1 to 52."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\ACard 1\\nCard 2\\n[\\s\\S]*\\nCard 31\\nAn incorrect card was found in item 32\\s*\\Z", message = "It should print cards 1 to 31, then the message, then stop."}]

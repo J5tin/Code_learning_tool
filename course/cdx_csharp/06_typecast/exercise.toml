@@ -1,0 +1,44 @@
+title = "Codédex C# 6: Typecast"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/06-typecast"]
+lesson = '''
+A variable has a type, as in Java. The names differ a little: string has a small s, and the
+type for true and false is bool.
+
+    int cats = 2;
+    double weight = 4.5;
+    string name = "Socks";
+    bool hungry = true;
+'''
+task = '''
+Describe your desk with three variables:
+
+    monitors     int
+    laptopType   string
+    cluttered    bool
+
+Print all three, one on each line.
+'''
+hints = [
+  "bool, not boolean.",
+  "C# prints True and False with a capital letter.",
+  "Console.WriteLine(monitors);",
+]
+needs = [
+  {pattern = "int\\s+monitors\\b", message = "Make an int called monitors."},
+  {pattern = "string\\s+laptopType\\b", message = "Make a string called laptopType."},
+  {pattern = "bool\\s+cluttered\\b", message = "Make a bool called cluttered."},
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A\\d+\\n.+\\n(True|False)\\s*\\Z", message = "Print the three variables, one on each line."}]
+
+[[codedex.swaps]]
+set = {monitors = "7", laptopType = "\"Toaster\"", cluttered = "false"}
+match = [{pattern = "\\A7\\nToaster\\nFalse\\s*\\Z", message = "Print the variables themselves: first monitors, then laptopType, then cluttered."}]

@@ -1,0 +1,61 @@
+title = "Codédex Node 1: What is Node.js?"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/nodejs/01-what-is-nodejs"]
+lesson = '''
+JavaScript was made for web browsers. Node.js runs it outside of them: on your own computer
+or on a server. There is no page there, so no document, but there are files, folders and a
+network.
+
+You need to know the basics of JavaScript for this course: ./learn codedex js
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "What belongs to a web page exists only in a browser.",
+  "Node.js runs a file by its name.",
+  "document is the page itself.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Which of these works in Node.js, but not in a web page?
+A: console.log("Hi")
+B: opening notes.txt on the disk, without asking the user
+C: Math.random()
+'''
+answer = "B"
+also = []
+why = "For your safety, a web page may not read your disk by itself."
+choose = true
+
+[[questions]]
+name = "2"
+ask = '''
+Which of these works in a web page, but not in Node.js?
+A: document.getElementById("title")
+B: const x = 5;
+C: console.log("Hi")
+'''
+answer = "A"
+also = []
+why = "There is no page in Node.js, and so no document."
+choose = true
+
+[[questions]]
+name = "3"
+ask = '''
+Which command runs the file app.js with Node.js?
+'''
+answer = "node app.js"
+also = []
+why = "Write node, and then the name of the file."
+
+[codedex]
+seen = "none"

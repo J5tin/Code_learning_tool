@@ -1,0 +1,36 @@
+title = "Codédex Node 7: Dear Diary"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/07-dear-diary"]
+lesson = '''
+Reading a file takes time, so Node.js calls your function when it is done:
+
+    fs.readFile("notes.txt", "utf8", (err, data) => {
+      if (err) { console.error("Error:", err); return; }
+      console.log(data);
+    });
+
+(err, data) => { ... } is a function without a name: a shorter way to write
+function (err, data) { ... }. err says what went wrong, if anything. "utf8" makes the data a text.
+'''
+task = '''
+Read diary.txt, which is next to your file, and print what is in it. If there is an error,
+print that instead.
+'''
+hints = [
+  "const fs = require(\"fs\");",
+  "Three things go into readFile: the name, \"utf8\", and a function with err and data.",
+  "Test err first.",
+]
+needs = [
+  {pattern = "\\breadFile\\(", message = "Use fs.readFile."},
+  {pattern = "if\\s*\\(", message = "Look at err before you use the data."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\ADear diary,\\nthe cafeteria food was gross again\\.\\nP\\.S\\. I miss my goldfish\\.\\s*\\Z", message = "Print the text of diary.txt."}]

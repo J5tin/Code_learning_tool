@@ -1,0 +1,37 @@
+title = 'Unit 18: Interfaces'
+kind = "test"
+main = "PrintablesTest"
+edit = "Printables.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/18-interface.html"]
+lesson = '''
+An interface describes what something can do, without saying what it is:
+
+    interface Flyable {
+      void fly();
+    }
+
+    class Bird extends Animal implements Flyable { ... }
+    class Plane implements Flyable { ... }
+
+A class extends one class, but can implement many interfaces. If a class
+implements an interface, it is a subtype of it: Bird <: Flyable. Interface
+methods are public, so the class must write public.
+'''
+task = '''
+Things with a price are not one family: a Meal and a Haircut have nothing else in
+common. Write the interface Priced with one method, int price(), and let both
+classes implement it.
+
+Then write Till.total(Priced[] things), a static method that adds up any mixture.
+'''
+hints = [
+  'interface Priced { int price(); }',
+  'Add implements Priced to each class. The methods must be public.',
+  'In total, loop over the array and call price(). No instanceof is needed.',
+]
+
+[[needs]]
+pattern = 'instanceof'
+message = 'No instanceof is needed: every Priced has price().'
+absent = true

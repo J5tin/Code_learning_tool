@@ -1,0 +1,43 @@
+title = "Codédex ML 16: Introduction to KNN"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/16-introduction-to-knn"]
+lesson = '''
+KNN means k nearest neighbors: to classify something new, find the k most similar examples and let
+them vote. The distance between two points is the one with a ruler:
+
+    math.dist((1, 2), (4, 6))      5.0
+'''
+task = '''
+Write a function knn(examples, new, k). examples is a list of pairs (point, label). It returns the
+most common label among the k nearest examples. Print the result for the new fruit (weight and
+sweetness) with k = 3.
+'''
+hints = [
+  "sorted(examples, key=lambda e: math.dist(e[0], new)) puts the nearest first.",
+  "[:k] takes the first k, and then you need only their labels.",
+  "max(set(labels), key=labels.count) is the most common one.",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\Alemon\\s*\\Z", message = "The new fruit is a lemon."}]
+
+[[codedex.calls]]
+code = "knn(fruit, (140, 8), 3)"
+gives = "'apple'"
+
+[[codedex.calls]]
+code = "knn([((0,), \"a\"), ((1,), \"b\"), ((2,), \"b\")], (0,), 1)"
+gives = "'a'"
+
+[[codedex.calls]]
+code = "knn([((0,), \"a\"), ((1,), \"b\"), ((2,), \"b\")], (0,), 3)"
+gives = "'b'"

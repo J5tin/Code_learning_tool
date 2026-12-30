@@ -1,0 +1,38 @@
+title = "Codédex CSS 22: Absolute Removal"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/22-absolute-removal"]
+lesson = '''
+position: absolute takes a box out of the flow, so that the others close up as if it were not
+there. top, right, bottom and left count from the nearest box around it that has a position
+other than static. If there is none, they count from the page.
+'''
+task = '''
+Put notification in the top right corner of main: position absolute, 10px from the top and 10px
+from the right. To make it count from main, give main position relative.
+'''
+hints = [
+  "Two rules change: notification, and a new one for main.",
+  "relative without top or left moves nothing. It only makes main the box to count from.",
+  "top: 10px; right: 10px;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "css(\"#notification\", \"position\") === \"absolute\""
+message = "Set the position of notification to absolute."
+
+[[codedex.page]]
+code = "css(\"#notification\", \"top\") === \"10px\" && css(\"#notification\", \"right\") === \"10px\""
+message = "Put it 10px from the top and 10px from the right."
+
+[[codedex.page]]
+code = "css(\"main\", \"position\") === \"relative\""
+message = "Give main the position relative."

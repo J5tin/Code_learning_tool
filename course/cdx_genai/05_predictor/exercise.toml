@@ -1,0 +1,54 @@
+title = "Codédex GenAI 5: Predictor"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/05-predictor"]
+lesson = '''
+Now the prediction: look at the last two tokens, and take what followed them most often. Do it
+again with the longer text, and you get a sentence.
+'''
+task = '''
+Write two functions that use counts from the file:
+
+- predict_next(phrase) returns the most common next token after the last two tokens of phrase,
+  or None if the model never saw those two
+- generate(phrase, length) adds up to length tokens to the phrase, with a space before each. It
+  stops when there is no prediction.
+
+Print generate("the cat", 5).
+'''
+hints = [
+  "tokens = phrase.lower().split(), and then tokens[-2] + \" \" + tokens[-1]",
+  "max(options, key=options.get) gives the key with the highest number.",
+  "In generate: a loop, predict_next, stop on None, and otherwise phrase += \" \" + token",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "^the cat sat on the mat and\\s*\\Z", message = "It should print  the cat sat on the mat and"}]
+
+[[codedex.calls]]
+code = "predict_next(\"on the\")"
+gives = "'mat'"
+
+[[codedex.calls]]
+code = "predict_next(\"I saw The Cat\")"
+gives = "'sat'"
+
+[[codedex.calls]]
+code = "predict_next(\"the dog\")"
+gives = "None"
+
+[[codedex.calls]]
+code = "generate(\"a dog\", 3)"
+gives = "'a dog'"
+
+[[codedex.calls]]
+code = "generate(\"sat on\", 1)"
+gives = "'sat on the'"

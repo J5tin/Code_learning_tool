@@ -1,0 +1,52 @@
+title = "Codédex DSA 15: Quadratic"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/15-quadratic-algorithms"]
+lesson = '''
+A loop over the input inside another loop over the input makes n * n steps: O(n^2). For
+1000 items, that is a million.
+
+A dictionary or a set often removes the inner loop.
+'''
+task = '''
+has_double(items) is correct but O(n^2). Write fast_double(items), which gives the same
+answers in O(n): remember what you have seen in a set.
+
+Print both for [3, 1, 4, 1].
+'''
+hints = [
+  "seen = set() makes an empty set, seen.add(x) adds to it, and x in seen is O(1).",
+  "Go through the items once. If you have seen this one before, return True.",
+  "After the loop, return False.",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\ATrue\\nTrue\\s*\\Z", message = "Both should print True."}]
+
+[[codedex.calls]]
+code = "fast_double([1, 2, 3])"
+gives = "False"
+
+[[codedex.calls]]
+code = "fast_double([])"
+gives = "False"
+
+[[codedex.calls]]
+code = "fast_double([5, 6, 5])"
+gives = "True"
+
+[[codedex.calls]]
+code = "fast_double(list(range(200000)))"
+gives = "False"
+
+[[codedex.calls]]
+code = "fast_double(list(range(200000)) + [7])"
+gives = "True"

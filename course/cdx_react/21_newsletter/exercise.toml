@@ -1,0 +1,35 @@
+title = "Codédex React 21: Newsletter"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/21-newsletter"]
+lesson = '''
+A form in JSX looks as in HTML, with one difference: the for of a label is called htmlFor.
+'''
+task = '''
+Show a form with a label  Email:  that belongs to a required input of type email, and a button of type
+submit with the text  Sign up
+'''
+hints = [
+  "htmlFor and id must have the same value.",
+  "<input type=\"email\" id=\"email\" required />",
+  "Do not forget the slash at the end of the input.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "$(\"form input[type=email]\")?.required === true"
+message = "The form needs a required input of type email."
+
+[[codedex.page]]
+code = "text(\"form label\") === \"Email:\" && $(\"label\").htmlFor === $(\"input\").id && $(\"input\").id !== \"\""
+message = "The label  Email:  needs an htmlFor that is the id of the input."
+
+[[codedex.page]]
+code = "text(\"form button[type=submit]\") === \"Sign up\""
+message = "Add a button of type submit with the text  Sign up"

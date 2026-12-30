@@ -1,0 +1,32 @@
+title = "Codédex GenAI 12: Prompt Recap"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/12-prompt-recap"]
+lesson = '''
+A good prompt has a role, an example, a task with its limits, and gaps for what changes.
+'''
+task = '''
+Write a prompt template for something you do often, in a variable template. It has at least
+five lines, starts with  You are  and has at least two gaps in curly brackets, such as
+{city}. Then fill it with .format(...) and print the result.
+'''
+hints = [
+  "A text in three quotes can have many lines.",
+  "template = \"\"\"You are ... \"\"\"",
+  "print(template.format(city=\"Oslo\", days=3))",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AYou are .+\\n(.*\\n){3,}", message = "Print a prompt of at least five lines that starts with  You are"}, {pattern = "\\A(?![\\s\\S]*\\{\\w+\\})", message = "Fill the gaps with format before you print it."}]
+
+[[codedex.calls]]
+code = "import re; print(len(set(re.findall(r\"\\{\\w+\\}\", template))) >= 2)"
+match = "True"
+message = "The template needs at least two different gaps, such as {city}."

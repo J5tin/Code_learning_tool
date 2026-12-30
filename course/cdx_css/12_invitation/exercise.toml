@@ -1,0 +1,44 @@
+title = "Codédex CSS 12: Invitation"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/12-invitation"]
+lesson = '''
+The chapter on properties in one task: colors, sizes, fonts and backgrounds.
+'''
+task = '''
+Style an invitation:
+- invite-wrapper: width 25%, padding 25px, background-color violet, color white
+- h1: font-family Lobster with cursive as the last choice, and centered (you will see
+  the last choice, unless Lobster is installed on your computer)
+- itinerary: centered
+
+padding is the space between the edge of a box and what is in it.
+'''
+hints = [
+  "invite-wrapper and itinerary are ids. Look at index.html.",
+  "font-family: Lobster, cursive;",
+  "text-align: center;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "css(\"#invite-wrapper\", \"width\") === \"25%\" && sides(\"#invite-wrapper\", \"padding\", \"25px\")"
+message = "invite-wrapper should have a width of 25% and a padding of 25px."
+
+[[codedex.page]]
+code = "css(\"#invite-wrapper\", \"background-color\") === \"violet\" && [\"white\", \"#fff\", \"#ffffff\"].includes(css(\"#invite-wrapper\", \"color\"))"
+message = "invite-wrapper should be violet, with white text."
+
+[[codedex.page]]
+code = "css(\"h1\", \"font-family\").replace(/[\"']/g, \"\") === \"lobster, cursive\" && css(\"h1\", \"text-align\") === \"center\""
+message = "The h1 should have the font-family  Lobster, cursive  and be centered."
+
+[[codedex.page]]
+code = "css(\"#itinerary p\", \"text-align\") === \"center\" && css(\"#invite-wrapper > p\", \"text-align\") !== \"center\""
+message = "Center the itinerary, but not the paragraph above it."

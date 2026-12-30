@@ -1,0 +1,41 @@
+title = "Codédex 35: iMacs"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/35-imacs"]
+lesson = '''
+A constructor with parameters fills the fields at once. this.name is the field; name on
+its own is the parameter.
+'''
+task = '''
+Add a constructor to Product that takes a name and a price. In main, make two products
+and print their names:
+
+    PRODUCT 1: T-Shirt
+    PRODUCT 2: Jeans
+
+Choose any two products and prices.
+'''
+hints = [
+  "Product(String name, double price) { ... }",
+  "The parameter hides the field, so use this. for the field.",
+  "this.name = name;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\APRODUCT 1: (?!null).+\\nPRODUCT 2: (?!null).+", message = "Print the names of two products, like  PRODUCT 1: T-Shirt"}]
+
+[[codedex.calls]]
+code = "new Product(\"Hat\", 9.5).name"
+gives = "Hat"
+
+[[codedex.calls]]
+code = "new Product(\"Hat\", 9.5).price"
+gives = "9.5"

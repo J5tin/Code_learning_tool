@@ -1,0 +1,40 @@
+title = "Codédex Phaser 7: Happy Place"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/07-happy-place"]
+lesson = '''
+The first chapter in one scene: a background, a player and clicks. What is added later stands in front.
+'''
+task = '''
+Build a place you like: the picture sky in the middle, in front of it a hero at 400, 500 that moves left and right with
+the arrow keys (5 pixels a frame), and a star at each click.
+'''
+hints = [
+  "Add the sky first, so that it is behind the others.",
+  "The hero needs a variable, the sky does not.",
+  "You have written all three parts in the last tasks.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.seen(\"sky\").length === 1 && T.seen(\"hero\")[0]?.x === 400 && T.seen(\"hero\")[0].y === 500"
+message = "Show the sky, and the hero at 400, 500."
+
+[[codedex.page]]
+code = "T.things.indexOf(T.seen(\"sky\")[0]) < T.things.indexOf(T.seen(\"hero\")[0])"
+message = "Add the sky before the hero, or it covers it."
+
+[[codedex.page]]
+code = "T.press(\"left\"), T.frames(10), T.release(), T.press(\"right\"), T.frames(4), T.release(), T.seen(\"hero\")[0].x === 370"
+message = "The arrow keys should move the hero by 5 pixels a frame."
+
+[[codedex.page]]
+code = "T.click(9, 8), T.seen(\"star\").length === 1 && T.seen(\"star\")[0].x === 9"
+message = "A click should add a star."

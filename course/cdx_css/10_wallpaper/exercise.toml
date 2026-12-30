@@ -1,0 +1,39 @@
+title = "Codédex CSS 10: Wallpaper"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/10-wallpaper"]
+lesson = '''
+A box can have a picture behind it. If the picture is smaller than the box, it repeats:
+
+    background-image: url("cat.png");
+'''
+task = '''
+There is a box in a box. Give outer a width and height of 500px and a green
+background-color. Give inner a width and height of 400px, and the picture lemur.jpg as its
+background-image. (There is no such picture on your disk. The checker only looks at your CSS. To
+see something, save a picture of your own as lemur.jpg.)
+'''
+hints = [
+  "An empty box has no height of its own, so it needs both width and height.",
+  "url needs round brackets.",
+  "background-image: url(\"lemur.jpg\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "css(\"#outer\", \"width\") === \"500px\" && css(\"#outer\", \"height\") === \"500px\" && css(\"#outer\", \"background-color\") === \"green\""
+message = "outer should be 500px wide and high, and green."
+
+[[codedex.page]]
+code = "css(\"#inner\", \"width\") === \"400px\" && css(\"#inner\", \"height\") === \"400px\""
+message = "inner should be 400px wide and high."
+
+[[codedex.page]]
+code = "/url\\(\\s*[\"']?(\\.\\/)?lemur\\.jpg[\"']?\\s*\\)/.test(css(\"#inner\", \"background-image\"))"
+message = "inner should have the background-image  url(\"lemur.jpg\")"

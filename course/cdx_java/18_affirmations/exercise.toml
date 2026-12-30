@@ -1,0 +1,28 @@
+title = "Codédex 18: Affirmations"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/18-affirmations"]
+lesson = '''
+A for loop keeps the start, the condition and the step together on one line.
+'''
+task = '''
+Use a for loop to print this line 50 times (or write your own):
+
+    I will be great at programming! 🚀
+'''
+hints = [
+  "The three parts are separated by semicolons: start; condition; step.",
+  "From 0 while less than 50 is 50 rounds.",
+  "for (int i = 0; i < 50; i++) { ... }",
+]
+needs = [
+  {pattern = "for\\s*\\(", message = "Use a for loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(\\S.*)\\n(\\1\\n){48,49}\\1\\s*\\Z", message = "It should print the same line 50 times."}]

@@ -1,0 +1,37 @@
+title = "Codédex React 10: Hot Takes Pt. 2"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/10-hot-takes-pt-2"]
+lesson = '''
+In JSX, class is called className, because class is a word of JavaScript.
+'''
+task = '''
+Write a component Reviews that shows a div with the id reviews, and in it at least three article
+elements with the class review. Each has an h2 with a title, an h3 with the author, and a p. Show
+it in App between Header and Footer.
+'''
+hints = [
+  "<article className=\"review\">",
+  "Write one article, check it, and copy it.",
+  "In App: Header, Reviews, Footer.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "$$(\"#reviews article.review\").length >= 3"
+message = "Show at least three articles with the class review in the element with the id reviews."
+
+[[codedex.page]]
+code = "$$(\".review\").every((r) => [\"h2\", \"h3\", \"p\"].every((tag) => r.querySelector(tag)?.textContent))"
+message = "Each review needs an h2, an h3 and a p."
+
+[[codedex.page]]
+code = "$(\"header + #reviews + footer\") !== null"
+message = "Reviews should stand between Header and Footer."

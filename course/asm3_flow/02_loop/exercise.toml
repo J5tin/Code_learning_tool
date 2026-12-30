@@ -1,0 +1,27 @@
+title = 'A loop is a jump backwards'
+kind = "test"
+main = "stairs.s"
+edit = "stairs.s"
+starter_fails = "timeout"
+links = []
+lesson = '''
+A while loop has a test, a body, and a jump back to the test:
+
+    .Lnext:
+        cmp     rdi, 0
+        jle     .Ldone          # leave the loop
+        ...                     # the body
+        jmp     .Lnext
+    .Ldone:
+
+Something in the body must bring the end closer, or the loop never stops.
+'''
+task = '''
+blocks(n) counts the blocks in a staircase with n steps: 1 + 2 + ... + n. It
+never ends. Find out why, and fix it. For n = 0 or less, the answer is 0.
+'''
+hints = [
+  'Follow it by hand for n = 2. Which register should change on every turn?',
+  'rdi is the step being added. It should go down by one.',
+  'dec rdi, or sub rdi, 1, after the add.',
+]

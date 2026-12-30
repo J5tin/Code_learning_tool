@@ -1,0 +1,68 @@
+title = "Codédex JS 16: Air Quality Index"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/16-air-quality-index"]
+lesson = '''
+&& means and: both sides must be true. || means or.
+'''
+task = '''
+Make a const aqi with the value 45, and print what it means:
+
+    0-50 Good                 51-100 Moderate     101-150 Unhealthy (Sensitive Groups)
+    151-200 Unhealthy         201-300 Very Unhealthy          above 300 Hazardous
+'''
+hints = [
+  "From the top, each test only needs the upper limit, but both limits with && are fine too.",
+  "aqi >= 0 && aqi <= 50",
+  "Hazardous is the else.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AGood\\s*\\Z", message = "An index of 45 is Good."}]
+
+[[codedex.swaps]]
+set = {aqi = "50"}
+match = [{pattern = "\\AGood\\s*\\Z", message = "It should print  Good"}]
+
+[[codedex.swaps]]
+set = {aqi = "51"}
+match = [{pattern = "\\AModerate\\s*\\Z", message = "It should print  Moderate"}]
+
+[[codedex.swaps]]
+set = {aqi = "100"}
+match = [{pattern = "\\AModerate\\s*\\Z", message = "It should print  Moderate"}]
+
+[[codedex.swaps]]
+set = {aqi = "101"}
+match = [{pattern = "\\AUnhealthy \\(Sensitive Groups\\)\\s*\\Z", message = "It should print  Unhealthy (Sensitive Groups)"}]
+
+[[codedex.swaps]]
+set = {aqi = "150"}
+match = [{pattern = "\\AUnhealthy \\(Sensitive Groups\\)\\s*\\Z", message = "It should print  Unhealthy (Sensitive Groups)"}]
+
+[[codedex.swaps]]
+set = {aqi = "151"}
+match = [{pattern = "\\AUnhealthy\\s*\\Z", message = "It should print  Unhealthy"}]
+
+[[codedex.swaps]]
+set = {aqi = "200"}
+match = [{pattern = "\\AUnhealthy\\s*\\Z", message = "It should print  Unhealthy"}]
+
+[[codedex.swaps]]
+set = {aqi = "201"}
+match = [{pattern = "\\AVery Unhealthy\\s*\\Z", message = "It should print  Very Unhealthy"}]
+
+[[codedex.swaps]]
+set = {aqi = "300"}
+match = [{pattern = "\\AVery Unhealthy\\s*\\Z", message = "It should print  Very Unhealthy"}]
+
+[[codedex.swaps]]
+set = {aqi = "301"}
+match = [{pattern = "\\AHazardous\\s*\\Z", message = "It should print  Hazardous"}]

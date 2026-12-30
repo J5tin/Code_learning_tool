@@ -1,0 +1,35 @@
+title = 'Stage review: a price finder'
+kind = "test"
+main = "PriceFinderTest"
+edit = "PriceFinder.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/38-parallel.html", "https://nus-cs2030s.github.io/2627-s1/40-async.html"]
+lesson = '''
+The last one combines streams and futures. A common pattern:
+
+1. Map every input to a future, and collect them in a list. This starts them all.
+2. Then join them, in a second pipeline.
+
+If both steps were in one pipeline, laziness would start and wait for one at a
+time: each element goes through the whole pipeline before the next begins.
+'''
+task = '''
+Shops are asked for a price, and a shop may throw an exception.
+
+    prices(shops)       a List<Integer> of all prices in the order of the shops,
+                        all shops being asked at the same time. A shop that throws
+                        gives -1
+    cheapest(shops)     the lowest price that is not -1, or -1 if there is none
+
+Use supplyAsync and streams, without loops.
+'''
+hints = [
+  'supplyAsync(() -> shop.price()).exceptionally(e -> -1)',
+  'First .toList() the futures, then stream that list and join each one.',
+  'cheapest: filter(p -> p != -1), then reduce((a, b) -> Math.min(a, b)).orElse(-1)',
+]
+
+[[needs]]
+pattern = '\bfor\s*\(|\bwhile\s*\(|forEach'
+message = 'Use streams instead of loops.'
+absent = true

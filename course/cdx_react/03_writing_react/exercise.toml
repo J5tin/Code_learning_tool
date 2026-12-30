@@ -1,0 +1,36 @@
+title = "Codédex React 3: Writing React"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/03-writing-react"]
+lesson = '''
+A component is a function with a capital letter that returns JSX. JSX looks like HTML:
+
+    export default function App() {
+      return (
+        <div>
+          <p>Hi</p>
+        </div>
+      );
+    }
+
+export default lets index.js import it.
+'''
+task = '''
+Write the component App. It returns a div with an h1 in it that says  Hello, World!
+'''
+hints = [
+  "The round brackets after return let you start on a new line.",
+  "Close every tag.",
+  "<h1>Hello, World!</h1>",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "text(\"div > h1\") === \"Hello, World!\""
+message = "Show an h1 with  Hello, World!  inside a div."

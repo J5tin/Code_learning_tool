@@ -1,0 +1,33 @@
+title = "Codédex HTML 4: Corporate Talk"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/04-corporate-talk"]
+lesson = '''
+Tags can also mark a few words inside a paragraph:
+
+    <b>bold</b>    <i>italic</i>    <u>underlined</u>    <s>crossed out</s>
+'''
+task = '''
+Write two paragraphs of office talk in a body. Between them, use b, i, u and s, each at least
+once.
+'''
+hints = [
+  "These tags go inside a p, around the words.",
+  "Close the inner tag before the outer one.",
+  "<p>We <s>lost</s> <b>invested</b> money.</p>",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "$$(\"p\").length >= 2"
+message = "Write two paragraphs."
+
+[[codedex.page]]
+code = "[\"b\", \"i\", \"u\", \"s\"].every((tag) => $$(\"p \" + tag).some((element) => text(element)))"
+message = "Use b, i, u and s inside the paragraphs, each at least once."

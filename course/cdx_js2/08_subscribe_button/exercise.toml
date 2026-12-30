@@ -1,0 +1,46 @@
+title = "Codédex JS+ 8: Subscribe Button"
+kind = "output"
+main = "script"
+edit = "script.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-javascript/08-subscribe-button"]
+lesson = '''
+classList changes the classes of an element: element.classList.add("x"), .remove("x"). A
+class such as hidden, with display: none in the CSS, can show and hide things.
+'''
+task = '''
+On a click on subscribeBtn:
+1. show the element message by removing its class hidden
+2. change the text of the button to Subscribed
+3. hide the message again after 3 seconds
+'''
+hints = [
+  "addEventListener with an arrow function.",
+  "setTimeout goes inside that function.",
+  "setTimeout(() => { message.classList.add(\"hidden\"); }, 3000);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "$(\"#message\").classList.contains(\"hidden\")"
+message = "Before the click, the message should be hidden."
+
+[[codedex.page]]
+code = "($(\"#subscribeBtn\").click(), !$(\"#message\").classList.contains(\"hidden\"))"
+message = "After a click, the message should show."
+
+[[codedex.page]]
+code = "text(\"#subscribeBtn\") === \"Subscribed\""
+message = "The button should say Subscribed."
+
+[[codedex.page]]
+code = "(await wait(2800), !$(\"#message\").classList.contains(\"hidden\"))"
+message = "The message should still be there after 2.8 seconds."
+
+[[codedex.page]]
+code = "(await wait(400), $(\"#message\").classList.contains(\"hidden\"))"
+message = "After 3 seconds, the message should be hidden again."

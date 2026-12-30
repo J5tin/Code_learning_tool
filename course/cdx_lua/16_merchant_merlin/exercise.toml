@@ -1,0 +1,57 @@
+title = "Codédex Lua 16: Merchant Merlin"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/16-merchant-merlin"]
+lesson = '''
+Square brackets reach a field whose name is in a variable:
+
+    item = "potion"
+    inventory[item]        the same as inventory.potion
+
+A missing field is nil, and nil counts as false.
+'''
+task = '''
+Use the table inventory in the file, and write two functions:
+
+- sell_item(item, quantity): if there are enough, take them away and print the first line.
+  Otherwise, also for an unknown item, print the second.
+- restock_item(item, quantity): adds to the item, or makes a new one. Prints the third line.
+
+      Sold 2 potion(s). Remaining: 3
+      Item dragon is unavailable or not enough stock.
+      Restocked 5 potion(s). Total: 8
+
+Sell one item and restock one.
+'''
+hints = [
+  "if inventory[item] and inventory[item] >= quantity then",
+  "For a new item:  (inventory[item] or 0) + quantity",
+  "inventory[item] = inventory[item] - quantity",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "Sold \\d+ \\w+\\(s\\)\\. Remaining: \\d+", message = "Sell something: the line should look like the one in the task."}, {pattern = "Restocked \\d+ \\w+\\(s\\)\\. Total: \\d+", message = "Restock something: the line should look like the one in the task."}]
+
+[[codedex.calls]]
+code = "inventory.gem = 2; sell_item(\"gem\", 2)"
+prints = "Sold 2 gem(s). Remaining: 0"
+
+[[codedex.calls]]
+code = "sell_item(\"gem\", 1)"
+prints = "Item gem is unavailable or not enough stock."
+
+[[codedex.calls]]
+code = "sell_item(\"dragon\", 1)"
+prints = "Item dragon is unavailable or not enough stock."
+
+[[codedex.calls]]
+code = "restock_item(\"ruby\", 4); print(inventory.ruby)"
+prints = "Restocked 4 ruby(s). Total: 4\n4"

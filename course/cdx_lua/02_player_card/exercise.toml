@@ -1,0 +1,35 @@
+title = "Codédex Lua 2: Player Card"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/02-player-card"]
+lesson = '''
+A variable has no type in front: lives = 3. The common types are string, number and boolean.
+A name in capitals tells readers that the value should not change.
+'''
+task = '''
+Make these variables and print them, one on each line:
+
+    MAX_HEALTH      150
+    survivor_name   "Wilson"
+    days_survived   12
+    has_torch       true
+'''
+hints = [
+  "true has no quotes.",
+  "Lua sees a difference between capital and small letters.",
+  "print(MAX_HEALTH)",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A150\\nWilson\\n12\\ntrue\\s*\\Z", message = "It should print 150, Wilson, 12 and true."}]
+
+[[codedex.calls]]
+code = "type(MAX_HEALTH) .. type(survivor_name) .. type(days_survived) .. type(has_torch)"
+gives = "numberstringnumberboolean"

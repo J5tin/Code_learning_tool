@@ -1,0 +1,33 @@
+title = "Codédex Git 1: Introduction"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/git-github/01-introduction"]
+lesson = '''
+Git remembers the versions of your files. GitHub is a website where such projects live, so
+that others can see them and work on them.
+
+Here you write the commands in commands.sh, one on each line. They run in a practice folder,
+and addresses on github.com lead to a practice copy, so nothing leaves your computer. For
+Codédex, type them in your own terminal, in your own project.
+'''
+task = '''
+Show which version of Git you have:
+
+    git --version
+'''
+hints = [
+  "Every command starts with git.",
+  "Two dashes in front of version.",
+  "git --version",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+setup = "true"
+
+[[codedex.checks]]
+match = [{pattern = "^git version \\d+", message = "It should print the version of Git."}]

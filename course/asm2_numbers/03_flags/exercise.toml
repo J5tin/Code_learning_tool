@@ -1,0 +1,38 @@
+title = 'Comparing sets flags: predict the output'
+kind = "predict"
+main = "flags.s"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://www.felixcloutier.com/x86/setcc"]
+lesson = '''
+cmp a, b  subtracts b from a, throws the result away, and remembers facts about
+it in flags. Later instructions read the flags. setl al, for example, puts 1 in
+al if a was less than b, and 0 otherwise.
+
+The same bits can mean two numbers. As 8 bits, 0xff is 255 without a sign, but
+-1 with one. So there are two families:
+
+    signed      l  (less)     g  (greater)     le  ge
+    unsigned    b  (below)    a  (above)       be  ae
+    either      e  (equal)    ne (not equal)
+
+movzx eax, al  copies al and fills the rest with zeros.
+'''
+task = '''
+show.c prints what each function returns, 1 or 0. Write the five lines in
+prediction.txt.
+'''
+hints = [
+  '-1 is less than 1 when signed. Without a sign, its bits are the largest number there is.',
+  'below asks the unsigned question about the same two values.',
+  'test a, a sets the zero flag exactly when a is 0. sub sets flags too.',
+]
+
+[[cases]]
+stdout = '''
+less 1
+below 0
+above 0
+zero 0
+after_sub 1
+'''

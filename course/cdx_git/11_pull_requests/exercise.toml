@@ -1,0 +1,37 @@
+title = "Codédex Git 11: Pull Requests"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/git-github/11-pull-requests"]
+lesson = '''
+A pull request asks the owner of a repo to take over your branch. They can look at it and
+comment first. You push the branch, and then open the request on the GitHub page.
+'''
+task = '''
+In sandbox, go to the branch mei-tan/edit. Add a line of your own to README.md, commit it,
+and push the branch to origin under the same name.
+
+On Codédex, open the pull request on GitHub afterwards.
+'''
+hints = [
+  ">> adds a line to a file: echo \"Mei was here\" >> README.md",
+  "Then add and commit as always.",
+  "git push -u origin mei-tan/edit",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+setup = "git init -q --bare .github/mei-tan/sandbox.git; git init -q sandbox; cd sandbox; git remote add origin https://github.com/mei-tan/sandbox.git; echo \"# Sandbox\" > README.md; git add .; git commit -qm \"Start\"; git push -q -u origin main; git branch mei-tan/edit"
+
+[[codedex.after]]
+code = "git --git-dir .github/mei-tan/sandbox.git show mei-tan/edit:README.md 2>&1 | tr '\\n' '|'"
+pattern = "^# Sandbox\\|.*\\w"
+message = "On GitHub, the README.md of mei-tan/edit should have its old first line and a line of yours."
+
+[[codedex.after]]
+code = "git --git-dir .github/mei-tan/sandbox.git show main:README.md | wc -l"
+pattern = "^\\s*1$"
+message = "main should stay as it was."

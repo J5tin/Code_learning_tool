@@ -1,0 +1,43 @@
+title = "Codédex C# 16: Invite Only"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/16-invite-only"]
+lesson = '''
+&& means and, || means or, ! means not.
+'''
+task = '''
+Read an age, and on the next line yes or no: do they have an invite? People over 21 with an
+invite get  Come on in!  All others get  Not tonight, buddy
+'''
+hints = [
+  "Turn the answer into a bool: bool hasInvite = Console.ReadLine() == \"yes\";",
+  "In C#, == compares the letters of two strings. That is different from Java.",
+  "if (age > 21 && hasInvite)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "25\nyes\n"
+match = [{pattern = "Come on in!\\s*\\Z", message = "25 with an invite may come in."}]
+
+[[codedex.checks]]
+stdin = "25\nno\n"
+match = [{pattern = "Not tonight, buddy\\s*\\Z", message = "Without an invite, nobody gets in."}]
+
+[[codedex.checks]]
+stdin = "21\nyes\n"
+match = [{pattern = "Not tonight, buddy\\s*\\Z", message = "21 is not over 21."}]
+
+[[codedex.checks]]
+stdin = "22\nyes\n"
+match = [{pattern = "Come on in!\\s*\\Z", message = "22 with an invite may come in."}]
+
+[[codedex.checks]]
+stdin = "22\nno\n"
+match = [{pattern = "Not tonight, buddy\\s*\\Z", message = "Without an invite, nobody gets in."}]

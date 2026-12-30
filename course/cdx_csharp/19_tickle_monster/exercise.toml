@@ -1,0 +1,32 @@
+title = "Codédex C# 19: Tickle Monster"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/19-tickle-monster"]
+lesson = '''
+while repeats its block as long as the condition is true. To ask again and again, read inside
+the loop too.
+'''
+task = '''
+Print  Tickle tickle  and read an answer. Repeat both until the answer is  stop
+'''
+hints = [
+  "Print and read once before the loop.",
+  "while (input != \"stop\") { ... }",
+  "In the loop, print and then read into the same variable, without string in front.",
+]
+needs = [
+  {pattern = "while\\s*\\(", message = "Use a while loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "haha\nhihi\nstop\n"
+match = [{pattern = "\\A(Tickle tickle\\s*){3}\\Z", message = "With two answers and then stop, it should tickle three times."}]
+
+[[codedex.checks]]
+stdin = "stop\n"
+match = [{pattern = "\\ATickle tickle\\s*\\Z", message = "With stop at once, it should tickle only once."}]

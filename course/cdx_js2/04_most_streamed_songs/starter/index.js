@@ -1,0 +1,7 @@
+const mostStreamedSongs = [
+  { title: "Blinding Lights", artist: "The Weeknd", streams: 4260 },
+  { title: "Shape of You", artist: "Ed Sheeran", streams: 3901 },
+  { title: "Someone You Loved", artist: "Lewis Capaldi", streams: 3413 },
+];
+
+// Write your code here

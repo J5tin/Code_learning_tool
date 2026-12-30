@@ -1,0 +1,34 @@
+title = "Codédex C# 26: Best-Kept Secret"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/26-best-kept-secret"]
+lesson = '''
+The loops of this chapter together: ask, count and stop.
+'''
+task = '''
+The secret phrase is  please let me in  Ask  Enter the secret phrase:  until the user gets it
+right. Then print:
+
+    The bookshelf shifts aside.
+    Attempts: 3
+'''
+hints = [
+  "Count every attempt, also the right one.",
+  "Start with attempts at 0, and add one after each ReadLine.",
+  "while (input != secretPhrase)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "hello\nsesame\nplease let me in\n"
+match = [{pattern = "\\A(Enter the secret phrase:\\s*){3}The bookshelf shifts aside\\.\\nAttempts: 3\\s*\\Z", message = "With two wrong phrases first, it should ask three times and print  Attempts: 3"}]
+
+[[codedex.checks]]
+stdin = "please let me in\n"
+match = [{pattern = "\\AEnter the secret phrase:\\s*The bookshelf shifts aside\\.\\nAttempts: 1\\s*\\Z", message = "With the right phrase at once, it should print  Attempts: 1"}]

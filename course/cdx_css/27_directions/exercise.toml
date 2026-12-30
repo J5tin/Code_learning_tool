@@ -1,0 +1,41 @@
+title = "Codédex CSS 27: Directions"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/27-directions"]
+lesson = '''
+flex-direction says where the items go: row (side by side) or column (one below the other).
+flex-wrap: wrap lets them go on in a new line when there is no more room.
+'''
+task = '''
+Make card-row a flex container with the direction row that wraps, and a gap of 2rem. Give card
+a width and height of 150px. Then make your window narrow, and watch.
+'''
+hints = [
+  "Write flex-direction: row, although it is the default.",
+  "Without wrap, the cards would get narrower instead.",
+  "flex-wrap: wrap;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "css(\".card-row\", \"display\") === \"flex\" && css(\".card-row\", \"flex-direction\") === \"row\""
+message = "Give card-row the display flex and the flex-direction row."
+
+[[codedex.page]]
+code = "css(\".card-row\", \"flex-wrap\") === \"wrap\""
+message = "Let the cards wrap, with flex-wrap."
+
+[[codedex.page]]
+code = "css(\".card-row\", \"row-gap\") === \"2rem\" && css(\".card-row\", \"column-gap\") === \"2rem\""
+message = "Give card-row a gap of 2rem."
+
+[[codedex.page]]
+code = "css(\".card\", \"width\") === \"150px\" && css(\".card\", \"height\") === \"150px\""
+message = "Give card a width and height of 150px."

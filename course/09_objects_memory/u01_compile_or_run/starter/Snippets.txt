@@ -1,0 +1,21 @@
+Each snippet is separate. Will it compile and run (ok), fail to compile
+(error), or compile but throw an exception when run (crash)?
+
+A:
+    int x = "5";
+
+B:
+    int zero = 0;
+    System.out.println(10 / zero);
+
+C:
+    int count;
+    System.out.println(count);
+
+D:
+    String s = null;
+    System.out.println(s.length());
+
+E:
+    double d = 10;
+    System.out.println(d / 0);

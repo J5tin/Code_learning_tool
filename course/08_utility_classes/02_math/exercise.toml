@@ -1,0 +1,26 @@
+title = 'Math'
+kind = "test"
+main = "MeasureTest"
+edit = "Measure.java"
+starter_fails = "tests"
+links = ["https://www.codedex.io/java/40-rocket"]
+lesson = '''
+Math holds ready-made static methods, called on the class itself:
+
+    Math.max(a, b)    Math.min(a, b)    Math.abs(x)
+    Math.pow(2, 10)   Math.sqrt(9)      Math.PI
+    Math.ceil(2.1)    3.0, up           Math.floor(2.9)   2.0, down
+    Math.round(2.5)   3, nearest (gives a long; use (int) to store it as an int)
+
+pow, sqrt, ceil and floor give doubles.
+'''
+task = '''
+    distance(x1, y1, x2, y2)   straight-line distance between two points
+    clamp(value, low, high)    value, but at least low and at most high
+    boxesNeeded(items, size)   how many boxes of that size hold all the items
+'''
+hints = [
+  'Distance is the square root of (x2 - x1) squared plus (y2 - y1) squared.',
+  'clamp can be one line, with Math.max around Math.min.',
+  'boxesNeeded: (int) Math.ceil((double) items / size)',
+]

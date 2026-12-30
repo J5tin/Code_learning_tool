@@ -1,0 +1,34 @@
+title = "Codédex C++ 36: Old Money, New Money"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/36-old-money-new-money"]
+lesson = '''
+public members can be used from anywhere, private ones only inside the class.
+'''
+task = '''
+The class below does not work yet, because its members are private. Repair it, then make
+a family in main, with a name and a networth, and print:
+
+    The Lees:
+    We are worth $250000000!
+'''
+hints = [
+  "One line in the class is enough.",
+  "public:  goes above the members.",
+  "WealthyFamily lees; lees.name = \"The Lees\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+:\\nWe are worth \\$\\d+!\\s*\\Z", message = "Print the two lines in the form shown."}]
+
+[[codedex.calls]]
+code = "WealthyFamily f; f.name = \"X\"; f.networth = 5; std::cout << f.name << f.networth"
+prints = "X5"

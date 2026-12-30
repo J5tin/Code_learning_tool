@@ -1,0 +1,29 @@
+title = "Codédex JS 22: Based Numbers"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/22-based-numbers"]
+lesson = '''
+To write a number in binary, halve it again and again. Each remainder is a digit, from
+right to left: 6 → 3 (0), 1 (1), 0 (1), so 6 is 110.
+'''
+task = '''
+Make a const myNumber with 30. Build its binary form as a text, with a loop, and print the
+result: 11110. Do not use toString.
+'''
+hints = [
+  "Copy the number into a variable that you may change: let n = myNumber;",
+  "binary = (n % 2) + binary;  puts the new digit in front of the text.",
+  "n = Math.floor(n / 2);  until n is 0.",
+]
+needs = [
+  {pattern = "toString\\(\\s*2", message = "Do it with a loop, without toString.", absent = true},
+  {pattern = "while\\s*\\(|for\\s*\\(", message = "Use a loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\b11110\\s*\\Z", message = "30 is 11110 in binary."}]

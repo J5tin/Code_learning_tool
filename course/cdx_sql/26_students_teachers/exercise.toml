@@ -1,0 +1,25 @@
+title = "Codédex SQL 26: Students & Teachers"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/26-students-&-teachers"]
+lesson = '''
+UNION puts the results of two SELECTs below each other and leaves out doubles. UNION ALL
+keeps them.
+'''
+task = '''
+Make one list of the names of all students and all teachers, each name once.
+'''
+hints = [
+  "Both SELECTs must have the same number of columns: only name.",
+  "UNION stands between them, and there is a single semicolon at the end.",
+  "SELECT name FROM students UNION SELECT name FROM teachers;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["library"]
+wants = ["SELECT name FROM students UNION SELECT name FROM teachers"]

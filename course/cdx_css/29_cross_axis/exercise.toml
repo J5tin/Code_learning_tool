@@ -1,0 +1,37 @@
+title = "Codédex CSS 29: Cross Axis"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/29-cross-axis"]
+lesson = '''
+align-items works across the row: up and down. Together with justify-content it puts something
+in the very middle. That needs a container with a height: 100vh is as high as the window.
+'''
+task = '''
+Put the card in the middle of the window: make card-row a flex container with a height of
+100vh, and center its items in both directions.
+'''
+hints = [
+  "justify-content is for left and right here, align-items for up and down.",
+  "Both get the same value.",
+  "align-items: center;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "css(\".card-row\", \"display\") === \"flex\" && css(\".card-row\", \"height\") === \"100vh\""
+message = "Give card-row the display flex and a height of 100vh."
+
+[[codedex.page]]
+code = "css(\".card-row\", \"justify-content\") === \"center\""
+message = "Center left and right, with justify-content."
+
+[[codedex.page]]
+code = "css(\".card-row\", \"align-items\") === \"center\""
+message = "Center up and down, with align-items."

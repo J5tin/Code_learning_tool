@@ -1,0 +1,45 @@
+title = "Codédex Phaser 18: Moving the Goalposts"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/18-moving-the-goalposts"]
+lesson = '''
+With a body, move by velocity, not by changing x: only then does Phaser notice when something is in the way. The hero needs a
+velocity of 0 as well, or it slides on for ever.
+'''
+task = '''
+Add two more platforms to ground, at 600, 420 and at 150, 300 (at their normal size). The left and right arrow give the hero a
+velocity of -160 and 160, and without them it is 0. Let it jump with -450.
+'''
+hints = [
+  "ground.create(600, 420, \"platform\");",
+  "if, else if, else for left, right and none.",
+  "The jump stays as it was, apart from the number.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.seen(\"platform\").map((p) => p.x + \",\" + p.y).sort().join(\" \") === \"150,300 400,568 600,420\""
+message = "The ground needs three platforms: the old one, one at 600, 420 and one at 150, 300."
+
+[[codedex.page]]
+code = "player.setPosition(450, 480), T.frames(60), T.one = player.x, T.press(\"right\"), T.frames(30), Math.abs(player.x - T.one - 80) < 4"
+message = "With the right arrow, the hero should have a velocity of 160."
+
+[[codedex.page]]
+code = "T.release(), T.frames(1), T.one = player.x, T.frames(20), player.x === T.one"
+message = "Without a key, the hero should stand still."
+
+[[codedex.page]]
+code = "T.press(\"left\"), T.frames(30), player.x < T.one - 70"
+message = "With the left arrow, the hero should go left."
+
+[[codedex.page]]
+code = "T.release(), player.setPosition(320, 480), T.frames(60), T.press(\"up\"), T.frames(3), player.body.velocity.y < -400"
+message = "The hero should jump with a velocity of -450."

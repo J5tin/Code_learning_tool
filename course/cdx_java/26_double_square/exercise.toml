@@ -1,0 +1,41 @@
+title = "Codédex 26: Methods that answer"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/26-double-square"]
+lesson = '''
+A method has a return type, a name and parameters. return gives the answer back.
+'''
+task = '''
+Write a method isEven that takes an int and returns true if it is even, false if not:
+
+    public static boolean isEven(int a)
+
+In main, print isEven(8), isEven(10) and isEven(7).
+'''
+hints = [
+  "The method goes inside the class, next to main and not inside it.",
+  "a % 2 == 0 is already true or false.",
+  "return a % 2 == 0;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\Atrue\\ntrue\\nfalse\\s*\\Z", message = "It should print true, true, false."}]
+
+[[codedex.calls]]
+code = "Main.isEven(0)"
+gives = "true"
+
+[[codedex.calls]]
+code = "Main.isEven(-3)"
+gives = "false"
+
+[[codedex.calls]]
+code = "Main.isEven(-4)"
+gives = "true"

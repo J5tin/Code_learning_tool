@@ -1,0 +1,29 @@
+title = "Codédex Python 10: Currency"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/10-currency"]
+lesson = '''
+A program often reads input, works something out, then prints the result.
+'''
+task = '''
+You are back from a trip with pesos, soles and reais (whole numbers). Ask for the three
+amounts in that order and print the total in dollars:
+
+    1 peso = 0.00025       1 sol = 0.28       1 real = 0.21
+'''
+hints = [
+  "Three inputs, each inside int().",
+  "Multiply each amount by its own rate, then add the three.",
+  "total = pesos * 0.00025 + soles * 0.28 + reais * 0.21",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "4000\n100\n10\n"
+match = [{pattern = "31\\.1\\d*\\s*\\Z", message = "4000 pesos, 100 soles and 10 reais are 31.1 dollars."}]

@@ -1,0 +1,18 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+The hero is in the state walk, and all keys are let go. What is the new state?
+
+Answer 1: idle
+
+----- 2 -----
+The hero is in idle. Can it go to run in one step, by this drawing?
+A: no, only by way of walk
+B: yes
+
+Answer 2: A
+
+----- 3 -----
+In how many states can the hero be at the same time?
+
+Answer 3: 1

@@ -1,0 +1,42 @@
+title = 'Unit 24: Bounded type parameters'
+kind = "test"
+main = "LargestTest"
+edit = "Largest.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/24-generics.html"]
+lesson = '''
+Inside a generic method, T could be anything, so only Object's methods are
+available. A bound promises more:
+
+    static <T extends HasArea> double sum(T a, T b) {
+      return a.area() + b.area();
+    }
+
+To compare values, Java has an interface that is itself generic:
+
+    interface Comparable<T> { int compareTo(T other); }
+
+a.compareTo(b) is negative if a comes first, 0 if equal, positive if a comes
+after. Integer and String implement it. T extends Comparable<T> means "a T can be
+compared with another T". extends is used here for interfaces as well.
+'''
+task = '''
+largest only works for Integer. Make it generic, so that it works for every type
+that can be compared with itself. For an empty array it returns null.
+'''
+hints = [
+  'Declare the type parameter with its bound before the return type.',
+  '> does not work on objects. Use compareTo(...) > 0.',
+  'static <T extends Comparable<T>> T largest(T[] values)',
+]
+
+[[rejects]]
+error = 'inference variable T|cannot be applied|inferred type does not conform'
+code = '''
+class Client {
+  Object wrong() {
+    return Largest.largest(new Object[] {new Object()});
+  }
+}
+'''
+message = 'Plain Objects cannot be compared, so this call should be refused.'

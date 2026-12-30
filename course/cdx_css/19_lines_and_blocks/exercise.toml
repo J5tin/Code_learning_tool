@@ -1,0 +1,45 @@
+title = "Codédex CSS 19: Lines & Blocks"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/19-lines-and-blocks"]
+lesson = '''
+display says how a box behaves among others:
+
+    block           takes a whole line (div, p, li, h1)
+    inline          flows with the text, and ignores width and height (a, b, span)
+    inline-block    stands in the line, but has a width and height
+    none            is not there at all
+'''
+task = '''
+Put the li elements in the nav side by side: display inline-block, width 25%, padding 7px, a
+background-color of your choice, and list-style-type none (no bullets).
+'''
+hints = [
+  "The selector for an li anywhere inside nav is  nav li",
+  "With inline, the width would not work.",
+  "nav li { display: inline-block; ... }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "$$(\"nav li\").every((li) => css(li, \"display\") === \"inline-block\")"
+message = "Give the li in the nav the display inline-block."
+
+[[codedex.page]]
+code = "css(\"nav li\", \"width\") === \"25%\" && $$(\"nav li\").every((li) => sides(li, \"padding\", \"7px\"))"
+message = "Give them a width of 25% and a padding of 7px."
+
+[[codedex.page]]
+code = "css(\"nav li\", \"background-color\") !== \"transparent\""
+message = "Give them a background-color."
+
+[[codedex.page]]
+code = "css(\"nav li\", \"list-style-type\") === \"none\" || css(\"nav li\", \"list-style\") === \"none\""
+message = "Take the bullets away with list-style-type none."

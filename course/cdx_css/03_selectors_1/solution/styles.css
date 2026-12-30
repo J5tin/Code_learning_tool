@@ -1,0 +1,14 @@
+body {
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  background-color: #f0f0f0;
+}
+
+#roses {
+  background-color: red;
+}
+
+#violets {
+  background-color: violet;
+}

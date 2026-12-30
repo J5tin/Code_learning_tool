@@ -1,0 +1,25 @@
+title = 'Changing memory'
+kind = "test"
+main = "reverse.s"
+edit = "reverse.s"
+starter_fails = "tests"
+links = []
+lesson = '''
+    mov  [rdi], al        store one byte: al says how much
+    mov  byte ptr [rdi], 0
+
+An instruction may use memory once, not twice. So mov [rdi], [rsi] does not
+exist: go through a register.
+
+To swap two bytes, load both, then store both the other way round.
+'''
+task = '''
+Write reverse(text, length), which turns a string round where it stands. It
+returns nothing, so rax does not matter. Use two addresses that walk towards
+each other.
+'''
+hints = [
+  'The right-hand address starts at the last letter: lea rsi, [rdi + rsi - 1]',
+  'Stop when the left address is no longer below the right one. Addresses have no sign, so use jae.',
+  'The body: load al from [rdi] and cl from [rsi], store them swapped, inc rdi, dec rsi.',
+]

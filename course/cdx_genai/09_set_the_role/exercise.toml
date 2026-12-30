@@ -1,0 +1,35 @@
+title = "Codédex GenAI 9: Set the Role"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/09-set-the-role"]
+lesson = '''
+"You are a patient teacher" at the start of a prompt changes the tone and the words of the
+answer. Programs send this apart from the question, as a list of messages with roles:
+
+    [{"role": "system", "content": "You are a patient teacher."},
+     {"role": "user", "content": "What is a list?"}]
+'''
+task = '''
+Write a function make_messages(role, question) that returns such a list. The first content is
+"You are " and the role and a point. Print the messages for two different roles and the same
+question.
+'''
+hints = [
+  "A list with two dictionaries.",
+  "The key is \"role\" in both, with the values \"system\" and \"user\".",
+  "{\"role\": \"system\", \"content\": f\"You are {role}.\"}",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "You are (.+?)\\.['\"][\\s\\S]*You are (?!\\1\\.['\"])", message = "Print the messages for two different roles."}]
+
+[[codedex.calls]]
+code = "make_messages(\"a cat\", \"Why?\")"
+gives = "[{'role': 'system', 'content': 'You are a cat.'}, {'role': 'user', 'content': 'Why?'}]"

@@ -1,0 +1,83 @@
+title = 'Unit 12: What may override what?'
+kind = "verdict"
+main = "Client"
+edit = "answers.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/12-overriding.html"]
+lesson = '''
+Signature: the method's name and parameter types, in order.
+Descriptor: the signature plus the return type.
+
+An overriding method must have the same signature. Its return type must be the
+same or, if it is a class type, a subtype. (Primitive return types must match.) It cannot be less visible than the original. A final method
+cannot be overridden, and neither can a static one.
+'''
+task = '''
+Each snippet is the content of a class. Will it compile? Write ok or error for
+each in answers.txt.
+'''
+hints = [
+  'Compare name, parameter types, return type and visibility, in that order.',
+  '@Override turns "this does not override anything" into an error.',
+  'C returns a subtype, which is allowed. D has different parameters, so it is not an override.',
+]
+
+[[snippets]]
+name = "A"
+verdict = "ok"
+code = '''
+static class A { public void f(int x) { } }
+static class B extends A { @Override public void f(int y) { } }
+'''
+why = 'Parameter names do not matter, only their types.'
+member = true
+
+[[snippets]]
+name = "B"
+verdict = "error"
+code = '''
+static class A { public int f() { return 1; } }
+static class B extends A { @Override public String f() { return "1"; } }
+'''
+why = 'String is not a subtype of int, so the return types clash.'
+member = true
+
+[[snippets]]
+name = "C"
+verdict = "ok"
+code = '''
+static class A { public Object f() { return null; } }
+static class B extends A { @Override public String f() { return "1"; } }
+'''
+why = 'String <: Object, so a client expecting an Object is still satisfied.'
+member = true
+
+[[snippets]]
+name = "D"
+verdict = "error"
+code = '''
+static class A { public void f(int x) { } }
+static class B extends A { @Override public void f(long x) { } }
+'''
+why = 'Different parameter types mean a different signature. @Override reports it.'
+member = true
+
+[[snippets]]
+name = "E"
+verdict = "error"
+code = '''
+static class A { public void f() { } }
+static class B extends A { @Override void f() { } }
+'''
+why = 'The override would be less visible than the original.'
+member = true
+
+[[snippets]]
+name = "F"
+verdict = "error"
+code = '''
+static class A { public final void f() { } }
+static class B extends A { @Override public void f() { } }
+'''
+why = 'final forbids overriding.'
+member = true

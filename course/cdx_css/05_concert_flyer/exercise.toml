@@ -1,0 +1,48 @@
+title = "Codédex CSS 5: Concert Flyer"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/05-concert-flyer"]
+lesson = '''
+The first chapter in one task. A value can also be a gradient, from one color to another:
+
+    background: linear-gradient(orange, purple);
+'''
+task = '''
+Style the flyer of a festival:
+1. body: a background with a linear-gradient of two colors, and margin 0
+2. main, header and footer together: width 70% and margin auto
+3. header and footer together: text-align center
+4. the element with the id night-2: text-align right
+'''
+hints = [
+  "margin: auto shares out the free space left and right, so the box is in the middle.",
+  "header, footer { ... }",
+  "#night-2 { text-align: right; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "/linear-gradient\\(.+,.+\\)/.test(css(\"body\", \"background\")) || /linear-gradient\\(.+,.+\\)/.test(css(\"body\", \"background-image\"))"
+message = "Give the body a background with a linear-gradient of two colors."
+
+[[codedex.page]]
+code = "sides(\"body\", \"margin\", \"0px\")"
+message = "Set the margin of the body to 0."
+
+[[codedex.page]]
+code = "[\"main\", \"header\", \"footer\"].every((tag) => css(tag, \"width\") === \"70%\" && css(tag, \"margin-left\") === \"auto\" && css(tag, \"margin-right\") === \"auto\")"
+message = "Give main, header and footer a width of 70% and a margin of auto."
+
+[[codedex.page]]
+code = "css(\"header\", \"text-align\") === \"center\" && css(\"footer\", \"text-align\") === \"center\""
+message = "Center the text of the header and the footer."
+
+[[codedex.page]]
+code = "css(\"#night-2\", \"text-align\") === \"right\" && css(\"#night-1\", \"text-align\") !== \"right\""
+message = "Only night-2 should have its text on the right."

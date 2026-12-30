@@ -1,0 +1,31 @@
+title = "Codédex 8: Operation 0"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/08-operation-0"]
+lesson = '''
+Java follows the usual order of operations: * and / before + and -. Brackets go first.
+'''
+task = '''
+Mixing two chemicals needs this formula:
+
+    result = (A + B) / (A * B)
+
+Make two double variables, chemicalA = 65.8 and chemicalB = 12.5. Work out the result
+in a third variable called result, and print it.
+'''
+hints = [
+  "Write the formula almost exactly as it stands, with your variable names.",
+  "Both pairs of brackets are needed. Without the second pair, Java divides by A and then multiplies by B.",
+  "double result = (chemicalA + chemicalB) / (chemicalA * chemicalB);",
+]
+needs = [
+  {pattern = "double\\s+result\\s*=[^;]*chemicalA", message = "Work it out from the variables, in a double called result."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "0\\.095197", message = "The result should be about 0.0952. Check your brackets."}]

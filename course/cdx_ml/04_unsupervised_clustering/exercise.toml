@@ -1,0 +1,35 @@
+title = "Codédex ML 4: Unsupervised Clustering"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/04-unsupervised-clustering"]
+lesson = '''
+Without answers, a model can still find groups of similar examples. KMeans makes as many
+clusters as you ask for. The numbers of the clusters mean nothing: they are only names.
+
+random_state=42 fixes the chance in it, so that you get the same result every time.
+'''
+task = '''
+Put the cities into 3 clusters by temperature and humidity (random_state 42). Add a column
+cluster to df with the result, and print df. Which cities belong together?
+'''
+hints = [
+  "X = df[[\"temperature\", \"humidity\"]]",
+  "model = KMeans(n_clusters=3, random_state=42)",
+  "df[\"cluster\"] = model.fit_predict(X)   or fit, and then model.labels_",
+]
+needs = [
+  {pattern = "n_clusters\\s*=\\s*3", message = "Ask for 3 clusters."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "cluster[\\s\\S]*Las Vegas", message = "Print df with the new column."}]
+
+[[codedex.calls]]
+code = "sorted(sorted(group) for _, group in df.groupby(\"cluster\")[\"city\"])"
+gives = "[['Boston', 'Chicago', 'Denver', 'Seattle'], ['Houston', 'Miami'], ['Las Vegas', 'Phoenix']]"

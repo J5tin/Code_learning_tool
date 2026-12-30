@@ -1,0 +1,49 @@
+title = "Codédex HTML 19: Contact Us"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/19-contact-us"]
+lesson = '''
+A label belongs to a field: its for is the id of the field. A click on the label goes to the
+field, and it helps people who use a screen reader. textarea is a field with several lines:
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Your name">
+    <textarea id="message" rows="5"></textarea>
+'''
+task = '''
+Make a contact form with a text field for the name and a textarea with 5 rows for the message.
+Both have a label and a placeholder. Add a required checkbox with the text I'm not a robot,
+and a submit button.
+'''
+hints = [
+  "for in the label and id in the field must be the same word.",
+  "textarea has a closing tag, also when it is empty.",
+  "<input type=\"checkbox\" required> I'm not a robot",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "$(\"form input[type=text]\")?.placeholder && $(\"form textarea\")?.placeholder"
+message = "The form needs a text field and a textarea, each with a placeholder."
+
+[[codedex.page]]
+code = "$(\"form textarea\").getAttribute(\"rows\") === \"5\""
+message = "The textarea should have 5 rows."
+
+[[codedex.page]]
+code = "[$(\"form input[type=text]\"), $(\"form textarea\")].every((field) => labelled(field))"
+message = "Both fields need a label whose for is the id of the field."
+
+[[codedex.page]]
+code = "$$(\"form input[type=checkbox]\").some((box) => box.required) && /not a robot/i.test(text(\"form\"))"
+message = "Add a required checkbox with the text  I'm not a robot"
+
+[[codedex.page]]
+code = "submits(\"form\")"
+message = "Add a submit button."

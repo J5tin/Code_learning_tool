@@ -1,0 +1,36 @@
+title = "Codédex Java+ 3: Construction"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/intermediate-java/03-construction"]
+lesson = '''
+A subclass constructor first calls the superclass's with super(...). It passes on what the
+superclass needs, then sets its own fields.
+'''
+task = '''
+Write MalwareAlert, a subclass of SecurityAlert with one more String, malwareName. Its
+constructor takes alertType, severity, timestamp and malwareName, in that order.
+'''
+hints = [
+  "Put super(...) first, before anything else.",
+  "super takes three of the four parameters.",
+  "super(alertType, severity, timestamp); this.malwareName = malwareName;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\ATrojan Detected \\| 9 \\| 11:45PM \\| DarkComet\\s*\\Z", message = "main should print all four values."}]
+
+[[codedex.calls]]
+code = "new MalwareAlert(\"A\", 1, \"B\", \"C\") instanceof SecurityAlert"
+gives = "true"
+
+[[codedex.calls]]
+code = "MalwareAlert.class.getDeclaredFields().length"
+gives = "1"

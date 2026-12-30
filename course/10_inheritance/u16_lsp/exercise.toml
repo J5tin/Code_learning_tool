@@ -1,0 +1,42 @@
+title = "Unit 16: Keeping the parent's promises"
+kind = "test"
+main = "AccountsTest"
+edit = "Accounts.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/16-lsp.html"]
+lesson = '''
+Liskov Substitution Principle: wherever a parent object works, a child object
+must work too. A child may do more, but may not break what clients rely on.
+
+One test for this: every test written for the parent must also pass for the
+child. The compiler cannot check it, because it does not know what you promised.
+
+To stop children from breaking a promise, make a method, or the whole class,
+final.
+'''
+task = '''
+Account promises: after a successful withdraw(n), the balance is exactly n lower,
+and it returns true.
+
+FeeAccount breaks this, because it quietly takes 1 extra each time. Make it keep
+the promise: count the fees in a separate total, returned by feesOwed(), and
+leave the balance to the parent.
+
+Then make deposit impossible to override.
+'''
+hints = [
+  'What does a client who only knows Account expect after withdraw(30)?',
+  'In FeeAccount.withdraw: call super.withdraw(amount), and if it worked add 1 to fees.',
+  'public final void deposit(int amount)',
+]
+
+[[rejects]]
+error = 'overridden method is final'
+code = '''
+class Client extends Account {
+  @Override
+  public void deposit(int amount) {
+  }
+}
+'''
+message = 'A child class can still override deposit.'

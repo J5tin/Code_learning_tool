@@ -1,0 +1,53 @@
+title = "Codédex pandas 4: Dungeons & Dragons I"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/pandas/04-dungeons-&-dragons-i"]
+lesson = '''
+One pair of brackets picks a column (a Series). A list of names picks several (a DataFrame):
+
+    df["name"]
+    df[["name", "age"]]
+    df.drop("age", axis=1)      all but this column
+'''
+task = '''
+From characters, make:
+
+    character_names      only the column name
+    basic_stats          the columns name, level and hp
+    removed_alignment    all columns but alignment
+
+Print the type of character_names, and then the other two.
+'''
+hints = [
+  "print(type(character_names))",
+  "Two pairs of brackets for basic_stats: one for the DataFrame, one for the list.",
+  "characters.drop(\"alignment\", axis=1)",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "Series[\\s\\S]*name +level +hp[\\s\\S]*race", message = "Print the type of character_names, and then the two tables."}]
+
+[[codedex.calls]]
+code = "shown_(basic_stats, removed_alignment)"
+match = "True"
+message = "Print basic_stats and then removed_alignment, as whole tables."
+
+[[codedex.calls]]
+code = "type(character_names).__name__, list(character_names)[0]"
+gives = "('Series', 'Thorin')"
+
+[[codedex.calls]]
+code = "list(basic_stats.columns)"
+gives = "['name', 'level', 'hp']"
+
+[[codedex.calls]]
+code = "list(removed_alignment.columns)"
+gives = "['name', 'race', 'class', 'level', 'hp']"

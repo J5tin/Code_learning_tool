@@ -1,0 +1,47 @@
+title = "Codédex JS 7: Data Types"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/07-data-types"]
+lesson = '''
+A value has a type: string (text), number (whole or not), boolean (true or false), and
+undefined, which means that there is no value yet.
+'''
+task = '''
+Describe a company with these variables, and print them in this order:
+
+    companyName      a string, const
+    foundingYear     a number, const
+    isActive         a boolean, let
+    fundingAmount    undefined, let
+'''
+hints = [
+  "true, false and undefined have no quotes.",
+  "A year is a number, so no quotes either.",
+  "let fundingAmount = undefined;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A[^\\S\\n]*\\S.*\\n\\d+\\n(true|false)\\nundefined\\s*\\Z", message = "Print the four variables in the order of the task."}]
+
+[[codedex.calls]]
+code = "typeof companyName"
+gives = "'string'"
+
+[[codedex.calls]]
+code = "typeof foundingYear"
+gives = "'number'"
+
+[[codedex.calls]]
+code = "typeof isActive"
+gives = "'boolean'"
+
+[[codedex.calls]]
+code = "typeof fundingAmount"
+gives = "'undefined'"

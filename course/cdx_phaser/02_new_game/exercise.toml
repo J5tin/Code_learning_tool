@@ -1,0 +1,28 @@
+title = "Codédex Phaser 2: New Game"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/02-new-game"]
+lesson = '''
+A script element loads Phaser; index.html has it already. After that, there is an object Phaser with everything
+in it. console.log writes to the console of the browser: F12, and then Console.
+'''
+task = '''
+Print the version of Phaser, from Phaser.VERSION.
+'''
+hints = [
+  "One line is enough.",
+  "Phaser and VERSION are written exactly like this.",
+  "console.log(Phaser.VERSION);",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "T.logged[0] === \"3.90.0\""
+message = "Print Phaser.VERSION with console.log."
+bare = true

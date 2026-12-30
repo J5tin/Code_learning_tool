@@ -1,0 +1,16 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+Which question is risky, if the model cannot search?
+A: Who painted the Mona Lisa?
+B: What is the newest version of Python?
+C: How do I reverse a list in Python?
+
+Answer 1: B
+
+----- 2 -----
+How can you still get a good answer about yesterday's news?
+A: paste the article into the prompt and ask about it
+B: ask again, but more firmly
+
+Answer 2: A

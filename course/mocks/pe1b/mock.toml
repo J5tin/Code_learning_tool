@@ -1,0 +1,48 @@
+title = 'Practical 1, paper B: the training plan'
+minutes = 90
+
+[[bans]]
+shape = 'no-type-questions'
+marks = 2
+message = 'instanceof and getClass are only fine inside equals. Elsewhere, let each class answer for itself.'
+
+[[parts]]
+name = 'Question 1'
+marks = 4
+test = "Q1Test"
+files = ["Activity.java"]
+
+[[parts]]
+name = 'Question 2'
+marks = 4
+test = "Q2Test"
+files = ["Plan.java"]
+
+[[parts.rejects]]
+error = 'unreported exception'
+code = '''
+class Client {
+  void f(Plan plan, Run run) {
+    plan.add(run);
+  }
+}
+'''
+message = 'TooLongException should be a checked exception.'
+
+[[parts]]
+name = 'Question 3'
+marks = 3
+test = "Q3Test"
+files = ["Plan.java"]
+
+[[parts]]
+name = 'Question 4'
+marks = 5
+test = "Q4Test"
+files = ["Circuit.java"]
+
+[[parts]]
+name = 'Question 5'
+marks = 4
+test = "Q5Test"
+files = ["Plan.java"]

@@ -1,0 +1,44 @@
+title = "Codédex Phaser 20: Obstacle Course"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/20-obstacle-course"]
+lesson = '''
+collider can also take a function: this.physics.add.collider(player, spikes, hit). Then the two stop each other, and hit runs.
+'''
+task = '''
+Build a level: a star at 700, 500 to reach, and a static group spikes with at least two spikes in the way, at 300, 520 and at 500,
+520. When the hero touches a spike, it goes back to its start, 100, 450. When it touches the star, the star disappears.
+'''
+hints = [
+  "spikes = this.physics.add.staticGroup(); as for the ground.",
+  "function hit(player) { player.setPosition(100, 450); player.setVelocity(0, 0); }",
+  "this.physics.add.collider(player, spikes, hit);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.seen(\"spike\").length >= 2 && T.seen(\"star\").length === 1"
+message = "Show at least two spikes and a star."
+
+[[codedex.page]]
+code = "[\"300,520\", \"500,520\"].every((at) => T.seen(\"spike\").some((one) => one.x + \",\" + one.y === at))"
+message = "Put the spikes at 300, 520 and at 500, 520."
+
+[[codedex.page]]
+code = "T.press(\"right\"), T.one = [...Array(200)].some(() => { const before = player.x; T.frames(1); return before > 200 && player.x < 130; }), T.release(), T.one"
+message = "When the hero runs into a spike, it should go back to 100, 450."
+
+[[codedex.page]]
+code = "player.setPosition(420, 500), T.press(\"right\"), T.two = [...Array(60)].some(() => { T.frames(1); return player.x < 130; }), T.release(), T.two"
+message = "The spike at 500, 520 should send the hero back too."
+
+[[codedex.page]]
+code = "player.setPosition(640, 500), T.press(\"right\"), T.frames(40), T.release(), T.seen(\"star\").length === 0"
+message = "When the hero reaches the star, the star should disappear."

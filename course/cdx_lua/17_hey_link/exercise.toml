@@ -1,0 +1,48 @@
+title = "Codédex Lua 17: Hey Link"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/17-hey-link"]
+lesson = '''
+Lua has no classes. A table with fields and functions does the job:
+
+    Dog = {name = "Rex"}
+
+    function Dog:bark()
+      print(self.name .. " says woof")
+    end
+
+    Dog:bark()
+
+With a colon, the function gets the table itself as self.
+'''
+task = '''
+Make a table Player with name (Link), x (0), y (0), color (green) and health (100). Give it
+a method Player:greet() that prints  Hey, Link!  with the name from the table. Call it.
+'''
+hints = [
+  "Text needs quotes, also inside a table.",
+  "function Player:greet() ... end",
+  "print(\"Hey, \" .. self.name .. \"!\")",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AHey, Link!\\s*\\Z", message = "It should print  Hey, Link!"}]
+
+[[codedex.calls]]
+code = "Player.x + Player.y + Player.health"
+gives = "100"
+
+[[codedex.calls]]
+code = "Player.color"
+gives = "green"
+
+[[codedex.calls]]
+code = "Player.name = \"Zelda\"; Player:greet()"
+prints = "Hey, Zelda!"

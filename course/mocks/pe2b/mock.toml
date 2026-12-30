@@ -1,0 +1,60 @@
+title = 'Practical 2, paper B: attempts and flights'
+minutes = 120
+
+[[parts]]
+name = 'Question 1a'
+marks = 8
+test = "Q1aTest"
+files = ["Attempt.java"]
+
+[[parts]]
+name = 'Question 1b'
+marks = 8
+test = "Q1bTest"
+files = ["Attempt.java"]
+
+[[parts]]
+name = 'Question 1c'
+marks = 8
+test = "Q1cTest"
+files = ["Attempt.java"]
+
+[[parts]]
+name = 'Question 2a'
+marks = 4
+test = "Q2aTest"
+files = ["Q2a.java"]
+
+[[parts.needs]]
+shape = 'functional'
+message = 'This question must be functional: one return statement, and no loops, if, ?: or { blocks }.'
+
+[[parts]]
+name = 'Question 2b'
+marks = 4
+test = "Q2bTest"
+files = ["Q2b.java"]
+
+[[parts.needs]]
+shape = 'functional'
+message = 'This question must be functional: one return statement, and no loops, if, ?: or { blocks }.'
+
+[[parts]]
+name = 'Question 2c'
+marks = 4
+test = "Q2cTest"
+files = ["Q2c.java"]
+
+[[parts.needs]]
+shape = 'functional'
+message = 'This question must be functional: one return statement, and no loops, if, ?: or { blocks }.'
+
+[[parts]]
+name = 'Question 2d'
+marks = 4
+test = "Q2dTest"
+files = ["Q2d.java"]
+
+[[parts.needs]]
+shape = 'functional'
+message = 'This question must be functional: one return statement, and no loops, if, ?: or { blocks }.'

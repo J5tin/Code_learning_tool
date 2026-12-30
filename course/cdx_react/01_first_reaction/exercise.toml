@@ -1,0 +1,47 @@
+title = "Codédex React 1: First Reaction"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/react/01-first-reaction"]
+lesson = '''
+React is a JavaScript library for building pages out of parts, called components: a button, a
+post, a list of posts. When the data changes, React updates the page by itself.
+
+You need HTML and JavaScript for this course (arrow functions, map, destructuring): see
+./learn codedex js2. After each check, open preview.html in your browser: it is your app.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "A part of the page that you can use again.",
+  "You say what the page should look like for some data.",
+  "JSX looks like HTML, but it stands in JavaScript.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+What is a part of a React page called, such as a like button?
+'''
+answer = "component"
+also = ["components", "a component"]
+why = "Everything in React is built from components."
+
+[[questions]]
+name = "2"
+ask = '''
+The number of likes changes. Who updates the page?
+A: you, with document.getElementById and textContent
+B: React, because the data of the component changed
+'''
+answer = "B"
+also = []
+why = "You change the data, React changes the page."
+choose = true
+
+[codedex]
+seen = "page"

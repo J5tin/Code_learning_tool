@@ -1,0 +1,21 @@
+Each snippet is separate. Will it compile and run (ok), fail to compile
+(error), or compile but throw an exception when run (crash)?
+
+A:
+    Object o = Tools.pick(1, "a");
+
+B:
+    Integer i = Tools.pick(1, "a");
+
+C:
+    Object o = Tools.number(1, "a");
+
+D:
+    List<Number> list = Tools.listOf(1);
+
+E:
+    List<Integer> ints = Tools.listOf(1);
+    List<Number> list = ints;
+
+F:
+    Number n = Tools.number(1, 2.5);

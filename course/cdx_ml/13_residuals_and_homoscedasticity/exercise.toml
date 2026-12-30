@@ -1,0 +1,38 @@
+title = "Codédex ML 13: Residuals and Homoscedasticity"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/13-residuals-and-homoscedasticity"]
+lesson = '''
+A residual is what the model missed: the true value minus the predicted one. For a good line,
+the residuals look like chance: around 0, and equally spread everywhere. That equal spread is
+called homoscedasticity. If they fan out, the model is less sure for some values than for others.
+'''
+task = '''
+Write a function residuals(actual, predicted) that returns the list of residuals, and a function
+spread(numbers) that returns the largest minus the smallest. Print the spread of the residuals in
+the first half of the data and in the second half. Is it equal?
+'''
+hints = [
+  "[a - p for a, p in zip(actual, predicted)]",
+  "left = missed[:4] and right = missed[4:]",
+  "max(numbers) - min(numbers)",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\b2\\n.*\\b20\\s*\\Z", message = "The spread is 2 in the first half and 20 in the second."}]
+
+[[codedex.calls]]
+code = "residuals([5, 1], [3, 4])"
+gives = "[2, -3]"
+
+[[codedex.calls]]
+code = "spread([4, -1, 2])"
+gives = "5"

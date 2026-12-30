@@ -1,0 +1,32 @@
+title = "Codédex JS 25: Times Tables"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/25-times-tables"]
+lesson = '''
+Loop over an array with positions from 0 to length - 1:
+
+    for (let i = 0; i < numbers.length; i++) { ... numbers[i] ... }
+'''
+task = '''
+Make a const multiple with 5, and an array numbers with 0 to 9. Print the table:
+
+    5 x 0 = 0
+    5 x 1 = 5
+    ...
+    5 x 9 = 45
+'''
+hints = [
+  "A template literal is the easiest here.",
+  "Work out the product inside ${ }.",
+  "`${multiple} x ${numbers[i]} = ${multiple * numbers[i]}`",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A5 x 0 = 0\\n5 x 1 = 5\\n5 x 2 = 10\\n5 x 3 = 15\\n5 x 4 = 20\\n5 x 5 = 25\\n5 x 6 = 30\\n5 x 7 = 35\\n5 x 8 = 40\\n5 x 9 = 45\\s*\\Z", message = "Print the ten lines from  5 x 0 = 0  to  5 x 9 = 45"}]

@@ -1,0 +1,29 @@
+title = 'Dividing'
+kind = "test"
+main = "divide.s"
+edit = "divide.s"
+starter_fails = "tests"
+links = ["https://www.felixcloutier.com/x86/idiv"]
+lesson = '''
+idiv is an odd instruction. It divides the pair rdx:rax, seen as one 128-bit
+number, by its operand:
+
+    idiv rsi          rax = the quotient,  rdx = the remainder
+
+So rdx must be prepared first. cqo does that: it fills rdx with copies of rax's
+sign. Forget it, and the leftovers in rdx become part of the number. The result
+is then nonsense, or too big, and the program crashes with SIGFPE.
+
+Like Java, idiv rounds towards zero: -7 / 2 is -3, remainder -1.
+'''
+task = '''
+Write two functions for a clock that counts seconds:
+
+- minutes_in(seconds)        whole minutes
+- seconds_left(seconds)      the seconds after those minutes
+'''
+hints = [
+  'idiv cannot take a plain number. Put 60 in rcx first.',
+  'The order is: mov rax, rdi, then cqo, then mov rcx, 60, then idiv rcx.',
+  'For the second function, copy the remainder: mov rax, rdx',
+]

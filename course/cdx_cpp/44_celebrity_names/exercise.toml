@@ -1,0 +1,33 @@
+title = "Codédex C++ 44: Celebrity Names"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/44-celebrity-names"]
+lesson = '''
+A reference parameter, with &, is another name for the caller's variable. Without it, the
+function gets a copy.
+
+    void clear(std::string& text) { text = ""; }
+'''
+task = '''
+Write a function void swap_names(std::string& a, std::string& b) that swaps two names. In
+main, swap two celebrities and print both, one on each line.
+'''
+hints = [
+  "Keep one name safe in a third variable.",
+  "std::string kept = a; a = b; b = kept;",
+  "Call it with the variables themselves: swap_names(first, second);",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+\\n.+\\s*\\Z", message = "Print the two names after the swap."}]
+
+[[codedex.calls]]
+code = "std::string x = \"1\", y = \"2\"; swap_names(x, y); std::cout << x << y"
+prints = "21"

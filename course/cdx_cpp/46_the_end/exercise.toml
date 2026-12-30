@@ -1,0 +1,43 @@
+title = "Codédex C++ 46: The End"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/46-the-end"]
+lesson = '''
+One last program that uses vectors, functions and classes together.
+'''
+task = '''
+Write a class Task with public members title (string) and done (bool), and a constructor
+that takes the title; done starts as false. Then write:
+
+- void finish(std::vector<Task>& tasks, std::string title) marks the task with that title
+- int count_open(const std::vector<Task>& tasks) returns how many are not done
+
+In main, make three tasks, finish one, and print how many are open: 2.
+'''
+hints = [
+  "To change the items while looping, take each by reference: for (Task& task : tasks)",
+  "count_open is a loop with a counter: if (!task.done) { count++; }",
+  "tasks.push_back(Task(\"Learn C++\"));",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A2\\s*\\Z", message = "Two of the three tasks are still open."}]
+
+[[codedex.calls]]
+code = "std::vector<Task> v = {Task(\"a\"), Task(\"b\")}; finish(v, \"b\"); std::cout << count_open(v) << v[0].done << v[1].done"
+prints = "1falsetrue"
+
+[[codedex.calls]]
+code = "std::vector<Task> v = {Task(\"a\")}; finish(v, \"zzz\"); std::cout << count_open(v)"
+prints = "1"
+
+[[codedex.calls]]
+code = "count_open({})"
+gives = "0"

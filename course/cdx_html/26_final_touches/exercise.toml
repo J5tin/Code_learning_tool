@@ -1,0 +1,49 @@
+title = "Codédex HTML 26: Final Touches"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/26-final-touches"]
+lesson = '''
+A little CSS goes a long way. * means every element, and a list with display: inline on its
+items stands in one row. The CSS course goes on from here.
+'''
+task = '''
+Finish the blog with a style element in the head:
+- every element: margin 0 and padding 0
+- li: display inline
+- hr: width 95%
+
+Then put an hr between the two articles.
+'''
+hints = [
+  "hr draws a line across the page, and has no closing tag.",
+  "* { margin: 0; padding: 0; }",
+  "Three rules in all, inside <style> in the head.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "$$(\"head style\").length >= 1"
+message = "Put a style element in the head."
+
+[[codedex.page]]
+code = "/^0(px)?$/.test(css(\"article p\", \"margin-top\")) && /^0(px)?$/.test(css(\"article p\", \"padding-top\")) && /^0(px)?$/.test(css(\"h1\", \"margin-top\"))"
+message = "Set margin and padding to 0 for every element, with *."
+
+[[codedex.page]]
+code = "css(\"li\", \"display\") === \"inline\""
+message = "Give li the style  display: inline"
+
+[[codedex.page]]
+code = "$$(\"article\").length >= 2 && $$(\"article\").slice(0, -1).every((article) => article.nextElementSibling?.tag === \"hr\" && article.nextElementSibling.nextElementSibling?.tag === \"article\")"
+message = "Put an hr between the two articles."
+
+[[codedex.page]]
+code = "css(\"hr\", \"width\") === \"95%\""
+message = "Give hr a width of 95%."

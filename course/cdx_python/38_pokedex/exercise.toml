@@ -1,0 +1,54 @@
+title = "Codédex Python 38: Pokédex"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/38-pokedex"]
+lesson = '''
+str(25) turns a number into text, so that you can join it with +. An f-string does it for
+you. ', '.join(a_list) or '/'.join(a_list) puts a list's texts together.
+'''
+task = '''
+Write a class Pokemon. The constructor takes and stores, in this order:
+
+    entry, name, types (a list), description, is_caught
+
+Methods:
+- speak() prints the name twice:  Pikachu, Pikachu!
+- display_details() prints these lines:
+
+    Entry Number: 6
+    Name: Charizard
+    Type: Fire/Flying
+    Description: It spits fire.
+    Charizard hasn't been caught yet.
+
+  If it is caught, the last line is:  Charizard has already been caught!
+
+Make three Pokémon, let each speak, and show the details of one.
+'''
+hints = [
+  "'/'.join(self.types) works for one type and for two.",
+  "The last line needs an if on self.is_caught.",
+  "print(f'{self.name}, {self.name}!')",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A((.+), \\2!\\n){3}", message = "Let three Pokémon speak first."}, {pattern = "Entry Number: \\d+", message = "Show the details of one Pokémon."}]
+
+[[codedex.calls]]
+code = "Pokemon(1, 'Bulba', ['Grass'], 'Seed.', True).speak()"
+prints = "Bulba, Bulba!"
+
+[[codedex.calls]]
+code = "Pokemon(1, 'Bulba', ['Grass'], 'Seed.', True).display_details()"
+prints = "Entry Number: 1\nName: Bulba\nType: Grass\nDescription: Seed.\nBulba has already been caught!"
+
+[[codedex.calls]]
+code = "Pokemon(6, 'Chari', ['Fire', 'Flying'], 'Hot.', False).display_details()"
+prints = "Entry Number: 6\nName: Chari\nType: Fire/Flying\nDescription: Hot.\nChari hasn't been caught yet."

@@ -1,0 +1,2 @@
+SELECT stream
+FROM shows;

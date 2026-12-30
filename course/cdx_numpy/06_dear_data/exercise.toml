@@ -1,0 +1,36 @@
+title = "Codédex NumPy 6: Dear Data"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/numpy/06-dear-data"]
+lesson = '''
+Two weeks of seven days fit well in an array with two rows: one row for each week.
+'''
+task = '''
+Record something about yourself for two weeks: cups of coffee, hours of sleep, anything. Put it
+in an array data with 2 rows and 7 columns. Print the average of the first week, the average of
+the second, and the average of all, in this order.
+'''
+hints = [
+  "data = np.array([[...7 numbers...], [...7 numbers...]])",
+  "data[0] is the first week.",
+  "print(np.average(data[1]))",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\d[\\s\\S]*\\n[\\s\\S]*\\d[\\s\\S]*\\n[\\s\\S]*\\d", message = "Print three averages."}]
+
+[[codedex.calls]]
+code = "data.shape"
+gives = "(2, 7)"
+
+[[codedex.calls]]
+code = "numbers_([data[0].mean(), data[1].mean(), data.mean()], 0.051)"
+match = "True"
+message = "Print the average of the first week, of the second, and of all, in this order."

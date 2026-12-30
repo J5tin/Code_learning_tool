@@ -1,0 +1,32 @@
+title = "Codédex NumPy 2: Import"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/numpy/02-import"]
+lesson = '''
+NumPy is a library for working with many numbers at once. Everyone gives it the short name np.
+'''
+task = '''
+Import NumPy as np, and print its version: np.__version__
+'''
+hints = [
+  "There are two underscores on both sides.",
+  "import numpy as np",
+  "print(np.__version__)",
+]
+needs = [
+  {pattern = "import\\s+numpy\\s+as\\s+np\\b", message = "Import NumPy with the short name np."},
+  {pattern = "np\\.__version__", message = "Take the version from np.__version__."},
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\d+\\.\\d+\\.\\d+", message = "It should print the version."}]
+
+[[codedex.calls]]
+code = "shown_(np.__version__)"
+match = "True"
+message = "Print the version that np.__version__ gives."

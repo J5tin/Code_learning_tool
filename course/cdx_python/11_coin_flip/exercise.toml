@@ -1,0 +1,36 @@
+title = "Codédex Python 11: Coin Flip"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/11-coin-flip"]
+lesson = '''
+Python marks its blocks without curly brackets. A colon starts a block, and the lines in it are indented:
+
+    if score > 5:
+      print('high')
+    else:
+      print('low')
+
+random.randint(1, 6) gives a random whole number from 1 to 6, both included. Put
+import random at the top.
+'''
+task = '''
+Flip a coin: pick a random number that is 0 or 1. Print Heads for one of them and Tails
+for the other.
+'''
+hints = [
+  "num = random.randint(0, 1)",
+  "Compare with ==, and end the if line with a colon.",
+  "if num == 0:  then an indented print, then else:",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+times = 25
+match = [{pattern = "\\A(Heads|Tails)\\s*\\Z", message = "Each run should print either Heads or Tails."}]
+some = ["Heads", "Tails"]

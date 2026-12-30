@@ -1,0 +1,80 @@
+title = "Codédex DSA 13: Big O notation"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/data-structures-and-algorithms/13-big-o-notation"]
+lesson = '''
+Big O says how the number of steps grows when the input, n, grows.
+
+    O(1)        always the same
+    O(log n)    about one step more each time n doubles
+    O(n)        about doubles when n doubles
+    O(n^2)      about four times as many when n doubles
+
+Drop what hardly matters for a large n: constant factors and smaller terms. So
+3n + 20 is O(n), and n^2 + 50n is O(n^2).
+'''
+task = '''
+Answer the questions in quiz.txt. Write O(1), O(log n), O(n) or O(n^2).
+'''
+hints = [
+  "Look for the term that grows fastest, and forget the number in front of it.",
+  "A fixed number of steps is O(1), even if it is a million.",
+  "In question 4, n went from 1000 to 2000. How did the steps change?",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+An algorithm takes 5n + 300 steps. What is its Big O?
+'''
+answer = "O(n)"
+also = []
+why = "5n grows fastest, and the constant factor 5 is dropped."
+
+[[questions]]
+name = "2"
+ask = '''
+An algorithm takes n^2 / 2 + 1000n steps. What is its Big O?
+'''
+answer = "O(n^2)"
+also = ["O(n²)", "O(n**2)"]
+why = "For a large n, n^2 outgrows 1000n. The factor 1/2 is dropped."
+
+[[questions]]
+name = "3"
+ask = '''
+An algorithm always takes 1000000 steps, whatever n is. What is its Big O?
+'''
+answer = "O(1)"
+also = []
+why = "The number does not depend on n, so it is constant."
+
+[[questions]]
+name = "4"
+ask = '''
+With 1000 items it takes 3 seconds, and with 2000 items 12 seconds. What is the most
+likely Big O?
+'''
+answer = "O(n^2)"
+also = ["O(n²)", "O(n**2)"]
+why = "Twice the input took four times as long, which fits n squared."
+
+[[questions]]
+name = "5"
+ask = '''
+Which grows most slowly for a large n?
+A: O(n)
+B: O(log n)
+C: O(n^2)
+'''
+answer = "B"
+also = []
+why = "For a million items, log n is about 20."
+choose = true
+
+[codedex]
+seen = "none"

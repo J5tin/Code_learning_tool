@@ -1,0 +1,47 @@
+title = "Codédex JS 37: Animal Farm"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/37-animal-farm"]
+lesson = '''
+A function inside an object is a method. this is the object itself:
+
+    const cat = {
+      name: "Tom",
+      sayHi() {
+        console.log(this.name + " says meow");
+      },
+    };
+'''
+task = '''
+Make three objects: pig, sheep and dog. Each has name, type, age and a method makeSound()
+that prints a sentence in this form, with its own values and sound:
+
+    Napoleon is a 6 year old pig that goes oink!
+
+Call makeSound on all three.
+'''
+hints = [
+  "Inside a method, write this.name and this.age.",
+  "Commas go between the properties, also after the method.",
+  "pig.makeSound();",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+ is an? \\d+ year old .+ that goes .+!\\n.+ is an? \\d+ year old .+ that goes .+!\\n.+ is an? \\d+ year old .+ that goes .+!\\s*\\Z", message = "Print one sentence for each animal, in the form of the task."}]
+
+[[codedex.calls]]
+code = "pig.age = 77; pig.makeSound()"
+match = "77 year old"
+message = "should use the age in the object."
+
+[[codedex.calls]]
+code = "dog.name = \"Rex\"; dog.makeSound()"
+match = "\\ARex is"
+message = "should use the name in the object."

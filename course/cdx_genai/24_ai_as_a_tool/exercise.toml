@@ -1,0 +1,60 @@
+title = "Codédex GenAI 24: AI as a Tool"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/gen-ai/24-ai-as-a-tool"]
+lesson = '''
+You know now how a model works, what helps it and where it fails. The last task on Codédex is a
+game that you describe in a prompt.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "Think of the chapters: tokens, prompts, embeddings, limits.",
+  "You stay responsible for what you hand in.",
+  "A good use is one where you can judge the result.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Which use fits a language model best?
+A: the exact sum of a long list of numbers
+B: a first draft of a letter that you then edit
+C: the only source for a medical decision
+'''
+answer = "B"
+also = []
+why = "You can judge and correct a draft. For sums, use a program."
+choose = true
+
+[[questions]]
+name = "2"
+ask = '''
+You want a model to play a guessing game with you. What belongs in the prompt?
+A: the rules, the number of questions, and what it must not tell
+B: only "Let's play"
+'''
+answer = "A"
+also = []
+why = "The model only knows the rules you give it."
+choose = true
+
+[[questions]]
+name = "3"
+ask = '''
+A model wrote code for your homework. What should you be able to do before you use it?
+A: copy it fast
+B: explain it, test it, and know whether your course allows it
+'''
+answer = "B"
+also = []
+why = "What you hand in is yours, mistakes included."
+choose = true
+
+[codedex]
+seen = "solution"

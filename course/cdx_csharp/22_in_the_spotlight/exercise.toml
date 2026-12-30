@@ -1,0 +1,28 @@
+title = "Codédex C# 22: In the Spotlight"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/22-in-the-spotlight"]
+lesson = '''
+for has the start, the test and the step in one line:
+
+    for (int i = 0; i < 3; i++) { ... }
+'''
+task = '''
+Print  Flash!  six times with a for loop.
+'''
+hints = [
+  "Start i at 0 and go on while i < 6.",
+  "The parts of the for are separated by semicolons.",
+  "for (int i = 0; i < 6; i++)",
+]
+needs = [
+  {pattern = "for\\s*\\(", message = "Use a for loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(Flash!\\s*){6}\\Z", message = "It should print  Flash!  six times."}]

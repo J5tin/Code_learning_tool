@@ -1,0 +1,31 @@
+title = 'Ready from the start'
+kind = "test"
+main = "BookTest"
+edit = "Book.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/java/34-under-construction"]
+lesson = '''
+A constructor runs when you write new. It has the class's name and no return
+type, not even void:
+
+    public Dog(String name, int age) {
+      this.name = name;
+      this.age = age;
+    }
+
+    Dog rex = new Dog("Rex", 4);
+
+this means "the object being made". this.name is the field and name alone is the
+parameter. Without this, name = name; sets the parameter to itself and the field
+stays empty.
+'''
+task = '''
+The constructor does not store anything. Fix it. Then add read(int pages), which
+adds to pagesRead but never goes beyond the total number of pages, and
+isFinished(), which returns true when every page has been read.
+'''
+hints = [
+  'In the constructor, which name is the field and which the parameter?',
+  'this.title = title; and the same for pages.',
+  'In read: pagesRead += pages; if (pagesRead > this.pages) { pagesRead = this.pages; }',
+]

@@ -1,0 +1,42 @@
+title = "Codédex React 26: Travel Log"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/26-travel-log"]
+lesson = '''
+Everything about forms in one task. Checkboxes use checked in place of value, and e.target.checked.
+'''
+task = '''
+Make a form with an input destination, a number input group (1 at first) and a checkbox insurance. On submit,
+add an li to a ul, and set the form back:
+
+    Oslo for 3 with insurance
+    Bali for 1 without insurance
+'''
+hints = [
+  "Three states, or one object; the trips are an array.",
+  "<input type=\"checkbox\" checked={insurance} onChange={(e) => setInsurance(e.target.checked)} />",
+  "`${destination} for ${group} ${insurance ? \"with\" : \"without\"} insurance`",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "[\"input[name=destination]\", \"input[name=group][type=number]\", \"input[type=checkbox]\"].every((f) => $(\"form \" + f)) && $(\"[name=group]\").value === \"1\""
+message = "The form needs an input named destination, a number input named group with 1 in it, and a checkbox."
+
+[[codedex.page]]
+code = "(await type(\"[name=destination]\", \"Oslo\"), await type(\"[name=group]\", \"3\"), await click(\"input[type=checkbox]\"), await submit(\"form\"), $$(\"li\").map((li) => text(li)).join()) === \"Oslo for 3 with insurance\""
+message = "The first trip should appear as  Oslo for 3 with insurance"
+
+[[codedex.page]]
+code = "$(\"[name=destination]\").value === \"\" && $(\"[name=group]\").value === \"1\" && !$(\"input[type=checkbox]\").checked"
+message = "After the submit, the form should be as at the start."
+
+[[codedex.page]]
+code = "(await type(\"[name=destination]\", \"Bali\"), await submit(\"form\"), text($$(\"li\")[1])) === \"Bali for 1 without insurance\""
+message = "The second trip should appear below:  Bali for 1 without insurance"

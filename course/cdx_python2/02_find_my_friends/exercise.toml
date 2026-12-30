@@ -1,0 +1,36 @@
+title = "Codédex Python+ 2: Find My Friends"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-python/02-find-my-friends"]
+lesson = '''
+A tuple is like a list that cannot change: point = (3, 4). point[0] is 3, and + joins two
+tuples into one.
+'''
+task = '''
+Make three tuples with the latitude and longitude of three friends (invent them):
+friend1, friend2 and friend3. Join them into one tuple called all_friends and print it.
+Then print the latitude of friend1, taken from the tuple.
+'''
+hints = [
+  "friend1 = (1.3521, 103.8198)",
+  "all_friends = friend1 + friend2 + friend3",
+  "The latitude is at position 0.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A\\(.+\\)\\n-?\\d+(\\.\\d+)?\\s*\\Z", message = "Print the joined tuple, then one latitude."}]
+
+[[codedex.calls]]
+code = "all_friends == friend1 + friend2 + friend3"
+gives = "True"
+
+[[codedex.calls]]
+code = "len(friend1), len(friend2), len(friend3), type(all_friends).__name__"
+gives = "(2, 2, 2, 'tuple')"

@@ -1,0 +1,40 @@
+title = 'Unit 32: No more null checks'
+kind = "test"
+main = "ContactsTest"
+edit = "Contacts.java"
+starter_fails = "source"
+links = ["https://nus-cs2030s.github.io/2627-s1/32-box-maybe.html"]
+lesson = '''
+A method that sometimes returns null hides that fact, and callers forget to
+check. A Maybe<T> says it openly: it holds some value, or none.
+
+You never look inside. You hand it functions instead:
+
+    m.map(f)          apply f to the value, if there is one
+    m.filter(c)       keep the value only if it passes the condition
+    m.flatMap(f)      for an f that itself returns a Maybe
+    m.orElse(x)       the value, or x if there is none
+
+none passes silently through map, filter and flatMap. Maybe.of(null) is none.
+'''
+task = '''
+Rewrite greeting without null, if, or ? :. Look up the person's friend, then the
+friend's city:
+
+    greeting("Mei")     "Ravi lives in PENANG"
+
+The city is in capitals. If the person, the friend or the city is unknown, or the
+friend's city is shorter than 3 letters, the answer is "No idea".
+
+find(map, key) is given, and returns a Maybe.
+'''
+hints = [
+  'find(this.friends, name) gives a Maybe<String> of the friend.',
+  "Looking up the city returns a Maybe again, so use flatMap. You still need the friend's name later, so put the rest of the chain inside the lambda.",
+  'find(this.friends, name).flatMap(friend -> find(this.cities, friend).filter(...).map(...)).orElse("No idea")',
+]
+
+[[needs]]
+pattern = '\bnull\b|\bif\b|\?[^>,\n]*:'
+message = 'Write greeting without null, if or ? :. Let Maybe do the checking.'
+absent = true

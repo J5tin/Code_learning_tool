@@ -1,0 +1,40 @@
+title = "Codédex HTML 5: Sous-Chef"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/05-sous-chef"]
+lesson = '''
+ul makes a list with bullets, ol one with numbers. Each item is an li:
+
+    <ul>
+      <li>Eggs</li>
+      <li>Flour</li>
+    </ul>
+'''
+task = '''
+Write down a recipe: an h1 with its name, a ul with at least three ingredients, and an ol with
+at least three steps.
+'''
+hints = [
+  "Order matters for the steps, so they go in the ol. The browser writes the numbers.",
+  "Close each li, and each list.",
+  "<li>Beat the eggs.</li>",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "text(\"h1\") !== \"\""
+message = "Write the name of the dish in an h1."
+
+[[codedex.page]]
+code = "$$(\"ul > li\").filter((li) => text(li)).length >= 3"
+message = "Write at least three ingredients, each in an li inside the ul."
+
+[[codedex.page]]
+code = "$$(\"ol > li\").filter((li) => text(li)).length >= 3"
+message = "Write at least three steps, each in an li inside the ol."

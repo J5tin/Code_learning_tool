@@ -1,0 +1,30 @@
+title = "Codédex C# 35: Make Some Noise"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/35-make-some-noise"]
+lesson = '''
+A method can be called as often as you like. That is what makes it useful.
+'''
+task = '''
+Write a method Hype() that prints  Make some noise!!!  and call it five times from Main.
+'''
+hints = [
+  "Write the method once, next to Main.",
+  "Five calls, or one call in a loop.",
+  "Hype();",
+]
+needs = [
+  {pattern = "Hype\\s*\\([\\s\\S]*Hype\\s*\\(", message = "Call Hype() from Main."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(Make some noise!!!\\s*){5}\\Z", message = "It should print  Make some noise!!!  five times."}]
+
+[[codedex.calls]]
+code = "Hype()"
+prints = "Make some noise!!!"

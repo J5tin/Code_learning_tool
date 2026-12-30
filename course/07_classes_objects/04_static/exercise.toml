@@ -1,0 +1,33 @@
+title = 'One for all: predict the output'
+kind = "predict"
+main = "Badge"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/java/35-imacs"]
+lesson = '''
+A normal field exists once per object. A static field exists once for the whole
+class and is shared:
+
+    static int count = 0;
+
+Object variables hold references, like arrays do. b = a; makes two names for one
+object. For objects, == asks "are these the same object?", not "do they look the
+same?".
+'''
+task = '''
+Read Badge.java, without running it, and write its output in prediction.txt.
+'''
+hints = [
+  'Every new Badge adds 1 to the shared count. How many times is new used?',
+  'c = a creates nothing. c and a are the same badge.',
+  'a and b both have the owner "Mei", but they are two objects.',
+]
+
+[[cases]]
+stdout = '''
+1 2 1
+2
+Ravi Mei
+false
+true
+'''

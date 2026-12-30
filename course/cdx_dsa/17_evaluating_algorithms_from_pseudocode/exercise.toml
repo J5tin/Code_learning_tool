@@ -1,0 +1,84 @@
+title = "Codédex DSA 17: Reading pseudocode"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/data-structures-and-algorithms/17-evaluating-algorithms-from-pseudocode"]
+lesson = '''
+Pseudocode describes an algorithm without a real language. To find its Big O:
+- steps one after the other: add, and keep the largest
+- a loop inside a loop: multiply
+- halving or doubling each round: log n
+'''
+task = '''
+Answer the questions in quiz.txt. Write O(1), O(log n), O(n), O(n log n) or O(n^2).
+'''
+hints = [
+  "How many rounds does each loop make, for n items?",
+  "In question 3 the counter doubles each round.",
+  "Question 4 is a loop of n rounds, each of which costs log n.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+    SET best TO first item
+    FOR EACH item IN list
+      IF item > best THEN SET best TO item
+    PRINT best
+'''
+answer = "O(n)"
+also = []
+why = "One pass over n items."
+
+[[questions]]
+name = "2"
+ask = '''
+    FOR EACH a IN list
+      FOR EACH b IN list
+        PRINT a, b
+    FOR EACH a IN list
+      PRINT a
+'''
+answer = "O(n^2)"
+also = ["O(n²)", "O(n**2)"]
+why = "n * n for the nested loops, plus n, which is dropped."
+
+[[questions]]
+name = "3"
+ask = '''
+    SET i TO 1
+    WHILE i < n
+      PRINT i
+      SET i TO i * 2
+'''
+answer = "O(log n)"
+also = []
+why = "Doubling reaches n after about log2(n) rounds."
+
+[[questions]]
+name = "4"
+ask = '''
+    SORTED LIST a, LIST b, both with n items
+    FOR EACH x IN b
+      BINARY SEARCH for x IN a
+'''
+answer = "O(n log n)"
+also = ["O(n*log n)"]
+why = "n searches of log n steps each."
+
+[[questions]]
+name = "5"
+ask = '''
+    FOR EACH item IN list
+      REPEAT 5 TIMES
+        PRINT item
+'''
+answer = "O(n)"
+also = []
+why = "5n steps. The inner loop does not depend on n."
+
+[codedex]
+seen = "none"

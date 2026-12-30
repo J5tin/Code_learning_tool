@@ -1,0 +1,37 @@
+title = "Codédex C# 36: The Cookout"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/36-the-cookout"]
+lesson = '''
+A parameter is a variable that gets its value from the call:
+
+    static void Greet(string name) { ... }
+
+    Greet("Mei");
+'''
+task = '''
+Write a method Allergies(string food) that prints
+
+    We'll provide snacks without tomato!
+
+with the food it was given. Call it for at least three foods.
+'''
+hints = [
+  "Join the text and the parameter, with a space before it.",
+  "Console.WriteLine(\"We'll provide snacks without \" + food + \"!\");",
+  "Allergies(\"tomato\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(We'll provide snacks without .+!\\s*){3}", message = "Call the method for at least three foods."}]
+
+[[codedex.calls]]
+code = "Allergies(\"eggs\")"
+prints = "We'll provide snacks without eggs!"

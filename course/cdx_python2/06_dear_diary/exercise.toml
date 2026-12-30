@@ -1,0 +1,32 @@
+title = "Codédex Python+ 6: Dear Diary"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/intermediate-python/06-dear-diary"]
+lesson = '''
+with open(...) opens a file and closes it again by itself. Mode 'w' makes a new file, or
+empties an old one:
+
+    with open('notes.txt', 'w') as file:
+      file.write('Hello\n')
+'''
+task = '''
+Write a diary entry of at least two lines to diaries.txt. The first line starts with
+Date:
+'''
+hints = [
+  "write does not add a new line, so put \\n at the end.",
+  "You can call file.write several times inside the with block.",
+  "file.write('Date: 30 December 2026\\n')",
+]
+needs = [
+  {pattern = "open\\(\\s*['\"]diaries\\.txt['\"]", message = "Write to diaries.txt."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.calls]]
+code = "print(open('diaries.txt').read().startswith('Date:'), len(open('diaries.txt').read().split('\\n')) >= 2)"
+prints = "True True"

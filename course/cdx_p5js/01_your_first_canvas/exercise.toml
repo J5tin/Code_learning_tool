@@ -1,0 +1,41 @@
+title = "Codédex p5.js 1: Your First Canvas"
+kind = "output"
+main = "sketch"
+edit = "sketch.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/p5js/01-your-first-canvas"]
+lesson = '''
+p5.js is a JavaScript library for drawing and small games. A sketch has two functions. setup runs
+once, and then draw again and again, if it can 60 times a second:
+
+    function setup() { createCanvas(400, 400); }
+    function draw() { ... }
+
+Open index.html in your browser to see your sketch (it loads p5.js from the internet).
+'''
+task = '''
+Make a canvas of 400 by 400. In draw, while the mouse button is down, draw a circle of 20 pixels where the
+mouse is. p5.js has the variables mouseX, mouseY and mouseIsPressed.
+'''
+hints = [
+  "Do not call background in draw, or your drawing is wiped away.",
+  "if (mouseIsPressed) { ... }",
+  "ellipse(mouseX, mouseY, 20);",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "T.size + \"\" === \"400,400\""
+message = "Make a canvas with createCanvas(400, 400)."
+
+[[codedex.page]]
+code = "T.mouse(50, 60), T.frames(2), T.drawn.length === 0"
+message = "Draw nothing while the button is up."
+
+[[codedex.page]]
+code = "T.mouse(50, 60, true), T.frames(1), T.mouse(80, 90, true), T.frames(1), T.drawn.length >= 2 && T.drawn[0].shape === \"ellipse\" && T.drawn[0].at.slice(0, 3) + \"\" === \"50,60,20\" && T.drawn.at(-1).at.slice(0, 2) + \"\" === \"80,90\""
+message = "While the button is down, draw a circle of 20 pixels at the mouse."

@@ -1,0 +1,45 @@
+title = "Codédex Java+ 13: Streams"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/intermediate-java/13-streams"]
+lesson = '''
+An array of a superclass type can hold objects of all its subclasses, and one loop treats
+them all. (This is about music streams, not Java's Stream class.)
+'''
+task = '''
+Track has a String title and an int streams, and a method pay() that returns streams / 100.
+PremiumTrack extends Track; its pay() returns twice what Track's does.
+
+Write PremiumTrack, using super.pay(), and a static method total(Track[] tracks) in Main
+that adds up pay() for all tracks. Print the total of the array in main: 250.
+'''
+hints = [
+  "super.pay() calls the version of the superclass.",
+  "total needs no instanceof: just call pay() on each track.",
+  "for (Track track : tracks) { sum += track.pay(); }",
+]
+needs = [
+  {pattern = "super\\.pay\\(\\s*\\)", message = "Use super.pay() in PremiumTrack."},
+  {pattern = "\\binstanceof\\b", message = "You do not need instanceof: just call pay().", absent = true},
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A250\\s*\\Z", message = "The total should be 250."}]
+
+[[codedex.calls]]
+code = "Main.total(new Track[] {})"
+gives = "0"
+
+[[codedex.calls]]
+code = "new PremiumTrack(\"a\", 199).pay()"
+gives = "2"
+
+[[codedex.calls]]
+code = "Main.total(new Track[] {new PremiumTrack(\"a\", 300), new PremiumTrack(\"b\", 100)})"
+gives = "8"

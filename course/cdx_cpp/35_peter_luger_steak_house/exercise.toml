@@ -1,0 +1,32 @@
+title = "Codédex C++ 35: Peter Luger Steak House"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/35-peter-luger-steak-house"]
+lesson = '''
+A variable of a class type is the object itself, not a reference to one as in Java. A dot
+reaches its members.
+'''
+task = '''
+Keep the class Restaurant. In main, make two restaurants of your choice, fill in all five
+members of each, and print the name and the rating of both:
+
+    Peter Luger Steak House: 4.4
+    Katz's Delicatessen: 4.5
+'''
+hints = [
+  "Restaurant peter;  peter.name = \"Peter Luger Steak House\";",
+  "Fill in all five members, twice.",
+  "std::cout << peter.name << \": \" << peter.rating << \"\\n\";",
+]
+needs = [
+  {pattern = "(\\.delivery\\s*=[\\s\\S]*){2}", message = "Fill in all five members of both, including delivery."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+: \\d(\\.\\d+)?\\n.+: \\d(\\.\\d+)?\\s*\\Z", message = "Print two lines such as  Katz's Delicatessen: 4.5"}]

@@ -1,0 +1,39 @@
+title = "Your first program"
+kind = "output"
+main = "FirstProgram"
+edit = "FirstProgram.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/01-first-program"]
+lesson = """
+In this course, code lives inside a class, and the class name matches the file
+name: FirstProgram.java holds the class FirstProgram. (Newer Java also has a
+shorter form. We use the full one, because CS2030S does.)
+
+Java starts at the line `public static void main(String[] args)` and runs what
+is between its braces { }. For now, treat that line as a fixed recipe.
+
+This statement prints a line of text:
+
+    System.out.println("some text");
+
+The text goes in double quotes, and the statement ends with a semicolon.
+"""
+task = """
+Open the file below in Neovim. It already works, but prints the wrong text.
+Make it print exactly:
+
+    Hello, Java!
+
+Then save. This screen checks your work every time you save.
+
+Neovim in brief: press i to type, Esc to stop typing, then :w and Enter to save
+or :q and Enter to quit.
+"""
+hints = [
+  "You only need to change what is between the double quotes.",
+  "Capitals, spaces and punctuation all count. Compare 'expected' with 'got'.",
+  "The finished line is: System.out.println(\"Hello, Java!\");",
+]
+
+[[cases]]
+stdout = "Hello, Java!\n"

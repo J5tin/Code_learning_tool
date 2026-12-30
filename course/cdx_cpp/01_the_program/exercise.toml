@@ -1,0 +1,35 @@
+title = "Codédex C++ 1: The Program"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/01-the-program"]
+lesson = '''
+C++ is close to Java, but a program is a function, not a class:
+
+    #include <iostream>
+
+    int main() {
+      std::cout << "some text";
+    }
+
+#include fetches the tools for printing, and << sends text to the screen. Statements like this one end with a semicolon.
+'''
+task = '''
+Print:
+
+    Hello world!
+'''
+hints = [
+  "The line goes between the brackets of main.",
+  "Two < signs point at cout.",
+  "std::cout << \"Hello world!\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "^Hello world!", message = "It should print  Hello world!"}]

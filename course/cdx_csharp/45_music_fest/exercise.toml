@@ -1,0 +1,37 @@
+title = "Codédex C# 45: Music Fest"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/45-music-fest"]
+lesson = '''
+Objects can go in an array: Artist[] artists = { new Artist(...), new Artist(...) };
+'''
+task = '''
+Write a class Artist with the public fields name, genre, setTime (all string) and day (int),
+and a constructor in this order. Make at least three artists for each of the days 1 and 2, and
+print the program of the festival:
+
+    DAY 1
+    5:00 PM - Mitski (Indie)
+    ...
+    DAY 2
+    ...
+'''
+hints = [
+  "An array and two loops, or one line for each artist.",
+  "In the loop for day 1, use an if to pick the artists with day 1.",
+  "Console.WriteLine($\"{artist.setTime} - {artist.name} ({artist.genre})\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "DAY 1\\s*\\n(.+ - .+ \\(.+\\)\\s*\\n){3,}\\s*DAY 2\\s*\\n(.+ - .+ \\(.+\\)\\s*){3,}\\Z", message = "Print DAY 1 with at least three artists, and then DAY 2 with at least three."}]
+
+[[codedex.calls]]
+code = "var a = new Artist(\"N\", \"G\", \"T\", 2); Console.WriteLine(a.name + a.genre + a.setTime + a.day)"
+prints = "NGT2"

@@ -1,0 +1,35 @@
+title = 'Unit 20: Wrapper classes: predict the output'
+kind = "predict"
+main = "Wrappers"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/20-wrapper.html"]
+lesson = '''
+Every primitive type has a class: int has Integer, double has Double, boolean has
+Boolean. Java converts between them as needed: int to Integer is auto-boxing, and
+Integer to int is unboxing.
+
+Integer objects are objects. == compares references, so use equals.
+Two boxes of the same number may or may not be the same object. Java keeps ready-made Integers from
+-128 to 127 and reuses them, so == can seem to work, and then suddenly fail.
+
+equals also checks the type: a Long is never equal to an Integer.
+'''
+task = '''
+Read Wrappers.java and write its output in prediction.txt.
+'''
+hints = [
+  'With an int on either side of ==, the Integer is unboxed and numbers are compared.',
+  '100 is in the ready-made range and 1000 is not.',
+  'The last line compares a Long with a boxed int, which is an Integer.',
+]
+
+[[cases]]
+stdout = '''
+true
+false
+true
+true
+int object
+false
+'''

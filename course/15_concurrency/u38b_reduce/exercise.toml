@@ -1,0 +1,36 @@
+title = 'Unit 38: A reduce that survives splitting'
+kind = "test"
+main = "ReduceTest"
+edit = "Reduce.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/38-parallel.html"]
+lesson = '''
+A parallel reduce cuts the stream into pieces, reduces each piece starting from
+the identity, and combines the partial results:
+
+    reduce(identity, accumulator, combiner)
+
+This only gives the right answer if
+
+- combiner(identity, x) equals x, so an extra identity does no harm,
+- both functions are associative: the grouping must not matter,
+- they agree: combiner(u, accumulator(identity, t)) equals accumulator(u, t).
+
+To show the problem every time, the tests cut the data into pieces themselves,
+just as a parallel stream might, and compare all the ways of cutting.
+'''
+task = '''
+Two of these three reductions depend on how the data is cut. Fix them:
+
+    SUM_PLUS_100     should give 100 plus the sum of all numbers. The extra 100
+                     belongs in finish, not in the identity
+    PRODUCT          should multiply all numbers
+    LETTERS          should add up the lengths of the words
+
+finish is applied once, at the very end.
+'''
+hints = [
+  'If four pieces each start from 100, how often is 100 added?',
+  'What is the identity of multiplication?',
+  "For LETTERS the accumulator adds a word's length to a number, but the combiner gets two numbers and should add them.",
+]

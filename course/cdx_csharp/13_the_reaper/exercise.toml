@@ -1,0 +1,35 @@
+title = "Codédex C# 13: The Reaper"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/13-the-reaper"]
+lesson = '''
+Compare numbers with > < >= <= == and !=.
+'''
+task = '''
+Ask how spicy the food is, a number from 1 to 10. If it is 5 or more, print
+Ouch! My mouth is burning!  Otherwise print nothing more.
+'''
+hints = [
+  "5 itself counts too.",
+  "if (spiceLevel >= 5)",
+  "Print the question first, then read the number.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "6\n"
+match = [{pattern = "Ouch! My mouth is burning!\\s*\\Z", message = "A 6 should burn."}]
+
+[[codedex.checks]]
+stdin = "5\n"
+match = [{pattern = "Ouch! My mouth is burning!\\s*\\Z", message = "A 5 should burn too."}]
+
+[[codedex.checks]]
+stdin = "4\n"
+match = [{pattern = "\\A(?![\\s\\S]*Ouch)", message = "A 4 should not burn."}]

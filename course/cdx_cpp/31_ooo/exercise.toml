@@ -1,0 +1,35 @@
+title = "Codédex C++ 31: OOO"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/31-ooo"]
+lesson = '''
+Parameters have a type, as in Java.
+'''
+task = '''
+Write a void function ooo_message with a string parameter date. It prints an
+out-of-office message of at least two lines, one of which contains:
+
+    I will be back (date)
+
+Call it twice from main, with different dates.
+'''
+hints = [
+  "void ooo_message(std::string date)",
+  "Put the parameter in the chain: << date <<",
+  "ooo_message(\"next week\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "I will be back .+\\n[\\s\\S]*I will be back .+", message = "Call the function twice from main."}]
+
+[[codedex.calls]]
+code = "ooo_message(\"on Monday\")"
+match = "\\A(?=[\\s\\S]*\\S.*\\n.*\\S)[\\s\\S]*I will be back on Monday"
+message = "should print at least two lines, with  I will be back on Monday"

@@ -1,0 +1,26 @@
+title = "Codédex SQL 22: Joins"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/22-joins"]
+lesson = '''
+Data is often spread over several tables. This database has books, authors, students and
+teachers. (Codédex's also has movies and directors.)
+'''
+task = '''
+Look at all four tables: show everything in books, authors, students and teachers, in
+that order. Notice how books points to authors.
+'''
+hints = [
+  "Four statements of the same shape.",
+  "Each ends with a semicolon.",
+  "SELECT * FROM books;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["library"]
+wants = ["SELECT * FROM books", "SELECT * FROM authors", "SELECT * FROM students", "SELECT * FROM teachers"]

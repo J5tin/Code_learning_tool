@@ -1,0 +1,33 @@
+title = "Codédex SQL 24: INNER JOIN"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/24-inner-join"]
+lesson = '''
+INNER JOIN puts matching rows of two tables next to each other. ON says what matches:
+
+    SELECT pets.name, owners.name
+    FROM pets
+    INNER JOIN owners
+      ON pets.owner_id = owners.id;
+
+Rows without a partner are left out.
+'''
+task = '''
+Show book_id, title and year for every book that has an author, by joining books with
+authors. (Add name as a fourth column for a moment, to see who wrote what.)
+'''
+hints = [
+  "The two tables meet at books.author_id = authors.id",
+  "Three columns: book_id, title, year.",
+  "FROM books INNER JOIN authors ON books.author_id = authors.id",
+]
+needs = [
+  {pattern = "(?i)\\bjoin\\b", message = "Use INNER JOIN."},
+]
+
+[codedex]
+seen = "solution"
+tables = ["library"]
+wants = ["SELECT book_id, title, year FROM books JOIN authors ON author_id = authors.id"]

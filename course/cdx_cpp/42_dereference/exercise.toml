@@ -1,0 +1,34 @@
+title = "Codédex C++ 42: Dereference"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/42-dereference"]
+lesson = '''
+A star in front of a pointer means "the thing it points to". You can read it and change
+it:
+
+    *p = 20;      // now score is 20
+'''
+task = '''
+Write a function void add_bonus(int* score) that adds 50 to the number that score points
+to. In main, make an int points = 100, call add_bonus with its address, and print points.
+It should be 150.
+'''
+hints = [
+  "Inside the function, the number is *score",
+  "*score = *score + 50;",
+  "add_bonus(&points);",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A150\\s*\\Z", message = "points should be 150 after the call."}]
+
+[[codedex.calls]]
+code = "int n = 0; add_bonus(&n); add_bonus(&n); std::cout << n"
+prints = "100"

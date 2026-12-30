@@ -1,0 +1,39 @@
+title = "Codédex C++ 13: Coin Flip"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/13-coin-flip"]
+lesson = '''
+if and else look just like in Java. For a random number, C++ has rand(), from <cstdlib>.
+It needs a starting point that differs each run, usually the time, from <ctime>:
+
+    srand(time(NULL));
+    int num = rand() % 6;      // 0 to 5
+'''
+task = '''
+Flip a coin: pick 0 or 1 at random and print Heads or Tails.
+
+(The time counts in seconds, so runs within the same second give the same side.)
+'''
+hints = [
+  "rand() % 2 gives 0 or 1.",
+  "Call srand once, before rand.",
+  "if (num == 0) { ... } else { ... }",
+]
+needs = [
+  {pattern = "\\brand\\s*\\(", message = "Pick the side with rand()."},
+  {pattern = "srand\\s*\\(", message = "Call srand once, or every run gives the same side."},
+  {pattern = "Heads[\\s\\S]*Tails|Tails[\\s\\S]*Heads", message = "Both sides need a message."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(Heads|Tails)\\s*\\Z", message = "Print either Heads or Tails."}]
+
+[[codedex.calls]]
+code = "std::set<std::string> seen; for (next_random = 0; next_random < 20; next_random++) seen.insert(printed(learner_main)); std::cout << seen.size()"
+match = "\\A2\\Z"
+message = "With other random numbers, both sides should come up."

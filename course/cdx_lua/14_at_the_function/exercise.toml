@@ -1,0 +1,45 @@
+title = "Codédex Lua 14: At the Function"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/14-at-the-function"]
+lesson = '''
+A function starts with the word function and ends with end:
+
+    function heal(player)
+      player.health = player.health + 10
+    end
+
+A table is passed as it is, not copied, so the function changes the original.
+'''
+task = '''
+Make a table player with name, speed (10), x (120) and y (5). Write a function
+boostSpeed(player) that adds 10 to the speed if x is above 100 and y is below 50. Call it,
+and print the speed: 20.
+'''
+hints = [
+  "The condition is  player.x > 100 and player.y < 50",
+  "Both the function and the if need an end.",
+  "player.speed = player.speed + 10",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\b20\\s*\\Z", message = "After the boost, the speed should be 20."}]
+
+[[codedex.calls]]
+code = "local p = {speed = 1, x = 101, y = 49}; boostSpeed(p); print(p.speed)"
+prints = "11"
+
+[[codedex.calls]]
+code = "local p = {speed = 1, x = 100, y = 49}; boostSpeed(p); print(p.speed)"
+prints = "1"
+
+[[codedex.calls]]
+code = "local p = {speed = 1, x = 101, y = 50}; boostSpeed(p); print(p.speed)"
+prints = "1"

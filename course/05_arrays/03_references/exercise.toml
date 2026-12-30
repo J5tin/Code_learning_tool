@@ -1,0 +1,34 @@
+title = 'Two names, one array: predict the output'
+kind = "predict"
+main = "Lockers"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/java/22-position-0"]
+lesson = '''
+An array variable does not hold the values. It holds a reference: an arrow to
+the array. Copying the variable copies the arrow, so both names reach the same
+array:
+
+    int[] a = {1, 2};
+    int[] b = a;
+    b[0] = 9;         a[0] is now 9 too
+
+new int[3] makes a separate array filled with 0. An int variable is different:
+copying it copies the number.
+'''
+task = '''
+Read Lockers.java, without running it, and write its output in prediction.txt.
+'''
+hints = [
+  'Draw one box for each array that is created, and an arrow from each variable.',
+  'b points to the same array as a. c starts as its own array of zeros.',
+  'After c = a, all three names reach the same array. y is an ordinary number.',
+]
+
+[[cases]]
+stdout = '''
+20
+0
+10
+3 3
+'''

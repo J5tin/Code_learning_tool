@@ -1,0 +1,4 @@
+Booting...
+Beep boop
+Battery: 80%
+// Ready

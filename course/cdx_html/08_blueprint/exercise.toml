@@ -1,0 +1,40 @@
+title = "Codédex HTML 8: Blueprint"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/08-blueprint"]
+lesson = '''
+A complete page has this shape. The title in the head is what the tab of the browser shows:
+
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <title>My page</title>
+      </head>
+      <body>
+      </body>
+    </html>
+'''
+task = '''
+Write a complete page: the doctype, html, a head with a title, and a body with a paragraph.
+'''
+hints = [
+  "<!DOCTYPE html> is the very first line, and has no closing tag.",
+  "head and body stand next to each other, both inside html.",
+  "What people should see goes in the body, not in the head.",
+]
+needs = [
+  {pattern = "(?i)\\A\\s*<!doctype html>", message = "Start with  <!DOCTYPE html>"},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "Boolean($(\"html > head > title\")) && text(\"title\") !== \"\""
+message = "Put a title in the head, and the head inside html."
+
+[[codedex.page]]
+code = "$$(\"html > body p\").some((p) => text(p))"
+message = "Put a paragraph in the body, and the body inside html."

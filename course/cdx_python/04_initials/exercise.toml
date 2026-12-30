@@ -1,0 +1,35 @@
+title = "Codédex Python 4: Initials"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/04-initials"]
+lesson = '''
+A comment starts with # and Python ignores it.
+'''
+task = '''
+Start with a comment that tells a fun fact about you. Then print your initials in big
+block letters, seven lines tall. For example, DL:
+
+    DDDD   L
+    D   D  L
+    D   D  L
+    D   D  L
+    D   D  L
+    D   D  L
+    DDDD   LLLLL
+'''
+hints = [
+  "Draw it on paper first: 5 characters for each letter, then 2 spaces.",
+  "One print for each of the 7 lines.",
+  "# My fun fact is ...  goes on the first line.",
+]
+needs = [
+  {pattern = "\\A\\s*# ?\\S", message = "Start the file with a comment about you.", raw = true},
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A([^\\S\\n]*\\S.*\\n){6}.*\\S", message = "The letters should be seven lines tall."}]

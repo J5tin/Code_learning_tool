@@ -1,0 +1,57 @@
+title = "Codédex GenAI 11: Think Step by Step"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/gen-ai/11-think-step-by-step"]
+lesson = '''
+A model writes one token after the other. If you ask for the steps before the result, each step
+that is written helps with the next. This is called chain of thought. It often helps with sums
+and puzzles, but it is no proof: check the result.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "The model can only use what is already written.",
+  "Steps cost time and tokens, so they are not for everything.",
+  "Ask for the steps first and the result last.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Which order gives better answers to a hard puzzle?
+A: first the result, then the reasons
+B: first the reasons, then the result
+'''
+answer = "B"
+also = []
+why = "What is written already helps with what follows. After the result, reasons come too late."
+choose = true
+
+[[questions]]
+name = "2"
+ask = '''
+For which question is it the most useful?
+A: a word problem with four steps
+B: the capital of Japan
+'''
+answer = "A"
+also = []
+why = "A fact needs no steps."
+choose = true
+
+[[questions]]
+name = "3"
+ask = '''
+What is this technique called? (three words)
+'''
+answer = "chain of thought"
+also = ["chain-of-thought"]
+why = "It is called chain of thought."
+
+[codedex]
+seen = "solution"

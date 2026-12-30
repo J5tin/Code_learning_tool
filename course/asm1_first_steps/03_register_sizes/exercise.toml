@@ -1,0 +1,37 @@
+title = 'Parts of a register: predict the output'
+kind = "predict"
+main = "parts.s"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = []
+lesson = '''
+The smaller names are parts of the same register:
+
+    rax   all 64 bits
+    eax   the low 32 bits
+    ax    the low 16 bits
+    al    the low 8 bits
+
+One surprising rule: writing to a 32-bit name also sets the upper half to zero.
+Writing to a 16- or 8-bit name leaves everything else alone.
+
+Numbers that start with 0x are hexadecimal. Two hex digits are exactly 8 bits,
+so 0x1234 has the parts 0x12 and 0x34.
+'''
+task = '''
+show.c calls each function in parts.s and prints the rax it gives back, in
+hexadecimal. Write the four lines in prediction.txt, in the same style.
+'''
+hints = [
+  '-1 has every bit set: 16 times the digit f.',
+  'one changes only the last two digits, and two only the last four.',
+  'three writes eax, so the upper eight digits become 0 and are not printed.',
+]
+
+[[cases]]
+stdout = '''
+one 0x12ff
+two 0xffffffffffff0000
+three 0x7
+four 0x1000
+'''

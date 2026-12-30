@@ -1,0 +1,35 @@
+title = 'Find the crash with gdb'
+kind = "output"
+main = "crash.s"
+edit = "crash.s"
+starter_fails = "crash"
+links = ["https://sourceware.org/gdb/current/onlinedocs/gdb.html/"]
+lesson = '''
+A crash says nothing about where. gdb can show you. In the folder of this file:
+
+    gcc -g -nostdlib -static -no-pie -o crash crash.s
+    gdb ./crash
+
+    run                  run until it crashes
+    layout regs          show the registers and the code
+    info registers rsi   show one register
+    x/s $rsi             show the memory at rsi as text
+    break _start         stop there next time; then run, and
+    stepi                go one instruction further
+    quit
+'''
+task = '''
+The program should print "found it" and exit with code 0, but it crashes. Use gdb
+to find the instruction that fails. Then look at its address register, and fix the
+cause. (The \n is part of the text.)
+'''
+hints = [
+  'The failing instruction reads memory. What is in rbx at that moment?',
+  'rbx should hold the address of msg. mov takes what is stored there instead.',
+  'lea rbx, msg[rip]',
+]
+
+[[cases]]
+stdout = '''
+found it
+'''

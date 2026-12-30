@@ -1,0 +1,31 @@
+title = "Codédex C++ 16: Fortune Cookie"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/16-fortune-cookie"]
+lesson = '''
+Combine rand with a chain of else if.
+'''
+task = '''
+Print one of at least six fortunes, picked at random.
+'''
+hints = [
+  "rand() % 6 gives 0 to 5.",
+  "Compare the number with 0, 1, 2, 3 and 4, and use else for the last.",
+  "if (fortune == 0) { ... } else if (fortune == 1) { ... }",
+]
+needs = [
+  {pattern = "srand\\s*\\([\\s\\S]*\\brand\\s*\\(", message = "Pick the fortune with srand and rand."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\w.*\\s*\\Z", message = "Print one fortune."}]
+
+[[codedex.calls]]
+code = "std::set<std::string> seen; for (next_random = 0; next_random < 60; next_random++) seen.insert(printed(learner_main)); std::cout << (seen.size() >= 6)"
+match = "true"
+message = "Over many runs, at least six different fortunes should come up. Can each of yours be picked?"

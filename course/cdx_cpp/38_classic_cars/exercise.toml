@@ -1,0 +1,35 @@
+title = "Codédex C++ 38: Classic Cars"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/38-classic-cars"]
+lesson = '''
+A constructor looks like Java's. You make an object without new:
+
+    Car car1("Porsche", "911", 1964, true);
+'''
+task = '''
+Write a class Car with public members brand, model (strings), year (int) and classic
+(bool), and a constructor that takes them in that order. Make two cars and print each on
+a line:
+
+    Porsche 911 1964
+'''
+hints = [
+  "The constructor has the name of the class and no return type.",
+  "Give the parameters other names, such as b, m, y and c.",
+  "Car(std::string b, std::string m, int y, bool c) { brand = b; ... }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+ \\d{4}\\n.+ \\d{4}\\s*\\Z", message = "Print two cars, like  Porsche 911 1964"}]
+
+[[codedex.calls]]
+code = "Car c(\"A\", \"B\", 1999, false); std::cout << c.brand << c.model << c.year << c.classic"
+prints = "AB1999false"

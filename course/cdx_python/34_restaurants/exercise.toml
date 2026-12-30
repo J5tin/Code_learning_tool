@@ -1,0 +1,46 @@
+title = "Codédex Python 34: Restaurants"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/python/34-restaurants"]
+lesson = '''
+A Python class can give its fields starting values:
+
+    class Pet:
+      name = ''
+      age = 0
+'''
+task = '''
+Write a class Restaurant with these starting values:
+
+    name = ''       category = ''       rating = 0.0       delivery = True
+
+Nothing needs to be printed yet.
+'''
+hints = [
+  "The four lines are indented under the class line.",
+  "Class names start with a capital.",
+  "class Restaurant:",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.calls]]
+code = "Restaurant().name"
+gives = "''"
+
+[[codedex.calls]]
+code = "Restaurant().category"
+gives = "''"
+
+[[codedex.calls]]
+code = "Restaurant().rating"
+gives = "0.0"
+
+[[codedex.calls]]
+code = "Restaurant().delivery"
+gives = "True"

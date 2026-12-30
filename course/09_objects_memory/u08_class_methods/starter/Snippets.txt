@@ -1,0 +1,36 @@
+Each snippet is separate. Will it compile and run (ok), fail to compile
+(error), or compile but throw an exception when run (crash)?
+
+A:
+    int size;
+    static int count;
+    int both() {
+      return size + count;
+    }
+
+B:
+    int size;
+    static int getSize() {
+      return size;
+    }
+
+C:
+    int size;
+    static int sizeOf(Client c) {
+      return c.size;
+    }
+
+D:
+    static int count;
+    static void reset() {
+      this.count = 0;
+    }
+
+E:
+    void hello() {
+      System.out.println("hello");
+    }
+    static void twice() {
+      hello();
+      hello();
+    }

@@ -1,0 +1,62 @@
+title = "Codédex JS+ 11: Trivia Night"
+kind = "output"
+main = "script"
+edit = "script.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-javascript/11-trivia-night"]
+lesson = '''
+async and await are another way to write promises. await waits for the result, without
+stopping the rest of the page. In a plain script it only works inside an async function:
+
+    async function load() {
+      const response = await fetch(url);
+      const data = await response.json();
+      return data;
+    }
+
+response.ok is false when the server answers with an error. To add to a page, make an element,
+fill it, and append it:
+
+    const p = document.createElement("p");
+    p.innerText = "Hello";
+    box.append(p);
+'''
+task = '''
+1. Write an async function fetchTriviaQuestions that fetches the url in the file and returns
+   data.results, an array. If response.ok is false, it throws an Error.
+2. On a click on startBtn, call it, and add one p element for each question to the element
+   quiz, with a number:   1. How many bits are in a byte?
+'''
+hints = [
+  "throw new Error(\"Failed to fetch\");",
+  "The function you give to addEventListener must be async too, because it uses await.",
+  "const p = document.createElement(\"p\");  p.innerText = ...;  quiz.append(p);",
+]
+needs = [
+  {pattern = "\\basync\\b[\\s\\S]*\\bawait\\b", message = "Use async and await."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+answers = {"opentdb.com" = {results = [{question = "How many bits are in a byte?"}, {question = "Which planet is the largest?"}]}}
+
+[[codedex.page]]
+code = "(await fetchTriviaQuestions()).length === 2"
+message = "fetchTriviaQuestions should return data.results."
+
+[[codedex.page]]
+code = "$$(\"#quiz p\").length === 0"
+message = "Show the questions only after a click."
+
+[[codedex.page]]
+code = "($(\"#startBtn\").click(), await wait(50), $$(\"#quiz p\").length === 2)"
+message = "After a click, there should be one p for each question."
+
+[[codedex.page]]
+code = "text($$(\"#quiz p\")[1]) === \"2. Which planet is the largest?\""
+message = "Number the questions, starting at 1."
+
+[[codedex.page]]
+code = "await (async () => { const real = fetch; globalThis.fetch = async () => ({ ok: false, status: 500, json: async () => ({ results: [] }) }); try { await fetchTriviaQuestions(); return false; } catch { return true; } finally { globalThis.fetch = real; } })()"
+message = "When response.ok is false, fetchTriviaQuestions should throw an Error."

@@ -1,0 +1,44 @@
+title = "Codédex HTML 17: Sign Up v2"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/17-sign-up-v2"]
+lesson = '''
+The browser can check a form before it is sent:
+
+    <input type="text" minlength="3" maxlength="20" required>
+
+required has no value. A server must still check again, because this is easy to get around.
+'''
+task = '''
+Improve the form: all three fields are required. The username has 3 to 20 characters, and the
+password 8 to 64.
+'''
+hints = [
+  "minlength and maxlength go into the input tag.",
+  "The email needs only required.",
+  "<input type=\"password\" minlength=\"8\" maxlength=\"64\" required>",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "[\"text\", \"email\", \"password\"].every((type) => $(`input[type=${type}]`)?.required)"
+message = "Make all three fields required."
+
+[[codedex.page]]
+code = "$(\"input[type=text]\").getAttribute(\"minlength\") === \"3\" && $(\"input[type=text]\").getAttribute(\"maxlength\") === \"20\""
+message = "The username should have a minlength of 3 and a maxlength of 20."
+
+[[codedex.page]]
+code = "$(\"input[type=password]\").getAttribute(\"minlength\") === \"8\" && $(\"input[type=password]\").getAttribute(\"maxlength\") === \"64\""
+message = "The password should have a minlength of 8 and a maxlength of 64."
+
+[[codedex.page]]
+code = "submits(\"form\")"
+message = "Keep the submit button."

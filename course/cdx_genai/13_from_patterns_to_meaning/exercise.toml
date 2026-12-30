@@ -1,0 +1,54 @@
+title = "Codédex GenAI 13: From Patterns to Meaning"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/gen-ai/13-from-patterns-to-meaning"]
+lesson = '''
+Your predictor compares letters. To it, fast and quick are as different as fast and Tuesday.
+Large models turn each word into a list of numbers, so that words with a similar meaning get
+similar numbers. Such a list is called an embedding.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "Similar meaning, similar numbers.",
+  "An embedding is a list of numbers, also called a vector.",
+  "Would the word ever stand in the same kind of sentence?",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Which is the closest to doctor in meaning: nurse, hammer or Wednesday?
+'''
+answer = "nurse"
+also = []
+why = "Doctor and nurse appear in the same kinds of sentences."
+
+[[questions]]
+name = "2"
+ask = '''
+What is the list of numbers called that stands for the meaning of a word?
+'''
+answer = "embedding"
+also = ["an embedding"]
+why = "It is an embedding."
+
+[[questions]]
+name = "3"
+ask = '''
+What does a model learn the numbers from?
+A: a dictionary that people filled in
+B: the company a word keeps: the words around it in texts
+'''
+answer = "B"
+also = []
+why = "Words that appear among the same words get similar numbers."
+choose = true
+
+[codedex]
+seen = "solution"

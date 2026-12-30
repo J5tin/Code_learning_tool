@@ -1,0 +1,35 @@
+title = "Codédex Python 20: 99 Bottles"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/20-99-bottles"]
+lesson = '''
+range(5, 0, -1) counts down: 5, 4, 3, 2, 1. An f-string puts values into text:
+
+    print(f'{i} bottles')
+'''
+task = '''
+Print the whole song, counting down from 99. For each number, print four lines:
+
+    99 bottles of beer on the wall
+    99 bottles of beer
+    Take one down, pass it around
+    98 bottles of beer on the wall
+
+The last verse starts with 1 and ends with 0 bottles of beer on the wall.
+'''
+hints = [
+  "The loop goes from 99 down to 1.",
+  "The last line of a verse has one bottle less: {i - 1}",
+  "for i in range(99, 0, -1):",
+]
+needs = [
+  {pattern = "for\\s+\\w+\\s+in\\s+range", message = "Use a for loop with range."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A99 bottles of beer on the wall,?\\n99 bottles of beer.?\\nTake one down.*\\n98 bottles of beer on the wall", message = "The first verse is not right yet."}, {pattern = "^1 bottles? of beer on the wall.*\\n1 bottles? of beer.*\\n.*\\n(0|[Nn]o more) bottles of beer on the wall.?\\s*\\Z", message = "The last verse should go from 1 to 0."}]

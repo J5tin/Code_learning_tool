@@ -1,0 +1,39 @@
+title = "Unit 6: Tell, Don't Ask"
+kind = "test"
+main = "PhoneTest"
+edit = "Phone.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/06-tell-dont-ask.html"]
+lesson = '''
+Private fields help little if there is a getter and a setter for each one. The
+client then still does the thinking:
+
+    if (phone.getBattery() >= 10) {
+      phone.setBattery(phone.getBattery() - 10);
+    }
+
+Every client must know the rule, and one will get it wrong. Tell, Don't Ask:
+tell the object what you want and let it decide, using its own data.
+
+    phone.playVideo();
+'''
+task = '''
+Replace the getter and setter with methods that do the job:
+
+    playVideo()          uses 10 battery. Returns true if it worked, or false,
+                         changing nothing, with less than 10 left
+    charge(int amount)   adds battery, up to at most 100
+    isLow()              true below 20
+
+Remove getBattery and setBattery.
+'''
+hints = [
+  "Move the client's if into the object, where the data is.",
+  'charge can use Math.min(100, ...).',
+  'isLow answers a question about the phone without giving the number away.',
+]
+
+[[needs]]
+pattern = 'getBattery|setBattery'
+message = 'Remove getBattery and setBattery: nobody needs them now.'
+absent = true

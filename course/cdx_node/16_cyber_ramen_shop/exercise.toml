@@ -1,0 +1,32 @@
+title = "Codédex Node 16: Cyber Ramen Shop"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/16-cyber-ramen-shop"]
+lesson = '''
+response.write sends a part of the answer, as often as you like. response.end() closes it.
+\n starts a new line.
+'''
+task = '''
+Write a server on port 3000 for a ramen shop, as text/plain. The answer has at least five
+lines: a welcome, a line with MENU, and at least three dishes with numbers, such as
+1. Quantum Truffle Ramen. Use response.write.
+'''
+hints = [
+  "End each text with \\n.",
+  "After the last write, call response.end().",
+  "response.write(\"1. Quantum Truffle Ramen\\n\");",
+]
+needs = [
+  {pattern = "\\.write\\(", message = "Use response.write."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.requests]]
+status = "^200$"
+type = "^text/plain"
+text = "\\w.*\\n[\\s\\S]*MENU[\\s\\S]*\\n1\\. *\\S.*\\n+2\\. *\\S.*\\n+3\\. *\\S"
+message = "Answer with a welcome, a line with MENU, and dishes 1., 2. and 3., each on its own line, as text/plain."

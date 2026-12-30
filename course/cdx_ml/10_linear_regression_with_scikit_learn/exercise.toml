@@ -1,0 +1,44 @@
+title = "Codédex ML 10: Linear Regression with scikit-learn"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/10-linear-regression-with-scikit-learn"]
+lesson = '''
+Never judge a model on the examples it learned from. Split the data first: one part to learn
+(train), one part to test:
+
+    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+'''
+task = '''
+Load the data on diabetes. Split it with a test_size of 0.2 and random_state 42, let a
+LinearRegression learn from the training part, and store its predictions for the test part in
+predictions. Print the first five, and the first five true values.
+'''
+hints = [
+  "The four names must be in this order: X_train, X_test, y_train, y_test",
+  "model.fit(X_train, y_train)",
+  "predictions = model.predict(X_test)",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "139\\.5[\\s\\S]*219", message = "Print the first five predictions (the first is about 139.5) and the first five true values."}]
+
+[[codedex.calls]]
+code = "len(X_train), len(X_test), len(predictions)"
+gives = "(353, 89, 89)"
+
+[[codedex.calls]]
+code = "round(float(predictions[0]), 1)"
+gives = "139.5"
+
+[[codedex.calls]]
+code = "numbers_([*predictions[:5], *y_test[:5]], 0.51)"
+match = "True"
+message = "Print the first five predictions, and then the first five true values."

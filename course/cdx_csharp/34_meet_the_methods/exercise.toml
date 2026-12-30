@@ -1,0 +1,37 @@
+title = "Codédex C# 34: Meet the Methods"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/34-meet-the-methods"]
+lesson = '''
+A method is written in the class, next to Main, not inside it. By custom, names of methods
+start with a capital letter in C#:
+
+    static void SayHi()
+    {
+      Console.WriteLine("Hi");
+    }
+'''
+task = '''
+Write a method MoodRing() that prints how you feel, in one line. Call it from Main.
+'''
+hints = [
+  "The method goes after the closing bracket of Main.",
+  "static void MoodRing()",
+  "MoodRing();  is the call.",
+]
+needs = [
+  {pattern = "static\\s+void\\s+MoodRing\\s*\\(\\s*\\)", message = "Write a method  static void MoodRing()"},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A[^\\S\\n]*\\S.*\\s*\\Z", message = "Call the method, so that it prints one line."}]
+
+[[codedex.calls]]
+code = "MoodRing()"
+match = "\\S"
+message = "MoodRing should print how you feel."

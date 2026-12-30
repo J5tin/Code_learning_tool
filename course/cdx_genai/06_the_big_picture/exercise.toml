@@ -1,0 +1,56 @@
+title = "Codédex GenAI 6: The Big Picture"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/gen-ai/06-the-big-picture"]
+lesson = '''
+Your predictor knows only its own small text. A large model works on the same idea, with far
+more text and a much better memory for what came before.
+
+On Codédex you give your predictor another text, and compare it with Lumi.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "What it never saw, it cannot predict.",
+  "Your predictor looks at two tokens, however long the text is.",
+  "Think of the size of what each model has read.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Your predictor learned from a fairy tale in which France never comes up. What does predict_next("the capital of france is")
+return? (as you wrote it in the last task)
+'''
+answer = "None"
+also = []
+why = "The bigram \"france is\" is not in the tale, so there is no prediction."
+
+[[questions]]
+name = "2"
+ask = '''
+At how many of the last tokens does your predictor look?
+'''
+answer = "2"
+also = ["two"]
+why = "A bigram is two tokens."
+
+[[questions]]
+name = "3"
+ask = '''
+Why does a large model know the capital of France?
+A: the answer was often in the text it learned from
+B: it looks it up in an atlas
+'''
+answer = "A"
+also = []
+why = "It saw many sentences about Paris and France while it learned."
+choose = true
+
+[codedex]
+seen = "page"

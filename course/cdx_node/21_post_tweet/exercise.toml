@@ -1,0 +1,53 @@
+title = "Codédex Node 21: POST Tweet"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/21-post-tweet"]
+lesson = '''
+The text that comes with a request (its body) arrives in pieces. Collect them, and act when
+the end is there:
+
+    let body = "";
+    request.setEncoding("utf8");
+    request.on("data", (chunk) => { body += chunk; });
+    request.on("end", () => { ... });
+
+setEncoding keeps signs such as é whole when they fall between two pieces.
+
+A browser sends GET, so test this with curl in a second terminal:
+
+    curl -X POST http://localhost:3000 -d "Hello"
+'''
+task = '''
+Write a server on port 3000. For a POST, print  New tweet:  and the text in the terminal, and
+answer  Tweet received!  Any other method gets status 404.
+'''
+hints = [
+  "The three lines with body go inside if (request.method === \"POST\").",
+  "Print and answer inside the function for \"end\".",
+  "console.log(\"New tweet:\", body);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.requests]]
+method = "POST"
+body = "soup is a drink"
+status = "^200$"
+text = "^Tweet received!$"
+logged = "New tweet: soup is a drink"
+message = "A POST should print  New tweet: soup is a drink  and answer  Tweet received!"
+
+[[codedex.requests]]
+method = "POST"
+body = "second one"
+logged = "New tweet: second one$"
+message = "Each tweet should be printed on its own, without the one before."
+
+[[codedex.requests]]
+status = "^404$"
+message = "A GET should give status 404."

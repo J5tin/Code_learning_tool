@@ -1,0 +1,34 @@
+title = "Codédex C# 46: Guest List"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/46-guest-list"]
+lesson = '''
+A List grows, unlike an array. It needs  using System.Collections.Generic;  at the top:
+
+    List<string> pets = new List<string>();
+    pets.Add("cat");
+    Console.WriteLine(pets[0]);
+
+It is the ArrayList of C#, but uses square brackets.
+'''
+task = '''
+Make an empty List<string> dogs, add four names with Add, and print the last one.
+'''
+hints = [
+  "The fourth one is at position 3.",
+  "dogs.Add(\"Biscuit\");",
+  "Console.WriteLine(dogs[3]);",
+]
+needs = [
+  {pattern = "List<string>\\s+dogs|var\\s+dogs\\s*=\\s*new\\s+List<string>", message = "Make a List<string> called dogs."},
+  {pattern = "(dogs\\.Add\\([\\s\\S]*){4}", message = "Add four names with Add."},
+  {pattern = "WriteLine\\(\\s*dogs\\[(3|\\^1|dogs\\.Count\\s*-\\s*1)\\]", message = "Print the last dog, from the list."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A[^\\S\\n]*\\S.*\\s*\\Z", message = "Print one name."}]

@@ -1,0 +1,27 @@
+title = "Codédex Python+ 1: Hi Bestie"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-python/01-hi-bestie"]
+lesson = '''
+A review of lists: they are in order, can change, and can be printed whole or with a loop.
+'''
+task = '''
+Make a list called slang with at least four slang words you use. Print the whole list, then
+each word on its own line.
+'''
+hints = [
+  "print(slang) prints everything on one line.",
+  "A for loop prints them one by one.",
+  "for word in slang:",
+]
+needs = [
+  {pattern = "for\\s+\\w+\\s+in", message = "Use a loop for the second part."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A\\[.+\\]\\n(?!\\[)(.+\\n){3,}.+", message = "Print the list, then at least four words, one on each line."}]

@@ -1,0 +1,41 @@
+title = "Codédex Java+ 14: Now Playing"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/intermediate-java/14-now-playing"]
+lesson = '''
+A method with a parameter of the superclass type accepts every subclass, also ones that
+are written later.
+'''
+task = '''
+Media has a method play() that returns the text  Playing something. Write two subclasses,
+each with a constructor that takes a title:
+
+- Song: play() returns      Playing song Halo
+- Podcast: play() returns   Playing podcast Daily
+
+Write a static void method playAll(Media[] queue) in Main that prints play() of each, with
+its number in front, starting at 1. Try it from main:
+
+    1. Playing song Halo
+    2. Playing podcast Daily
+'''
+hints = [
+  "play returns text; playAll prints it.",
+  "A loop with positions gives you the numbers: i + 1.",
+  "System.out.println((i + 1) + \". \" + queue[i].play());",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A1\\. Playing song Halo\\n2\\. Playing podcast Daily\\s*\\Z", message = "Compare the two lines with the ones in the task."}]
+
+[[codedex.calls]]
+code = "Main.playAll(new Media[] {new Media(), new Song(\"X\")})"
+prints = "1. Playing something\n2. Playing song X"

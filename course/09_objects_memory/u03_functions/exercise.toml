@@ -1,0 +1,30 @@
+title = 'Unit 3: Hide the how'
+kind = "test"
+main = "ClockTest"
+edit = "Clock.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/03-function.html"]
+lesson = '''
+A method separates what is done from how. The caller (the client) only needs to
+know the name, the parameters and the result. This line between them is the
+abstraction barrier. The implementer can change the inside without breaking any
+client.
+
+It also removes repetition: a rule written once can be fixed once.
+'''
+task = '''
+format(seconds) should give text such as "01:02:05", always with two digits. The
+two-digit rule is repeated, and one copy has a mistake.
+
+Write a method twoDigits(int n) that returns "05" for 5 and "12" for 12, and use
+it for all three parts.
+'''
+hints = [
+  'Which boundary does each copy use? Try minutes = 9 and seconds = 10.',
+  'twoDigits needs one if: numbers below 10 get a "0" in front.',
+  'return twoDigits(h) + ":" + twoDigits(m) + ":" + twoDigits(s);',
+]
+
+[[needs]]
+pattern = '(?s)twoDigits\s*\(.*twoDigits\s*\('
+message = 'Let format call twoDigits for its three parts.'

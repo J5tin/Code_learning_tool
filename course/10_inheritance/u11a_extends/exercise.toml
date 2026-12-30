@@ -1,0 +1,38 @@
+title = 'Unit 11: Extending a class'
+kind = "test"
+main = "TaxiTest"
+edit = "Taxi.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/11-inheritance.html"]
+lesson = '''
+A taxi IS-A vehicle, so Taxi can extend Vehicle. It gets Vehicle's fields and
+methods and can add its own:
+
+    class Bus extends Vehicle {
+      private int seats;
+
+      public Bus(String plate, int seats) {
+        super(plate);            first run the parent's constructor
+        this.seats = seats;
+      }
+    }
+
+Private fields of the parent exist in the child object, but only the parent's
+code can touch them. Then Bus <: Vehicle: a Vehicle variable may refer to a Bus.
+
+Use inheritance for IS-A and composition for HAS-A.
+'''
+task = '''
+Write Taxi, a Vehicle that also has a fare rate per km (int):
+
+    new Taxi(plate, rate)
+    ride(int km)         drives that far and returns the fare
+    takings()            total of all fares
+
+Do not change Vehicle, and do not repeat its fields.
+'''
+hints = [
+  "class Taxi extends Vehicle, with super(plate) as the constructor's first line.",
+  'ride should call this.drive(km), which Taxi inherits.',
+  'Keep a private field for the takings and add each fare to it.',
+]

@@ -1,0 +1,57 @@
+title = "Codédex pandas 9: Missing Mail"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/pandas/09-missing-mail"]
+lesson = '''
+What to do about missing values depends on what you need:
+
+    df.dropna()                          without all rows that miss something
+    df.dropna(subset=["email"])          keeps the rows that have an email
+    df["age"].fillna(0)                  put something in the gaps
+'''
+task = '''
+From the table letters, make:
+
+    can_send    only the rows that have an address
+    filled      a copy of letters in which a missing weight is the average weight
+
+Print both.
+'''
+hints = [
+  "Only a missing address matters for can_send, not a missing weight.",
+  "filled = letters.copy(), and then change its column weight.",
+  "filled[\"weight\"] = filled[\"weight\"].fillna(letters[\"weight\"].mean())",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "Lena[\\s\\S]*Arjun", message = "Print both tables."}]
+
+[[codedex.calls]]
+code = "shown_(can_send)"
+match = "True"
+message = "Print can_send."
+
+[[codedex.calls]]
+code = "shown_(filled)"
+match = "True"
+message = "Print filled."
+
+[[codedex.calls]]
+code = "list(can_send[\"to\"])"
+gives = "['Mei', 'Lena', 'Sam']"
+
+[[codedex.calls]]
+code = "[float(w) for w in filled[\"weight\"]]"
+gives = "[20.0, 30.0, 30.0, 40.0]"
+
+[[codedex.calls]]
+code = "int(letters[\"weight\"].isna().sum())"
+gives = "1"

@@ -1,0 +1,37 @@
+title = 'Practical 1, paper A: the plant nursery'
+minutes = 90
+
+[[bans]]
+shape = 'no-type-questions'
+marks = 2
+message = 'Your code asks an object what type it is. Let each class answer for itself.'
+
+[[parts]]
+name = 'Question 1'
+marks = 3
+test = "Q1Test"
+files = ["Nursery.java"]
+
+[[parts]]
+name = 'Question 2'
+marks = 4
+test = "Q2Test"
+files = ["Nursery.java"]
+
+[[parts]]
+name = 'Question 3'
+marks = 4
+test = "Q3Test"
+files = ["Nursery.java"]
+
+[[parts]]
+name = 'Question 4'
+marks = 5
+test = "Q4Test"
+files = ["Nursery.java"]
+
+[[parts]]
+name = 'Question 5'
+marks = 4
+test = "Q5Test"
+files = ["Nursery.java"]

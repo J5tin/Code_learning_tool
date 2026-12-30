@@ -1,0 +1,32 @@
+title = "Codédex 6: Storage Box"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/06-storage-box"]
+lesson = '''
+A variable is a labelled box: a type, a name and a value. int holds whole numbers.
+'''
+task = '''
+You are packing for a trip. Make three int variables: socks, underwear and toiletries.
+Give each one a number, then print the three variables, one on each line.
+'''
+hints = [
+  "Making a variable: type, name, =, value, semicolon.",
+  "Print a variable by its name, without quotes.",
+  "int socks = 8;  and later  System.out.println(socks);",
+]
+needs = [
+  {pattern = "\\bint\\b[^;]*\\bsocks\\b", message = "Make an int variable called socks."},
+  {pattern = "\\bint\\b[^;]*\\bunderwear\\b", message = "Make an int variable called underwear."},
+  {pattern = "\\bint\\b[^;]*\\btoiletries\\b", message = "Make an int variable called toiletries."},
+  {pattern = "println\\(\\s*socks\\s*\\)", message = "Print the variable socks itself, without quotes."},
+  {pattern = "println\\(\\s*underwear\\s*\\)", message = "Print the variable underwear too."},
+  {pattern = "println\\(\\s*toiletries\\s*\\)", message = "Print the variable toiletries too."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "^\\d+\\n\\d+\\n\\d+", message = "Print the three numbers, one on each line."}]

@@ -1,0 +1,40 @@
+title = "Codédex ML 29: Data Cleaning Recap"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/29-data-cleaning-recap"]
+lesson = '''
+A ColumnTransformer treats each kind of column in its own way, and a pipeline keeps everything in
+the right order, without leakage:
+
+    prepare = ColumnTransformer([
+      ("numbers", make_pipeline(SimpleImputer(), StandardScaler()), ["age", "income"]),
+      ("texts", OneHotEncoder(handle_unknown="ignore"), ["city"]),
+    ])
+    model = make_pipeline(prepare, KNeighborsClassifier(n_neighbors=3))
+'''
+task = '''
+Build this pipeline for the customers in the file, and let it learn who buys. Print its predictions
+for the new customers, stored in predictions. One of them has no age, and one lives in a city the
+model has never seen.
+'''
+hints = [
+  "X = customers[[\"age\", \"income\", \"city\"]] and y = customers[\"buys\"]",
+  "The names \"numbers\" and \"texts\" are up to you.",
+  "handle_unknown=\"ignore\" gives a new city zeros in all columns.",
+]
+needs = [
+  {pattern = "ColumnTransformer\\(\\s*\\[", message = "Use a ColumnTransformer."},
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\['no' 'yes'\\]", message = "The first new customer does not buy, the second does."}]
+
+[[codedex.calls]]
+code = "[str(p) for p in predictions]"
+gives = "['no', 'yes']"

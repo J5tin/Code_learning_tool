@@ -1,0 +1,67 @@
+title = "Codédex DSA 12: Review"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/12-review"]
+lesson = '''
+Linear search, binary search and selection sort all return in this task. Keep to loops.
+'''
+task = '''
+Write three functions:
+
+    find(items, target)       returns the position of target, or -1 if it is not there
+    sort_down(items)          returns a new list, sorted from largest to smallest, and
+                              leaves items as it was
+    insert_position(items, n) items is sorted from small to large. Returns the position
+                              of the first item that is n or more, or len(items) if there
+                              is none. Halve the list each time, like binary search.
+
+Print sort_down([3, 9, 4]). Do not use index, sort, sorted or reverse.
+'''
+hints = [
+  "find is linear search with positions: for i in range(len(items)).",
+  "Copy the list first: result = items[:]  Then do a selection sort that looks for the largest.",
+  "insert_position: left = 0, right = len(items). While left < right, if items[mid] < n then left = mid + 1, else right = mid.",
+]
+needs = [
+  {pattern = "\\.index\\(|\\.sort\\(|sorted\\(|\\.reverse\\(|bisect", message = "Write the loops yourself.", absent = true},
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\[9, 4, 3\\]", message = "It should print [9, 4, 3]"}]
+
+[[codedex.calls]]
+code = "find([5, 6, 5], 5)"
+gives = "0"
+
+[[codedex.calls]]
+code = "find([5, 6], 6)"
+gives = "1"
+
+[[codedex.calls]]
+code = "find([], 6)"
+gives = "-1"
+
+[[codedex.calls]]
+code = "sort_down([1, 5, 2, 5])"
+gives = "[5, 5, 2, 1]"
+
+[[codedex.calls]]
+code = "(lambda a: (sort_down(a), a)[1])([1, 2])"
+gives = "[1, 2]"
+
+[[codedex.calls]]
+code = "[insert_position([2, 4, 4, 7], n) for n in range(1, 9)]"
+gives = "[0, 0, 1, 1, 3, 3, 3, 4]"
+
+[[codedex.calls]]
+code = "insert_position([], 3)"
+gives = "0"
+
+[[codedex.calls]]
+code = "insert_position(range(10**15), 123456789)"
+gives = "123456789"

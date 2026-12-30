@@ -1,0 +1,44 @@
+title = "Codédex React 12: Notifications"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/12-notifications"]
+lesson = '''
+Props are the values you give to a component. It gets them as one object:
+
+    <Pet name="Socks" age={3} />
+
+    function Pet({ name, age }) { return <p>{name} is {age}</p>; }
+
+A text can stand in quotes. Everything else needs curly brackets.
+'''
+task = '''
+Write a component Notification with the props message (text) and isRead (true or false). It returns a
+div with the message, which has the class not-read if isRead is false, and no class otherwise. Show at
+least three in App, below an h1  Notifications, read and unread ones.
+'''
+hints = [
+  "<Notification message=\"Mei liked your post\" isRead={false} />",
+  "className={isRead ? \"\" : \"not-read\"}",
+  "function Notification({ message, isRead })",
+]
+needs = [
+  {pattern = "(<Notification\\s[\\s\\S]*){3}", message = "Show at least three Notification components."},
+  {pattern = "function\\s+Notification\\s*\\(\\s*[\\w{]|Notification\\s*=\\s*\\(?\\s*[\\w{]", message = "Notification should take props."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"h1\") === \"Notifications\""
+message = "Show the h1  Notifications"
+
+[[codedex.page]]
+code = "$$(\"div > div\").length >= 3 && $$(\"div > div div\").every((d) => text(d))"
+message = "Show at least three messages, each in a div."
+
+[[codedex.page]]
+code = "$$(\".not-read\").length >= 1 && $$(\"div div div:not(.not-read)\").length >= 1"
+message = "Show read and unread messages. Only the unread ones have the class not-read."

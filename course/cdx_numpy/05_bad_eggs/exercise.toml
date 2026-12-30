@@ -1,0 +1,32 @@
+title = "Codédex NumPy 5: Bad Eggs"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/numpy/05-bad-eggs"]
+lesson = '''
+An array can have rows and columns: a list of lists. a[0][2] or a[0, 2] is row 0, column 2.
+np.average gives the mean of all its numbers.
+'''
+task = '''
+Each carton has two rows of six eggs, with a freshness from 0 to 1. Store the average of each
+carton in average1, average2 and average3, and print them. The one with the lowest average is the one not to buy: which is it?
+'''
+hints = [
+  "average1 = np.average(egg_carton1)",
+  "Do the same for the other two.",
+  "np.average works with a table of two rows too: it takes all twelve numbers.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "0\\.86[89][\\s\\S]*0\\.718[\\s\\S]*0\\.724", message = "The averages are about 0.868, 0.718 and 0.724."}]
+
+[[codedex.calls]]
+code = "[round(float(a), 3) for a in (average1, average2, average3)]"
+gives = "[0.868, 0.718, 0.724]"

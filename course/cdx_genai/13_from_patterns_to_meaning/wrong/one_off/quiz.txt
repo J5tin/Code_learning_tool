@@ -1,0 +1,18 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+Which is the closest to doctor in meaning: nurse, hammer or Wednesday?
+
+Answer 1: nope
+
+----- 2 -----
+What is the list of numbers called that stands for the meaning of a word?
+
+Answer 2: embedding
+
+----- 3 -----
+What does a model learn the numbers from?
+A: a dictionary that people filled in
+B: the company a word keeps: the words around it in texts
+
+Answer 3: B

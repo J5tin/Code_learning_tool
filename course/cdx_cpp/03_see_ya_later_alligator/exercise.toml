@@ -1,0 +1,29 @@
+title = "Codédex C++ 3: See Ya Later, Alligator"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/03-see-ya-later-alligator"]
+lesson = '''
+cout does not start a new line by itself. \n in the text does that.
+'''
+task = '''
+Say goodbye in three ways, each on its own line. For example:
+
+    See ya later, alligator!
+    Au revoir
+    Selamat tinggal
+'''
+hints = [
+  "Three statements, each with \\n at the end of the text.",
+  "\\n goes inside the quotes.",
+  "std::cout << \"Au revoir\\n\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+\\n.+\\n.+", message = "Print three lines. Is there a \\n at the end of each?"}]

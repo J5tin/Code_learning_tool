@@ -1,0 +1,17 @@
+# Friend's course material: never commit or publish
+CS2030S.zip
+CS2030S/
+
+# Your local progress and review copies
+.learn/
+review/
+
+__pycache__/
+*.class
+
+# Libraries that are installed for some courses
+.venv/
+node_modules/
+
+# Your own working copies of the exercises
+/exercises/

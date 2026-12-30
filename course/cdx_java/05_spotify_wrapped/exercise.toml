@@ -1,0 +1,33 @@
+title = "Codédex 5: Spotify Wrapped"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/05-spotify-wrapped"]
+lesson = '''
+You have everything for a small program of your own: println and both kinds of comment.
+'''
+task = '''
+Print your five favourite songs, one on each line, with a dash before the artist:
+
+    Bad Dream - Wallows
+
+Add a title and decorations if you like. Then write two comments:
+- /* a multi-line one above the class */ that says something about you
+- // a single-line one that marks the song you would take to a desert island
+'''
+hints = [
+  "The simplest way is one println statement for each song.",
+  "The multi-line comment goes above  public class Main",
+  "Put // my island song at the end of one println line.",
+]
+needs = [
+  {pattern = "/\\*[\\s\\S]*?\\*/[\\s\\S]*class", message = "Add a /* multi-line comment */ above the class.", raw = true},
+  {pattern = "// *\\w", message = "Mark one song with a // comment.", raw = true},
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "(.*\\S - \\S.*\\n[\\s\\S]*?){4}.*\\S - \\S", message = "Print at least five songs, each like  Song - Artist"}]

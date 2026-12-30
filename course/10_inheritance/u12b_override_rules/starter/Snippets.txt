@@ -1,0 +1,26 @@
+Each snippet is separate. Will it compile and run (ok), fail to compile
+(error), or compile but throw an exception when run (crash)?
+
+A:
+    static class A { public void f(int x) { } }
+    static class B extends A { @Override public void f(int y) { } }
+
+B:
+    static class A { public int f() { return 1; } }
+    static class B extends A { @Override public String f() { return "1"; } }
+
+C:
+    static class A { public Object f() { return null; } }
+    static class B extends A { @Override public String f() { return "1"; } }
+
+D:
+    static class A { public void f(int x) { } }
+    static class B extends A { @Override public void f(long x) { } }
+
+E:
+    static class A { public void f() { } }
+    static class B extends A { @Override void f() { } }
+
+F:
+    static class A { public final void f() { } }
+    static class B extends A { @Override public void f() { } }

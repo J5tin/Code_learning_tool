@@ -1,0 +1,34 @@
+title = "Codédex C# 51: Lucky Numbers"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/51-lucky-numbers"]
+lesson = '''
+More methods of a string. Each gives back a new one, and leaves the old one alone:
+
+    Trim()              without spaces at the ends
+    Replace("a", "b")   every a becomes b
+    Split(", ")         an array of the parts
+'''
+task = '''
+Clean the text of the poster: take the spaces off its ends, and replace $1,500,000 by
+$2,400,000. Print it. Then split the winners, and print them one on each line.
+'''
+hints = [
+  "Store what Trim and Replace give back.",
+  "string[] names = winners.Split(\", \");",
+  "Print the names with a loop.",
+]
+needs = [
+  {pattern = "\\.Trim\\(", message = "Use Trim."},
+  {pattern = "\\.Replace\\(", message = "Use Replace."},
+  {pattern = "\\.Split\\(", message = "Use Split."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AWIN UP TO \\$2,400,000!\\nAlex\\nJordan\\nSam\\s*\\Z", message = "Print the clean poster, and then the three winners, without extra spaces."}]

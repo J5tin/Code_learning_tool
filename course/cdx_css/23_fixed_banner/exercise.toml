@@ -1,0 +1,37 @@
+title = "Codédex CSS 23: Fixed Banner"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/23-fixed-banner"]
+lesson = '''
+position: fixed keeps a box in its place in the window, also when you scroll. It is out of the
+flow too, and it can cover other things. z-index says who is in front: higher numbers win.
+'''
+task = '''
+Keep the header at the top of the window: position fixed, top 0, width 100% and z-index 1. It
+now covers the start of main, so move main down with top 133px.
+'''
+hints = [
+  "A fixed box shrinks to its content, so it needs the width.",
+  "main has position relative already.",
+  "main { position: relative; top: 133px; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "css(\"header\", \"position\") === \"fixed\" && /^0(px)?$/.test(css(\"header\", \"top\"))"
+message = "Give the header the position fixed, with top 0."
+
+[[codedex.page]]
+code = "css(\"header\", \"width\") === \"100%\" && css(\"header\", \"z-index\") === \"1\""
+message = "Give the header a width of 100% and a z-index of 1."
+
+[[codedex.page]]
+code = "css(\"main\", \"position\") === \"relative\" && css(\"main\", \"top\") === \"133px\""
+message = "Move main down with  top: 133px"

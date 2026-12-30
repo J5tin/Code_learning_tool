@@ -1,0 +1,41 @@
+title = "Codédex Lua 18: Power Ups"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/18-power-ups"]
+lesson = '''
+A metatable tells Lua what to do when a field is missing. With __index it looks in another
+table, so that one can inherit from the other:
+
+    Base = {speed = 1, size = 2}
+    Fast = setmetatable({speed = 9}, {__index = Base})
+    print(Fast.speed, Fast.size)        9  2
+'''
+task = '''
+Make PowerUp with bonus 5 and duration 10. SpeedBoost has its own bonus of 15, and Shield
+its own duration of 20. All other values come from PowerUp, by setmetatable. Print bonus
+and duration of both.
+'''
+hints = [
+  "SpeedBoost sets only bonus.",
+  "Two underscores: __index",
+  "Shield = setmetatable({duration = 20}, {__index = PowerUp})",
+]
+needs = [
+  {pattern = "setmetatable\\(", message = "Use setmetatable."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "15\\s+10\\s+5\\s+20\\s*\\Z", message = "It should print 15 and 10, then 5 and 20."}]
+
+[[codedex.calls]]
+code = "PowerUp.duration = 99; print(SpeedBoost.duration)"
+prints = "99"
+
+[[codedex.calls]]
+code = "rawget(Shield, \"bonus\")"
+gives = "nil"

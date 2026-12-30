@@ -1,0 +1,31 @@
+title = "Codédex SQL 2: SELECT"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/02-select"]
+lesson = '''
+Name the columns you want, with commas between them:
+
+    SELECT name, year FROM shows;
+
+SQL ignores line breaks and capitals in its own words, but people like to write those in
+capitals.
+'''
+task = '''
+Write two statements:
+1. Show every column of shows.
+2. Show only name and genre.
+'''
+hints = [
+  "The first one is the statement from the last task.",
+  "Commas go between the columns, not after the last one.",
+  "SELECT name, genre FROM shows;",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+tables = ["shows"]
+wants = ["SELECT * FROM shows", "SELECT name, genre FROM shows"]

@@ -1,0 +1,45 @@
+title = "Codédex HTML 13: Power Rangers"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/13-power-rangers"]
+lesson = '''
+CSS decides how things look. A style element in the head can hold it. A dot means a class,
+and # an id:
+
+    <style>
+      .box { width: 100px; }
+      #first { background-color: green; }
+    </style>
+'''
+task = '''
+Make five div elements, with the class ranger and the ids red, blue, black, yellow and pink.
+In a style element, give the class a height of 100px, and each id its own background-color.
+'''
+hints = [
+  "A class can be shared, an id cannot.",
+  "<div class=\"ranger\" id=\"red\"></div>",
+  "#red { background-color: red; }  and so on, inside <style>.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "$$(\"div.ranger\").length === 5"
+message = "Make five div elements with the class ranger."
+
+[[codedex.page]]
+code = "[\"red\", \"blue\", \"black\", \"yellow\", \"pink\"].every((id) => $$(\"#\" + id).length === 1)"
+message = "Use each of the five ids once."
+
+[[codedex.page]]
+code = "$$(\"div.ranger\").every((div) => css(div, \"height\") === \"100px\")"
+message = "Give the class ranger a height of 100px."
+
+[[codedex.page]]
+code = "$$(\"style\").length >= 1 && new Set($$(\"div.ranger\").map((div) => css(div, \"background-color\"))).size === 5 && $$(\"div.ranger\").every((div) => css(div, \"background-color\") !== \"transparent\")"
+message = "Give each id a background-color of its own, in a style element."

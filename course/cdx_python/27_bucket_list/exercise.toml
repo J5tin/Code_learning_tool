@@ -1,0 +1,31 @@
+title = "Codédex Python 27: Bucket List"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/27-bucket-list"]
+lesson = '''
+Everything from this chapter: a list, then a loop over it.
+'''
+task = '''
+Make a list called things_to_do with at least five things you want to do one day. Print
+each on its own line.
+'''
+hints = [
+  "The same shape as the mixtape.",
+  "Give one item a clear name: thing.",
+  "for thing in things_to_do:",
+]
+needs = [
+  {pattern = "for\\s+\\w+\\s+in\\s+", message = "Use a for loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A[^\\[].*\\n([^\\S\\n]*\\S.*\\n){3}.*\\S", message = "Print at least five things, one on each line."}]
+
+[[codedex.calls]]
+code = "isinstance(things_to_do, list)"
+gives = "True"

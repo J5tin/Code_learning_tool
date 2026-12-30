@@ -1,0 +1,47 @@
+title = "Codédex React 16: Online Shopping"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/16-online-shopping"]
+lesson = '''
+onClick takes a function. Give it the function, do not call it:
+
+    <button onClick={handleClick}>       right
+    <button onClick={handleClick()}>     wrong: runs while the page is drawn
+'''
+task = '''
+Write a component ShoppingItem with the prop name: a div with the class item, the name in a strong, a
+button -, the quantity in a span, and a button +. The quantity starts at 0 and never goes below 0. Show
+three items in App.
+'''
+hints = [
+  "Each item has its own useState(0).",
+  "Two functions: handleIncrease and handleDecrease.",
+  "if (quantity > 0) setQuantity(quantity - 1);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "$$(\".item\").length === 3 && $$(\".item\").every((i) => i.querySelector(\"strong\") && text(i.querySelector(\"strong\"))) && $$(\".item span\").every((s) => text(s) === \"0\")"
+message = "Show three items, each with its name in a strong and a 0 in a span."
+
+[[codedex.page]]
+code = "$$(\".item\").every((i) => i.querySelectorAll(\"button\").length === 2 && text(i.querySelectorAll(\"button\")[0]) === \"-\" && text(i.querySelectorAll(\"button\")[1]) === \"+\")"
+message = "Each item needs a button - and a button +."
+
+[[codedex.page]]
+code = "(await click($$(\".item\")[1].querySelectorAll(\"button\")[1]), await click($$(\".item\")[1].querySelectorAll(\"button\")[1]), $$(\".item span\").map((s) => text(s)).join()) === \"0,2,0\""
+message = "Two clicks on + should change only that item, to 2."
+
+[[codedex.page]]
+code = "(await click($$(\".item button\")[0]), text(\".item span\")) === \"0\""
+message = "The quantity should not go below 0."
+
+[[codedex.page]]
+code = "(await click($$(\".item\")[1].querySelectorAll(\"button\")[0]), text($$(\".item span\")[1])) === \"1\""
+message = "A click on - should take 1 away."

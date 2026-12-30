@@ -1,0 +1,37 @@
+title = "Codédex JS 34: Pizza Party"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/34-pizza-party"]
+lesson = '''
+An object holds values under names. No class is needed:
+
+    const pet = { name: "Kiko", age: 3 };
+    console.log(pet.name);
+'''
+task = '''
+Make an object pizza with the properties topping, type, slices and price. The first two are
+texts, the others numbers. Print the object.
+'''
+hints = [
+  "A colon goes between name and value, and a comma between the properties.",
+  "price: 14.99",
+  "console.log(pizza);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\{[\\s\\S]*topping[\\s\\S]*\\}", message = "Print the object."}]
+
+[[codedex.calls]]
+code = "typeof pizza.topping + \" \" + typeof pizza.type"
+gives = "'string string'"
+
+[[codedex.calls]]
+code = "typeof pizza.slices + \" \" + typeof pizza.price"
+gives = "'number number'"

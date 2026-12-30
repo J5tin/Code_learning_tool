@@ -1,0 +1,33 @@
+title = "Codédex C++ 25: Lemonade Stand"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/25-lemonade-stand"]
+lesson = '''
+Positions start at 0. Take care: numbers[9] on a short vector is not checked in C++, and
+anything can happen. numbers.at(9) does check, and stops with an error.
+'''
+task = '''
+A lemonade stand was open for five days:
+
+    std::vector<int> cups = {25, 28, 40, 85, 76};
+    std::vector<double> sales = {75.5, 89.25, 60.0, 102.45, 95.0};
+
+For the last day, print the cups, the sales, and the sales divided by the cups, one on
+each line.
+'''
+hints = [
+  "The fifth item is at position 4.",
+  "A double divided by an int is a double.",
+  "std::cout << sales[4] / cups[4] << \"\\n\";",
+]
+needs = [
+  {pattern = "cups\\s*[\\[.]", message = "Take the numbers from the vectors."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A76\\n95\\n1\\.25\\s*\\Z", message = "It should print 76, 95 and 1.25"}]

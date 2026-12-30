@@ -1,0 +1,47 @@
+title = "Codédex Python+ 20: Caffeinated"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/intermediate-python/20-caffeinated"]
+lesson = '''
+get on a dictionary gives None when the key is missing, and assertIsNone checks for that.
+'''
+task = '''
+coffee_menu.py, next to your file, has a class CoffeeMenu with get_price(item) and
+add_item(item, price). One of its prices does not match the board in the shop:
+
+    espresso 2.50    latte 3.00    cappuccino 3.20    americano 2.70
+
+Write a class TestCoffeeMenu, with setUp, and:
+
+    test_prices          checks all four prices, so it fails for now
+    test_unknown_item    get_price('mocha') is None
+    test_add_item        after adding mocha for 3.50, its price is 3.50
+
+A test that finds a real mistake has done its job, so leave coffee_menu.py as it is.
+'''
+hints = [
+  "from coffee_menu import CoffeeMenu",
+  "self.assertIsNone(self.menu.get_price('mocha'))",
+  "self.assertEqual(self.menu.get_price('latte'), 3.00)",
+]
+needs = [
+  {pattern = "__name__", message = "Put  if __name__ == '__main__':  above unittest.main()."},
+]
+
+[codedex]
+seen = "solution"
+may_fail = true
+
+[[codedex.calls]]
+code = "tried = lambda n: __import__('unittest').TestCase.run(TestCoffeeMenu(n)).wasSuccessful(); print(tried('test_prices'), tried('test_unknown_item'), tried('test_add_item'))"
+prints = "False True True"
+
+[[codedex.calls]]
+code = "make = __import__('coffee_menu').CoffeeMenu; old = make.__init__; make.__init__ = lambda self: (old(self), self.menu.update(latte=3.0))[0]; print(tried('test_prices'))"
+prints = "True"
+
+[[codedex.calls]]
+code = "make.get_price = lambda self, item: 1; print(tried('test_unknown_item'), tried('test_add_item'))"
+prints = "False False"

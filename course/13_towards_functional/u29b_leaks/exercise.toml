@@ -1,0 +1,26 @@
+title = 'Unit 29: final is not immutable'
+kind = "test"
+main = "MenuTest"
+edit = "Menu.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/29-immutability.html"]
+lesson = '''
+final on a field means the reference cannot change. The object it points to still
+can:
+
+    private final int[] data;       data[0] = 5; is still allowed
+
+So an "immutable" class leaks if it stores an array the client still holds, or
+hands out its own array. Copy on the way in and on the way out:
+
+    Arrays.copyOf(values, values.length)
+'''
+task = '''
+Menu looks immutable, but clients can change it in two ways. Close both leaks. Do
+not change the methods' types.
+'''
+hints = [
+  'Who else holds a reference to the array after new Menu(dishes)?',
+  'Who holds one after dishes() returns?',
+  'Copy in the constructor and in dishes(), with Arrays.copyOf.',
+]

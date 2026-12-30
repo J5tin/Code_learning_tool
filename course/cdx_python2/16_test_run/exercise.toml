@@ -1,0 +1,54 @@
+title = "Codédex Python+ 16: Test Run"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/intermediate-python/16-test-run"]
+lesson = '''
+unittest runs checks on your code. A test is a method whose name starts with test, in a
+class that extends unittest.TestCase:
+
+    class TestDouble(unittest.TestCase):
+      def test_double(self):
+        self.assertEqual(double(4), 8)
+
+    unittest.main()
+'''
+task = '''
+Write a function add(a, b). Then write a class TestAddition with a test test_add, which
+checks that add(3, 4) is 7. Add a second test with a negative number. Run them with
+unittest.main().
+'''
+hints = [
+  "import unittest at the top.",
+  "The class goes in brackets: class TestAddition(unittest.TestCase):",
+  "if __name__ == '__main__':  unittest.main()",
+]
+needs = [
+  {pattern = "unittest\\.main\\(", message = "Run the tests with unittest.main()."},
+  {pattern = "__name__", message = "Put  if __name__ == '__main__':  above unittest.main()."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.calls]]
+code = "add(-1, -2)"
+gives = "-3"
+
+[[codedex.calls]]
+code = "issubclass(TestAddition, __import__('unittest').TestCase)"
+gives = "True"
+
+[[codedex.calls]]
+code = "sum(name.startswith('test') for name in dir(TestAddition)) >= 2"
+gives = "True"
+
+[[codedex.calls]]
+code = "hasattr(TestAddition, 'test_add')"
+gives = "True"
+
+[[codedex.calls]]
+code = "g = TestAddition.test_add.__globals__; g['add'] = lambda a, b: a + b if a >= 0 and b >= 0 else 'wrong'; print(all([unittest.TestCase.run(TestAddition(n)).wasSuccessful() for n in dir(TestAddition) if n.startswith('test')]))"
+match = "False"
+message = "should fail: no test of yours adds a negative number."

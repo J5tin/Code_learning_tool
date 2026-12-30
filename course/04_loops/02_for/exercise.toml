@@ -1,0 +1,62 @@
+title = 'Counting with for'
+kind = "output"
+main = "Table"
+edit = "Table.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/16-rainbow-nums"]
+lesson = '''
+for puts the three parts of a counting loop on one line:
+
+    for (int i = 0; i < 5; i++) {
+      System.out.println(i);
+    }
+
+Start; keep going while; after each round. This prints 0 to 4. Programmers
+usually count from 0 and use <, which gives exactly 5 rounds.
+
+To add things up, create the total before the loop and change it inside.
+'''
+task = '''
+Read a number n and print its multiplication table from 1 to 5, then the sum of
+those five answers. For n = 7:
+
+    7 x 1 = 7
+    7 x 2 = 14
+    7 x 3 = 21
+    7 x 4 = 28
+    7 x 5 = 35
+    Sum: 105
+
+The loop is there, but its limits and the sum are wrong.
+'''
+hints = [
+  'What is the first value of i? What is the last?',
+  'sum should grow by n * i each round, not be replaced.',
+  'for (int i = 1; i <= 5; i++)  and  sum += n * i;',
+]
+
+[[cases]]
+stdin = '''
+7
+'''
+stdout = '''
+7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35
+Sum: 105
+'''
+
+[[cases]]
+stdin = '''
+2
+'''
+stdout = '''
+2 x 1 = 2
+2 x 2 = 4
+2 x 3 = 6
+2 x 4 = 8
+2 x 5 = 10
+Sum: 30
+'''

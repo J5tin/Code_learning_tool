@@ -1,0 +1,33 @@
+title = "Codédex NumPy 10: Halley's Comet"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/numpy/10-halleys-comet"]
+lesson = '''
+np.arange makes a series of numbers, like range: start, stop (not included) and step.
+
+    np.arange(0, 10, 2)      0 2 4 6 8
+'''
+task = '''
+Halley's comet was here in 1986, and comes back about every 75 years. Make an array years with
+all its visits from 1986 on, before the year 3000, and print it.
+'''
+hints = [
+  "The step is 75.",
+  "np.arange(start, stop, step)",
+  "years = np.arange(1986, 3000, 75)",
+]
+needs = [
+  {pattern = "arange\\(", message = "Use np.arange."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "1986 2061 2136", message = "The first visits are in 1986, 2061 and 2136."}]
+
+[[codedex.calls]]
+code = "len(years), int(years[0]), int(years[-1])"
+gives = "(14, 1986, 2961)"

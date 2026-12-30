@@ -1,0 +1,4 @@
+swap -65
+under 22
+depth 16
+changed 107

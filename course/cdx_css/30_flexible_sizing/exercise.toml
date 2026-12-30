@@ -1,0 +1,39 @@
+title = "Codédex CSS 30: Flexible Sizing"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/30-flexible-sizing"]
+lesson = '''
+The number in flex is a share of the free space: with flex: 2, an item gets two parts of it where
+one with flex: 1 gets one part.
+
+If two rules are equally precise, the one further down wins.
+'''
+task = '''
+Make card-row a flex container with a gap of 2rem. Each card gets flex 1, and the one with the
+class card-wide flex 2.
+'''
+hints = [
+  "The second card has two classes, so both rules fit it.",
+  "Write the rule for .card-wide below the one for .card.",
+  ".card-wide { flex: 2; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "css(\".card-row\", \"display\") === \"flex\" && css(\".card-row\", \"column-gap\") === \"2rem\""
+message = "Give card-row the display flex and a gap of 2rem."
+
+[[codedex.page]]
+code = "css(\".card-wide\", \"flex-grow\") === \"2\""
+message = "card-wide should have flex 2. If you wrote that, look at the order of your rules."
+
+[[codedex.page]]
+code = "$$(\".card\").filter((card) => !card.classList.contains(\"card-wide\")).every((card) => css(card, \"flex-grow\") === \"1\")"
+message = "The other cards should have flex 1."

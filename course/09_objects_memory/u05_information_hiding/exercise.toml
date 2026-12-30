@@ -1,0 +1,52 @@
+title = 'Unit 5: Change the inside, keep the promise'
+kind = "test"
+main = "TemperatureTest"
+edit = "Temperature.java"
+starter_fails = "reject"
+links = ["https://nus-cs2030s.github.io/2627-s1/05-infohiding.html"]
+lesson = '''
+If clients read a field directly, you can never change it: their code would
+break. Making fields private keeps the inside free to change. Clients rely only
+on the public methods.
+
+The constructor must leave the object in a valid state, because it is the only
+way in.
+'''
+task = '''
+Clients should only use celsius() and fahrenheit(). Hide the field, and rename it
+to kelvin, storing the temperature in kelvin (celsius + 273.15). The constructor
+still takes celsius. Anything below absolute zero (0 kelvin) is stored as 0.
+
+The results of celsius() and fahrenheit() must stay the same.
+'''
+hints = [
+  'Store celsius + 273.15 in the constructor, and undo that in celsius().',
+  'fahrenheit() can call this.celsius() instead of using the field.',
+  'this.kelvin = Math.max(0, celsius + 273.15);',
+]
+
+[[needs]]
+pattern = 'private\s+(final\s+)?double\s+kelvin'
+message = 'Store the temperature in a private field called kelvin.'
+
+[[rejects]]
+error = 'private access|cannot find symbol'
+code = '''
+class Client {
+  double peek(Temperature t) {
+    return t.celsius;
+  }
+}
+'''
+message = 'Clients can still reach the field celsius.'
+
+[[rejects]]
+error = 'private access|cannot find symbol'
+code = '''
+class Client {
+  double peek(Temperature t) {
+    return t.kelvin;
+  }
+}
+'''
+message = 'Clients can still reach the field kelvin.'

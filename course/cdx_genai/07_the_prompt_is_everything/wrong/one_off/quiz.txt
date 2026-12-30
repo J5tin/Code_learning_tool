@@ -1,0 +1,16 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+Which prompt gives you more control over the answer?
+A: Explain selfies
+B: Explain selfies to someone from the year 1800, with one comparison, in at most 50 words
+
+Answer 1: nope
+
+----- 2 -----
+What is missing in "Write about dogs, in at most 100 words"?
+A: the length
+B: the subject
+C: who it is for, and in what form
+
+Answer 2: C

@@ -1,0 +1,33 @@
+title = "Codédex SQL 17: INSERT INTO"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/17-insert-into"]
+lesson = '''
+INSERT INTO adds a row. The values come in the same order as the columns:
+
+    INSERT INTO pets (name, age)
+    VALUES ('Kiko', 3);
+'''
+task = '''
+companies exists but is empty. Add these four, with an id from 1 to 4:
+
+    1    Twitter     San Francisco    2006
+    2    Duolingo    Pittsburgh       2011
+    3    BeReal      Paris            2020
+    4    Codedex     New York         2022
+'''
+hints = [
+  "One INSERT for each company, each with its own semicolon.",
+  "Text goes in single quotes, numbers do not.",
+  "INSERT INTO companies (id, name, headquarters, year) VALUES (1, 'Twitter', 'San Francisco', 2006);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["companies"]
+state = ["SELECT * FROM companies ORDER BY id"]
+state_after = "INSERT INTO companies VALUES (1, 'Twitter', 'San Francisco', 2006), (2, 'Duolingo', 'Pittsburgh', 2011), (3, 'BeReal', 'Paris', 2020), (4, 'Codedex', 'New York', 2022)"

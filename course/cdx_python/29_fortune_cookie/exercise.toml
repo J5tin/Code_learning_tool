@@ -1,0 +1,46 @@
+title = "Codédex Python 29: Fortune Cookie"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/29-fortune-cookie"]
+lesson = '''
+def makes your own function. The code inside runs only when you call it:
+
+    def greet():
+      print('Hello')
+
+    greet()
+'''
+task = '''
+Make a list called options with at least six fortunes. Write a function fortune() that
+prints a random one. Call it three times.
+'''
+hints = [
+  "A random position goes from 0 to len(options) - 1. randint includes both ends.",
+  "random.choice(options) picks one directly, and is fine too.",
+  "def fortune():  then an indented  print(random.choice(options))",
+]
+needs = [
+  {pattern = "def\\s+fortune\\s*\\(\\s*\\)\\s*:", message = "Write a function fortune() without parameters."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+times = 20
+match = [{pattern = "\\A[^\\S\\n]*\\S.*\\n[^\\S\\n]*\\S.*\\n[^\\S\\n]*\\S.*\\s*\\Z", message = "Three calls should print three fortunes."}]
+
+[[codedex.calls]]
+code = "len(options) >= 6"
+gives = "True"
+
+[[codedex.calls]]
+code = "fortune()"
+gives = "None"
+
+[[codedex.calls]]
+code = "many = [fortune() for i in range(200)]"
+match = "\\A(.+)\\n(?:\\1\\n)*(?!\\1$).+"
+message = "should print a random fortune each time, not always the same."

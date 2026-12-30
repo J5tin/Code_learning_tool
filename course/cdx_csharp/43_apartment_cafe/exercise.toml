@@ -1,0 +1,41 @@
+title = "Codédex C# 43: Apartment Cafe"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/43-apartment-cafe"]
+lesson = '''
+A constructor sets up a new object. It has the name of the class and no return type:
+
+    public Cat(string name)
+    {
+      this.name = name;
+    }
+
+this.name is the field, name alone the parameter.
+'''
+task = '''
+Write a class Drink with public string fields name and temperature, and a constructor for
+both. Make two drinks with new Drink(..., ...), and print them as  Latte (hot)
+'''
+hints = [
+  "public Drink(string name, string temperature)",
+  "this.temperature = temperature;",
+  "Drink latte = new Drink(\"Latte\", \"hot\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(.+ \\(.+\\)\\s*){2}\\Z", message = "Print two drinks, each as  name (temperature)"}]
+
+[[codedex.calls]]
+code = "new Drink(\"Milo\", \"hot\").name"
+gives = "Milo"
+
+[[codedex.calls]]
+code = "new Drink(\"Milo\", \"hot\").temperature"
+gives = "hot"

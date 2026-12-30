@@ -1,0 +1,44 @@
+title = "Codédex Python 39: Slot Machine"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/39-slot-machine"]
+lesson = '''
+A module is a file of ready-made code. import random gives you random.choices(a_list, k=3),
+which picks 3 items; the same one can come up more than once.
+'''
+task = '''
+Build a slot machine with these symbols:
+
+    symbols = ['🍒', '🍇', '🍉', '7️⃣']
+
+Pick three, and print them with bars between them. Then print Jackpot! 💰 if all three
+are 7️⃣, or otherwise Thanks for playing!
+
+    🍒 | 7️⃣ | 🍒
+    Thanks for playing!
+'''
+hints = [
+  "results = random.choices(symbols, k=3)",
+  "print(f'{results[0]} | {results[1]} | {results[2]}')",
+  "results == ['7️⃣', '7️⃣', '7️⃣'] compares the whole list. symbols[3] saves typing the emoji.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+times = 30
+match = [{pattern = "\\A(🍒|🍇|🍉|7️⃣) \\| (🍒|🍇|🍉|7️⃣) \\| (🍒|🍇|🍉|7️⃣)\\s*\\n", message = "First print the three symbols, with  |  between them."}, {pattern = "\\A(7️⃣ \\| 7️⃣ \\| 7️⃣\\s*\\nJackpot|(?!7️⃣ \\| 7️⃣ \\| 7️⃣).*\\nThanks for playing!)", message = "The message does not fit the symbols."}]
+
+[[codedex.calls]]
+code = "random.choices = lambda s, **k: ['7️⃣'] * 3; exec(open('main.py').read())"
+prints = "7️⃣ | 7️⃣ | 7️⃣\nJackpot! 💰"
+
+[[codedex.calls]]
+code = "random.choices = lambda s, **k: ['7️⃣', '7️⃣', '🍒']; exec(open('main.py').read())"
+prints = "7️⃣ | 7️⃣ | 🍒\nThanks for playing!"

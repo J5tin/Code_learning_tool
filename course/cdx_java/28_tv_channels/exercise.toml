@@ -1,0 +1,40 @@
+title = "Codédex 28: TV Channels"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/java/28-tv-channels"]
+lesson = '''
+Overloading: several methods may share a name if their parameters differ. Java picks
+the one that fits the values you pass.
+'''
+task = '''
+multiply already works for an array of ints. Add two more methods called multiply:
+
+- one takes three ints and returns an int
+- one takes two doubles and returns a double
+
+Leave main as it is.
+'''
+hints = [
+  "Both new methods are called multiply too. Only the parameters differ.",
+  "The return types are int and double.",
+  "public static double multiply(double num1, double num2)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "is 120\\n.*is 728\\n.*is 3\\.75", message = "The results should be 120, 728 and 3.75"}]
+
+[[codedex.calls]]
+code = "Main.multiply(7, 9, 3)"
+gives = "189"
+
+[[codedex.calls]]
+code = "Main.multiply(0.5, 0.5)"
+gives = "0.25"

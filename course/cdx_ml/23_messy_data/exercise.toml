@@ -1,0 +1,42 @@
+title = "Codédex ML 23: Messy Data"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/23-messy-data"]
+lesson = '''
+Models want numbers, and no gaps. Real tables have missing values, texts and mistakes. Most of the
+work in machine learning is done before the first fit.
+'''
+task = '''
+Write a function report(df) that returns a dictionary with
+
+    rows         the number of rows
+    copies       the number of duplicated rows
+    missing      the number of missing values in the whole table
+    text         a list with the names of the columns that hold text
+
+Print the report of the table in the file.
+'''
+hints = [
+  "df.isna().sum() counts for each column, and a second .sum() adds that up.",
+  "df.select_dtypes(exclude=[\"number\", \"bool\"]).columns has the columns without numbers and True/False.",
+  "Turn the numbers into int, so that they print nicely: int(df.duplicated().sum())",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "5[\\s\\S]*1[\\s\\S]*3[\\s\\S]*city", message = "The table has 5 rows, 1 copy, 3 missing values and one text column."}]
+
+[[codedex.calls]]
+code = "{k: (int(v) if k != \"text\" else list(v)) for k, v in report(pd.DataFrame({\"a\": [\"x\", \"x\"], \"b\": [1, 1], \"c\": [True, True]})).items()} == {\"rows\": 2, \"copies\": 1, \"missing\": 0, \"text\": [\"a\"]}"
+gives = "True"
+
+[[codedex.calls]]
+code = "{k: (int(v) if k != \"text\" else list(v)) for k, v in report(df).items()} == {\"rows\": 5, \"copies\": 1, \"missing\": 3, \"text\": [\"city\"]}"
+gives = "True"

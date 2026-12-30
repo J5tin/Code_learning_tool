@@ -1,0 +1,31 @@
+title = 'Unit 4: Bundle the data with its methods'
+kind = "test"
+main = "RectangleTest"
+edit = "Rectangle.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/04-encapsulation.html"]
+lesson = '''
+Without classes, one rectangle is a set of loose variables, and it is easy to mix
+the width of one with the height of another:
+
+    double area = area(width1, height2);     oops
+
+Encapsulation puts the data and the methods that work on it into one class. You
+then ask the object: r.area().
+'''
+task = '''
+Turn these loose methods into a class. Rectangle needs the fields width and
+height, a constructor taking both, and the methods
+
+    area()                          double
+    perimeter()                     double
+    canHold(Rectangle other)        true if other fits inside without rotating;
+                                    the same size counts as fitting
+
+None of the methods is static any more.
+'''
+hints = [
+  'Remove static and the width and height parameters. The object already knows them.',
+  'In canHold, this.width is mine, and other.width belongs to the other rectangle.',
+  'return other.width <= this.width && other.height <= this.height;',
+]

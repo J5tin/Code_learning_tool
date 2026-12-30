@@ -1,0 +1,21 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+A variable starts at 0 and grows with each star. What is it usually called?
+
+Answer 1: nope
+
+----- 2 -----
+Where does the text with the score change?
+A: in preload
+B: in the function that runs when a star is touched
+C: in the config
+
+Answer 2: B
+
+----- 3 -----
+The hero has no lives left. What should happen to the keys?
+A: they do nothing until the game starts again
+B: nothing special
+
+Answer 3: A

@@ -1,0 +1,52 @@
+title = "Codédex Node 23: DELETE Status"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/23-delete-status"]
+lesson = '''
+An empty text counts as false, so if (status) asks whether there is one.
+'''
+task = '''
+Write a server on port 3000 with a variable status, which starts as  brb, lunch
+
+- DELETE empties it and answers  Status deleted!  If it was empty already, it answers
+  No status to delete.
+- GET answers with the status
+
+Other methods get status code 404.
+'''
+hints = [
+  "Two questions, one inside the other: is it a DELETE, and is there a status?",
+  "if (status) { status = \"\"; ... } else { ... }",
+  "curl -X DELETE http://localhost:3000  tests it in your own terminal.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.requests]]
+text = "^brb, lunch$"
+message = "At the start, a GET should answer  brb, lunch"
+
+[[codedex.requests]]
+method = "DELETE"
+text = "^Status deleted!$"
+message = "The first DELETE should answer  Status deleted!"
+
+[[codedex.requests]]
+status = "^200$"
+text = "\\A\\Z"
+message = "After that, a GET should answer with an empty text."
+
+[[codedex.requests]]
+method = "DELETE"
+text = "^No status to delete\\.$"
+message = "The second DELETE should answer  No status to delete."
+
+[[codedex.requests]]
+method = "POST"
+status = "^404$"
+message = "Other methods should get status 404."

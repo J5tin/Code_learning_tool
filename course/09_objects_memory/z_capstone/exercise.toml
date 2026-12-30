@@ -1,0 +1,42 @@
+title = 'Stage review: a car park, from a blank file'
+kind = "test"
+main = "CarParkTest"
+edit = "CarPark.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/05-infohiding.html", "https://nus-cs2030s.github.io/2627-s1/06-tell-dont-ask.html", "https://nus-cs2030s.github.io/2627-s1/07-static-field.html"]
+lesson = '''
+Use what you learned in units 1 to 10: private fields, Tell Don't Ask, and
+constants instead of magic numbers.
+
+"Not public" is enough for the class itself: class CarPark { ... }
+'''
+task = '''
+Write the class CarPark:
+
+    CarPark.RATE                 a constant int: 2 dollars per hour
+    new CarPark(int lots)
+    enter(String plate)          true if the car could enter. False if the car
+                                 park is full or that car is already inside
+    leave(String plate, int hours)
+                                 the fee in dollars, or -1 if the car is not
+                                 inside. The lot becomes free
+    earnings()                   everything collected so far
+
+All fields except RATE are private.
+'''
+hints = [
+  'An ArrayList<String> of plates works well, with a field for the number of lots.',
+  'Check in enter: size() == lots, or contains(plate).',
+  'remove(plate) returns false if it was not there: that is your -1 case.',
+]
+
+[[rejects]]
+error = 'cannot assign a value to (static )?final variable'
+code = '''
+class Client {
+  void cheat() {
+    CarPark.RATE = 0;
+  }
+}
+'''
+message = 'RATE must be a constant: public static final.'

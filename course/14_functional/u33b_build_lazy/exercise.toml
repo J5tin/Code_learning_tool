@@ -1,0 +1,27 @@
+title = 'Unit 33: Build Lazy'
+kind = "test"
+main = "LazyTest"
+edit = "Lazy.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/33-lazy.html"]
+lesson = '''
+Lazy<T> needs to remember three things: the recipe, whether it has been used, and
+the result. A result of null is possible, so "value == null" cannot tell you
+whether the work was done. Use a separate boolean.
+
+A lazy value should stay lazy when transformed: lazy.map(f) must run nothing yet.
+It returns a new Lazy whose recipe is "get my value, then apply f".
+'''
+task = '''
+Complete:
+
+    get()          work it out the first time, and reuse the result after that
+    map(f)         a Lazy of f applied to the value, without running anything yet
+    flatMap(f)     the same for an f that returns a Lazy, without nesting
+    toString()     "?" before it is worked out, afterwards the value as text
+'''
+hints = [
+  'get: if not evaluated, call produce(), store the value and set evaluated.',
+  'map: return Lazy.of(() -> f.transform(this.get()));',
+  'flatMap: the inner Lazy must be opened inside the recipe: () -> f.transform(this.get()).get()',
+]

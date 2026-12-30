@@ -1,0 +1,32 @@
+title = "Codédex JS 1: Setting Up"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/01-setting-up"]
+lesson = '''
+JavaScript runs from top to bottom, without a class or a main. console.log prints a line:
+
+    console.log("Hi");
+
+It normally runs in a web browser. Here Node.js runs your file, which works the same for
+these first tasks. Press y to copy your code when it passes, and o to open the page.
+'''
+task = '''
+Print this line:
+
+    Hello internet
+'''
+hints = [
+  "console.log needs round brackets.",
+  "The text goes in quotes.",
+  "console.log(\"Hello internet\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\AHello internet\\s*\\Z", message = "It should print  Hello internet"}]

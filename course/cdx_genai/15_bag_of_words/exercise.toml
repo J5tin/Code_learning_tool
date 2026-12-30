@@ -1,0 +1,42 @@
+title = "Codédex GenAI 15: Bag of Words"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/15-bag-of-words"]
+lesson = '''
+A whole text can become one vector as well: count how often each word of the vocabulary is in
+it. The order of the words is lost, as in a bag.
+'''
+task = '''
+Write two functions:
+
+- build_vocab(docs) returns a list of all different words in the texts, in the order in which
+  they first appear
+- bag_of_words(doc, vocab) returns the counts, as a list as long as vocab. Words that are not in
+  vocab are ignored.
+
+Print the vocabulary of the documents, and the bag of each.
+'''
+hints = [
+  "doc.split() gives the words.",
+  "In build_vocab, add a word only if it is not in the list yet.",
+  "A short bag_of_words: [doc.split().count(word) for word in vocab]",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\['the', 'cat', 'sat', 'on', 'mat', 'dog', 'rug', 'I', 'love', 'pizza'\\]", message = "Print the vocabulary: ten words, in the order in which they appear."}, {pattern = "\\[2, 1, 1, 1, 1, 0, 0, 0, 0, 0\\]\\n\\[2, 0, 1, 1, 0, 1, 1, 0, 0, 0\\]\\n\\[0, 0, 0, 0, 0, 0, 0, 1, 1, 1\\]", message = "Print the bag of each document."}]
+
+[[codedex.calls]]
+code = "build_vocab([\"b a\", \"a c\"])"
+gives = "['b', 'a', 'c']"
+
+[[codedex.calls]]
+code = "bag_of_words(\"a a x\", [\"b\", \"a\"])"
+gives = "[0, 2]"

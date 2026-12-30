@@ -1,0 +1,24 @@
+import java.util.Arrays;
+
+final class Menu {
+  private final String[] dishes;
+
+  public Menu(String[] dishes) {
+    this.dishes = dishes;
+  }
+
+  public String[] dishes() {
+    return this.dishes;
+  }
+
+  public Menu with(String dish) {
+    String[] more = Arrays.copyOf(this.dishes, this.dishes.length + 1);
+    more[this.dishes.length] = dish;
+    return new Menu(more);
+  }
+
+  @Override
+  public String toString() {
+    return Arrays.toString(this.dishes);
+  }
+}

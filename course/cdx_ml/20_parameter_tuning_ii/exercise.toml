@@ -1,0 +1,43 @@
+title = "Codédex ML 20: Parameter Tuning II"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/20-parameter-tuning-ii"]
+lesson = '''
+If you choose k by the test part, the test is no longer fair: you picked what happens to fit it.
+Cross-validation uses only the training part. It cuts it into 5 pieces, and each piece is the test
+once:
+
+    cross_val_score(model, X_train, y_train, cv=5).mean()
+'''
+task = '''
+Choose the best k from 1 to 15 with cross-validation (cv 5) on the training part, and store it in
+best_k. Then train a model with best_k on the whole training part, and only now print best_k and its
+score on the test part.
+'''
+hints = [
+  "The loop is the one from the last task, with cross_val_score in place of fit and score.",
+  "cross_val_score gives 5 numbers, so take their mean().",
+  "The test part appears only once, at the very end.",
+]
+needs = [
+  {pattern = "cross_val_score\\(\\s*\\w[\\s\\S]*cv\\s*=\\s*5", message = "Use cross_val_score with cv=5."},
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\b\\d+\\b.*0\\.\\d+", message = "Print best_k and the score on the test part."}]
+
+[[codedex.calls]]
+code = "t = {k: cross_val_score(KNeighborsClassifier(n_neighbors=k), X_train, y_train, cv=5).mean() for k in range(1, 16)}; print(abs(t[best_k] - max(t.values())) < 1e-9)"
+match = "True"
+message = "best_k should have the highest average in the cross-validation on X_train."
+
+[[codedex.calls]]
+code = "numbers_([best_k, KNeighborsClassifier(n_neighbors=best_k).fit(X_train, y_train).score(X_test, y_test)], 0.006, last=True)"
+match = "True"
+message = "At the end, print best_k and the score of the new model on the test part, not the one of the cross-validation."

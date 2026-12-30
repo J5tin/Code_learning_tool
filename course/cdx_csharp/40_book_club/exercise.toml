@@ -1,0 +1,41 @@
+title = "Codédex C# 40: Book Club"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/40-book-club"]
+lesson = '''
+A class describes things of one kind. Its variables are called fields. A second class can
+stand in the same file, below Program:
+
+    class Cat
+    {
+      public string name;
+    }
+
+public means that other classes may use the field. new makes an object from the class:
+
+    Cat cat = new Cat();
+    cat.name = "Socks";
+'''
+task = '''
+Write a class Book, below Program, with two public string fields: title and author. In Main,
+make a Book, fill it, and print  Emma by Jane Austen  from its fields.
+'''
+hints = [
+  "Book book = new Book();",
+  "book.title = \"Emma\";",
+  "The class Book starts after the last bracket of Program.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AEmma by Jane Austen\\s*\\Z", message = "Print the book:  Emma by Jane Austen"}]
+
+[[codedex.calls]]
+code = "var b = new Book(); b.title = \"A\"; b.author = \"B\"; Console.WriteLine(b.title + b.author)"
+prints = "AB"

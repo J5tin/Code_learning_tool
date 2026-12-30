@@ -1,0 +1,35 @@
+title = "Codédex Python+ 11: Full Circle"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-python/11-full-circle"]
+lesson = '''
+A pure function depends only on its parameters and changes nothing outside itself. The same
+input always gives the same answer, which makes it easy to test.
+'''
+task = '''
+Write a pure function circle_area(radius) that returns 3.14 * radius squared. Print the
+area for a radius of 5.
+'''
+hints = [
+  "A pure function returns its answer and does not print it.",
+  "return 3.14 * radius ** 2",
+  "print(circle_area(5))",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "78\\.5\\s*\\Z", message = "The area should be 78.5"}]
+
+[[codedex.calls]]
+code = "circle_area(1)"
+gives = "3.14"
+
+[[codedex.calls]]
+code = "circle_area(0)"
+gives = "0.0"

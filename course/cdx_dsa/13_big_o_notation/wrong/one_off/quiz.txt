@@ -1,0 +1,30 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+An algorithm takes 5n + 300 steps. What is its Big O?
+
+Answer 1: nope
+
+----- 2 -----
+An algorithm takes n^2 / 2 + 1000n steps. What is its Big O?
+
+Answer 2: O(n^2)
+
+----- 3 -----
+An algorithm always takes 1000000 steps, whatever n is. What is its Big O?
+
+Answer 3: O(1)
+
+----- 4 -----
+With 1000 items it takes 3 seconds, and with 2000 items 12 seconds. What is the most
+likely Big O?
+
+Answer 4: O(n^2)
+
+----- 5 -----
+Which grows most slowly for a large n?
+A: O(n)
+B: O(log n)
+C: O(n^2)
+
+Answer 5: B

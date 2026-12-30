@@ -1,0 +1,40 @@
+title = "Codédex Phaser 4: The Render Trio"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/04-the-render-trio"]
+lesson = '''
+A scene has three functions, which Phaser calls for you:
+
+    preload    loads files
+    create     puts things on the screen, once
+    update     runs in every frame
+
+They belong in the config: scene: { preload, create, update }. In them, this is the scene:
+
+    this.load.image("cat", "cat.png");      a name and an address
+    this.add.image(400, 300, "cat");        the middle of the picture goes there
+'''
+task = '''
+Load the picture from the address in the file under the name sky, and show it in the middle of the game.
+'''
+hints = [
+  "this.load.image(\"sky\", address) in preload.",
+  "The middle of 800 by 600 is 400, 300.",
+  "Do not forget the scene in the config.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.page]]
+code = "\"sky\" in T.loaded && T.loaded.sky.address.includes(\"sky4\")"
+message = "Load the picture in preload, under the name sky."
+
+[[codedex.page]]
+code = "T.seen(\"sky\").length === 1 && T.seen(\"sky\")[0].x === 400 && T.seen(\"sky\")[0].y === 300"
+message = "Show the picture in create, at 400, 300."

@@ -1,0 +1,41 @@
+title = "Codédex Matplotlib 4: Daily Steps"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/04-daily-steps"]
+lesson = '''
+A plot without words says nothing:
+
+    plt.title("...")
+    plt.xlabel("...")
+    plt.ylabel("...")
+'''
+task = '''
+Draw your steps of the last seven days: arrays days (texts) and steps (numbers). Add a title and
+a label for both axes.
+'''
+hints = [
+  "All three go between plt.plot and plt.show.",
+  "The x axis shows the days, the y axis the steps.",
+  "plt.xlabel(\"Day\")",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.calls]]
+code = "len(days), len(steps)"
+gives = "(7, 7)"
+
+[[codedex.calls]]
+code = "print(list(plt.gca().lines[0].get_ydata()) == list(steps))"
+prints = "True"
+
+[[codedex.calls]]
+code = "ax = plt.gca(); print(bool(ax.get_title() and ax.get_xlabel() and ax.get_ylabel()))"
+match = "True"
+message = "Give the plot a title and labels for both axes: plt.title, plt.xlabel, plt.ylabel."

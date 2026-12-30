@@ -1,0 +1,155 @@
+title = 'Exam drill: possible orders'
+kind = "quiz"
+main = "Quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/40-async.html", "https://nus-cs2030s.github.io/2627-s1/38-parallel.html", "https://nus-cs2030s.github.io/2627-s1/39-threads.html"]
+lesson = '''
+For "which outputs are possible", draw an arrow from each job to the jobs that
+wait for it. An output is possible when it never puts a job before something it
+waits for. Jobs without a path between them can come in either order.
+
+    a.thenRun(b)             a -> b
+    b.runAfterBoth(c, d)     b -> d  and  c -> d
+    f.join()                 the current method stops here until f is done
+
+These jobs run on background threads that do not keep the program alive. If main
+ends without a join, and nothing else is running, unfinished jobs are cut off.
+'''
+task = '''
+Answer the questions in quiz.txt. busy() takes a different, unknown time on each
+call. Each job calls busy() and then prints its letter.
+'''
+hints = [
+  'Draw the arrows first. For counting, put the forced letters down and see what is free.',
+  'Two jobs both started with runAsync have no arrow between them, even if one was created first.',
+  'For parallel reduce, ask: is it associative, and does the identity change nothing?',
+]
+
+[[questions]]
+name = "1"
+answer = '1'
+ask = '''
+    a = runAsync(A);   b = a.thenRun(B);   c = b.thenRun(C);   c.join();
+
+How many different outputs are possible?
+'''
+why = 'A -> B -> C is one chain, so only ABC.'
+
+[[questions]]
+name = "2"
+answer = '6'
+ask = '''
+    a = runAsync(A);   b = a.thenRunAsync(B);   c = a.thenRunAsync(C);
+    d = a.thenRunAsync(D);   allOf(b, c, d).join();
+
+How many different outputs are possible?
+'''
+why = 'A must be first. B, C and D are free: 3 x 2 x 1 = 6 orders.'
+
+[[questions]]
+name = "3"
+answer = 'AC'
+ask = '''
+    a = runAsync(A);   b = a.thenRunAsync(B);   c = runAsync(C);
+    d = b.runAfterBoth(c, D);   d.join();
+
+Which outputs are possible?  A: ABCD   B: BACD   C: CABD   D: ABDC
+'''
+why = 'A -> B -> D and C -> D. B may not come before A, and D must be last.'
+choose = true
+by = "prints"
+proof = '''
+
+%%
+String out = ""; String[] opts = {"ABCD", "BACD", "CABD", "ABDC"}; for (int i = 0; i < 4; i++) { String s = opts[i]; if (s.indexOf('A') < s.indexOf('B') && s.indexOf('B') < s.indexOf('D') && s.indexOf('C') < s.indexOf('D')) { out += (char) ('A' + i); } } System.out.println(out);
+'''
+
+[[questions]]
+name = "4"
+answer = 'ABD'
+ask = '''
+    runAsync(A);
+    b = runAsync(B);
+    b.join();
+    System.out.print("M");      // then main ends
+
+Which outputs are possible?  A: BM   B: ABM   C: AM   D: BMA
+'''
+why = 'main waits only for B, so B always comes before M. A may be cut off, or finish at any time before the program has fully stopped.'
+choose = true
+
+[[questions]]
+name = "5"
+answer = 'ABD'
+ask = '''
+    x = supplyAsync(() -> 2);
+
+Which of these give a CompletableFuture<Integer>?
+
+A: CompletableFuture<Integer> y = x.thenApply(n -> n + 1);
+B: CompletableFuture<Integer> y = x.thenCompose(n -> CompletableFuture.supplyAsync(() -> n + 1));
+C: CompletableFuture<Integer> y = x.thenApply(n -> CompletableFuture.supplyAsync(() -> n + 1));
+D: CompletableFuture<Integer> y = x.thenCombine(x, (m, n) -> m * n);
+'''
+why = 'thenApply is map, and thenCompose is flatMap. C gives a future inside a future.'
+choose = true
+by = "compiles"
+proof = '''
+class V { static CompletableFuture<Integer> x = CompletableFuture.supplyAsync(() -> 2); }
+%%
+A: CompletableFuture<Integer> y = V.x.thenApply(n -> n + 1);
+B: CompletableFuture<Integer> y = V.x.thenCompose(n -> CompletableFuture.supplyAsync(() -> n + 1));
+C: CompletableFuture<Integer> y = V.x.thenApply(n -> CompletableFuture.supplyAsync(() -> n + 1));
+D: CompletableFuture<Integer> y = V.x.thenCombine(V.x, (m, n) -> m * n);
+'''
+
+[[questions]]
+name = "6"
+answer = 'BC'
+ask = '''
+Which of these are safe as a parallel reduce on a stream of Integers?
+
+A: reduce(0, (a, b) -> a - b)
+B: reduce(1, (a, b) -> a * b)
+C: reduce(0, (a, b) -> Math.max(a, b))      (no number is negative)
+D: reduce(5, (a, b) -> a + b)
+'''
+why = 'Subtraction is not associative. In D, 5 is not an identity, so every chunk would add another 5.'
+choose = true
+
+[[questions]]
+name = "7"
+answer = '10'
+ask = '''
+    Stream.of(1, 2, 3, 4).parallel()
+        .reduce(0, (count, x) -> count + x, (a, b) -> a + b)
+
+What does it give?
+'''
+why = 'The identity is 0, both operations add, and adding is associative. So every way of splitting gives the same sum.'
+by = "prints"
+proof = '''
+
+%%
+System.out.println(Stream.of(1, 2, 3, 4).parallel().reduce(0, (count, x) -> count + x, (a, b) -> a + b));
+'''
+
+[[questions]]
+name = "8"
+answer = 'B'
+ask = '''
+    Thread t = new Thread(() -> System.out.print("T"));
+    t.run();
+    System.out.print("M");
+
+Which outputs are possible?  A: MT   B: TM   C: M
+'''
+why = 'run is an ordinary method call, so main prints T itself, first. Only start() begins a new thread.'
+choose = true
+by = "prints"
+proof = '''
+
+%%
+java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(); java.io.PrintStream old = System.out; System.setOut(new java.io.PrintStream(o)); Thread t = new Thread(() -> System.out.print("T")); t.run(); System.out.print("M"); System.setOut(old); System.out.println(o.toString().equals("TM") ? "B" : "A");
+'''

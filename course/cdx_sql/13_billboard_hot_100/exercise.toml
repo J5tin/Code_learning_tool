@@ -1,0 +1,24 @@
+title = "Codédex SQL 13: Billboard Hot 100"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/13-billboard-hot-100"]
+lesson = '''
+AVG(column) gives the average.
+'''
+task = '''
+What is the average duration of the songs in playlist?
+'''
+hints = [
+  "It has the same shape as SUM.",
+  "AVG with the column in brackets.",
+  "SELECT AVG(duration) FROM playlist;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["playlist"]
+wants = ["SELECT AVG(duration) FROM playlist"]

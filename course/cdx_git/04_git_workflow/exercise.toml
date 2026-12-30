@@ -1,0 +1,39 @@
+title = "Codédex Git 4: Git Workflow"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/git-github/04-git-workflow"]
+lesson = '''
+Saving a version takes two steps:
+
+    git add .                    puts all changes on the stage
+    git commit -m "Message"      saves what is on the stage, with a note
+
+The dot means: everything in this folder.
+'''
+task = '''
+The folder terminal-game is a repo with two new files. Go into it, and commit both, with a
+message of your own.
+'''
+hints = [
+  "First cd, then add, then commit.",
+  "The message goes in quotes after -m.",
+  "git commit -m \"Add the game\"",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+setup = "git init -q terminal-game; cd terminal-game; echo 'print(\"Ready?\")' > game.py; echo '100' > scores.txt"
+
+[[codedex.after]]
+code = "git -C terminal-game ls-tree --name-only HEAD | tr '\\n' ' '"
+pattern = "^game\\.py scores\\.txt"
+message = "The last commit should have both files in it."
+
+[[codedex.after]]
+code = "git -C terminal-game status --porcelain | wc -l"
+pattern = "^\\s*0$"
+message = "Nothing should be left to commit."

@@ -1,0 +1,30 @@
+title = 'Final project: a library'
+kind = "test"
+main = "LibraryTest"
+edit = "Library.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/java/41-bells", "https://www.codedex.io/java/42-coin-exhange"]
+lesson = '''
+This uses everything so far. Work in small steps: write one method, save, look at
+which checks pass, then write the next.
+
+To begin, give each method the right header and a simple return value such as
+false or 0, so that everything compiles.
+'''
+task = '''
+Write the class Library from a blank file:
+
+    addBook(title, copies)     adds copies of a book (more if it already exists)
+    available(title)           copies on the shelf, 0 if unknown
+    borrow(person, title)      false if no copy is available, or if the person
+                               already has 3 books. Otherwise true
+    giveBack(person, title)    false if the person does not have that book.
+                               Otherwise true
+    booksOf(person)            an ArrayList of titles in the order borrowed,
+                               empty if none
+'''
+hints = [
+  'Two maps work well: HashMap<String, Integer> for the shelf, HashMap<String, ArrayList<String>> for loans.',
+  'Write booksOf first, using loans.getOrDefault(person, new ArrayList<>()). The others can use it.',
+  "In borrow, after both checks: take one copy off the shelf, get the person's list, add the title, and put the list back in loans.",
+]

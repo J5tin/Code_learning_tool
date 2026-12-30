@@ -1,0 +1,43 @@
+title = "Codédex ML 19: Parameter Tuning I"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/19-parameter-tuning-i"]
+lesson = '''
+How many neighbors should vote? With 1, a single odd example decides (overfitting). With very many,
+all differences are washed out (underfitting). Such a setting, which you choose and the model does
+not learn, is called a hyperparameter.
+'''
+task = '''
+On the wine data in the file, train a KNN for each k from 1 to 15, and store its score on the test
+part in a dictionary scores. Print the best k and its score. If several are equally good, take the
+smallest.
+'''
+hints = [
+  "for k in range(1, 16):",
+  "scores[k] = KNeighborsClassifier(n_neighbors=k).fit(X_train, y_train).score(X_test, y_test)",
+  "max(scores, key=scores.get) gives the first of the best.",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\b\\d+\\b.*0\\.\\d+", message = "Print the best k and its score."}]
+
+[[codedex.calls]]
+code = "sorted(scores)"
+gives = "[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]"
+
+[[codedex.calls]]
+code = "all(abs(scores[k] - KNeighborsClassifier(n_neighbors=k).fit(X_train, y_train).score(X_test, y_test)) < 1e-9 for k in scores)"
+gives = "True"
+
+[[codedex.calls]]
+code = "k = max(sorted(scores), key=scores.get); numbers_([k, scores[k]], 0.006, last=True)"
+match = "True"
+message = "At the end, print the best k and its score. Best means the highest score, and among equals the smallest k."

@@ -1,0 +1,32 @@
+title = "Codédex C++ 19: Enter PIN"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/19-enter-pin"]
+lesson = '''
+while works as in Java.
+'''
+task = '''
+Ask for a PIN until it is 1234, then print  PIN accepted!  After each wrong one, print
+Incorrect PIN and ask again.
+'''
+hints = [
+  "Read once before the loop, and again inside it.",
+  "while (pin != 1234)",
+  "Inside: print the message, then std::cin >> pin;",
+]
+needs = [
+  {pattern = "while\\s*\\(", message = "Use a while loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "1234\n"
+match = [{pattern = "\\A(?![\\s\\S]*Incorrect)[\\s\\S]*PIN accepted!", message = "1234 should be accepted at once."}]
+
+[[codedex.checks]]
+stdin = "1\n2\n1234\n"
+match = [{pattern = "Incorrect[\\s\\S]*Incorrect[\\s\\S]*PIN accepted!", message = "Two wrong PINs, then 1234: two messages, then accepted."}]

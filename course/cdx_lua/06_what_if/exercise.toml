@@ -1,0 +1,46 @@
+title = "Codédex Lua 6: What If"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/06-what-if"]
+lesson = '''
+An if has then after the condition and end at the bottom. There are no curly brackets:
+
+    if lives == 0 then
+      print("Game over")
+    elseif lives == 1 then
+      print("Careful")
+    else
+      print("Go on")
+    end
+'''
+task = '''
+Make a variable GAME_LANG with the value 2. For 1, 2 and 3 print a welcome in another
+language each; 2 is Bienvenido. For any other value print  Select a language
+'''
+hints = [
+  "elseif is one word in Lua.",
+  "Compare with ==",
+  "if GAME_LANG == 1 then ... elseif GAME_LANG == 2 then ... else ... end",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\ABienvenido.*\\s*\\Z", message = "With GAME_LANG at 2, it should print  Bienvenido"}]
+
+[[codedex.swaps]]
+set = {GAME_LANG = "1"}
+match = [{pattern = "\\A(?!Bienvenido|Select)\\S.*\\s*\\Z", message = "It should print a welcome in another language."}]
+
+[[codedex.swaps]]
+set = {GAME_LANG = "3"}
+match = [{pattern = "\\A(?!Bienvenido|Select)\\S.*\\s*\\Z", message = "It should print a welcome in a third language."}]
+
+[[codedex.swaps]]
+set = {GAME_LANG = "4"}
+match = [{pattern = "\\ASelect a language\\s*\\Z", message = "It should print  Select a language"}]

@@ -1,0 +1,40 @@
+title = "Codédex CSS 16: Spaced Out"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/16-spaced-out"]
+lesson = '''
+margin works like padding, but outside the border. margin: auto on the left and right puts a
+box with a width in the middle.
+
+Between two ordinary boxes, one above the other, the larger margin counts, not the sum. (In a
+flex or grid box, which come later, they do add up.)
+'''
+task = '''
+Put outside-wrapper in the middle with margin auto. Give post-wrapper a margin of 15px at the
+top and at the bottom.
+'''
+hints = [
+  "outside-wrapper already has a width, so auto works.",
+  "margin-top and margin-bottom, or one margin with several values.",
+  "margin: 15px 0;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "css(\"#outside-wrapper\", \"margin-left\") === \"auto\" && css(\"#outside-wrapper\", \"margin-right\") === \"auto\""
+message = "Give outside-wrapper a margin of auto."
+
+[[codedex.page]]
+code = "css(\".post-wrapper\", \"margin-top\") === \"15px\" && css(\".post-wrapper\", \"margin-bottom\") === \"15px\""
+message = "Give post-wrapper a margin of 15px at the top and at the bottom."
+
+[[codedex.page]]
+code = "css(\".post-wrapper\", \"padding-top\") === \"50px\""
+message = "Keep the padding of post-wrapper."

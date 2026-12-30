@@ -1,0 +1,55 @@
+title = "Codédex HTML 20: Welp"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/20-welp"]
+lesson = '''
+type="number" can have a min, a max and a step: 0.5 allows halves.
+'''
+task = '''
+Make a form for reviews, with a label for every field (also for the radio buttons):
+- a required text field: what are you reviewing?
+- three radio buttons: would you try it again? No, Not sure, Yes
+- a required number from 1 to 5, in steps of 0.5
+- a textarea for the review
+- a submit button that says Submit review
+'''
+hints = [
+  "Each radio button has its own id, but they share a name.",
+  "<input type=\"number\" id=\"rating\" min=\"1\" max=\"5\" step=\"0.5\" required>",
+  "<input type=\"radio\" id=\"again-no\" name=\"again\"> <label for=\"again-no\">No</label>",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "$(\"form input[type=text]\")?.required"
+message = "Add a required text field."
+
+[[codedex.page]]
+code = "$$(\"form input[type=radio]\").length === 3 && $(\"input[type=radio]\").name !== \"\" && new Set($$(\"input[type=radio]\").map((radio) => radio.name)).size === 1"
+message = "Add three radio buttons that share a name."
+
+[[codedex.page]]
+code = "(() => { const n = $(\"form input[type=number]\"); return n && n.required && n.min === \"1\" && n.max === \"5\" && n.getAttribute(\"step\") === \"0.5\"; })()"
+message = "Add a required number, with min 1, max 5 and step 0.5."
+
+[[codedex.page]]
+code = "Boolean($(\"form textarea\"))"
+message = "Add a textarea."
+
+[[codedex.page]]
+code = "$$(\"form input:not([type=submit]), form textarea\").every((field) => labelled(field))"
+message = "Every field needs a label whose for is its id, also each radio button."
+
+[[codedex.page]]
+code = "$$(\"input[type=radio]\").map((radio) => labelled(radio).toLowerCase()).sort().join() === \"no,not sure,yes\""
+message = "The labels of the radio buttons should say No, Not sure and Yes."
+
+[[codedex.page]]
+code = "$$(\"form input[type=submit]\").some((input) => /^submit review$/i.test(input.value)) || $$(\"form button\").some((button) => /^submit review$/i.test(text(button)))"
+message = "Add a button that says  Submit review"

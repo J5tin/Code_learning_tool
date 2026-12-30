@@ -1,0 +1,49 @@
+title = "Codédex React 41: PonoPlayer"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/41-ponoplayer"]
+lesson = '''
+The last project: components, props, state, lists and routes in one app. Take your time, and look at preview.html now and
+then.
+'''
+task = '''
+Build the website of a small music player:
+- a nav on every page with links to Home, Gallery and Contact
+- Home (/): an h1 and a button  Play  that turns to  Pause  and back
+- Gallery (/gallery): at least three pictures, made with map, each with an alt
+- Contact (/contact): a form with an input. On submit, a p says  Thanks, Mei!  with the name from the input
+'''
+hints = [
+  "Start with the routes and three empty components.",
+  "Play and Pause: a state playing, true or false.",
+  "In Contact, keep two states: name (while typing) and sent (the name after the submit).",
+]
+needs = [
+  {pattern = "\\.map\\(", message = "Make the pictures with map."},
+]
+
+[codedex]
+seen = "solution"
+router = true
+
+[[codedex.page]]
+code = "$$(\"nav a\").map((a) => text(a)).join() === \"Home,Gallery,Contact\" && text(\"h1\") !== \"\""
+message = "Show the nav with Home, Gallery and Contact, and an h1 on the front page."
+
+[[codedex.page]]
+code = "text(\"button\") === \"Play\" && (await click(\"button\"), text(\"button\")) === \"Pause\" && (await click(\"button\"), text(\"button\")) === \"Play\""
+message = "The button should change from  Play  to  Pause  and back."
+
+[[codedex.page]]
+code = "(await click(button(\"Gallery\")), $$(\"img\").length >= 3 && $$(\"img\").every((img) => img.alt && img.src)) && $(\"nav\") !== null"
+message = "The gallery needs at least three pictures with src and alt, and still the nav."
+
+[[codedex.page]]
+code = "(await click(button(\"Contact\")), await type(\"form input\", \"Mei\"), !/Thanks/.test(text()))"
+message = "Before the submit, there should be no thanks yet."
+
+[[codedex.page]]
+code = "(await submit(\"form\"), $$(\"p\").map((p) => text(p)).join()) === \"Thanks, Mei!\""
+message = "After the submit, a p should say  Thanks, Mei!"

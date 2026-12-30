@@ -1,0 +1,25 @@
+Each snippet is separate. Will it compile and run (ok), fail to compile
+(error), or compile but throw an exception when run (crash)?
+
+A:
+    List<Number> list = new ArrayList<Integer>();
+
+B:
+    List<? extends Number> list = new ArrayList<Integer>(List.of(1, 2));
+    Number n = list.get(0);
+
+C:
+    List<? extends Number> list = new ArrayList<Integer>();
+    list.add(5);
+
+D:
+    List<? super Integer> list = new ArrayList<Number>();
+    list.add(5);
+
+E:
+    List<? super Integer> list = new ArrayList<Number>(List.of(1));
+    Integer i = list.get(0);
+
+F:
+    List<?> list = new ArrayList<String>(List.of("a"));
+    Object o = list.get(0);

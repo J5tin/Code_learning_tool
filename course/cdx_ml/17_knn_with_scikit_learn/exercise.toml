@@ -1,0 +1,33 @@
+title = "Codédex ML 17: KNN with scikit-learn"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/17-knn-with-scikit-learn"]
+lesson = '''
+The flowers of the iris data belong to three species, numbered 0, 1 and 2.
+
+    KNeighborsClassifier(n_neighbors=3)
+'''
+task = '''
+Load the iris data, split it (test_size 0.2, random_state 42), and let a KNN with 3 neighbors
+learn. Store the predictions for the test part in predictions, and print them.
+'''
+hints = [
+  "load_iris(return_X_y=True) gives X and y.",
+  "stratify is not needed here: use only test_size and random_state.",
+  "model = KNeighborsClassifier(n_neighbors=3)",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\[1 0 2 1 1", message = "Print the predictions for the test part."}]
+
+[[codedex.calls]]
+code = "model.n_neighbors, model.n_samples_fit_, len(predictions)"
+gives = "(3, 120, 30)"

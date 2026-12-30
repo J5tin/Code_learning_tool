@@ -1,0 +1,53 @@
+title = "Codédex Node 17: Dream House"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/17-dream-house"]
+lesson = '''
+request.url is the part of the address after the port: / for the front page, /kitchen for the
+kitchen. With an if, one server can give many pages.
+'''
+task = '''
+Write a server on port 3000 for your dream house, with the type text/html. Every page has an
+h1:
+
+    /           Welcome
+    /kitchen    Kitchen
+    /bedroom    Bedroom
+    others      Not Found, with status 404
+'''
+hints = [
+  "Use if and else if on request.url, and else for the 404.",
+  "Set the status in each branch: response.writeHead(404, { \"Content-Type\": \"text/html\" });",
+  "response.end(\"<h1>Kitchen</h1>\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.requests]]
+status = "^200$"
+type = "^text/html"
+text = "<h1[^>]*>[^<]*Welcome"
+message = "The front page should have an h1 with Welcome, status 200 and the type text/html."
+
+[[codedex.requests]]
+path = "/kitchen"
+status = "^200$"
+text = "<h1[^>]*>[^<]*Kitchen"
+message = "/kitchen should have an h1 with Kitchen."
+
+[[codedex.requests]]
+path = "/bedroom"
+status = "^200$"
+text = "<h1[^>]*>[^<]*Bedroom"
+message = "/bedroom should have an h1 with Bedroom."
+
+[[codedex.requests]]
+path = "/dungeon"
+status = "^404$"
+text = "Not Found"
+message = "An unknown address should give Not Found, with status 404."

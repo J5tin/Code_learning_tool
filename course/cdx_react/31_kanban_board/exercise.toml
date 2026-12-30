@@ -1,0 +1,47 @@
+title = "Codédex React 31: Kanban Board"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/31-kanban-board"]
+lesson = '''
+To change one object in an array in the state, make a new array with map, and a new object for that one:
+
+    setTasks(tasks.map((task) => task.id === id ? { ...task, done: true } : task));
+'''
+task = '''
+Show the tasks of the file in three columns: a div with the class column for each status, with an h2 (To Do,
+In Progress, Done). Each task is a div with the class task, with its title in a p and a select with the three
+statuses. A change in the select moves the task to that column.
+'''
+hints = [
+  "columns.map(...), and in it tasks.filter((task) => task.status === column.status)",
+  "The select has value={task.status} and an onChange with move(task.id, e.target.value).",
+  "In move, use map as in the lesson.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "$$(\".column h2\").map((h) => text(h)).join() === \"To Do,In Progress,Done\""
+message = "Show three columns with the titles To Do, In Progress and Done."
+
+[[codedex.page]]
+code = "$$(\".column\").map((c) => [...c.querySelectorAll(\".task p\")].map((p) => text(p)).join(\"+\")).join() === \"Buy milk+Sleep,Learn React,\""
+message = "At the start, Buy milk and Sleep are in To Do, and Learn React is in In Progress."
+
+[[codedex.page]]
+code = "$$(\".task select\").length === 3 && $(\".task select\").value === \"todo\""
+message = "Each task needs a select that shows its status."
+
+[[codedex.page]]
+code = "(await type(\".task select\", \"done\"), $$(\".column\").map((c) => [...c.querySelectorAll(\".task p\")].map((p) => text(p)).join(\"+\")).join()) === \"Sleep,Learn React,Buy milk\""
+message = "With done in its select, Buy milk should move to the column Done, and the others should stay."
+
+[[codedex.page]]
+code = "!warned.some((line) => /key/.test(line))"
+message = "Give the elements in map a key."

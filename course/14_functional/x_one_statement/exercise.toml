@@ -1,0 +1,34 @@
+title = 'Exam practice: one return statement each'
+kind = "test"
+main = "LibraryTest"
+edit = "Library.java"
+starter_fails = "source"
+links = ["https://nus-cs2030s.github.io/2627-s1/35-stream.html", "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Stream.html"]
+lesson = '''
+The second practical gives you working loops and asks for streams, with strict
+rules: each method is one return statement, with no loops, if, switch or ?:, and no
+lambda with a { block }.
+
+Useful pieces:
+
+    .map(b -> b.pages()).reduce(0, (a, b) -> a + b)   add up numbers
+    .flatMap(b -> b.tags().stream())                  many lists into one
+    .distinct()   .sorted()   .limit(n)   .toList()
+    (int) stream.count()                              count gives a long
+
+A stream can start inside a lambda. That is how you group: for each different
+name, go through the whole list again and keep the matches.
+'''
+task = '''
+Rewrite every method of Library.java under those rules. The loops show exactly
+what each one must return. Compare strings with equals.
+'''
+hints = [
+  'totalPages: map each book to its pages, then reduce with 0 and addition.',
+  'booksByTag: start with the different tags in order (flatMap, distinct), then map each tag to a list made by filtering books again.',
+  'longestTitle: map to titles, then reduce("", ...) cannot use ?:, so use sorted with Comparator.comparing(t -> -t.length()), then findFirst().orElse("").',
+]
+
+[[needs]]
+shape = 'functional'
+message = 'The answers are right. Now follow the rules: every method is one return statement.'

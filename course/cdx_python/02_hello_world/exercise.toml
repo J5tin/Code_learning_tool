@@ -1,0 +1,27 @@
+title = "Codédex Python 2: Hello World"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/02-hello-world"]
+lesson = '''
+print writes one line. It is Java's System.out.println, but shorter.
+'''
+task = '''
+Print exactly:
+
+    Hello World!
+'''
+hints = [
+  "Mind the capitals and the !",
+  "Put the whole text in one pair of quotes.",
+  "print('Hello World!')",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "^Hello World!\\s*$", message = "It should print  Hello World!"}]

@@ -1,0 +1,33 @@
+title = 'Stage review: from a blank file'
+kind = "output"
+main = "poem.s"
+edit = "poem.s"
+starter_fails = "compile"
+links = []
+lesson = '''
+You have everything for a complete program: data, two system calls, and an exit
+code. A program must always end with exit. Without it, the processor simply runs
+on into whatever comes next in memory, and crashes.
+
+syscall changes rax, rcx and r11. The other registers keep their values.
+'''
+task = '''
+Write poem.s from scratch. It prints these two lines and ends with exit code 7:
+
+    Registers are few,
+    so use them well.
+
+Start with .intel_syntax noprefix and .globl _start.
+'''
+hints = [
+  'Both lines may be one text, with \n in the middle and at the end.',
+  'The order is: .data with the text, .text, _start:, write, exit.',
+  'For exit: mov rax, 60 and mov rdi, 7, then syscall.',
+]
+
+[[cases]]
+exit = 7
+stdout = '''
+Registers are few,
+so use them well.
+'''

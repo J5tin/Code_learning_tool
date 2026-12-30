@@ -1,0 +1,38 @@
+title = "Codédex Java+ 7: Smart Lock"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/intermediate-java/07-smart-lock"]
+lesson = '''
+Encapsulation: fields are private, and other code uses getters and setters. This is the
+Java convention; in CS2030S you learn to avoid getters and setters where you can.
+'''
+task = '''
+Give SmartLock public getters and setters for both fields:
+
+    getDoorName()  setDoorName(String)  getIsLocked()  setIsLocked(boolean)
+'''
+hints = [
+  "A getter returns the field, a setter changes it.",
+  "In a setter the parameter hides the field, so use this.",
+  "public void setDoorName(String doorName) { this.doorName = doorName; }",
+]
+needs = [
+  {pattern = "private\\s+String\\s+doorName[\\s\\S]*private\\s+boolean\\s+isLocked", message = "Keep both fields private."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AFront Door locked: true\\s*\\Z", message = "It should print  Front Door locked: true"}]
+
+[[codedex.calls]]
+code = "new SmartLock().getIsLocked()"
+gives = "false"
+
+[[codedex.calls]]
+code = "var l = new SmartLock(); l.setIsLocked(true); l.setIsLocked(false); System.out.print(l.getIsLocked())"
+prints = "false"

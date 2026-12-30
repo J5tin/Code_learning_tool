@@ -1,0 +1,32 @@
+title = "Codédex C# 44: Museum of You"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/44-museum-of-you"]
+lesson = '''
+A class with a constructor for three values, used three times.
+'''
+task = '''
+Write a class Artwork with the public fields title (string), artist (string) and year (int),
+and a constructor for the three in this order. Make three artworks, and print them:
+
+    Water Lilies by Claude Monet (1906)
+'''
+hints = [
+  "The order in new must be the order in the constructor.",
+  "new Artwork(\"Water Lilies\", \"Claude Monet\", 1906)",
+  "Write a method that prints one artwork, and call it three times, if you like.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(.+ by .+ \\(-?\\d+\\)\\s*){3}\\Z", message = "Print three artworks, each as in the task."}]
+
+[[codedex.calls]]
+code = "var a = new Artwork(\"T\", \"A\", 7); Console.WriteLine(a.title + a.artist + (a.year + 1))"
+prints = "TA8"

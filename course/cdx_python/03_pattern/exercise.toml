@@ -1,0 +1,32 @@
+title = "Codédex Python 3: Pattern"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/03-pattern"]
+lesson = '''
+Spaces inside quotes are printed exactly as you type them.
+'''
+task = '''
+Print this triangle, with the spaces just as they are:
+
+           1
+         2 3
+       4 5 6
+    7 8 9 10
+
+The last line starts at the left edge, and the others are lined up on the right.
+'''
+hints = [
+  "Four prints, one for each line.",
+  "Every line is 8 characters wide, counting the spaces in front.",
+  "The first line has 7 spaces before the 1, the second 5, the third 3.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A {7}1 *\\n {5}2 3 *\\n {3}4 5 6 *\\n7 8 9 10\\s*\\Z", message = "The spaces are not right yet: 7, 5, 3 and 0 in front."}]

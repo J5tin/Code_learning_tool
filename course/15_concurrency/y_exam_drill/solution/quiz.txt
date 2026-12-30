@@ -1,0 +1,65 @@
+Write each answer after "Answer N:" and save. Spaces do not matter, but capitals do.
+
+1.     a = runAsync(A);   b = a.thenRun(B);   c = b.thenRun(C);   c.join();
+
+How many different outputs are possible?
+
+Answer 1: 1
+
+2.     a = runAsync(A);   b = a.thenRunAsync(B);   c = a.thenRunAsync(C);
+    d = a.thenRunAsync(D);   allOf(b, c, d).join();
+
+How many different outputs are possible?
+
+Answer 2: 6
+
+3.     a = runAsync(A);   b = a.thenRunAsync(B);   c = runAsync(C);
+    d = b.runAfterBoth(c, D);   d.join();
+
+Which outputs are possible?  A: ABCD   B: BACD   C: CABD   D: ABDC
+
+Answer 3: AC
+
+4.     runAsync(A);
+    b = runAsync(B);
+    b.join();
+    System.out.print("M");      // then main ends
+
+Which outputs are possible?  A: BM   B: ABM   C: AM   D: BMA
+
+Answer 4: ABD
+
+5.     x = supplyAsync(() -> 2);
+
+Which of these give a CompletableFuture<Integer>?
+
+A: CompletableFuture<Integer> y = x.thenApply(n -> n + 1);
+B: CompletableFuture<Integer> y = x.thenCompose(n -> CompletableFuture.supplyAsync(() -> n + 1));
+C: CompletableFuture<Integer> y = x.thenApply(n -> CompletableFuture.supplyAsync(() -> n + 1));
+D: CompletableFuture<Integer> y = x.thenCombine(x, (m, n) -> m * n);
+
+Answer 5: ABD
+
+6. Which of these are safe as a parallel reduce on a stream of Integers?
+
+A: reduce(0, (a, b) -> a - b)
+B: reduce(1, (a, b) -> a * b)
+C: reduce(0, (a, b) -> Math.max(a, b))      (no number is negative)
+D: reduce(5, (a, b) -> a + b)
+
+Answer 6: BC
+
+7.     Stream.of(1, 2, 3, 4).parallel()
+        .reduce(0, (count, x) -> count + x, (a, b) -> a + b)
+
+What does it give?
+
+Answer 7: 10
+
+8.     Thread t = new Thread(() -> System.out.print("T"));
+    t.run();
+    System.out.print("M");
+
+Which outputs are possible?  A: MT   B: TM   C: M
+
+Answer 8: B

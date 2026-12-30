@@ -1,0 +1,42 @@
+title = "Codédex Lua 12: On a Quest"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/12-on-a-quest"]
+lesson = '''
+A table with names works like an object. Setting a field to nil removes it.
+'''
+task = '''
+Make a table quest with name, location, reward (500) and completed (false). Then set
+completed to true, add a field difficulty with "hard", and remove reward. If the quest is
+completed, print:
+
+    You've completed the quest: (its name)
+'''
+hints = [
+  "quest.difficulty = \"hard\"  adds a field.",
+  "Remove the reward with nil.",
+  "if quest.completed then ... end",
+]
+needs = [
+  {pattern = "quest\\.reward\\s*=\\s*nil|quest\\[[\"']reward[\"']\\]\\s*=\\s*nil", message = "Remove the reward by setting it to nil."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AYou've completed the quest: \\S.*\\s*\\Z", message = "Print the line in the task, with the name of the quest."}]
+
+[[codedex.calls]]
+code = "quest.completed"
+gives = "true"
+
+[[codedex.calls]]
+code = "quest.difficulty"
+gives = "hard"
+
+[[codedex.calls]]
+code = "quest.reward"
+gives = "nil"

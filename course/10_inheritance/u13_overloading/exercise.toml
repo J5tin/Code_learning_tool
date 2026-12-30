@@ -1,0 +1,36 @@
+title = 'Unit 13: Same name, different parameters'
+kind = "test"
+main = "AlarmTest"
+edit = "Alarm.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/13-overloading.html"]
+lesson = '''
+Overloading means several methods with the same name but different parameter
+types, order or number. The return type and the parameter names do not count.
+
+Constructors can be overloaded too. One can hand over to another with this(...),
+as its first statement:
+
+    public Timer() {
+      this(60);
+    }
+'''
+task = '''
+Allow alarms to be created in three ways:
+
+    new Alarm(7, 30)     hour and minute
+    new Alarm(7)         on the hour: 7:00
+    new Alarm()          the usual 6:45
+
+Add snooze(), which delays by 5 minutes, and snooze(int minutes). Times wrap
+around after 23:59. Do not repeat the storing or the arithmetic.
+'''
+hints = [
+  'Two new constructors, each with a single line using this(...).',
+  'snooze() can call this.snooze(5).',
+  'Store minutes since midnight: (this.minutes + minutes) % (24 * 60) wraps around.',
+]
+
+[[needs]]
+pattern = '\bthis\s*\([\s\S]*\bthis\s*\('
+message = 'Let the two shorter constructors call the first one with this(...).'

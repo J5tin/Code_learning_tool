@@ -1,0 +1,30 @@
+title = 'Lists that grow'
+kind = "test"
+main = "GuestsTest"
+edit = "Guests.java"
+starter_fails = "tests"
+links = ["https://www.codedex.io/java/39-is-this-your-card"]
+lesson = '''
+An ArrayList grows and shrinks as needed:
+
+    import java.util.ArrayList;
+
+    ArrayList<String> names = new ArrayList<>();
+    names.add("Mei");        names.get(0)          names.size()
+    names.remove("Mei");     names.contains("Mei")
+    for (String name : names) { ... }
+
+The type goes between < >. It must be a class, so use Integer for int and Double
+for double. The conversion happens by itself.
+'''
+task = '''
+    invite(name)     adds the name unless it is already there.
+                     Returns true if it was added
+    cancel(name)     removes the name. Returns true if it was there
+    longNames(n)     a new ArrayList of the names with more than n letters
+'''
+hints = [
+  'invite: check names.contains(name) first.',
+  'remove(name) already returns true or false.',
+  'longNames: make a new list, loop over names, and add those with name.length() > n.',
+]

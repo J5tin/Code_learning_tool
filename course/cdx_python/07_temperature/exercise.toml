@@ -1,0 +1,30 @@
+title = "Codédex Python 7: Temperature"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/07-temperature"]
+lesson = '''
++ - * / work as in Java, with one difference: / always gives a float, so 7 / 2 is 3.5.
+Brackets go first.
+'''
+task = '''
+Turn Fahrenheit into Celsius. Set temp_f to 56. Work out temp_c with this formula and
+print it:
+
+    C = (F - 32) / 1.8
+'''
+hints = [
+  "Set temp_f first, then use it in the formula.",
+  "Keep the brackets, or Python divides before it subtracts.",
+  "temp_c = (temp_f - 32) / 1.8",
+]
+needs = [
+  {pattern = "temp_c\\s*=.*temp_f", message = "Work out temp_c from temp_f."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "13\\.33", message = "56 °F is about 13.33 °C."}]

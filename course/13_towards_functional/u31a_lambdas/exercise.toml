@@ -1,0 +1,46 @@
+title = 'Unit 31: Functions as values'
+kind = "test"
+main = "FunctionsTest"
+edit = "Functions.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/31-functions.html"]
+lesson = '''
+A pure function only computes a result from its arguments: no printing, no
+changing fields, no exceptions, and the same answer every time.
+
+In Java, a function value is an object with one method. A lambda is a short way to
+write it:
+
+    Transformer<Integer, Integer> square = x -> x * x;
+    square.transform(5)            25
+
+    Transformer<String, Integer> size = String::length;     method reference
+
+Functions can take and return functions. A curried function takes its arguments
+one at a time, and returns a function until it has them all:
+
+    Transformer<Integer, Transformer<Integer, Integer>> add = x -> y -> x + y;
+    add.transform(3).transform(4)     7
+'''
+task = '''
+    chain(f, g)       a function that applies f first, and then g
+    twice(f)          a function that applies f two times
+    MULTIPLY          a curried function: x -> y -> x times y
+    TRIPLE            made from MULTIPLY, by giving it only 3
+
+Use lambdas, and no anonymous classes (new Transformer...).
+'''
+hints = [
+  'chain returns x -> g.transform(f.transform(x)).',
+  'twice can use chain.',
+  'MULTIPLY = x -> y -> x * y; and TRIPLE = MULTIPLY.transform(3);',
+]
+
+[[needs]]
+pattern = 'new\s+Transformer'
+message = 'Use lambdas instead of anonymous classes.'
+absent = true
+
+[[needs]]
+pattern = 'TRIPLE\s*=\s*(Functions\.)?MULTIPLY\.transform\('
+message = 'Make TRIPLE by giving MULTIPLY only its first argument.'

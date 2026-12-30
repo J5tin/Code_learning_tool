@@ -1,0 +1,38 @@
+title = "Codédex C# 37: Ticket Pool"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/37-ticket-pool"]
+lesson = '''
+Several parameters are separated by commas, and a call gives them in the same order.
+'''
+task = '''
+Write a method CalculateCost(string artist, int ticketPrice, int tickets, int people) that
+prints what each person pays (whole dollars, without the rest):
+
+    Mitski: $125 per person
+
+Call it for at least two concerts.
+'''
+hints = [
+  "The total is ticketPrice * tickets.",
+  "int divided by int drops the rest, which is what we want here.",
+  "Console.WriteLine(artist + \": $\" + cost + \" per person\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(.+: \\$\\d+ per person\\s*){2}", message = "Call the method for at least two concerts."}]
+
+[[codedex.calls]]
+code = "CalculateCost(\"Charli\", 300, 8, 7)"
+prints = "Charli: $342 per person"
+
+[[codedex.calls]]
+code = "CalculateCost(\"Bon Iver\", 10, 3, 2)"
+prints = "Bon Iver: $15 per person"

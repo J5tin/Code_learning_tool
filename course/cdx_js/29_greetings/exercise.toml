@@ -1,0 +1,36 @@
+title = "Codédex JS 29: Greetings"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/29-greetings"]
+lesson = '''
+A function is made with the word function, without types:
+
+    function hello() {
+      console.log("Hello");
+    }
+
+    hello();
+'''
+task = '''
+Write a function greetings that prints 1, 2 and 3 and then Hello, everyone! each on its own
+line. Call it.
+'''
+hints = [
+  "The loop goes inside the function.",
+  "The last line comes after the loop, still inside the function.",
+  "greetings();  at the bottom calls it.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A1\\n2\\n3\\nHello, everyone!\\s*\\Z", message = "It should print 1, 2, 3 and  Hello, everyone!"}]
+
+[[codedex.calls]]
+code = "greetings()"
+prints = "1\n2\n3\nHello, everyone!"

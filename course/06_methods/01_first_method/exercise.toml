@@ -1,0 +1,34 @@
+title = 'Naming a piece of work'
+kind = "test"
+main = "GreeterTest"
+edit = "Greeter.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/java/26-double-square"]
+lesson = '''
+A method is a named piece of code you can run again and again:
+
+    public static void cheer() {
+      System.out.println("Go team!");
+    }
+
+    cheer();        runs it once
+
+It sits inside the class but next to main, not inside it. void means it gives
+nothing back. For now, start every method with public static.
+
+From here on, the checker calls your methods directly instead of only looking at
+what your program prints. You can read its checks in GreeterTest.java, in the
+same folder. Ignore the () -> in it for now.
+'''
+task = '''
+Write a method called wave that prints one line:
+
+    Hello there!
+
+Then make greetTwice call wave two times. Do not repeat the println.
+'''
+hints = [
+  'Put wave inside the class Greeter, outside every other method.',
+  'To run a method, write its name, two brackets and a semicolon.',
+  'public static void wave() { System.out.println("Hello there!"); }',
+]

@@ -1,0 +1,31 @@
+title = "Codédex C# 41: Dream Job"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/41-dream-job"]
+lesson = '''
+new makes an object from a class. Each object has its own values in the fields.
+'''
+task = '''
+Write a class Job with the public fields title (string) and salary (int). In Main, make an
+object dreamJob, fill it, and print the title and then the salary.
+'''
+hints = [
+  "Job dreamJob = new Job();",
+  "dreamJob.salary = 100000;",
+  "Two WriteLine statements.",
+]
+needs = [
+  {pattern = "(Job|var)\\s+dreamJob\\s*=", message = "Make a Job called dreamJob."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+\\n\\d+\\s*\\Z", message = "Print the title, and below it the salary."}]
+
+[[codedex.calls]]
+code = "var j = new Job(); j.title = \"X\"; j.salary = 5; Console.WriteLine(j.title + (j.salary + 1))"
+prints = "X6"

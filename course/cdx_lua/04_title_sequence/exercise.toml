@@ -1,0 +1,33 @@
+title = "Codédex Lua 4: Title Sequence"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/04-title-sequence"]
+lesson = '''
+Two dots join texts, and numbers too: "Level " .. 3
+'''
+task = '''
+Fill part_credits and part_start_game in the file, so that it prints, with your own values:
+
+    Created by Maxie, 2026
+    Press A to begin.
+
+Build both from the variables name, year and key.
+'''
+hints = [
+  "Mind the spaces: they belong inside the quotes.",
+  "The comma after the name is text too: \", \"",
+  "part_credits = \"Created by \" .. name .. \", \" .. year",
+]
+needs = [
+  {pattern = "part_credits\\s*=[^\\n]*\\bname\\b[^\\n]*\\byear\\b", message = "Build part_credits from name and year."},
+  {pattern = "part_start_game\\s*=[^\\n]*\\bkey\\b", message = "Build part_start_game from key."},
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\ACreated by \\S.*, \\d+\\nPress \\S+ to (begin|start)\\.?\\s*\\Z", message = "Compare the two lines with those in the task."}]

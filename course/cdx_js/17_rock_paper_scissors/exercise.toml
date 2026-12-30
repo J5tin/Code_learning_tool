@@ -1,0 +1,45 @@
+title = "Codédex JS 17: Rock Paper Scissors"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/17-rock-paper-scissors"]
+lesson = '''
+An if can stand inside another if. With 0 for rock, 1 for paper and 2 for scissors,
+Math.floor(Math.random() * 3) picks one.
+'''
+task = '''
+Set player to 2 (scissors), and computer to a random 0, 1 or 2. Print one of:
+
+    The player won!        The computer won!        Draw
+'''
+hints = [
+  "If the two are equal, it is a draw. Test that first.",
+  "Rock (0) beats scissors (2), scissors beat paper (1), paper beats rock.",
+  "player === 0 && computer === 2 || player === 1 && computer === 0 || player === 2 && computer === 1",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+times = 36
+match = [{pattern = "(The player won!|The computer won!|Draw)\\s*\\Z", message = "It should end with one of the three results."}]
+some = ["The player won!", "The computer won!", "Draw"]
+
+[[codedex.swaps]]
+set = {player = "2"}
+before = "Math.random = () => 0;\n"
+match = [{pattern = "The computer won!\\s*\\Z", message = "Rock (0) beats scissors (2), so the computer should win."}]
+
+[[codedex.swaps]]
+set = {player = "2"}
+before = "Math.random = () => 0.4;\n"
+match = [{pattern = "The player won!\\s*\\Z", message = "Scissors (2) beat paper (1), so the player should win."}]
+
+[[codedex.swaps]]
+set = {player = "2"}
+before = "Math.random = () => 0.8;\n"
+match = [{pattern = "Draw\\s*\\Z", message = "Scissors (2) against scissors should be a Draw."}]

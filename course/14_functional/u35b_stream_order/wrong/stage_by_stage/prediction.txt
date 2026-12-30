@@ -1,0 +1,12 @@
+start
+see 1
+see 2
+see 3
+see 4
+keep 2
+keep 4
+6
+a
+bb
+cc
+true

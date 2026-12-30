@@ -1,0 +1,87 @@
+title = 'Practical 2, paper A: songs and playlists'
+minutes = 120
+
+[[parts]]
+name = 'Question 1'
+marks = 4
+test = "Q1Test"
+files = ["Song.java"]
+
+[[parts]]
+name = 'Question 2a (basic)'
+marks = 3
+test = "Q2aTest"
+files = ["Playlist.java"]
+
+[[parts.needs]]
+shape = 'no-casts'
+message = 'Playlist must not use casts.'
+
+[[parts]]
+name = 'Question 2b (flexible)'
+marks = 3
+test = "Q2bTest"
+files = ["Playlist.java"]
+
+[[parts.rejects]]
+error = 'incompatible|not within bounds|inferred type'
+code = '''
+import java.util.List;
+
+class Client {
+  void f(Playlist<Song> songs) {
+    Playlist<String> words = songs.map(s -> s.title());
+  }
+}
+'''
+message = 'map should give only playlists of songs.'
+
+[[parts]]
+name = 'Question 3'
+marks = 3
+test = "Q3Test"
+files = ["Q3.java"]
+
+[[parts.needs]]
+shape = 'functional'
+message = 'This question must be functional: one return statement, and no loops, if, ?: or { blocks }.'
+
+[[parts]]
+name = 'Question 4'
+marks = 3
+test = "Q4Test"
+files = ["Q4.java"]
+
+[[parts.needs]]
+shape = 'functional'
+message = 'This question must be functional: one return statement, and no loops, if, ?: or { blocks }.'
+
+[[parts]]
+name = 'Question 5'
+marks = 3
+test = "Q5Test"
+files = ["Q5.java"]
+
+[[parts.needs]]
+shape = 'functional'
+message = 'This question must be functional: one return statement, and no loops, if, ?: or { blocks }.'
+
+[[parts]]
+name = 'Question 6'
+marks = 3
+test = "Q6Test"
+files = ["Q6.java"]
+
+[[parts.needs]]
+shape = 'functional'
+message = 'This question must be functional: one return statement, and no loops, if, ?: or { blocks }.'
+
+[[parts]]
+name = 'Question 7'
+marks = 3
+test = "Q7Test"
+files = ["Q7.java"]
+
+[[parts.needs]]
+shape = 'functional'
+message = 'This question must be functional: one return statement, and no loops, if, ?: or { blocks }.'

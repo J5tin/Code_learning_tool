@@ -1,0 +1,28 @@
+title = "Codédex Node 4: Favorite Lyrics"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/04-favorite-lyrics"]
+lesson = '''
+An apostrophe ends a text in single quotes. Use double quotes around it, or write \'
+'''
+task = '''
+Print at least two lines that you like from a song (or your own), and then a line that
+starts with a dash and says where they are from:
+
+    - Mei, in the shower
+'''
+hints = [
+  "One console.log for each line.",
+  "If a line has an apostrophe, put it in double quotes.",
+  "console.log(\"- Mei, in the shower\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A[^\\S\\n]*\\S.*\\n([^\\S\\n]*\\S.*\\n)+\\s*- ?\\S.*\\s*\\Z", message = "Print at least two lines, and then a line that starts with a dash."}]

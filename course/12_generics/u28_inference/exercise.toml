@@ -1,0 +1,71 @@
+title = 'Unit 28: What does Java infer?'
+kind = "verdict"
+main = "Client"
+edit = "answers.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/28-inference.html"]
+lesson = '''
+When you leave out the type arguments, Java works them out from three sources:
+
+1. the arguments you pass,
+2. the bounds of the type parameters,
+3. the target: what the result is assigned to.
+
+Each gives a constraint such as Integer <: T or T <: Number. Java looks for a type
+that satisfies all of them. With only lower limits (Integer <: T) it picks the
+most specific supertype. If nothing fits, the call does not compile.
+'''
+task = '''
+All snippets use these methods:
+
+    static <T> T pick(T a, T b)
+    static <T extends Number> T number(T a, T b)
+    static <T> List<T> listOf(T a)
+
+For each write ok, error or crash in answers.txt. Write the constraints down
+first.
+'''
+hints = [
+  'pick(1, "a"): Integer <: T and String <: T. Object satisfies both, if the target allows it.',
+  'C adds the bound T <: Number. D has List<T> as its target, so T must be exactly Number.',
+  'E: a separate variable has the type List<Integer> already fixed, and generics are invariant.',
+]
+
+[[snippets]]
+name = "A"
+verdict = "ok"
+code = 'Object o = Tools.pick(1, "a");'
+why = 'T can be Object.'
+
+[[snippets]]
+name = "B"
+verdict = "error"
+code = 'Integer i = Tools.pick(1, "a");'
+why = 'String <: T and T <: Integer cannot both hold.'
+
+[[snippets]]
+name = "C"
+verdict = "error"
+code = 'Object o = Tools.number(1, "a");'
+why = 'String <: T <: Number is impossible.'
+
+[[snippets]]
+name = "D"
+verdict = "ok"
+code = 'List<Number> list = Tools.listOf(1);'
+why = 'The target makes T = Number, and Integer <: Number is satisfied.'
+
+[[snippets]]
+name = "E"
+verdict = "error"
+code = '''
+List<Integer> ints = Tools.listOf(1);
+List<Number> list = ints;
+'''
+why = 'Here T was inferred as Integer in the first line. Invariance does the rest.'
+
+[[snippets]]
+name = "F"
+verdict = "ok"
+code = 'Number n = Tools.number(1, 2.5);'
+why = 'Integer <: T, Double <: T and T <: Number all hold for T = Number.'

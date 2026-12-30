@@ -1,0 +1,41 @@
+title = 'Variables and types'
+kind = "output"
+main = "Backpack"
+edit = "Backpack.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/java/06-storage-box"]
+lesson = '''
+A variable is a named box for a value. Java wants to know its type first:
+
+    int laps = 5;              whole number
+    double price = 2.50;       number with a decimal point
+    boolean open = true;       true or false
+    char grade = 'A';          one character, in single quotes
+    String name = "Mei";       text, in double quotes (capital S)
+
+A value of the wrong type is refused when you compile. You print a variable by
+writing its name without quotes: System.out.println(laps);
+'''
+task = '''
+Each variable has the wrong type. Fix the types, not the values, so it prints:
+
+    3
+    1.75
+    true
+    M
+    Water bottle
+'''
+hints = [
+  'Look at each value: does it have a decimal point, quotes, or is it true/false?',
+  'Single quotes mean char. Double quotes mean String.',
+  'In order: int, double, boolean, char, String.',
+]
+
+[[cases]]
+stdout = '''
+3
+1.75
+true
+M
+Water bottle
+'''

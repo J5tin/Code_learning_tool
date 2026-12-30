@@ -1,0 +1,46 @@
+title = 'Fixing a wrong average'
+kind = "output"
+main = "Average"
+edit = "Average.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/08-operation-0"]
+lesson = '''
+An int fits into a double automatically. To treat an int as a double inside a
+sum, write (double) in front of it. This is a cast:
+
+    int a = 7;
+    (double) a / 2      gives 3.5
+    (double) (a / 2)    gives 3.0, too late: the division already happened
+
+Going from double to int can lose information, so Java insists on a cast. It
+cuts off the fraction:
+
+    (int) 3.99          gives 3
+'''
+task = '''
+The average is wrong and the whole number of stars will not be right either. Fix
+the two marked lines with casts, keeping total and ratings as int variables, to
+print:
+
+    Average: 4.25
+    Full stars: 4
+'''
+hints = [
+  'total / ratings divides two ints. One of them must become a double first.',
+  'Put (double) directly before total. No extra brackets around the division.',
+  'double average = (double) total / ratings;  and  int stars = (int) average;',
+]
+
+[[needs]]
+pattern = 'int\s+total\s*=\s*17\s*;'
+message = 'Keep total as an int with the value 17.'
+
+[[needs]]
+pattern = 'int\s+ratings\s*=\s*4\s*;'
+message = 'Keep ratings as an int with the value 4.'
+
+[[cases]]
+stdout = '''
+Average: 4.25
+Full stars: 4
+'''

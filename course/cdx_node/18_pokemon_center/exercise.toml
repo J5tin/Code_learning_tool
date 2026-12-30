@@ -1,0 +1,46 @@
+title = "Codédex Node 18: Pokémon Center"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/18-pokemon-center"]
+lesson = '''
+What you print with console.log in a server appears in the terminal, not in the browser. That
+is useful to see who asks for what.
+'''
+task = '''
+Write a server on port 3000 with text/html pages for two Pokémon: /pikachu and /sylveon.
+Each has an h1 with the name and an img. For each visit, print a sound in the terminal: Pika!
+or Sylv! Any other address gives status 404.
+'''
+hints = [
+  "console.log goes inside the if for that address.",
+  "<img src=\"https://example.com/pikachu.png\" alt=\"Pikachu\">",
+  "Texts with double quotes inside go well in backticks or single quotes.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.requests]]
+path = "/pikachu"
+status = "^200$"
+type = "^text/html"
+text = "(?i)<h1[^>]*>[^<]*Pikachu[\\s\\S]*<img\\s"
+logged = "Pika"
+message = "/pikachu should show an h1 with Pikachu and an img, and print  Pika!  in the terminal."
+
+[[codedex.requests]]
+path = "/sylveon"
+status = "^200$"
+text = "(?i)<h1[^>]*>[^<]*Sylveon[\\s\\S]*<img\\s"
+logged = "Sylv"
+message = "/sylveon should show an h1 with Sylveon and an img, and print  Sylv!  in the terminal."
+
+[[codedex.requests]]
+path = "/mew"
+status = "^404$"
+logged = "\\A(?![\\s\\S]*(Pika|Sylv))"
+message = "Any other address should give status 404, and print no sound."

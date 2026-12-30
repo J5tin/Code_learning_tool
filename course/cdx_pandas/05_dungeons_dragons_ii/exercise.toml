@@ -1,0 +1,61 @@
+title = "Codédex pandas 5: Dungeons & Dragons II"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/pandas/05-dungeons-&-dragons-ii"]
+lesson = '''
+A condition in the brackets picks rows. Join conditions with & (and) or | (or), each in its own
+round brackets:
+
+    df[df["age"] > 20]
+    df[(df["age"] > 20) & (df["city"] == "Bergen")]
+'''
+task = '''
+From characters, make and print:
+
+    high_level        all above level 5
+    halfling_bards    race Halfling and class Bard
+    magic_users       class Wizard, Sorcerer or Warlock
+'''
+hints = [
+  "characters[characters[\"level\"] > 5]",
+  "Without the round brackets around each condition, Python stops with an error.",
+  "Three conditions with | between them, or  .isin([\"Wizard\", \"Sorcerer\", \"Warlock\"])",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "Bram[\\s\\S]*Milo[\\s\\S]*Vex", message = "Print the three tables."}]
+
+[[codedex.calls]]
+code = "shown_(high_level)"
+match = "True"
+message = "Print high_level."
+
+[[codedex.calls]]
+code = "shown_(halfling_bards)"
+match = "True"
+message = "Print halfling_bards."
+
+[[codedex.calls]]
+code = "shown_(magic_users)"
+match = "True"
+message = "Print magic_users."
+
+[[codedex.calls]]
+code = "sorted(high_level[\"name\"])"
+gives = "['Bram', 'Elora', 'Pip', 'Zara']"
+
+[[codedex.calls]]
+code = "list(halfling_bards[\"name\"])"
+gives = "['Milo']"
+
+[[codedex.calls]]
+code = "sorted(magic_users[\"name\"])"
+gives = "['Elora', 'Vex', 'Zara']"

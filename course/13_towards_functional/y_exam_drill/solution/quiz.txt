@@ -1,0 +1,86 @@
+Write each answer after "Answer N:" and save. Spaces do not matter, but capitals do.
+
+1. Questions 1 to 3 use this class.
+
+    class Outer {
+      int x = 1;
+      int y = 2;
+
+      int run(int z) {
+        class Inner {
+          int y = 3;
+
+          int sum(int x) {
+            return x + y + z;
+          }
+        }
+        return new Inner().sum(2);
+      }
+    }
+
+What does  new Outer().run(4)  return?
+
+Answer 1: 9
+
+2. Inside sum, which expression gives the y that is 2?
+
+Answer 2: Outer.this.y
+
+3. Which local variable of run does Inner capture?
+
+Answer 3: z
+
+4. Which of these compile?
+
+A: int n = 1; Runnable r = () -> System.out.println(n);
+B: int n = 1; n++; Runnable r = () -> System.out.println(n);
+C: int n = 1; Runnable r = () -> n++;
+D: int[] n = {1}; Runnable r = () -> n[0]++;
+
+Answer 4: AD
+
+5. Which of these are pure functions?
+
+A: int a(int i) { return 10 / i; }
+B: int b(int i) { this.calls++; return i; }
+C: int c(int i) { int s = 0; for (int k = 0; k < i; k++) { s += k; } return s; }
+D: double d(int i) { return i * Math.random(); }
+
+Answer 5: C
+
+6. Which of these are functional interfaces?
+
+A: interface A { int f(int x); }
+B: interface B { int f(int x); int g(int x); }
+C: interface C { int f(int x); default int twice(int x) { return f(f(x)); } }
+D: interface D { default int f(int x) { return x; } }
+E: interface E { int f(int x); String toString(); }
+
+Answer 6: ACE
+
+7. Function<A, B> has the method  B apply(A a). BiFunction<A, B, C> has  C apply(A a, B b).
+
+    class Text {
+      String word = "tea";
+      String join(String other) { return word + other; }
+      static int size(String s) { return s.length(); }
+    }
+    Text text = new Text();
+
+Which of these compile?
+
+A: Function<String, Integer> f = Text::size;
+B: Function<String, String> f = text::join;
+C: BiFunction<Text, String, String> f = Text::join;
+D: Function<String, String> f = Text::join;
+
+Answer 7: ABC
+
+8. A class has only private final fields. Which of these still let its objects change?
+
+A: A field is a String, and a getter returns it.
+B: A field is an int[], and a getter returns it.
+C: A method returns a new object with one field different.
+D: The constructor stores a List it was given, without copying it.
+
+Answer 8: BD

@@ -1,0 +1,35 @@
+title = 'Unit 12: Overriding toString'
+kind = "test"
+main = "FractionTest"
+edit = "Fraction.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/12-overriding.html"]
+lesson = '''
+Every class extends Object, which has toString(). println and + call it for you.
+The default gives something like Fraction@1b6d3586.
+
+Overriding means giving a method you inherited a new body, with the same
+signature (name and parameter types):
+
+    @Override
+    public String toString() {
+      return "...";
+    }
+
+@Override asks the compiler to check that you really override something. Without
+it, a spelling mistake silently creates a new method.
+'''
+task = '''
+Fraction prints badly, because of a small mistake. Add @Override to see what the
+compiler says, then fix it. Whole numbers should print without the "/1", so
+new Fraction(3, 1) gives "3".
+'''
+hints = [
+  'Put @Override above the method and save.',
+  "Java is case-sensitive: what is Object's method called exactly?",
+  'toString, plus: if (this.bottom == 1) { return "" + this.top; }',
+]
+
+[[needs]]
+pattern = '@Override\s+public\s+String\s+toString'
+message = 'Keep @Override above toString: it catches this kind of mistake.'

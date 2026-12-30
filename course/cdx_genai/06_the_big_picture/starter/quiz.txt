@@ -1,0 +1,19 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+Your predictor learned from a fairy tale in which France never comes up. What does predict_next("the capital of france is")
+return? (as you wrote it in the last task)
+
+Answer 1: 
+
+----- 2 -----
+At how many of the last tokens does your predictor look?
+
+Answer 2: 
+
+----- 3 -----
+Why does a large model know the capital of France?
+A: the answer was often in the text it learned from
+B: it looks it up in an atlas
+
+Answer 3: 

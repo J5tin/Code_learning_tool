@@ -1,0 +1,12 @@
+{
+  "name": "learn-react",
+  "private": true,
+  "description": "What the checker needs to run the React tasks",
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "jsdom": "31.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "^7.0.0"
+  }
+}

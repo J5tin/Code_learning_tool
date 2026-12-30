@@ -1,0 +1,36 @@
+title = "Codédex React 7: Embedded JS"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/07-embedded-js"]
+lesson = '''
+Curly brackets in JSX hold JavaScript: a variable, a calculation, a call.
+
+    <p>Two and two is {2 + 2}</p>
+'''
+task = '''
+In App, make the constants name (your name) and birthYear. Return a div with two paragraphs:
+My name is Mei!  and  I turn 21 this year.  The age is worked out from birthYear and
+new Date().getFullYear().
+'''
+hints = [
+  "The constants go inside App, above the return.",
+  "<p>My name is {name}!</p>",
+  "{new Date().getFullYear() - birthYear}",
+]
+needs = [
+  {pattern = "\\{\\s*name\\s*\\}", message = "Put the variable name in curly brackets."},
+  {pattern = "\\{[^}]*getFullYear\\(\\)\\s*-\\s*birthYear", message = "Work out the age in curly brackets."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "/^My name is .+!$/.test(text(\"p\")) && !text(\"p\").includes(\"{\")"
+message = "The first paragraph should say  My name is ...!"
+
+[[codedex.page]]
+code = "/^I turn \\d+ this year\\.$/.test(text($$(\"p\")[1]))"
+message = "The second paragraph should say  I turn 21 this year.  with your age."

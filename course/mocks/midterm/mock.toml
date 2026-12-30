@@ -1,0 +1,339 @@
+title = 'Midterm: units 1 to 28'
+minutes = 75
+
+[[questions]]
+name = "1"
+answer = 'C'
+ask = '''
+Questions 1 to 4 are about this class.
+
+    class Hall {
+      private int seats;
+
+      public Hall(int seats) { this.seats = seats; }
+
+      /** Books n seats if 0 < n <= the seats left, and returns true.
+          Otherwise returns false and changes nothing. */
+      public boolean book(int n) {
+        if (n <= 0 || n > this.seats) {
+          return false;
+        }
+        this.seats -= n;
+        return true;
+      }
+    }
+
+Which subclass breaks Liskov's principle?
+
+A: QuietHall also writes each booking to a log.
+B: BigHall adds a method that builds more seats.
+C: FriendlyHall books as many seats as it can, and returns true, when n is too big.
+'''
+why = 'A caller is promised false, and no change, when n is too big. C does neither.'
+choose = true
+marks = 2
+
+[[questions]]
+name = "2"
+answer = 'AC'
+ask = '''
+Which of these halls keep the promise of book?
+
+A: book(n) { return super.book(n); }
+B: book(n) { return super.book(n + 1); }       (one seat for staff)
+C: book(n) { if (n > 0) { return super.book(n); } return false; }
+D: book(n) { throw new IllegalStateException(); }
+'''
+why = 'A and C do exactly what was promised. B refuses the last seat and takes one too many. D never returns.'
+choose = true
+marks = 3
+
+[[questions]]
+name = "3"
+answer = 'super(seats);'
+ask = '''
+VipHall is a Hall that starts with 10 fewer seats, given the total. Its constructor
+
+    public VipHall(int seats) {
+      seats = seats - 10;
+      ______
+    }
+
+fails to compile in older versions of Java, but works in Java 25. What must the
+blank be? (One statement.)
+'''
+why = "The parent's constructor must run, and it has no version without parameters. Since Java 25, ordinary statements may come before it, as long as they do not use this."
+marks = 2
+
+[[questions]]
+name = "4"
+answer = 'B'
+ask = '''
+A colleague writes  if (hall.getSeats() >= 4) { hall.setSeats(hall.getSeats() - 4); }
+What is the best improvement?
+
+A: make seats public, so that no methods are needed
+B: use  hall.book(4)  and remove both methods
+C: move this line into a class method of another class
+'''
+why = 'Tell the hall to book. The check then lives beside the data it protects.'
+choose = true
+marks = 2
+
+[[questions]]
+name = "5"
+answer = 'B4A1'
+ask = '''
+Questions 5 and 6 use these classes.
+
+    class A {
+      String name(Object o)  { return "A1"; }
+      String name(Number n)  { return "A2"; }
+      String twice(Integer i) { return this.name(i) + this.name((Object) i); }
+    }
+
+    class B extends A {
+      String name(Number n)  { return "B4"; }
+      String name(Integer i) { return "B5"; }
+    }
+
+What does  new B().twice(1)  return?
+'''
+why = 'Inside A, this has compile-time type A, so name(Number) is chosen, and B overrides it. name(Object) is not overridden. name(Integer) is invisible from A.'
+marks = 3
+by = "prints"
+proof = '''
+class A { String name(Object o) { return "A1"; } String name(Number n) { return "A2"; } String twice(Integer i) { return this.name(i) + this.name((Object) i); } }
+class B extends A { String name(Number n) { return "B4"; } String name(Integer i) { return "B5"; } }
+%%
+System.out.println(new B().twice(1));
+'''
+
+[[questions]]
+name = "6"
+answer = 'B5'
+ask = '''
+    var b = new B();
+    System.out.println(b.name(1));
+
+What does this print?
+'''
+why = 'var gives b the compile-time type B. 1 is boxed to an Integer, and name(Integer) is the most specific.'
+marks = 2
+by = "prints"
+proof = '''
+class A { String name(Object o) { return "A1"; } String name(Number n) { return "A2"; } }
+class B extends A { String name(Number n) { return "B4"; } String name(Integer i) { return "B5"; } }
+%%
+var b = new B(); System.out.println(b.name(1));
+'''
+
+[[questions]]
+name = "7"
+answer = 'ACDG'
+ask = '''
+What does  outer()  print?
+
+    class TripError extends Exception { }
+    class LateError extends TripError { }
+
+    static void inner() throws TripError {
+      try {
+        System.out.print("A");
+        throw new LateError();
+      } catch (RuntimeException e) {
+        System.out.print("B");
+      } finally {
+        System.out.print("C");
+      }
+    }
+
+    static void outer() {
+      try {
+        inner();
+        System.out.print("F");
+      } catch (LateError e) {
+        System.out.print("D");
+      } catch (TripError e) {
+        System.out.print("E");
+      }
+      System.out.print("G");
+    }
+'''
+why = 'LateError is not a RuntimeException, so inner only runs finally. outer uses the first catch that fits, and then carries on.'
+marks = 3
+by = "prints"
+proof = '''
+class TripError extends Exception { } class LateError extends TripError { }
+class T {
+static void inner() throws TripError { try { System.out.print("A"); throw new LateError(); } catch (RuntimeException e) { System.out.print("B"); } finally { System.out.print("C"); } }
+static void outer() { try { inner(); System.out.print("F"); } catch (LateError e) { System.out.print("D"); } catch (TripError e) { System.out.print("E"); } System.out.print("G"); } }
+%%
+T.outer();
+'''
+
+[[questions]]
+name = "8"
+answer = 'Seq<? extends T>'
+ask = '''
+Questions 8 and 9: copy moves orders from one Seq to another. SmallOrder <: Order.
+
+    static <T extends Order> void copy(Seq<T> from, Seq<T> to) {
+      for (int i = 0; i < from.size(); i++) {
+        to.set(i, from.get(i));
+      }
+    }
+
+It cannot copy a Seq<SmallOrder> into a Seq<Order>. Make both parameters as
+flexible as possible, with wildcards. What is the type of from?
+'''
+why = 'from produces T values, so it extends: Producer Extends.'
+marks = 3
+
+[[questions]]
+name = "9"
+answer = 'Seq<? super T>'
+ask = '''
+What is the type of to?
+'''
+why = 'to consumes T values, so it is super: Consumer Super.'
+marks = 3
+
+[[questions]]
+name = "10"
+answer = 'T extends S'
+ask = '''
+The same method without wildcards has two type parameters:
+
+    static <S, ______> void copy(Seq<T> from, Seq<S> to)
+
+Fill in the blank, in the form  NAME extends TYPE.  (Ignore Order here.)
+'''
+why = 'Every T must also be an S, so that a T can go into to.'
+marks = 3
+by = "prints"
+proof = '''
+class Seq<T> { T get(int i) { return null; } void set(int i, T t) { } int size() { return 0; }
+  static <S, T extends S> void copy(Seq<T> from, Seq<S> to) { for (int i = 0; i < from.size(); i++) { to.set(i, from.get(i)); } } }
+%%
+Seq.<Number, Integer>copy(new Seq<Integer>(), new Seq<Number>()); System.out.println("T extends S");
+'''
+
+[[questions]]
+name = "11"
+answer = 'Number get(Number)'
+ask = '''
+    class Till<T extends Number> {
+      T get(T other) { ... }
+    }
+
+Write the descriptor of get after type erasure: RETURN_TYPE get(TYPE)
+'''
+why = 'T is replaced by its bound.'
+marks = 2
+by = "prints"
+proof = '''
+class Till<T extends Number> { T get(T other) { return other; } }
+%%
+var m = Till.class.getDeclaredMethods()[0]; System.out.println(m.getReturnType().getSimpleName() + " get(" + m.getParameterTypes()[0].getSimpleName() + ")");
+'''
+
+[[questions]]
+name = "12"
+answer = '(Integer)'
+ask = '''
+    Integer n = new Till<Integer>().get(5);
+
+After erasure this becomes  Integer n = ____ new Till().get(5);
+What does the compiler add in the blank? (Include any brackets.)
+'''
+why = 'The erased get returns a Number, so a cast is needed. It is safe, because the compiler checked T.'
+marks = 2
+
+[[questions]]
+name = "13"
+answer = 'Integer'
+ask = '''
+    static <T> T first(Seq<? extends T> a, T b) { ... }
+
+    Object o = first(new Seq<Integer>(), 5);
+
+What does Java infer for T?
+'''
+why = 'Integer <: T from both arguments, and T <: Object from the target. The lowest type that fits is Integer.'
+marks = 3
+by = "prints"
+proof = '''
+class Seq<T> { } class M { static <T> String first(Seq<? extends T> a, T b, T... none) { return none.getClass().getComponentType().getSimpleName(); } }
+%%
+System.out.println(M.first(new Seq<Integer>(), 5));
+'''
+
+[[questions]]
+name = "14"
+answer = 'BD'
+ask = '''
+Which of these compile? (Warnings do not matter.)
+
+A: List<Object> x = new ArrayList<String>();
+B: List<?> x = new ArrayList<String>();
+C: List<?> x = new ArrayList<String>(); x.add("tea");
+D: List<? super Integer> x = new ArrayList<Number>(); x.add(3);
+'''
+why = 'With List<?> the element type is unknown, so nothing but null may be added. D accepts any Integer.'
+choose = true
+marks = 3
+by = "compiles"
+proof = '''
+
+%%
+A: List<Object> x = new ArrayList<String>();
+B: List<?> x = new ArrayList<String>();
+C: List<?> x = new ArrayList<String>(); x.add("tea");
+D: List<? super Integer> x = new ArrayList<Number>(); x.add(3);
+'''
+
+[[questions]]
+name = "15"
+answer = '2'
+ask = '''
+    class Tag {
+      static int made = 0;
+      int id;
+      Tag() { made++; this.id = made; }
+    }
+
+    // inside main:
+    Tag a = new Tag();
+    Tag b = new Tag();
+    Tag c = a;
+    c.id = b.id;
+    System.out.println(a.id);
+
+What does this print?
+'''
+why = 'c and a are the same object. No third Tag was made.'
+marks = 2
+by = "prints"
+proof = '''
+class Tag { static int made = 0; int id; Tag() { made++; this.id = made; } }
+%%
+Tag a = new Tag(); Tag b = new Tag(); Tag c = a; c.id = b.id; System.out.println(a.id);
+'''
+
+[[questions]]
+name = "16"
+answer = 'C'
+ask = '''
+    T[] items = (T[]) new Object[size];
+
+In a class Seq<T>, when is it right to put @SuppressWarnings("unchecked") on this line?
+
+A: Always, because the warning is only a style problem.
+B: Never. Use a raw type instead.
+C: When items is private, only T values are put into it, and the array itself is
+   never handed out.
+'''
+why = 'You must be able to argue that the cast is safe. The array is really an Object[], so giving it away as a T[] would crash the caller. Say why in a comment, and suppress only that one line.'
+choose = true
+marks = 2

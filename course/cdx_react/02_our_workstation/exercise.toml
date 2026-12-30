@@ -1,0 +1,60 @@
+title = "Codédex React 2: Our Workstation"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/react/02-our-workstation"]
+lesson = '''
+A React app has three files at its start:
+
+- index.html has an empty element:  <div id="root"></div>
+- index.js finds it and hands it to React:
+
+      const container = document.getElementById("root");
+      const root = createRoot(container);
+      root.render(<App />);
+
+- App.js has the component App, which holds all the others
+
+In this course you write App.js; the checker brings the other two.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "Look at the three lines of index.js.",
+  "createRoot needs to know where on the page the app goes.",
+  "The file with the component App is the one you write.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+What is the id of the element that React fills?
+'''
+answer = "root"
+also = []
+why = "It is the div with id=\"root\"."
+
+[[questions]]
+name = "2"
+ask = '''
+On Codédex, index.js says createRoot() with empty brackets. Which variable belongs in them?
+'''
+answer = "container"
+also = []
+why = "createRoot(container) tells React where the app goes."
+
+[[questions]]
+name = "3"
+ask = '''
+In which file is the component App?
+'''
+answer = "App.js"
+also = []
+why = "index.js imports it from ./App.js."
+
+[codedex]
+seen = "page"

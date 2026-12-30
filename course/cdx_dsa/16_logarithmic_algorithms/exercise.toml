@@ -1,0 +1,41 @@
+title = "Codédex DSA 16: Logarithmic"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/16-logarithmic-algorithms"]
+lesson = '''
+If each step throws away half of what is left, you need about log2(n) steps: 10 for a
+thousand, 20 for a million. Binary search is the classic.
+'''
+task = '''
+Write halvings(n), which returns how often you can halve n (with //) until it is 1. For
+example, 8 -> 4 -> 2 -> 1 is 3 times.
+
+Print it for 1000, 1000000 and 1000000000.
+'''
+hints = [
+  "Loop while n is larger than 1.",
+  "Each round: halve n, and add 1 to a counter.",
+  "n = n // 2",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\b9\\n.*\\b19\\n.*\\b29\\s*\\Z", message = "It should print 9, 19 and 29."}]
+
+[[codedex.calls]]
+code = "halvings(1)"
+gives = "0"
+
+[[codedex.calls]]
+code = "halvings(8)"
+gives = "3"
+
+[[codedex.calls]]
+code = "halvings(9)"
+gives = "3"

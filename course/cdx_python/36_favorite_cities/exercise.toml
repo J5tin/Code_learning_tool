@@ -1,0 +1,36 @@
+title = "Codédex Python 36: Favorite Cities"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/36-favorite-cities"]
+lesson = '''
+__init__ is Python's constructor. Its first parameter, self, is Java's this:
+
+    class Pet:
+      def __init__(self, name):
+        self.name = name
+
+    kiko = Pet('Kiko')
+'''
+task = '''
+Write a class City whose constructor takes name, country, population and landmarks (a
+list), and stores them. Make at least two cities and print vars() of each.
+'''
+hints = [
+  "There are two underscores on each side of init.",
+  "def __init__(self, name, country, population, landmarks):",
+  "self.landmarks = landmarks  and City('Shanghai', 'China', 26320000, ['The Bund', 'Tianzifang'])",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "(\\{'name': .+, 'country': .+, 'population': \\d+, 'landmarks': \\[.*\\]\\}\\s*){2,}", message = "Print vars() of at least two cities."}]
+
+[[codedex.calls]]
+code = "vars(City('A', 'B', 3, ['c']))"
+gives = "{'name': 'A', 'country': 'B', 'population': 3, 'landmarks': ['c']}"

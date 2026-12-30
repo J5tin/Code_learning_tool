@@ -1,0 +1,22 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+Which of these works in Node.js, but not in a web page?
+A: console.log("Hi")
+B: opening notes.txt on the disk, without asking the user
+C: Math.random()
+
+Answer 1: B
+
+----- 2 -----
+Which of these works in a web page, but not in Node.js?
+A: document.getElementById("title")
+B: const x = 5;
+C: console.log("Hi")
+
+Answer 2: A
+
+----- 3 -----
+Which command runs the file app.js with Node.js?
+
+Answer 3: node app.js

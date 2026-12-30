@@ -1,0 +1,31 @@
+title = 'Unit 40: When a future fails: predict the output'
+kind = "predict"
+main = "Failing"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/40-async.html"]
+lesson = '''
+If a stage throws, the future completes with that exception. Following thenApply
+stages are skipped, like map on a none. The exception appears at join(), wrapped in
+a CompletionException, whose getCause() is the original.
+
+    cf.handle((value, error) -> ...)      runs either way. One of the two is null
+    cf.exceptionally(error -> ...)        runs only on failure
+'''
+task = '''
+Read Failing.java and write its output in prediction.txt.
+'''
+hints = [
+  'half(3) throws, so "+ 1" is skipped. handle then receives an error.',
+  'After handle or exceptionally has supplied a value, the later stages run normally.',
+  'In the last part nobody handles the error, so join() throws CompletionException.',
+]
+
+[[cases]]
+stdout = '''
+5
+-1
+100
+105
+odd 5
+'''

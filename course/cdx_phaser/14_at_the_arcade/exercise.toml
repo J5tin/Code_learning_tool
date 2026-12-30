@@ -1,0 +1,62 @@
+title = "Codédex Phaser 14: At the Arcade"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/phaser/14-at-the-arcade"]
+lesson = '''
+Arcade Physics is the part of Phaser for falling, jumping and bumping. You switch it on in the config:
+
+    physics: {
+      default: "arcade",
+      arcade: { gravity: { y: 300 }, debug: true },
+    },
+
+Gravity pulls down, because y grows downwards. debug: true draws the boxes with which Phaser calculates.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "Down is where y grows.",
+  "Without gravity, things float.",
+  "A velocity is a speed with a direction.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+gravity is { y: 300 }. Which way do things fall?
+A: up
+B: down
+'''
+answer = "B"
+also = []
+why = "A larger y is further down."
+choose = true
+
+[[questions]]
+name = "2"
+ask = '''
+You want a game seen from above, like a maze. What gravity do you choose?
+A: y: 0
+B: y: 300
+'''
+answer = "A"
+also = []
+why = "Seen from above, nothing falls."
+choose = true
+
+[[questions]]
+name = "3"
+ask = '''
+To jump, the hero needs a velocity in y. Is it positive or negative?
+'''
+answer = "negative"
+also = ["minus", "a negative one", "-", "a negative number"]
+why = "Up is where y gets smaller."
+
+[codedex]
+seen = "none"

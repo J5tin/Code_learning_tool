@@ -1,0 +1,46 @@
+title = 'A row of boxes'
+kind = "output"
+main = "Playlist"
+edit = "Playlist.java"
+starter_fails = "crash"
+links = ["https://www.codedex.io/java/21-survival-pack", "https://www.codedex.io/java/22-position-0"]
+lesson = '''
+An array holds a fixed number of values of one type:
+
+    int[] marks = {70, 85, 90};
+    marks[0]          the first one, 70: positions start at 0
+    marks[2]          the last one, 90
+    marks.length      how many: 3 (no brackets after length)
+    marks[1] = 88;    change the second
+
+The last position is always length - 1. Going past it compiles, but the program
+crashes with ArrayIndexOutOfBoundsException.
+'''
+task = '''
+Run it and read the crash message. Then fix the program so it prints:
+
+    First: Sunrise
+    Last: Midnight
+    Songs: 4
+
+Also replace "Rainy Day" with "Sunny Day" using its position, and print it:
+
+    Second: Sunny Day
+'''
+hints = [
+  'There are 4 songs, so which positions exist?',
+  'The last song is at songs.length - 1. The second is at position 1.',
+  'songs[1] = "Sunny Day"; then System.out.println("Second: " + songs[1]);',
+]
+
+[[needs]]
+pattern = 'songs\[[^\]]+\]\s*=[^=]'
+message = 'Change the array itself: store the new title in the second place.'
+
+[[cases]]
+stdout = '''
+First: Sunrise
+Last: Midnight
+Songs: 4
+Second: Sunny Day
+'''

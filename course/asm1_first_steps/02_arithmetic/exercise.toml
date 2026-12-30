@@ -1,0 +1,32 @@
+title = 'Work it out in registers'
+kind = "output"
+main = "sums.s"
+edit = "sums.s"
+starter_fails = "output"
+links = ["https://www.felixcloutier.com/x86/add", "https://www.felixcloutier.com/x86/imul"]
+lesson = '''
+    add  rdi, 3       rdi = rdi + 3
+    sub  rdi, rsi     rdi = rdi - rsi
+    imul rdi, rsi     rdi = rdi * rsi
+
+The result replaces the first register. There is no way to write a whole formula
+on one line: each step is its own instruction.
+'''
+task = '''
+A concert hall has 9 rows of 12 seats. 15 seats are broken, and 4 more were
+added at the side. Finish the program so that its exit code is the number of
+seats you can use. Let the processor do the sums: do not write the answer.
+'''
+hints = [
+  'Multiply first: rdi holds 9 and rsi holds 12.',
+  'After imul rdi, rsi the first register holds 108.',
+  'Then sub rdi, 15 and add rdi, 4.',
+]
+
+[[needs]]
+pattern = '\bi?mul\b'
+message = 'Let the processor multiply: use imul.'
+
+[[cases]]
+exit = 97
+stdout = ""

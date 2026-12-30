@@ -1,0 +1,36 @@
+title = "Codédex C# 8: Celebrity Crush"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/08-celebrity-crush"]
+lesson = '''
++ joins texts and variables. A dollar sign in front of the quotes lets you write variables
+right in the text:
+
+    Console.WriteLine("In " + year + " it began.");
+    Console.WriteLine($"In {year} it began.");
+'''
+task = '''
+Make a variable year (int) and a variable show (string) for someone you admire. Print one
+sentence that has both in it.
+'''
+hints = [
+  "Think of the spaces around the variables.",
+  "With + the quotes close before the variable and open again after it.",
+  "Console.WriteLine($\"I first saw them in {show} in {year}.\");",
+]
+needs = [
+  {pattern = "int\\s+year\\s*=\\s*\\d+", message = "Make an int called year."},
+  {pattern = "string\\s+show\\s*=\\s*\"", message = "Make a string called show."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\d{4}.*\\s*\\Z", message = "Print one sentence with the year in it."}]
+
+[[codedex.swaps]]
+set = {year = "1987", show = "\"Robot Wars\""}
+match = [{pattern = "(?=.*1987).*Robot Wars", message = "Use both variables in the sentence."}]

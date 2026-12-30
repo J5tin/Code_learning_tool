@@ -1,0 +1,22 @@
+title = 'Unit 9: HAS-A, and the danger of sharing'
+kind = "test"
+main = "RobotTest"
+edit = "Robot.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/09-composition.html"]
+lesson = '''
+A robot HAS-A position, so Robot gets a field of type Position. That is
+composition: building bigger objects from smaller ones.
+
+Beware of aliasing. If two robots hold the same Position object, moving one moves
+both. One way out is to give each robot its own copy.
+'''
+task = '''
+Two robots start from the same Position object, but must move independently. Do
+not change Position. Fix Robot so that each robot keeps its own Position.
+'''
+hints = [
+  'What exactly is copied by this.position = position?',
+  'Position has a copy() method.',
+  'Copy in the constructor: this.position = position.copy();',
+]

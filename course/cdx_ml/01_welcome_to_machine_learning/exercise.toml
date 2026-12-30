@@ -1,0 +1,52 @@
+title = "Codédex ML 1: Welcome to Machine Learning"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/01-welcome-to-machine-learning"]
+lesson = '''
+In a normal program, you write the rules. In machine learning, the computer finds them in
+examples. scikit-learn (sklearn) has the tools, and some data to practise on.
+
+An example has features (what you know about it) and often a target (what you want to know).
+
+    import sklearn.datasets
+    iris = sklearn.datasets.load_iris()     data on 150 flowers
+
+    iris.data              a table: a row for each flower, a column for each feature
+    iris.feature_names     the names of the columns
+    iris.target            the kind of each flower, as a number
+
+The data on breast tumors comes with load_breast_cancer(), in the same form.
+'''
+task = '''
+Load the data on breast tumors into a DataFrame df, with a column target for the diagnosis (0 is
+malignant, 1 is benign). Print the first rows with df.head(), and df.shape.
+'''
+hints = [
+  "data = sklearn.datasets.load_breast_cancer()",
+  "pd.DataFrame(data.data, columns=data.feature_names)",
+  "df[\"target\"] = data.target",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\(569, 31\\)", message = "Print the shape: 569 tumors, and 31 columns with the target."}]
+
+[[codedex.calls]]
+code = "df.shape, int(df[\"target\"].sum())"
+gives = "((569, 31), 357)"
+
+[[codedex.calls]]
+code = "shown_(df.head())"
+match = "True"
+message = "Print the first rows with df.head()."
+
+[[codedex.calls]]
+code = "shown_(df.shape)"
+match = "True"
+message = "Print df.shape."

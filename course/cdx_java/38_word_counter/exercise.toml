@@ -1,0 +1,40 @@
+title = "Codédex 38: Word Counter"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/38-word-counter"]
+lesson = '''
+String methods chain: sentence.trim() removes the spaces at the ends, and split("\\s+")
+cuts the text at every run of spaces and gives an array.
+'''
+task = '''
+Ask for a sentence, read the whole line, and print how many words it has:
+
+    Enter a sentence: java is fun
+    This sentence has 3 words!
+
+Extra spaces must not count as words. A line with only spaces has 0 words.
+'''
+hints = [
+  "nextLine() reads the whole line.",
+  "The number of words is the length of the array that split gives.",
+  "String[] words = sentence.trim().split(\"\\\\s+\");  but test  sentence.isBlank()  first: it is true for only spaces.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "java is fun\n"
+match = [{pattern = "has 3 words", message = "That sentence has 3 words."}]
+
+[[codedex.checks]]
+stdin = "  so   many    spaces here \n"
+match = [{pattern = "has 4 words", message = "Extra spaces are not words: this has 4."}]
+
+[[codedex.checks]]
+stdin = "   \n"
+match = [{pattern = "has 0 words", message = "A line with only spaces has 0 words."}]

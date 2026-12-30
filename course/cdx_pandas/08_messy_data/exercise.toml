@@ -1,0 +1,37 @@
+title = "Codédex pandas 8: Messy Data"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/pandas/08-messy-data"]
+lesson = '''
+Real data is full of problems: missing values, duplicates, different spellings, impossible
+numbers. Look for them before you calculate anything:
+
+    df.isna().sum()              how many values are missing, for each column
+    df.duplicated().sum()        how many rows are copies of an earlier one
+    df["city"].value_counts()    the values, and how often each comes
+'''
+task = '''
+Inspect the table of guests. Store the number of missing emails in missing_emails, the number
+of duplicated rows in copies, and the number of different spellings in the column city in
+spellings. Print all three.
+'''
+hints = [
+  "guests[\"email\"].isna().sum()",
+  "guests.duplicated().sum()",
+  "guests[\"city\"].nunique()  counts the different values.",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "3[\\s\\S]*1[\\s\\S]*4", message = "Print the three numbers."}]
+
+[[codedex.calls]]
+code = "int(missing_emails), int(copies), int(spellings)"
+gives = "(3, 1, 4)"

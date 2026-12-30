@@ -1,0 +1,41 @@
+title = "Codédex CSS 17: Make It Count"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/17-make-it-count"]
+lesson = '''
+Browsers give many elements a margin and padding of their own. Many style sheets start by
+setting them to zero for everything, with *, and use sizes from border to border:
+
+    * { box-sizing: border-box; }
+
+A more precise selector wins over *, so your other rules still work.
+'''
+task = '''
+Add a rule for * at the top: margin 0, padding 0, box-sizing border-box. The list loses its
+space on the left now, so give post-list a padding-left of 40px.
+'''
+hints = [
+  "* is the whole selector.",
+  "post-list already has a rule. Add a line to it.",
+  "box-sizing: border-box;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "/^0(px)?$/.test(css(\"h1\", \"margin-top\")) && /^0(px)?$/.test(css(\"h1\", \"padding-top\"))"
+message = "Set margin and padding to 0 for all elements, with *."
+
+[[codedex.page]]
+code = "$$(\"*\").every((element) => css(element, \"box-sizing\") === \"border-box\")"
+message = "Give all elements the box-sizing border-box."
+
+[[codedex.page]]
+code = "css(\"#post-list\", \"padding-left\") === \"40px\" && css(\"#post-list\", \"padding-right\") === \"40px\""
+message = "post-list should have a padding of 40px on the left and on the right."

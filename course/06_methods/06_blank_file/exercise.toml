@@ -1,0 +1,25 @@
+title = 'Marks, from a blank file'
+kind = "test"
+main = "MarksTest"
+edit = "Marks.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/java/27-222"]
+lesson = '''
+Good methods do one job, and bigger ones are built from smaller ones. If you
+find yourself writing the same loop twice, call the first method instead.
+'''
+task = '''
+Write the class Marks with these public static methods:
+
+    average(int[] marks)          the average as a double, 0.0 for no marks
+    passed(int mark)              true if the mark is 50 or more
+    countPasses(int[] marks)      how many passed
+    report(int[] marks)           text such as "2 of 3 passed, average 60.0"
+
+You do not need a main method: the checker calls your methods.
+'''
+hints = [
+  'Return types in order: double, boolean, int, String.',
+  'average must avoid int division, and must check for length 0 first.',
+  'report: return countPasses(marks) + " of " + marks.length + " passed, average " + average(marks);',
+]

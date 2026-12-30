@@ -1,0 +1,39 @@
+title = "Codédex CSS 8: Five Families"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/08-five-families"]
+lesson = '''
+font-family takes a list: if the first font is missing on a computer, the next one is used.
+The last one is a family that always exists: serif, sans-serif or monospace.
+
+font-size can use em: 2em is twice the size of the text around it. font-weight is a number, mostly
+one of 100, 200 and so on up to 900. 400 is normal. Many fonts have only a few of them.
+'''
+task = '''
+Give the p the font-family Arial, Helvetica, sans-serif, a font-size of 4em, and a
+font-weight of 700.
+'''
+hints = [
+  "Commas go between the fonts.",
+  "700 has no unit.",
+  "font-family: Arial, Helvetica, sans-serif;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "css(\"p\", \"font-family\").replace(/[\"']/g, \"\") === \"arial, helvetica, sans-serif\""
+message = "The font-family should be  Arial, Helvetica, sans-serif"
+
+[[codedex.page]]
+code = "css(\"p\", \"font-size\") === \"4em\""
+message = "The font-size should be 4em."
+
+[[codedex.page]]
+code = "[\"700\", \"bold\"].includes(css(\"p\", \"font-weight\"))"
+message = "The font-weight should be 700."

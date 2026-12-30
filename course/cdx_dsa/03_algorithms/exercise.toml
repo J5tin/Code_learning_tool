@@ -1,0 +1,50 @@
+title = "Codédex DSA 3: Algorithms"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/data-structures-and-algorithms/03-algorithms"]
+lesson = '''
+Insertion sort works like sorting cards in your hand. Take the next card, move the larger
+ones one place to the right, and put the card in the gap.
+'''
+task = '''
+This insertion sort almost works, but the last number is never moved into place. (The
+sample on Codédex has the same slip.) Find the mistake in one line and fix it. Then
+change the list to at least six numbers of your own.
+'''
+hints = [
+  "Which positions does i take? Write them down for a list of 3.",
+  "range already leaves out its end.",
+  "for i in range(1, len(arr)):",
+]
+needs = [
+  {pattern = "\\.sort\\(|sorted\\(", message = "Keep the insertion sort. Do not use Python's own sort.", absent = true},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A\\[\\d.*\\]", message = "Print the sorted list."}]
+
+[[codedex.calls]]
+code = "insertion_sort([5, 3, 8, 1])"
+gives = "[1, 3, 5, 8]"
+
+[[codedex.calls]]
+code = "insertion_sort([2, 1])"
+gives = "[1, 2]"
+
+[[codedex.calls]]
+code = "insertion_sort([])"
+gives = "[]"
+
+[[codedex.calls]]
+code = "insertion_sort([4, 4, 0, 4])"
+gives = "[0, 4, 4, 4]"
+
+[[codedex.calls]]
+code = "len(input_list) >= 6"
+gives = "True"

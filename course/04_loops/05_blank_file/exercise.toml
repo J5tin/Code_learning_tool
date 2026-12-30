@@ -1,0 +1,68 @@
+title = 'Piggy bank, from a blank file'
+kind = "output"
+main = "Savings"
+edit = "Savings.java"
+starter_fails = "missing"
+links = ["https://www.codedex.io/java/18-affirmations"]
+lesson = '''
+Use for when you know how many rounds there are, and while when you only know
+when to stop.
+
+A common pattern reads numbers until a special value says "the end":
+
+    int n = input.nextInt();
+    while (n != 0) {
+      ...use n...
+      n = input.nextInt();
+    }
+'''
+task = '''
+Write the class Savings. It reads whole numbers until it meets 0, then prints
+how many there were, their total and the largest. All numbers are positive.
+For the input
+
+    5 20 10 0
+
+it prints:
+
+    Deposits: 3
+    Total: 35
+    Largest: 20
+
+If the first number is 0, all three answers are 0.
+'''
+hints = [
+  'You need three variables before the loop: count, total and largest, all 0.',
+  'Inside: add one to count, add n to total, and if n is larger than largest, keep it.',
+  'The last line inside the loop reads the next number: n = input.nextInt();',
+]
+
+[[cases]]
+stdin = '''
+5 20 10 0
+'''
+stdout = '''
+Deposits: 3
+Total: 35
+Largest: 20
+'''
+
+[[cases]]
+stdin = '''
+0
+'''
+stdout = '''
+Deposits: 0
+Total: 0
+Largest: 0
+'''
+
+[[cases]]
+stdin = '''
+9 0
+'''
+stdout = '''
+Deposits: 1
+Total: 9
+Largest: 9
+'''

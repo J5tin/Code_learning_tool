@@ -1,0 +1,35 @@
+title = "Codédex 14: Rollercoaster"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/14-rollercoaster"]
+lesson = '''
+&& means "and": both sides must be true. || means "or": one is enough.
+'''
+task = '''
+To ride, you must be at least 120 cm tall and weigh at least 40 kg. Make two int
+variables, height = 169 and weight = 45. Print one of these:
+
+    Congrats! You can ride!
+    Sorry, you can't ride today.
+
+Try a height of exactly 120, and a weight of 39.
+'''
+hints = [
+  "\"At least\" includes the number itself: >=",
+  "Join the two conditions with &&",
+  "if (height >= 120 && weight >= 40)",
+]
+needs = [
+  {pattern = "height\\s*>=\\s*120|height\\s*>\\s*119|height\\s*<\\s*120|120\\s*<=\\s*height", message = "At least 120 cm: a height of exactly 120 is fine."},
+  {pattern = "weight\\s*>=\\s*40|weight\\s*>\\s*39|weight\\s*<\\s*40|40\\s*<=\\s*weight", message = "At least 40 kg: a weight of exactly 40 is fine."},
+  {pattern = "&&|\\|\\|", message = "Join the two conditions with &&"},
+  {pattern = "else", message = "Say something when they cannot ride, too."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\ACongrats! You can ride!\\s*\\Z", message = "With 169 cm and 45 kg, they can ride."}]

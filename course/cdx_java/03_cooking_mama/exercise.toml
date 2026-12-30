@@ -1,0 +1,29 @@
+title = "Codédex 3: Cooking Mama"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/03-cooking-mama"]
+lesson = '''
+Statements run from top to bottom, one after the other. Each println makes a new line,
+so the order of your statements is the order of the lines.
+'''
+task = '''
+Write a mac and cheese recipe, one step on each line. Any recipe will do, but give it
+at least four numbered steps, such as:
+
+    1. Boil the water.
+'''
+hints = [
+  "Each step is its own System.out.println.",
+  "Start the lines with 1. 2. 3. 4. and so on, in order.",
+  "System.out.println(\"1. Boil the water.\"); then the same for step 2.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "1[\\s\\S]*\\n.*2[\\s\\S]*\\n.*3[\\s\\S]*\\n.*4", message = "Print at least four steps in order, each on its own line with its number."}]

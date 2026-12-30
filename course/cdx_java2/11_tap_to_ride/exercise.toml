@@ -1,0 +1,53 @@
+title = "Codédex Java+ 11: Tap to Ride"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/intermediate-java/11-tap-to-ride"]
+lesson = '''
+A class with rules: every change goes through a method that keeps the object correct.
+'''
+task = '''
+Write VentraCard with private fields owner, balance, rides and fare. The constructor
+takes an owner and a fare (int); balance and rides start at 0.
+
+- setOwner(String): an empty name becomes Rider. The constructor uses this rule too.
+- getOwner(), getBalance(), getRides(), getFare()
+- addFunds(int): ignores amounts that are not above 0
+- tap(): if there is enough for the fare, takes it off and counts a ride. Otherwise
+  prints  Not enough funds
+
+Then write UPassCard, a subclass. Its constructor takes an owner and a school; the fare is
+always 1.
+'''
+hints = [
+  "\"Enough\" includes having exactly the fare.",
+  "Call setOwner(owner) in the constructor to use the rule there.",
+  "UPassCard: super(owner, 1);",
+]
+needs = [
+  {pattern = "private\\s+int\\s+balance", message = "Make the fields private."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\ANot enough funds\\nRider: \\$1, 3 rides\\nJordan: \\$0, 1 rides\\s*\\Z", message = "It should print: Not enough funds, then  Rider: $1, 3 rides  and  Jordan: $0, 1 rides"}]
+
+[[codedex.calls]]
+code = "new UPassCard(\"A\", \"B\").getFare()"
+gives = "1"
+
+[[codedex.calls]]
+code = "new UPassCard(\"A\", \"B\") instanceof VentraCard"
+gives = "true"
+
+[[codedex.calls]]
+code = "var c = new VentraCard(\"A\", 2); c.setOwner(\"\"); System.out.print(c.getOwner())"
+prints = "Rider"
+
+[[codedex.calls]]
+code = "var c = new VentraCard(\"A\", 2); c.addFunds(0); c.tap(); System.out.print(c.getRides())"
+prints = "Not enough funds\n0"

@@ -1,0 +1,100 @@
+title = 'Unit 23: Checked and unchecked exceptions'
+kind = "verdict"
+main = "Client"
+edit = "answers.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/23-exception.html"]
+lesson = '''
+Unchecked exceptions are RuntimeException and its subclasses. They usually mean a
+bug, and the compiler does not ask about them.
+
+Checked exceptions are the other subclasses of Exception. They are problems even
+a correct program may meet, such as a missing file. The compiler insists that a
+method either catches them or declares them:
+
+    void load() throws IOException { ... }
+
+An overriding method may not declare new checked exceptions, or its clients would
+be taken by surprise.
+'''
+task = '''
+Each snippet is the content of a class. Will it compile? Write ok or error for
+each in answers.txt.
+'''
+hints = [
+  'Exception and IOException are checked. IllegalStateException is not.',
+  'Every checked exception needs a catch or a throws.',
+  'In D, Exception already covers IOException, so the second catch can never run.',
+]
+
+[[snippets]]
+name = "A"
+verdict = "error"
+code = '''
+void f() {
+  throw new Exception("x");
+}
+'''
+why = 'A checked exception, neither caught nor declared.'
+member = true
+
+[[snippets]]
+name = "B"
+verdict = "ok"
+code = '''
+void f() {
+  throw new IllegalStateException("x");
+}
+'''
+why = 'Unchecked, so nothing needs to be declared.'
+member = true
+
+[[snippets]]
+name = "C"
+verdict = "ok"
+code = '''
+void f() throws Exception {
+  throw new Exception("x");
+}
+void g() {
+  try {
+    f();
+  } catch (Exception e) {
+    System.out.println("handled");
+  }
+}
+'''
+why = 'f declares it, and g handles it.'
+member = true
+
+[[snippets]]
+name = "D"
+verdict = "error"
+code = '''
+void f() throws java.io.IOException {
+}
+void g() {
+  try {
+    f();
+  } catch (Exception e) {
+  } catch (java.io.IOException e) {
+  }
+}
+'''
+why = 'The first catch takes everything. The second is unreachable, which is an error.'
+member = true
+
+[[snippets]]
+name = "E"
+verdict = "error"
+code = '''
+static class A {
+  void f() { }
+}
+static class B extends A {
+  @Override
+  void f() throws Exception { }
+}
+'''
+why = 'A client holding an A would not expect a checked exception.'
+member = true

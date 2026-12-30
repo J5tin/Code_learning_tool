@@ -1,0 +1,34 @@
+title = "Codédex JS 4: Secret Recipe"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/04-secret-recipe"]
+lesson = '''
+A comment is a note that does not run:
+
+    // one line
+    /* one line
+       or more */
+
+\n inside a text starts a new line.
+'''
+task = '''
+Print a recipe: a line with Ingredients: and at least two ingredients, then a line with
+Instructions: and at least two steps. Put a secret ingredient in a comment of several
+lines, with /* and */.
+'''
+hints = [
+  "Everything between /* and */ is skipped.",
+  "Write the comment below the recipe.",
+  "/* Secret ingredient: ... */",
+]
+needs = [
+  {pattern = "/\\*(?=(?:(?!\\*/)[\\s\\S])*\\w)(?:(?!\\*/).)*\\n[\\s\\S]*?\\*/", message = "Hide the secret ingredient in a  /* ... */  comment of several lines.", raw = true},
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "Ingredients:.*\\n([^\\S\\n]*\\S.*\\n){2,}\\s*Instructions:.*\\n[^\\S\\n]*\\S.*\\n.*\\S", message = "Print Ingredients: with two lines below it, and Instructions: with two lines below it."}]

@@ -1,0 +1,43 @@
+title = "Codédex React 36: Book Finder"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/36-book-finder"]
+lesson = '''
+A search asks the server after a submit, not at the start. So the fetch goes into the handler, without an
+effect. encodeURIComponent makes a text safe for an address.
+'''
+task = '''
+Show a form with an input. On submit, load  https://www.googleapis.com/books/v1/volumes?q=  and the text. The answer
+has an array items, and each item an id and a volumeInfo with a title. Show the titles in a ul. While it loads, show
+a p  Loading... . If it fails, show a p  Something went wrong.
+'''
+hints = [
+  "async function handleSubmit(e) { e.preventDefault(); ... }",
+  "try, catch, and finally { setLoading(false); }",
+  "data.items may be missing if nothing was found: data.items ?? []",
+]
+needs = [
+  {pattern = "Loading\\.\\.\\.", message = "Show  Loading...  while the data is on its way."},
+]
+
+[codedex]
+seen = "solution"
+answers = {"https://www.googleapis.com/books/v1/volumes?q=" = {items = [{id = "a", volumeInfo = {title = "Emma"}}, {id = "b", volumeInfo = {title = "Persuasion"}}]}}
+
+[[codedex.page]]
+code = "$(\"form input\") !== null && fetched.length === 0"
+message = "Show a form with an input, and load nothing yet."
+
+[[codedex.page]]
+code = "(await type(\"input\", \"jane austen\"), await submit(\"form\"), /q=jane(%20|\\+)austen/.test(fetched.join()))"
+message = "On submit, ask the address with the text, made safe with encodeURIComponent."
+
+[[codedex.page]]
+code = "$$(\"ul > li\").map((li) => text(li)).join() === \"Emma,Persuasion\" && $(\"p\") === null"
+message = "Show the titles in a ul. Loading... should be gone by then."
+
+[[codedex.page]]
+code = "(window.broken = true, await submit(\"form\"), $$(\"p\").map((p) => text(p)).join()) === \"Something went wrong.\""
+message = "If the server says no, show  Something went wrong."

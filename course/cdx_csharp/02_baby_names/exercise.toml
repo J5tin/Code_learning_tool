@@ -1,0 +1,28 @@
+title = "Codédex C# 2: Baby Names"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/02-baby-names"]
+lesson = '''
+A text (string) stands in double quotes. Everything between them is printed as it is.
+'''
+task = '''
+Look up what your name (or a name you like) means, and print the name, a dash and the
+meaning:
+
+    Mei - beautiful
+'''
+hints = [
+  "One WriteLine is enough.",
+  "There is a space on both sides of the dash.",
+  "Console.WriteLine(\"Mei - beautiful\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\S - \\S.*\\s*\\Z", message = "Print a name, a dash with spaces around it, and the meaning."}]

@@ -1,0 +1,30 @@
+title = "Codédex JS 30: Blast Off"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/30-blast-off"]
+lesson = '''
+return gives a value back to the caller, who can print it or use it.
+'''
+task = '''
+Write a function countdown that prints 10 down to 1, and then returns Blast off! Print
+what it returns.
+'''
+hints = [
+  "i-- counts down.",
+  "return comes after the loop.",
+  "console.log(countdown());",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A10\\n9\\n8\\n7\\n6\\n5\\n4\\n3\\n2\\n1\\nBlast [Oo]ff!.*\\s*\\Z", message = "It should print 10 down to 1, and then  Blast off!"}]
+
+[[codedex.calls]]
+code = "/^Blast off!/i.test(countdown())"
+gives = "true"

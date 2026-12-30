@@ -1,0 +1,41 @@
+title = 'Repeating with while'
+kind = "output"
+main = "Countdown"
+edit = "Countdown.java"
+starter_fails = "timeout"
+links = ["https://www.codedex.io/java/17-all-the-while"]
+lesson = '''
+while repeats its block as long as the condition is true. The condition is
+checked before every round:
+
+    int n = 1;
+    while (n <= 3) {
+      System.out.println(n);
+      n++;
+    }
+
+This prints 1, 2, 3. If nothing in the block moves towards the end, it never
+stops. (This tool stops runaway programs for you.)
+'''
+task = '''
+This countdown never ends. Make it print 3, 2, 1 on separate lines, then:
+
+    Lift off!
+'''
+hints = [
+  'Which variable does the condition look at? Does it ever change?',
+  'It should get smaller each round.',
+  'Add n--; as the last line inside the loop.',
+]
+
+[[needs]]
+pattern = 'while\s*\('
+message = 'Use a while loop.'
+
+[[cases]]
+stdout = '''
+3
+2
+1
+Lift off!
+'''

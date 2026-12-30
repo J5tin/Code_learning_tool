@@ -1,0 +1,41 @@
+title = "Codédex Phaser 6: Power Up"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/06-power-up"]
+lesson = '''
+Clicks come as events. The function gets a pointer with the place of the click:
+
+    this.input.on("pointerdown", (pointer) => {
+      console.log(pointer.x, pointer.y);
+    });
+
+An arrow function keeps this, so you can use this.add in it. setScale(2) makes a thing twice as large.
+'''
+task = '''
+At every click, a star appears there, at half its size.
+'''
+hints = [
+  "this.input.on goes in create.",
+  "this.add.image(pointer.x, pointer.y, \"star\")",
+  ".setScale(0.5) at the end of the same line.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.page]]
+code = "T.seen(\"star\").length === 0"
+message = "Before the first click, there should be no star."
+
+[[codedex.page]]
+code = "T.click(100, 50), T.click(300, 200), T.seen(\"star\").map((s) => s.x + \",\" + s.y).join(\" \") === \"100,50 300,200\""
+message = "Each click should add a star at its place."
+
+[[codedex.page]]
+code = "T.seen(\"star\").every((s) => s.scaleX === 0.5)"
+message = "The stars should have half their size."

@@ -1,0 +1,28 @@
+title = "Codédex Python 12: Grades"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/12-grades"]
+lesson = '''
+>= means at least, <= at most, == equal, != not equal.
+'''
+task = '''
+You need 55 or more to pass. Set grade to 58 and print You passed. or You failed.
+(with the full stop). Try 55 and 54 too.
+'''
+hints = [
+  "\"55 or more\" includes 55.",
+  "The test is  grade >= 55",
+  "if grade >= 55:  and  else:",
+]
+needs = [
+  {pattern = "grade\\s*>=\\s*55|grade\\s*>\\s*54|grade\\s*<\\s*55|55\\s*<=\\s*grade", message = "A grade of exactly 55 passes."},
+  {pattern = "failed", message = "Say it when they failed, too."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AYou passed\\.\\s*\\Z", message = "58 is a pass."}]

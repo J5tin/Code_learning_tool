@@ -1,0 +1,44 @@
+title = "Codédex GenAI 16: Measuring Similarity"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/16-measuring-similarity"]
+lesson = '''
+Two vectors point in some direction. Cosine similarity compares the directions: 1 is the same,
+and 0 is a right angle. For texts that you count, 0 means that they share no word.
+
+    dot(a, b) = a1*b1 + a2*b2 + ...
+    length(a) = square root of dot(a, a)
+    cosine = dot(a, b) / (length(a) * length(b))
+'''
+task = '''
+Write a function cosine_similarity(v1, v2). If one of the vectors has only zeros, return 0.
+Print the similarity of cat and dog, and of cat and pizza.
+'''
+hints = [
+  "sum(a * b for a, b in zip(v1, v2)) is the dot product.",
+  "from math import sqrt",
+  "Test for a length of 0 before you divide.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "0\\.7[45]\\d*\\n.*\\b0(\\.0)?\\s*\\Z", message = "cat and dog have a similarity of 0.75, cat and pizza of 0."}]
+
+[[codedex.calls]]
+code = "round(cosine_similarity([1, 0], [5, 0]), 6)"
+gives = "1.0"
+
+[[codedex.calls]]
+code = "round(cosine_similarity([1, 1], [1, 0]), 4)"
+gives = "0.7071"
+
+[[codedex.calls]]
+code = "float(cosine_similarity([0, 0], [1, 2]))"
+gives = "0.0"

@@ -1,0 +1,56 @@
+title = "Codédex ML 5: Blind Spots"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/machine-learning/05-blind-spots"]
+lesson = '''
+A model knows only its examples. If they are few, one-sided or old, so are its answers. And a
+model that learned its examples by heart does badly on new ones: that is called overfitting.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "Ask what was in the examples, and what was not.",
+  "The opposite of overfitting is underfitting: a model that is too simple.",
+  "Two things that rise together need not cause each other.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+A model for skin diseases learned almost only from pictures of light skin. What will happen?
+A: it will probably do worse on dark skin
+B: it will do equally well on all skin
+'''
+answer = "A"
+also = []
+why = "It saw few examples of what the disease looks like there. So test it on both groups."
+choose = true
+
+[[questions]]
+name = "2"
+ask = '''
+A model gets 100% right on its own examples, and 60% on new ones. What is that called?
+'''
+answer = "overfitting"
+also = []
+why = "It learned the examples by heart: overfitting."
+
+[[questions]]
+name = "3"
+ask = '''
+Ice cream sales and sunburns rise together. What follows?
+A: ice cream causes sunburns
+B: nothing about the cause: the sun may be behind both
+'''
+answer = "B"
+also = []
+why = "Going together is not causing."
+choose = true
+
+[codedex]
+seen = "none"

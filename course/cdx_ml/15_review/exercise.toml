@@ -1,0 +1,33 @@
+title = "Codédex ML 15: Review"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/15-review"]
+lesson = '''
+Regression from start to end, without starting code for the model.
+'''
+task = '''
+Learn the price of a car from its age and its kilometers: split the data (test_size 0.25,
+random_state 0), fit a LinearRegression on the training part, and store R squared on the test part
+in score. Print it, and then the prediction for a car of 5 years with 60 (thousand) km.
+'''
+hints = [
+  "X = cars[[\"age\", \"km\"]] and y = cars[\"price\"]",
+  "score = model.score(X_test, y_test)",
+  "model.predict(pd.DataFrame({\"age\": [5], \"km\": [60]}))",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "0\\.9\\d+[\\s\\S]*\\[2\\d\\.\\d+\\]", message = "Print the score (above 0.9) and the prediction (a little above 20)."}]
+
+[[codedex.calls]]
+code = "from sklearn.model_selection import train_test_split as s; a, b, c, d = s(cars[[\"age\", \"km\"]], cars[\"price\"], test_size=0.25, random_state=0); print(abs(float(LinearRegression().fit(a, c).score(b, d)) - float(score)) < 1e-6)"
+match = "True"
+message = "The score should be that of a model which learned from X_train, measured on X_test."

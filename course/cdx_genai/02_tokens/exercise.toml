@@ -1,0 +1,39 @@
+title = "Codédex GenAI 2: Tokens"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/02-tokens"]
+lesson = '''
+A model does not see letters or sentences, but tokens: small pieces of text. A simple way to
+make them: every word is one, and every punctuation mark too. A regular expression can do that:
+
+    re.findall(r"\w+|[^\w\s]", text)
+
+\w+ is a whole word, | means or, and [^\w\s] is one sign that is neither a letter nor a space.
+'''
+task = '''
+Write a function tokenize(text) that returns the list of tokens. Print the tokens of
+Hello, world.
+'''
+hints = [
+  "Import re at the top.",
+  "The function has one line: return re.findall(...)",
+  "print(tokenize(\"Hello, world.\"))",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\['Hello', ',', 'world', '\\.'\\]", message = "It should print  ['Hello', ',', 'world', '.']"}]
+
+[[codedex.calls]]
+code = "tokenize(\"Wait... what?!\")"
+gives = "['Wait', '.', '.', '.', 'what', '?', '!']"
+
+[[codedex.calls]]
+code = "tokenize(\"\")"
+gives = "[]"

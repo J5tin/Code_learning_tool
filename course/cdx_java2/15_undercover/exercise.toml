@@ -1,0 +1,39 @@
+title = "Codédex Java+ 15: Undercover"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/intermediate-java/15-undercover"]
+lesson = '''
+Through a variable of type Agent you can only call Agent's methods, even if the object is
+a Spy. instanceof asks what the object is, and can give it a new name of the right type:
+
+    if (agent instanceof Spy spy) {
+      spy.vanish();
+    }
+
+It has its uses, but if you can override a method instead, do that.
+'''
+task = '''
+Write a static method report(Agent agent) in Main. For a Spy it returns the result of
+decode(), for any other agent the result of name().
+'''
+hints = [
+  "decode() exists only in Spy.",
+  "Use instanceof with a new variable, as in the lesson.",
+  "if (agent instanceof Spy spy) { return spy.decode(); }",
+]
+needs = [
+  {pattern = "instanceof", message = "Use instanceof."},
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AAgent\\nThe package is under the bench\\s*\\Z", message = "It should print Agent, then the decoded message."}]
+
+[[codedex.calls]]
+code = "Main.report(new Spy())"
+gives = "The package is under the bench"

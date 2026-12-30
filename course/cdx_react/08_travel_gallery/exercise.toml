@@ -1,0 +1,40 @@
+title = "Codédex React 8: Travel Gallery"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/08-travel-gallery"]
+lesson = '''
+Attributes take values in curly brackets as well: <img src={address} alt={name} />. In JSX, tags
+without content also need a slash.
+
+An array of elements can be shown at once: {list}. React wants a key on each, so that it can tell
+them apart: <li key="rome">
+'''
+task = '''
+Make an array gallery with three li elements, each with a key and an img of a place, with src and
+alt. Show it in a ul.
+'''
+hints = [
+  "const gallery = [<li key=\"rome\"><img src=\"...\" alt=\"Rome\" /></li>, ...];",
+  "Commas go between the elements of the array.",
+  "<ul>{gallery}</ul>",
+]
+needs = [
+  {pattern = "\\[\\s*<li", message = "Put the li elements in an array."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "$$(\"ul > li > img\").length === 3"
+message = "Show three li elements with an img in a ul."
+
+[[codedex.page]]
+code = "$$(\"img\").every((img) => img.getAttribute(\"src\") && img.getAttribute(\"alt\"))"
+message = "Each img needs a src and an alt."
+
+[[codedex.page]]
+code = "!warned.some((line) => /key/.test(line))"
+message = "Give each li a key of its own."

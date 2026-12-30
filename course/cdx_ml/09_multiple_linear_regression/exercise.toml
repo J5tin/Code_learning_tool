@@ -1,0 +1,36 @@
+title = "Codédex ML 9: Multiple Linear Regression"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/09-multiple-linear-regression"]
+lesson = '''
+With several features, each gets its own weight (coefficient):
+
+    y = b + w1 * x1 + w2 * x2 + ...
+
+To compute it for many examples at once, NumPy has a sign for it: X @ w multiplies each row of X
+with the weights and adds up.
+'''
+task = '''
+Write a function predict(X, weights, intercept) that returns the predictions for all rows of the
+array X. Print them for the three apartments in the file (columns: size and floor).
+'''
+hints = [
+  "X @ weights gives one number for each row.",
+  "Adding a number to an array adds it to each element.",
+  "return X @ weights + intercept",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "1315\\s+1975\\s+2850", message = "It should print 1315, 1975 and 2850."}]
+
+[[codedex.calls]]
+code = "[int(p) for p in predict(np.array([[1, 2, 3]]), np.array([1, 10, 100]), 5)]"
+gives = "[326]"

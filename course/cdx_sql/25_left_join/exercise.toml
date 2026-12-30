@@ -1,0 +1,26 @@
+title = "Codédex SQL 25: LEFT JOIN"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/25-left-join"]
+lesson = '''
+LEFT JOIN keeps every row of the first table. Where there is no partner, the other
+columns are NULL.
+'''
+task = '''
+Show the same three columns again, but for all books: also the one without an author.
+'''
+hints = [
+  "Only one word changes from the last task.",
+  "books must come first, right after FROM.",
+  "FROM books LEFT JOIN authors",
+]
+needs = [
+  {pattern = "(?i)\\bleft\\s+(outer\\s+)?join\\b", message = "Use LEFT JOIN."},
+]
+
+[codedex]
+seen = "solution"
+tables = ["library"]
+wants = ["SELECT book_id, title, year FROM books LEFT JOIN authors ON author_id = authors.id"]

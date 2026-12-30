@@ -1,0 +1,53 @@
+title = "Codédex Matplotlib 6: Sports Rivalries"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/06-sports-rivalries"]
+lesson = '''
+A line can have a color and a style:
+
+    plt.plot(x, y, color="#CE1141", linestyle="--")
+
+Colors can be names (red) or codes. Styles are - (solid), -- (dashed), : (dotted) and -.
+'''
+task = '''
+Take two teams that are rivals, and draw their points in at least 5 games: two lines, each with
+its own color, one solid and one dashed. Add a legend.
+'''
+hints = [
+  "label, color and linestyle all go in the same plt.plot.",
+  "Codes of colors are texts, so they need quotes.",
+  "linestyle=\"--\"",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.calls]]
+code = "print(len(plt.gca().lines) >= 2 and all(len(l.get_ydata()) >= 5 for l in plt.gca().lines))"
+match = "True"
+message = "Draw two lines with at least 5 games each."
+
+[[codedex.calls]]
+code = "print(sorted({l.get_linestyle() for l in plt.gca().lines}) == [\"-\", \"--\"])"
+match = "True"
+message = "One line should be solid and one dashed."
+
+[[codedex.calls]]
+code = "print(len({str(l.get_color()) for l in plt.gca().lines}) == len(plt.gca().lines))"
+match = "True"
+message = "Give each line its own color."
+
+[[codedex.calls]]
+code = "print({l.get_color() for l in plt.gca().lines} & {\"#1f77b4\", \"#ff7f0e\"} == set())"
+match = "True"
+message = "Choose the colors yourself, with color="
+
+[[codedex.calls]]
+code = "print(plt.gca().get_legend() is not None)"
+match = "True"
+message = "Add a legend."

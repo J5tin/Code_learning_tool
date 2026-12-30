@@ -1,0 +1,2 @@
+# Write what Robot.java prints, one line per line of output.
+# Lines starting with # are ignored.

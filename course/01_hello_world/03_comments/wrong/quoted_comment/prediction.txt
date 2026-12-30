@@ -1,0 +1,2 @@
+Beep boop
+Battery: 80%

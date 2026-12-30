@@ -1,0 +1,30 @@
+title = "Codédex Python 24: Inventory"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/24-inventory"]
+lesson = '''
+Python has built-in helpers for lists: len(a), min(a), max(a) and sum(a).
+'''
+task = '''
+Each number is how many pieces of one kind of Lego a shop has. Print the smallest amount
+and then the largest, without searching by eye.
+
+    lego_parts = [8980, 7323, 5343, 82700, 92232, 1203, 7319, 8903, 2328, 1279, 679, 589]
+'''
+hints = [
+  "min gives the smallest.",
+  "max gives the largest.",
+  "print(min(lego_parts))",
+]
+needs = [
+  {pattern = "lego_parts\\s*[)\\[:.]", message = "Work it out from the list."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\b589\\n.*\\b92232\\s*\\Z", message = "It should print 589 and then 92232."}]

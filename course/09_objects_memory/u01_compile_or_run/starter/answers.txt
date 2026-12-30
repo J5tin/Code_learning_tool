@@ -1,0 +1,6 @@
+# Write ok, error or crash after each letter.
+A:
+B:
+C:
+D:
+E:

@@ -1,0 +1,18 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+How many times is the letter r in strawberry?
+
+Answer 1: 3
+
+----- 2 -----
+What is an answer called that a model has made up?
+
+Answer 2: hallucination
+
+----- 3 -----
+A model gives you the title of a book, with author and page. What do you do?
+A: quote it, it is very detailed
+B: look whether the book exists
+
+Answer 3: B

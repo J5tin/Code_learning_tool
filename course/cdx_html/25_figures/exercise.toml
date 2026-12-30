@@ -1,0 +1,45 @@
+title = "Codédex HTML 25: Figures"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/25-figures"]
+lesson = '''
+figure ties a picture to its caption:
+
+    <figure>
+      <img src="..." alt="...">
+      <figcaption>A piece of obsidian</figcaption>
+    </figure>
+'''
+task = '''
+Add a figure to each of the two articles, above the h3: with an img that has an alt, and a
+figcaption.
+'''
+hints = [
+  "The figcaption goes inside the figure.",
+  "alt says what you see; the caption adds something to it.",
+  "Write one figure, copy it, and change it.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "$$(\"article\").length === 2 && $$(\"article\").every((article) => article.querySelector(\"figure\"))"
+message = "Put a figure in both articles."
+
+[[codedex.page]]
+code = "$$(\"figure\").every((figure) => figure.querySelector(\"img\")?.src && figure.querySelector(\"img\").alt)"
+message = "Each figure needs an img with a src and an alt."
+
+[[codedex.page]]
+code = "$$(\"figure\").every((figure) => text(figure.querySelector(\"figcaption\") ?? \"nothing\") !== \"\")"
+message = "Each figure needs a figcaption with a text."
+
+[[codedex.page]]
+code = "$$(\"article\").every((article) => article.children[0].tag === \"figure\")"
+message = "The figure should be the first thing in the article."

@@ -1,0 +1,18 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+Who is the owner of  https://github.com/mei-tan/chess-bot.git ?
+
+Answer 1: 
+
+----- 2 -----
+And what is that repo called?
+
+Answer 2: 
+
+----- 3 -----
+Which of the two works without the internet?
+A: Git
+B: GitHub
+
+Answer 3: 

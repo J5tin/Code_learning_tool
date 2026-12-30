@@ -1,0 +1,42 @@
+title = 'Exam practice: replace instanceof with polymorphism'
+kind = "test"
+main = "TicketTest"
+edit = "Ticket.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/15-dynamic-dispatch.html", "https://nus-cs2030s.github.io/2627-s1/17-abstract-class.html"]
+lesson = '''
+This is the most typical practical exam skill: code that works, but asks each
+object what it is and then decides for it.
+
+    if (t instanceof Student) { ... } else if (t instanceof Senior) { ... }
+
+Adding a new kind of ticket means hunting for every such list. Instead, let the
+parent promise a method, and let each child answer in its own way. The caller
+then has a single line, and never changes again.
+'''
+task = '''
+The program works, but the tests cannot use it until Ticket has a price() method.
+Rewrite Ticket.java so that it gives the same results
+without instanceof, getClass or casts:
+
+- Ticket becomes abstract, with an abstract method price().
+- Each child answers price() itself.
+- describe() is written once, in Ticket. A child that adds something to it uses
+  super.describe().
+- Office.total only adds up prices.
+
+The tests also add a new kind of ticket that Office has never heard of.
+'''
+hints = [
+  "Move one branch at a time: the Student branch becomes Student's own price().",
+  'Group needs a private field for its size, so that price() can use it.',
+  'total is a loop with  sum += ticket.price();  and nothing else.',
+]
+
+[[needs]]
+shape = 'no-type-questions'
+message = 'Something still asks a ticket for its type. Let each ticket answer for itself.'
+
+[[needs]]
+shape = 'no-casts'
+message = 'No casts, please. Let each ticket answer for itself.'

@@ -1,0 +1,27 @@
+title = "Codédex C++ 8: IPO"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/08-ipo"]
+lesson = '''
+A variable keeps only its newest value.
+'''
+task = '''
+A share started at 34.00. Then it went to 48.95, 57.55 and 61.92. Make a double called
+reddit with the first price, change it three times, and print it once at the end.
+'''
+hints = [
+  "The type goes only on the first line.",
+  "reddit = 48.95;  and so on.",
+  "std::cout << reddit << \"\\n\";",
+]
+needs = [
+  {pattern = "double\\s+reddit\\s*=[\\s\\S]*\\breddit\\s*=[\\s\\S]*\\breddit\\s*=[\\s\\S]*\\breddit\\s*=", message = "Change reddit three times after its first value."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A61\\.92\\s*\\Z", message = "It should print only the last price, 61.92."}]

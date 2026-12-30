@@ -1,0 +1,28 @@
+title = "Codédex SQL 21: BFFs"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/21-bffs"]
+lesson = '''
+Making a table and filling it, all by yourself. Dates are often kept as text in the form
+'2004-07-19', which also sorts correctly.
+'''
+task = '''
+Make a table called bffs with four text columns: name, birthday, location and note. Add
+at least three friends, and show the whole table.
+'''
+hints = [
+  "CREATE TABLE, then an INSERT for each friend, then SELECT.",
+  "All values are text, so they all need single quotes. An apostrophe in text is doubled: 'Jo''s'",
+  "INSERT INTO bffs (name, birthday, location, note) VALUES ('Mei', '2005-03-14', 'Tampines', 'owes me lunch');",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = []
+state = ["SELECT name, CASE WHEN upper(type) LIKE '%INT%' THEN 'INTEGER' WHEN upper(type) LIKE '%CHAR%' OR upper(type) LIKE '%TEXT%' THEN 'TEXT' ELSE type END AS type FROM pragma_table_info('bffs')", "SELECT count(*) >= 3 AS enough FROM bffs WHERE length(name) > 0 AND length(birthday) > 0"]
+state_after = "CREATE TABLE bffs (name TEXT, birthday TEXT, location TEXT, note TEXT); INSERT INTO bffs VALUES ('a','b','c','d'), ('a','b','c','d'), ('a','b','c','d')"
+shows = ["SELECT * FROM bffs"]

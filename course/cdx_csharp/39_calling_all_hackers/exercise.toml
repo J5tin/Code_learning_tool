@@ -1,0 +1,42 @@
+title = "Codédex C# 39: Calling All Hackers"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/39-calling-all-hackers"]
+lesson = '''
+Small methods with one job each are easy to test and to combine.
+'''
+task = '''
+Write three methods, and print an invitation with them:
+
+- CalculateTeams(int attendees, int teamSize) returns the number of full teams
+- CalculateHours(int start, int end) returns the hours between
+- CreateInvite(string name, int teams, int hours) returns
+      Boba Night: 6 teams hack for 6 hours!
+'''
+hints = [
+  "Two methods return an int, one a string.",
+  "CreateInvite returns the text; Main prints it.",
+  "return name + \": \" + teams + \" teams hack for \" + hours + \" hours!\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+: \\d+ teams hack for \\d+ hours!\\s*\\Z", message = "Print one invitation."}]
+
+[[codedex.calls]]
+code = "CalculateTeams(25, 4)"
+gives = "6"
+
+[[codedex.calls]]
+code = "CalculateHours(9, 17)"
+gives = "8"
+
+[[codedex.calls]]
+code = "CreateInvite(\"Zoo\", 2, 3)"
+gives = "Zoo: 2 teams hack for 3 hours!"

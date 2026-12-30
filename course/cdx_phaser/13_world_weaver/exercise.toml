@@ -1,0 +1,55 @@
+title = "Codédex Phaser 13: World Weaver"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/13-world-weaver"]
+lesson = '''
+A state can also end by itself, after some time:
+
+    this.time.delayedCall(500, () => { ... });       in half a second
+
+JustDown is true once each time a key goes down, however long it is held. It remembers the press until you ask, so ask in
+every frame, also when you do not need the answer:
+
+    const pressed = Phaser.Input.Keyboard.JustDown(cursors.space);
+'''
+task = '''
+The hero can cast a spell. With Space, a star appears at the place of the hero, casting is set to true, and after 500
+milliseconds to false again. While casting is true, the hero cannot walk and cannot cast again.
+'''
+hints = [
+  "At the start of update: ask JustDown, and then  if (casting) return;",
+  "In update, this is the scene: this.add.image(player.x, player.y, \"star\")",
+  "casting = true; this.time.delayedCall(500, () => { casting = false; });",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.press(\"right\"), T.frames(10), T.release(), player.x === 430 && !casting"
+message = "Before a spell, the hero should walk as usual."
+
+[[codedex.page]]
+code = "T.press(\"space\"), T.frames(2), casting === true && T.seen(\"star\").length === 1 && T.seen(\"star\")[0].x === 430"
+message = "With Space, casting should be true, and a star should appear at the hero."
+
+[[codedex.page]]
+code = "T.release(), T.press(\"right\"), T.press(\"space\"), T.frames(10), player.x === 430 && T.seen(\"star\").length === 1"
+message = "While casting is true, the hero should not walk and not cast again."
+
+[[codedex.page]]
+code = "T.release(), T.frames(15), casting === true"
+message = "After 450 milliseconds, casting should still be true."
+
+[[codedex.page]]
+code = "T.frames(6), casting === false && T.seen(\"star\").length === 1"
+message = "After 500 milliseconds, casting should be false."
+
+[[codedex.page]]
+code = "T.press(\"right\"), T.frames(5), player.x > 430"
+message = "After the spell, the hero should walk again."

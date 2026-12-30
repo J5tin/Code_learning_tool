@@ -1,0 +1,29 @@
+title = "Codédex Python 19: Detention"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/19-detention"]
+lesson = '''
+for goes through a range: for i in range(5): runs five times, with i from 0 to 4. The
+end is not included.
+'''
+task = '''
+Write your lines: print one sentence 100 times, using a for loop.
+
+    I will not throw airplanes in class
+'''
+hints = [
+  "range(100) gives exactly 100 rounds.",
+  "Do not forget the colon and the indentation.",
+  "for i in range(100):",
+]
+needs = [
+  {pattern = "for\\s+\\w+\\s+in\\s+range", message = "Use a for loop with range."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(\\S.*)\\n(\\1\\n){98}\\1\\s*\\Z", message = "It should print the same line exactly 100 times."}]

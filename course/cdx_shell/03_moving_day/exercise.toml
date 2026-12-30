@@ -1,0 +1,30 @@
+title = "Codédex CLI 3: Moving Day"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/command-line/03-moving-day"]
+lesson = '''
+ls shows what is in the folder. cd (change directory) goes into another folder:
+
+    cd Desktop
+'''
+task = '''
+You are in a folder that holds a folder called house. Go into house and show what is in
+it.
+'''
+hints = [
+  "Two commands, one on each line.",
+  "First cd, then ls.",
+  "cd house",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+place = "home"
+ends_in = "house"
+
+[[codedex.checks]]
+match = [{pattern = "bathroom\\s+bedroom\\s+dining-room\\s+kitchen\\s+living-room", message = "Show the five rooms."}]

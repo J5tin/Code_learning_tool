@@ -1,0 +1,50 @@
+title = "Codédex Python+ 17: Assertions"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/intermediate-python/17-assertions"]
+lesson = '''
+Tests usually live in their own file and import the code. Besides assertEqual there are
+assertTrue, assertFalse, assertIn and more.
+'''
+task = '''
+string_utils.py, next to your file, has reverse_string, capitalize_string and
+is_capitalized. Write a class TestStringUtils with these three tests:
+
+    test_reverse_string       test_capitalize_string       test_is_capitalized
+
+For the last, use assertTrue and assertFalse. Your tests must pass, and they must fail when
+someone breaks one of the functions. (The checker tries that.)
+'''
+hints = [
+  "from string_utils import reverse_string, capitalize_string, is_capitalized",
+  "self.assertEqual(reverse_string('mochi'), 'ihcom')",
+  "self.assertTrue(is_capitalized('Mochi')) and self.assertFalse(is_capitalized('mochi'))",
+]
+needs = [
+  {pattern = "__name__", message = "Put  if __name__ == '__main__':  above unittest.main()."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.calls]]
+code = "tried = lambda name: __import__('unittest').TestCase.run(TestStringUtils(name)).wasSuccessful(); print(tried('test_reverse_string'), tried('test_capitalize_string'), tried('test_is_capitalized'))"
+prints = "True True True"
+
+[[codedex.calls]]
+code = "g = TestStringUtils.test_reverse_string.__globals__; g['reverse_string'] = lambda s: s; print(tried('test_reverse_string'))"
+prints = "False"
+
+[[codedex.calls]]
+code = "g['capitalize_string'] = lambda s: s; print(tried('test_capitalize_string'))"
+prints = "False"
+
+[[codedex.calls]]
+code = "g['is_capitalized'] = lambda s: True; print(tried('test_is_capitalized'))"
+prints = "False"
+
+[[codedex.calls]]
+code = "g['is_capitalized'] = lambda s: False; print(tried('test_is_capitalized'))"
+prints = "False"

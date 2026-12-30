@@ -1,0 +1,32 @@
+title = "Codédex NumPy 4: Population"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/numpy/04-population"]
+lesson = '''
+Positions start at 0, and -1 is the last one. A slice takes a part, without its end:
+
+    a[0]    a[-1]    a[2:5]    positions 2, 3 and 4
+'''
+task = '''
+The array has the population of New York State from 2012 to 2022. Print:
+1. the population of the first year
+2. that of the last year
+3. how much it grew: the last minus the first
+4. a slice with the years 2013, 2014 and 2015
+'''
+hints = [
+  "2013 is at position 1.",
+  "population[-1] - population[0]",
+  "The end of a slice is not included: population[1:4]",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*19571216\\s[\\s\\S]*19626488\\s[\\s\\S]*\\b55272\\s[\\s\\S]*\\[19673200 19854526 20104710\\]\\s*\\Z", message = "It should print 19571216, 19626488, 55272 and the three years from 2013."}]

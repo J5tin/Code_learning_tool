@@ -1,0 +1,31 @@
+title = "Codédex C# 25: Say Uncle"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/25-say-uncle"]
+lesson = '''
+An if inside a while decides for each round what to do.
+'''
+task = '''
+Repeat everything the user says, line by line, until they say  uncle  Do not repeat that word.
+'''
+hints = [
+  "Start with string input = \"\";",
+  "In the loop, read first.",
+  "if (input != \"uncle\") { Console.WriteLine(input); }",
+]
+needs = [
+  {pattern = "while\\s*\\(", message = "Use a while loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "stop it\nno, you\nuncle\n"
+match = [{pattern = "\\Astop it\\nno, you\\s*\\Z", message = "It should repeat both lines, but not uncle."}]
+
+[[codedex.checks]]
+stdin = "stop it\n\nno, you\nuncle\n"
+match = [{pattern = "\\Astop it\\n\\nno, you\\s*\\Z", message = "An empty line should be repeated too."}]

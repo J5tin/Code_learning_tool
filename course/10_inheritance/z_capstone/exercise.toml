@@ -1,0 +1,35 @@
+title = 'Stage review: an event simulator'
+kind = "test"
+main = "SimulatorTest"
+edit = "Simulator.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/14-polymorphism.html", "https://nus-cs2030s.github.io/2627-s1/17-abstract.html"]
+lesson = '''
+CS2030S has a series of exercises built around a discrete event simulator, and
+this is a small one of our own. Events happen at a time. Handling one event may
+create new ones. The simulator always takes the earliest event next.
+
+The point: Simulator knows only Event. New kinds of event must not need any
+change to it. That is polymorphism at work.
+'''
+task = '''
+Event.java is given. In Simulator.java, complete:
+
+- Simulator.run(Event[] start): handle events in order of time until none are
+  left. handle() returns new events to add. Return an ArrayList<String> with
+  the toString() of every handled event. For equal times, the one that was added
+  first goes first.
+- Launch(time, seconds): prints as "5: launch". Handling it creates one Landing,
+  seconds later.
+- Landing(time): prints as "8: landing" and creates nothing.
+'''
+hints = [
+  'Keep an ArrayList<Event> of waiting events. Each round, find and remove the earliest.',
+  'To respect ties, replace the best only if another is strictly earlier.',
+  'Launch.handle(): return new Event[] {new Landing(this.time() + this.seconds)};',
+]
+
+[[needs]]
+pattern = 'instanceof|getClass'
+message = 'The simulator should not ask what kind of event it has.'
+absent = true

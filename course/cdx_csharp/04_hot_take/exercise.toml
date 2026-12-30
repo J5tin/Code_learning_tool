@@ -1,0 +1,29 @@
+title = "Codédex C# 4: Hot Take"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "source"
+links = ["https://www.codedex.io/c-sharp/04-hot-take"]
+lesson = '''
+Comments are for people; the computer skips them:
+
+    // one line
+    /* several
+       lines */
+'''
+task = '''
+Write an opinion that not everyone shares, in a comment with /* and */ that has at least two
+lines. Print nothing.
+'''
+hints = [
+  "Start with /* and end with */",
+  "The comment goes inside Main.",
+  "/* Pineapple belongs on pizza.",
+]
+needs = [
+  {pattern = "/\\*(?:(?!\\*/)[\\s\\S])*?\\w(?:(?!\\*/).)*\\n(?:(?!\\*/)[\\s\\S])*?\\w", message = "Write a comment between /* and */ that has at least two lines.", raw = true},
+  {pattern = "Console\\.Write", message = "Print nothing this time.", absent = true},
+]
+
+[codedex]
+seen = "page"

@@ -1,0 +1,30 @@
+title = "Codédex 21: Survival Pack"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/21-survival-pack"]
+lesson = '''
+An array holds a fixed number of values of one type: String[] names = {"a", "b"};
+'''
+task = '''
+Zombies! Make a String array called zombieSurvivalPack with the 6 things you would
+take. Then print how many there are, using the array's length:
+
+    6
+'''
+hints = [
+  "The type is String[], and the values go in curly brackets with commas between them.",
+  "length has no brackets for an array.",
+  "System.out.println(zombieSurvivalPack.length);",
+]
+needs = [
+  {pattern = "String\\s*(\\[\\s*\\]\\s*zombieSurvivalPack|zombieSurvivalPack\\s*\\[\\s*\\])\\s*=", message = "Make a String[] called zombieSurvivalPack."},
+  {pattern = "zombieSurvivalPack\\.length", message = "Print zombieSurvivalPack.length"},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "^6\\s*\\Z", message = "There should be exactly 6 things."}]

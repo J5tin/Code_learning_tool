@@ -1,0 +1,41 @@
+title = "Codédex React 38: Bowser"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/38-bowser"]
+lesson = '''
+A path * fits every address that no other route knows. NavLink is a Link that gets the class active while its page is
+shown.
+'''
+task = '''
+Write a NavBar with NavLinks to /one and /two and a third to /three. The routes /, /one and /two show an h1: Welcome,
+Version one, Version two. For /three there is no page: a route * shows an h1  Page not found  and a Link  Back  to /.
+'''
+hints = [
+  "import { Routes, Route, Link, NavLink } from \"react-router-dom\";",
+  "<Route path=\"*\" element={<NotFound />} />",
+  "A Route can take simple JSX: element={<h1>Welcome</h1>}",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+router = true
+
+[[codedex.page]]
+code = "text(\"h1\") === \"Welcome\" && $$(\"nav a\").length === 3"
+message = "At the start, show  Welcome  and three links in a nav."
+
+[[codedex.page]]
+code = "(await click($$(\"nav a\")[1]), text(\"h1\")) === \"Version two\" && $$(\"nav a.active\").length === 1"
+message = "The second link should show  Version two, and only it should have the class active (use NavLink)."
+
+[[codedex.page]]
+code = "(await click($$(\"nav a\")[2]), text(\"h1\")) === \"Page not found\""
+message = "An unknown address should show  Page not found"
+
+[[codedex.page]]
+code = "(await click(button(\"Back\")), text(\"h1\")) === \"Welcome\""
+message = "The link  Back  should lead to the front page."

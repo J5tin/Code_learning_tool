@@ -1,0 +1,30 @@
+title = "Codédex JS 9: BMI"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/09-bmi"]
+lesson = '''
+** is a power: 5 ** 2 is 25.
+'''
+task = '''
+Make variables weight (92.3, in kilos) and height (1.86, in metres). Work out bmi: the
+weight divided by the square of the height. Print it.
+'''
+hints = [
+  "The square of the height is height ** 2.",
+  "A power goes before a division.",
+  "let bmi = weight / height ** 2;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "26\\.67?\\d*", message = "The result should be about 26.68."}]
+
+[[codedex.calls]]
+code = "Math.abs(bmi - weight / (height * height)) < 0.1"
+gives = "true"

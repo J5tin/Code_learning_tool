@@ -1,0 +1,48 @@
+title = "Codédex 37: Good Coffee, Great Coffee"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/37-good-coffee-great-coffee"]
+lesson = '''
+Putting classes together: fields, a constructor, and several objects.
+'''
+task = '''
+Write a class Order with these fields, and a constructor that takes them in this order:
+
+    String orderName, String drinkName, double price,
+    boolean isHot, char size, boolean toGo
+
+In main, make three orders and print one line for each:
+
+    Order for Kate: espresso, size M, hot? true
+'''
+hints = [
+  "The constructor has six parameters and six lines, all like this.price = price;",
+  "new Order(\"Kate\", \"espresso\", 4.99, true, 'M', true)",
+  "System.out.println(\"Order for \" + a.orderName + \": \" + a.drinkName + \", size \" + a.size + \", hot? \" + a.isHot);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "(Order for .+: .+, size ., hot\\? (true|false)\\s*){3}", message = "Print three orders in the form shown."}]
+
+[[codedex.calls]]
+code = "new Order(\"A\", \"tea\", 2.5, true, 'S', false).drinkName"
+gives = "tea"
+
+[[codedex.calls]]
+code = "new Order(\"A\", \"tea\", 2.5, true, 'S', false).price"
+gives = "2.5"
+
+[[codedex.calls]]
+code = "new Order(\"A\", \"tea\", 2.5, true, 'S', false).isHot"
+gives = "true"
+
+[[codedex.calls]]
+code = "new Order(\"A\", \"tea\", 2.5, true, 'S', false).toGo"
+gives = "false"

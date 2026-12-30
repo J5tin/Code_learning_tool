@@ -1,0 +1,37 @@
+title = "Codédex JS 15: Magic 8 Ball"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/15-magic-8-ball"]
+lesson = '''
+A random whole number from 1 to 9:
+
+    const n = Math.floor(Math.random() * 9) + 1;
+
+Math.floor rounds down. Compare with === (three signs): it does not
+convert types first, as == does.
+'''
+task = '''
+Make a const question with a yes-or-no question. Pick one of these nine answers at random,
+and print the question and then the answer:
+
+    Yes - definitely            It is decidedly so       Without a doubt
+    Reply hazy, try again       Ask again later          Better not tell you now
+    My sources say no           Outlook not so good      Very doubtful
+'''
+hints = [
+  "let answer = \"\";  then set it in each branch of an if / else if chain.",
+  "if (n === 1) { answer = \"Yes - definitely\"; } else if ...",
+  "Print question and answer at the end, once.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+times = 70
+match = [{pattern = "\\S[\\s\\S]*\\n.*(Yes - definitely|It is decidedly so|Without a doubt|Reply hazy, try again|Ask again later|Better not tell you now|My sources say no|Outlook not so good|Very doubtful)\\s*\\Z", message = "Print the question, then one of the nine answers."}]
+some = ["Yes - definitely", "Very doubtful"]

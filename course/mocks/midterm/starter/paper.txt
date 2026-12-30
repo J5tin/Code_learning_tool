@@ -1,0 +1,199 @@
+MIDTERM                                              75 minutes, 40 marks
+
+Write each answer after its "Answer N:" line. When letters are listed, write
+every letter that fits, or X if none do. Spaces never matter, but capitals do.
+
+1. (2 marks) Questions 1 to 4 are about this class.
+
+    class Hall {
+      private int seats;
+
+      public Hall(int seats) { this.seats = seats; }
+
+      /** Books n seats if 0 < n <= the seats left, and returns true.
+          Otherwise returns false and changes nothing. */
+      public boolean book(int n) {
+        if (n <= 0 || n > this.seats) {
+          return false;
+        }
+        this.seats -= n;
+        return true;
+      }
+    }
+
+Which subclass breaks Liskov's principle?
+
+A: QuietHall also writes each booking to a log.
+B: BigHall adds a method that builds more seats.
+C: FriendlyHall books as many seats as it can, and returns true, when n is too big.
+
+Answer 1: 
+
+2. (3 marks) Which of these halls keep the promise of book?
+
+A: book(n) { return super.book(n); }
+B: book(n) { return super.book(n + 1); }       (one seat for staff)
+C: book(n) { if (n > 0) { return super.book(n); } return false; }
+D: book(n) { throw new IllegalStateException(); }
+
+Answer 2: 
+
+3. (2 marks) VipHall is a Hall that starts with 10 fewer seats, given the total. Its constructor
+
+    public VipHall(int seats) {
+      seats = seats - 10;
+      ______
+    }
+
+fails to compile in older versions of Java, but works in Java 25. What must the
+blank be? (One statement.)
+
+Answer 3: 
+
+4. (2 marks) A colleague writes  if (hall.getSeats() >= 4) { hall.setSeats(hall.getSeats() - 4); }
+What is the best improvement?
+
+A: make seats public, so that no methods are needed
+B: use  hall.book(4)  and remove both methods
+C: move this line into a class method of another class
+
+Answer 4: 
+
+5. (3 marks) Questions 5 and 6 use these classes.
+
+    class A {
+      String name(Object o)  { return "A1"; }
+      String name(Number n)  { return "A2"; }
+      String twice(Integer i) { return this.name(i) + this.name((Object) i); }
+    }
+
+    class B extends A {
+      String name(Number n)  { return "B4"; }
+      String name(Integer i) { return "B5"; }
+    }
+
+What does  new B().twice(1)  return?
+
+Answer 5: 
+
+6. (2 marks)     var b = new B();
+    System.out.println(b.name(1));
+
+What does this print?
+
+Answer 6: 
+
+7. (3 marks) What does  outer()  print?
+
+    class TripError extends Exception { }
+    class LateError extends TripError { }
+
+    static void inner() throws TripError {
+      try {
+        System.out.print("A");
+        throw new LateError();
+      } catch (RuntimeException e) {
+        System.out.print("B");
+      } finally {
+        System.out.print("C");
+      }
+    }
+
+    static void outer() {
+      try {
+        inner();
+        System.out.print("F");
+      } catch (LateError e) {
+        System.out.print("D");
+      } catch (TripError e) {
+        System.out.print("E");
+      }
+      System.out.print("G");
+    }
+
+Answer 7: 
+
+8. (3 marks) Questions 8 and 9: copy moves orders from one Seq to another. SmallOrder <: Order.
+
+    static <T extends Order> void copy(Seq<T> from, Seq<T> to) {
+      for (int i = 0; i < from.size(); i++) {
+        to.set(i, from.get(i));
+      }
+    }
+
+It cannot copy a Seq<SmallOrder> into a Seq<Order>. Make both parameters as
+flexible as possible, with wildcards. What is the type of from?
+
+Answer 8: 
+
+9. (3 marks) What is the type of to?
+
+Answer 9: 
+
+10. (3 marks) The same method without wildcards has two type parameters:
+
+    static <S, ______> void copy(Seq<T> from, Seq<S> to)
+
+Fill in the blank, in the form  NAME extends TYPE.  (Ignore Order here.)
+
+Answer 10: 
+
+11. (2 marks)     class Till<T extends Number> {
+      T get(T other) { ... }
+    }
+
+Write the descriptor of get after type erasure: RETURN_TYPE get(TYPE)
+
+Answer 11: 
+
+12. (2 marks)     Integer n = new Till<Integer>().get(5);
+
+After erasure this becomes  Integer n = ____ new Till().get(5);
+What does the compiler add in the blank? (Include any brackets.)
+
+Answer 12: 
+
+13. (3 marks)     static <T> T first(Seq<? extends T> a, T b) { ... }
+
+    Object o = first(new Seq<Integer>(), 5);
+
+What does Java infer for T?
+
+Answer 13: 
+
+14. (3 marks) Which of these compile? (Warnings do not matter.)
+
+A: List<Object> x = new ArrayList<String>();
+B: List<?> x = new ArrayList<String>();
+C: List<?> x = new ArrayList<String>(); x.add("tea");
+D: List<? super Integer> x = new ArrayList<Number>(); x.add(3);
+
+Answer 14: 
+
+15. (2 marks)     class Tag {
+      static int made = 0;
+      int id;
+      Tag() { made++; this.id = made; }
+    }
+
+    // inside main:
+    Tag a = new Tag();
+    Tag b = new Tag();
+    Tag c = a;
+    c.id = b.id;
+    System.out.println(a.id);
+
+What does this print?
+
+Answer 15: 
+
+16. (2 marks)     T[] items = (T[]) new Object[size];
+
+In a class Seq<T>, when is it right to put @SuppressWarnings("unchecked") on this line?
+
+A: Always, because the warning is only a style problem.
+B: Never. Use a raw type instead.
+C: When items is private, only T values are put into it, and the array itself is
+   never handed out.
+
+Answer 16: 

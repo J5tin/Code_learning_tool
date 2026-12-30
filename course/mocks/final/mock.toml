@@ -1,0 +1,435 @@
+title = 'Final: every unit'
+minutes = 120
+
+[[questions]]
+name = "1"
+answer = 'A'
+ask = '''
+Which of these happen while the program runs, and not while it is compiled?
+
+A: choosing which override of a method to use
+B: choosing which overload of a method to use
+C: inferring types
+D: erasing types
+'''
+why = 'The descriptor is fixed while compiling. Only the search from the run-time class happens later.'
+choose = true
+marks = 2
+
+[[questions]]
+name = "2"
+answer = 'F1 G2 F2'
+ask = '''
+    class F { void a() { System.out.print("F1 "); this.b(); } void b() { System.out.print("F2 "); } }
+    class G extends F { void b() { System.out.print("G2 "); super.b(); } }
+
+    F f = new G();
+    f.a();
+
+What does this print?
+'''
+why = "this in a() is still a G, so its b runs. super.b() goes to F's version directly."
+also = ['F1G2F2']
+marks = 3
+by = "prints"
+proof = '''
+class F { void a() { System.out.print("F1 "); this.b(); } void b() { System.out.print("F2 "); } }
+class G extends F { void b() { System.out.print("G2 "); super.b(); } }
+%%
+F f = new G(); f.a();
+'''
+
+[[questions]]
+name = "3"
+answer = 'BE'
+ask = '''
+P and Q are unrelated interfaces. F implements P. G extends F and implements Q. class Pair<S, T> { } has a constructor
+Pair(S first, T second). Which assignments to this variable compile?
+
+    Pair<? super G, ? extends P> pair;
+
+A: pair = new Pair<Q, Q>(new G(), new G());
+B: pair = new Pair<F, G>(new F(), new G());
+C: pair = new Pair<G, P>(new F(), new G());
+D: pair = new Pair<String, F>("x", new F());
+E: pair = new Pair<Object, F>("x", new F());
+'''
+why = 'First must be a supertype of G, and second a subtype of P. In A, Q is not a P. In C, the F does not fit a G. In D, String is unrelated to G.'
+choose = true
+marks = 3
+by = "compiles"
+proof = '''
+interface P { } interface Q { } class F implements P { } class G extends F implements Q { }
+class Pair<S, T> { Pair(S first, T second) { } }
+%%
+A: Pair<? super G, ? extends P> pair = new Pair<Q, Q>(new G(), new G());
+B: Pair<? super G, ? extends P> pair = new Pair<F, G>(new F(), new G());
+C: Pair<? super G, ? extends P> pair = new Pair<G, P>(new F(), new G());
+D: Pair<? super G, ? extends P> pair = new Pair<String, F>("x", new F());
+E: Pair<? super G, ? extends P> pair = new Pair<Object, F>("x", new F());
+'''
+
+[[questions]]
+name = "4"
+answer = 'Number'
+ask = '''
+    class Box<T extends Number> {
+      static <T> Box<T> of(T value) { ... }
+    }
+
+This does not compile. The T of the method of needs a bound. Which bound allows the most types?
+'''
+why = "A static method cannot use the class's T. Its own, separate T must also satisfy Box's bound."
+marks = 2
+
+[[questions]]
+name = "5"
+answer = 'AC'
+ask = '''
+Which of these make a class immutable, or keep it so?
+
+A: copying an array that is given to the constructor
+B: making every method static
+C: returning a new object instead of changing a field
+D: declaring a List field final, and returning that list from a getter
+'''
+why = 'final fixes only the reference. Whoever gets the list could still change its contents.'
+choose = true
+marks = 2
+
+[[questions]]
+name = "6"
+answer = '12'
+ask = '''
+    class Out {
+      int n = 1;
+      Function<Integer, Integer> make(int k) {
+        int j = 10;
+        return x -> x + n + k + j;
+      }
+    }
+
+    // inside main:
+    Out out = new Out();
+    Function<Integer, Integer> f = out.make(0);
+    out.n = 2;
+    System.out.println(f.apply(0));
+
+What does this print?
+'''
+why = 'j and k are copied, but n is read through the captured Out.this, so its new value 2 is seen: 0 + 2 + 0 + 10.'
+marks = 3
+by = "prints"
+proof = '''
+class Out { int n = 1; Function<Integer, Integer> make(int k) { int j = 10; return x -> x + n + k + j; } }
+%%
+Out out = new Out(); Function<Integer, Integer> f = out.make(0); out.n = 2; System.out.println(f.apply(0));
+'''
+
+[[questions]]
+name = "7"
+answer = 'BD'
+ask = '''
+    interface Two<T> { T f(T a, T b); }
+    class C {
+      C join(C other) { return this; }
+      static C pick(C a, C b) { return b; }
+      static C only(C a) { return a; }
+    }
+    C c = new C();
+
+Which of these compile?
+
+A: Two<C> t = C::only;
+B: Two<C> t = C::join;
+C: Two<C> t = c::join;
+D: Two<C> t = C::pick;
+'''
+why = 'Two gives two arguments. C::join uses the first as its target. c::join already has a target, so it takes only one argument.'
+choose = true
+marks = 3
+by = "compiles"
+proof = '''
+interface Two<T> { T f(T a, T b); }
+class C { C join(C other) { return this; } static C pick(C a, C b) { return b; } static C only(C a) { return a; } }
+%%
+A: Two<C> t = C::only;
+B: Two<C> t = C::join;
+C: C c = new C(); Two<C> t = c::join;
+D: Two<C> t = C::pick;
+'''
+
+[[questions]]
+name = "8"
+answer = 'work 5 5 work 7'
+ask = '''
+This Lazy remembers its value until reset() makes it forget. What does this print?
+
+    int[] n = {5};
+    Lazy<Integer> lazy = Lazy.of(() -> { System.out.print("work "); return n[0]; });
+    n[0] = 5;
+    System.out.print(lazy.get() + " ");
+    n[0] = 7;
+    System.out.print(lazy.get() + " ");
+    lazy.reset();
+    System.out.print(lazy.get() + " ");
+'''
+why = 'The second get reuses 5, even though n changed. After reset the work is done again, and sees 7.'
+also = ['work55work7']
+marks = 3
+by = "prints"
+proof = '''
+class Lazy<T> { Supplier<T> s; T v; boolean d; static <T> Lazy<T> of(Supplier<T> s) { Lazy<T> l = new Lazy<>(); l.s = s; return l; } T get() { if (!d) { v = s.get(); d = true; } return v; } void reset() { d = false; } }
+%%
+int[] n = {5}; Lazy<Integer> lazy = Lazy.of(() -> { System.out.print("work "); return n[0]; }); n[0] = 5; System.out.print(lazy.get() + " "); n[0] = 7; System.out.print(lazy.get() + " "); lazy.reset(); System.out.print(lazy.get() + " ");
+'''
+
+[[questions]]
+name = "9"
+answer = '5'
+ask = '''
+How many times is the lambda  x -> x + 1  run?
+
+    InfiniteList.iterate(0, x -> x + 1).get(5)
+
+Here iterate(init, f) keeps init as a ready value and works out each later element
+from the one before, only when asked. Finished elements are remembered.
+'''
+why = 'Element 0 is given. Elements 1 to 5 need one call each.'
+marks = 2
+
+[[questions]]
+name = "10"
+answer = '3'
+ask = '''
+    Stream.iterate(1, x -> x * 2).filter(x -> x > 10).limit(3).count()
+
+What does this give?
+'''
+why = '16, 32 and 64 pass the filter, and limit stops there.'
+marks = 2
+by = "prints"
+proof = '''
+
+%%
+System.out.println(Stream.iterate(1, x -> x * 2).filter(x -> x > 10).limit(3).count());
+'''
+
+[[questions]]
+name = "11"
+answer = 'N/A'
+ask = '''
+    Stream.of(1, 2, 3).map(x -> Stream.of(x, x)).reduce(0, (a, b) -> a + b)
+
+What does this give?
+'''
+why = 'map makes a Stream<Stream<Integer>>, whose elements cannot be added to 0. flatMap would give 12.'
+marks = 3
+
+[[questions]]
+name = "12"
+answer = '[3, 3, 3, 2, 2]'
+ask = '''
+What does this print?
+
+    List<Integer> all = List.of(1, 2, 3);
+    System.out.println(all.stream()
+        .flatMap(x -> Stream.iterate(x, y -> y <= 3, y -> y + 1).map(y -> 4 - x))
+        .limit(5)
+        .toList());
+'''
+why = 'x = 1 gives three elements of 3, x = 2 gives two of 2, and x = 3 gives one of 1: 3 3 3 2 2 1. limit keeps five.'
+marks = 3
+by = "prints"
+proof = '''
+
+%%
+List<Integer> all = List.of(1, 2, 3); System.out.println(all.stream().flatMap(x -> Stream.iterate(x, y -> y <= 3, y -> y + 1).map(y -> 4 - x)).limit(5).toList());
+'''
+
+[[questions]]
+name = "13"
+answer = 'AC'
+ask = '''
+Which of these keep a parallel stream correct?
+
+    List<Integer> out = new ArrayList<>();     // for option D
+
+A: nums.parallelStream().map(x -> x + 1).toList()
+B: nums.parallelStream().reduce(0, (a, b) -> a - b)
+C: nums.parallelStream().filter(x -> x > 2).count()
+D: nums.parallelStream().forEach(x -> out.add(x))
+'''
+why = 'Subtraction is not associative. D changes one ArrayList from several threads, which can lose elements.'
+choose = true
+marks = 3
+
+[[questions]]
+name = "14"
+answer = 'C'
+ask = '''
+    class Pair {                         // a value and a flag
+      final int v;
+      final boolean ok;
+      Pair(int v, boolean ok) { this.v = v; this.ok = ok; }
+      static Pair of(int v) { return new Pair(v, true); }
+      Pair flatMap(Function<Integer, Pair> f) {
+        Pair p = f.apply(this.v);
+        return new Pair(p.v, p.ok ^ this.ok);        // true when exactly one is true
+      }
+    }
+
+What does  Pair.of(2).flatMap(x -> new Pair(x + 1, true))  give, compared with
+new Pair(3, true)?
+
+A: the same     B: a different v     C: a different ok
+'''
+why = 'true ^ true is false. So left identity fails.'
+choose = true
+marks = 3
+by = "prints"
+proof = '''
+class Pair { final int v; final boolean ok; Pair(int v, boolean ok) { this.v = v; this.ok = ok; } static Pair of(int v) { return new Pair(v, true); }
+  Pair flatMap(Function<Integer, Pair> f) { Pair p = f.apply(this.v); return new Pair(p.v, p.ok ^ this.ok); } }
+%%
+Pair p = Pair.of(2).flatMap(x -> new Pair(x + 1, true)); System.out.println(p.v != 3 ? "B" : p.ok ? "A" : "C");
+'''
+
+[[questions]]
+name = "15"
+answer = 'false'
+ask = '''
+To make Pair in question 14 obey all three laws without touching flatMap, what
+should of give as the flag: true or false?
+'''
+why = 'false changes nothing under ^, so it is the identity. Exclusive or is associative, so the third law holds as well.'
+marks = 3
+by = "prints"
+proof = '''
+class Pair { final int v; final boolean ok; Pair(int v, boolean ok) { this.v = v; this.ok = ok; } static Pair of(int v) { return new Pair(v, false); }
+  Pair flatMap(Function<Integer, Pair> f) { Pair p = f.apply(this.v); return new Pair(p.v, p.ok ^ this.ok); } boolean eq(Pair o) { return v == o.v && ok == o.ok; } }
+%%
+boolean good = true; for (boolean s : new boolean[] {true, false}) { for (boolean t : new boolean[] {true, false}) { for (boolean u : new boolean[] {true, false}) {
+Function<Integer, Pair> f = x -> new Pair(x + 1, t), g = x -> new Pair(x * 2, u); Pair m = new Pair(5, s);
+good &= Pair.of(5).flatMap(f).eq(f.apply(5)) && m.flatMap(Pair::of).eq(m) && m.flatMap(f).flatMap(g).eq(m.flatMap(x -> f.apply(x).flatMap(g))); } } }
+System.out.println(good ? "false" : "neither");
+'''
+
+[[questions]]
+name = "16"
+answer = '[]'
+ask = '''
+    Maybe.some(4)
+        .map(x -> x * 2)
+        .filter(x -> x < 5)
+        .flatMap(x -> Maybe.some(x + 1))
+
+A Maybe prints as [value] or []. What does this give?
+'''
+why = '8 fails the filter, so the result is none, and flatMap leaves it alone.'
+marks = 3
+by = "prints"
+proof = '''
+
+%%
+System.out.println(Optional.of(4).map(x -> x * 2).filter(x -> x < 5).flatMap(x -> Optional.of(x + 1)).map(x -> "[" + x + "]").orElse("[]"));
+'''
+
+[[questions]]
+name = "17"
+answer = '3'
+ask = '''
+busy() takes a different, unknown time on each call. Each job calls busy() and
+then prints its letter.
+
+    a = runAsync(A);
+    b = a.thenRunAsync(B);
+    c = runAsync(C);
+    allOf(b, c).join();
+
+How many different outputs are possible?
+'''
+why = 'A comes before B, and C can be in any of three places: CAB, ACB, ABC.'
+marks = 3
+
+[[questions]]
+name = "18"
+answer = 'BC'
+ask = '''
+    a = runAsync(A);
+    b = runAsync(B);
+    anyOf(a, b).thenRun(C).join();       // C prints its letter too
+    // main ends here
+
+Which outputs are possible?  A: CAB   B: AC   C: ABC   D: AB
+'''
+why = 'C needs at least one of A and B first. main waits for C, but not for the other job, which may be cut off.'
+choose = true
+marks = 3
+
+[[questions]]
+name = "19"
+answer = 'D'
+ask = '''
+    CompletableFuture<Integer> x = CompletableFuture.supplyAsync(() -> 5);
+
+Which of these gives a CompletableFuture<Integer> holding 6, without blocking?
+
+A: x.join() + 1
+B: x.thenApply(n -> CompletableFuture.completedFuture(n + 1))
+C: x.thenRun(() -> 6)
+D: x.thenCompose(n -> CompletableFuture.completedFuture(n + 1))
+'''
+why = 'A waits and gives an int. B gives a future in a future. C does not compile: thenRun wants a Runnable, which returns nothing.'
+choose = true
+marks = 3
+by = "compiles"
+proof = '''
+class V { static CompletableFuture<Integer> x = CompletableFuture.supplyAsync(() -> 5); }
+%%
+A: CompletableFuture<Integer> y = V.x.join() + 1;
+B: CompletableFuture<Integer> y = V.x.thenApply(n -> CompletableFuture.completedFuture(n + 1));
+C: CompletableFuture<Integer> y = V.x.thenRun(() -> 6);
+D: CompletableFuture<Integer> y = V.x.thenCompose(n -> CompletableFuture.completedFuture(n + 1));
+'''
+
+[[questions]]
+name = "20"
+answer = 'B'
+ask = '''
+Two threads each run  count++  1000 times on the same int field. Afterwards count is 1874.
+Why?
+
+A: int is too small   B: ++ reads, adds and writes, and the threads interleave
+C: one thread was never started   D: the compiler removed some of the additions
+'''
+why = 'Both threads can read the same old value, and then one addition is lost.'
+choose = true
+marks = 2
+
+[[questions]]
+name = "21"
+answer = 'AB'
+ask = '''
+Which of these are true for Thread?
+
+A: start() returns at once, and the thread's work happens alongside.
+B: join() waits until the thread has finished.
+C: A thread that finished can be started again.
+D: A thread hands back a result through the return value of run().
+'''
+why = 'run returns nothing, and a second start throws IllegalThreadStateException. CompletableFuture solves the missing result.'
+choose = true
+marks = 2
+
+[[questions]]
+name = "22"
+answer = 'Transformer<? super T, ? extends Maybe<? extends R>>'
+ask = '''
+Transformer<T, R> has one method,  R transform(T t).  Using Transformer, write the
+most flexible type for fn in Maybe<T>:
+
+    <R> Maybe<R> flatMap(______ fn)
+'''
+why = 'fn consumes a T, so ? super T. It produces a Maybe, so ? extends Maybe, and that Maybe produces an R, so ? extends R.'
+marks = 4

@@ -1,0 +1,48 @@
+title = 'Unit 17: Abstract classes'
+kind = "test"
+main = "ShapesTest"
+edit = "Shapes.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/17-abstract.html"]
+lesson = '''
+What is the area of "a shape"? There is no sensible answer, only for a circle or
+a square. An abstract method has no body, and a class with one must be abstract:
+
+    abstract class Animal {
+      public abstract String sound();
+
+      public String speak() {
+        return "It says " + this.sound();
+      }
+    }
+
+You cannot create an Animal, but you can extend it. A concrete child must
+implement every abstract method.
+'''
+task = '''
+Shape.area() returns a meaningless 0. Make it abstract, along with the class.
+Then write Square (one side) and Disc (a radius), both extending Shape. Leave
+describe() where it is.
+'''
+hints = [
+  'abstract class Shape, and public abstract double area(); with a semicolon and no body.',
+  'Each child has its own private field, a constructor and an area().',
+  'Disc: Math.PI * this.radius * this.radius',
+]
+
+[[rejects]]
+error = 'Shape is abstract; cannot be instantiated'
+code = '''
+class Client {
+  Shape s = new Shape();
+}
+'''
+message = 'It should be impossible to create a plain Shape.'
+
+[[rejects]]
+error = 'does not override abstract method area'
+code = '''
+class Client extends Shape {
+}
+'''
+message = 'A child without area() should be refused.'

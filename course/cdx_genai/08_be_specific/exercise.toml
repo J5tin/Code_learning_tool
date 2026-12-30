@@ -1,0 +1,36 @@
+title = "Codédex GenAI 8: Be Specific"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/08-be-specific"]
+lesson = '''
+Prompts can be made by a program: a template with gaps. Then you change one part and keep the
+rest, and you can compare the answers.
+'''
+task = '''
+Write a function make_prompt(topic, audience, max_words) that returns three lines:
+
+    Explain lists in plain English for someone who knows basic Python.
+    Use one analogy and one code example.
+    Max 100 words.
+
+(here for "lists", "someone who knows basic Python" and 100). Print one prompt.
+'''
+hints = [
+  "An f-string puts the values in: f\"Explain {topic} in plain English for {audience}.\"",
+  "Join the lines with \\n",
+  "The last line is f\"Max {max_words} words.\"",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "Explain .+ in plain English for .+\\.\\nUse one analogy and one code example\\.\\nMax \\d+ words\\.", message = "Print one prompt with the three lines."}]
+
+[[codedex.calls]]
+code = "make_prompt(\"loops\", \"a chef\", 50).split(\"\\n\")"
+gives = "['Explain loops in plain English for a chef.', 'Use one analogy and one code example.', 'Max 50 words.']"

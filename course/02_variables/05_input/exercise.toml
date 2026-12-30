@@ -1,0 +1,56 @@
+title = 'Reading input, from a blank file'
+kind = "output"
+main = "Ticket"
+edit = "Ticket.java"
+starter_fails = "missing"
+links = ["https://www.codedex.io/java/09-escape-room", "https://www.codedex.io/java/10-club-penguin"]
+lesson = '''
+A Scanner reads what the user types. The import goes above the class:
+
+    import java.util.Scanner;
+
+Then, inside main:
+
+    Scanner input = new Scanner(System.in);
+    String word = input.next();       one word
+    int number = input.nextInt();     a whole number
+    double cost = input.nextDouble(); a decimal number
+
+Each call reads the next value.
+'''
+task = '''
+Write the class Ticket. It reads a name, a number of tickets and the price of
+one ticket, then prints two lines. For the input
+
+    Ravi 3 12.5
+
+it prints:
+
+    Name: Ravi
+    Total: $37.5
+
+The checker types the input for you. Do not print any extra prompts.
+'''
+hints = [
+  'Start with the import, then the class, then main, then the Scanner.',
+  'Read in the same order as the input: next(), nextInt(), nextDouble().',
+  'Total line: System.out.println("Total: $" + tickets * price);',
+]
+
+[[cases]]
+stdin = '''
+Ravi 3 12.5
+'''
+stdout = '''
+Name: Ravi
+Total: $37.5
+'''
+
+[[cases]]
+stdin = '''
+Mei 2 4.25
+'''
+stdout = '''
+Name: Mei
+Total: $8.5
+'''

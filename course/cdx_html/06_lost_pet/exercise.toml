@@ -1,0 +1,44 @@
+title = "Codédex HTML 6: Lost Pet"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/06-lost-pet"]
+lesson = '''
+Attributes give a tag more information. They go inside the opening tag, as name="value":
+
+    <img src="address of the picture" alt="what is on it">
+    <a href="address of the page">the text to click</a>
+
+An href can also start with tel: or mailto:
+'''
+task = '''
+Make a poster for a lost pet: its name in an h3, a picture, a short description in a p, and a
+link with a way to reach you, inside a paragraph.
+'''
+hints = [
+  "img has no closing tag.",
+  "The text of the link goes between <a ...> and </a>.",
+  "<p>Please call <a href=\"tel:555-0199\">this number</a>.</p>",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "text(\"h3\") !== \"\""
+message = "Write the name of the pet in an h3."
+
+[[codedex.page]]
+code = "$$(\"img\").some((img) => img.src)"
+message = "Show a picture: an img with a src."
+
+[[codedex.page]]
+code = "$$(\"p\").some((p) => text(p).length > p.querySelectorAll(\"a\").reduce((sum, a) => sum + text(a).length, 0) + 2)"
+message = "Describe the pet in a p, next to the link or in a p of its own."
+
+[[codedex.page]]
+code = "$$(\"p a\").some((a) => a.href && text(a))"
+message = "Put a link in a paragraph: an a with an href, and a text to click."

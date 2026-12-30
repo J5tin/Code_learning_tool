@@ -1,0 +1,40 @@
+title = "Lines and spaces"
+kind = "output"
+main = "TrainBoard"
+edit = "TrainBoard.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/02-hello-world"]
+lesson = """
+There are two common ways to print:
+
+    System.out.println("Hi");   prints Hi, then moves to a new line
+    System.out.print("Hi");     prints Hi and stays on the same line
+
+Java runs statements from top to bottom, one after another. It never adds
+spaces for you: print("a") then print("b") gives ab.
+"""
+task = """
+This station board runs everything together. Make it print:
+
+    Platform 4
+    Next train: Jurong East
+    Mind the gap
+
+Keep "Next train:" and "Jurong East" in two separate statements.
+"""
+hints = [
+  "Decide for each statement: should the next text start on a new line?",
+  "Only \"Next train:\" should stay on the same line as what follows it.",
+  "Use println for all but \"Next train: \", which keeps print and needs a space before its closing quote.",
+]
+
+[[needs]]
+pattern = 'System\.out\.print\s*\('
+message = "The output is right. Now print Next train: and Jurong East with two statements: print, then println."
+
+[[cases]]
+stdout = """
+Platform 4
+Next train: Jurong East
+Mind the gap
+"""

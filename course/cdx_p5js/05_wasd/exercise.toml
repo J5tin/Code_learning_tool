@@ -1,0 +1,45 @@
+title = "Codédex p5.js 5: WASD"
+kind = "output"
+main = "sketch"
+edit = "sketch.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/p5js/05-wasd"]
+lesson = '''
+keyIsDown(number) tells whether a key is down right now. a has the number 65, d is 68, w 87 and s 83. To move
+something, change its position a little in each frame.
+'''
+task = '''
+Make the paddle of a game: a canvas of 400 by 400, and a rectangle of 100 by 20 at paddleX (150 at first) and
+paddleY (360). a moves it 5 pixels to the left in each frame, d to the right. It must not leave the canvas.
+'''
+hints = [
+  "Call background at the start of draw, or the paddle leaves a trail.",
+  "if (keyIsDown(65)) { paddleX -= 5; }",
+  "paddleX = constrain(paddleX, 0, 300);  keeps it on the canvas.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.page]]
+code = "T.frames(2), T.size + \"\" === \"400,400\" && T.drawn.length === 1 && T.drawn[0].at + \"\" === \"150,360,100,20\""
+message = "Draw one rectangle at 150, 360 with a size of 100 by 20. Call background first in draw."
+
+[[codedex.page]]
+code = "T.press(\"a\"), T.frames(4), T.drawn.at(-1).at[0] === 130"
+message = "After 4 frames with a, the paddle should be 20 pixels further left."
+
+[[codedex.page]]
+code = "T.release(\"a\"), T.press(\"d\"), T.frames(6), T.drawn.at(-1).at[0] === 160"
+message = "After 6 frames with d, it should be 30 pixels further right."
+
+[[codedex.page]]
+code = "T.frames(100), T.drawn.at(-1).at[0] === 300"
+message = "The paddle should stop at the right edge."
+
+[[codedex.page]]
+code = "T.release(\"d\"), T.press(\"a\"), T.frames(100), T.drawn.at(-1).at[0] === 0"
+message = "The paddle should stop at the left edge."

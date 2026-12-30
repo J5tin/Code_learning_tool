@@ -1,0 +1,49 @@
+title = "Codédex JS 39: Green Light Go"
+kind = "output"
+main = "script"
+edit = "script.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/39-green-light-go"]
+lesson = '''
+Now JavaScript meets a web page. document.getElementById("red") finds the element with that
+id, and style changes how it looks:
+
+    document.getElementById("red").style.backgroundColor = "red";
+
+index.html and styles.css are next to your file. Open index.html in a browser to see it.
+'''
+task = '''
+A click anywhere on the page calls changeLight(). Write it in script.js: the first click
+makes red light up, the second yellow, the third green, and then it starts again with red.
+Only one light is on: the others get "" as their backgroundColor.
+'''
+hints = [
+  "Keep a number outside the function that says whose turn it is: let turn = 0;",
+  "Switch off all three first, and then switch on the right one.",
+  "turn = (turn + 1) % 3;  goes 0, 1, 2, 0, 1, ...",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "typeof changeLight === \"function\""
+message = "Write a function called changeLight."
+
+[[codedex.page]]
+code = "(() => { window.on = () => [\"red\", \"yellow\", \"green\"].filter((id) => $(\"#\" + id).style.backgroundColor).join(); $(\"body\").click(); return on() === \"red\"; })()"
+message = "After the first click, only the red light should be on."
+
+[[codedex.page]]
+code = "($(\"body\").click(), on() === \"yellow\")"
+message = "After the second click, only the yellow light should be on."
+
+[[codedex.page]]
+code = "($(\"body\").click(), on() === \"green\")"
+message = "After the third click, only the green light should be on."
+
+[[codedex.page]]
+code = "($(\"body\").click(), on() === \"red\")"
+message = "After the fourth click, it should be red again."

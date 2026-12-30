@@ -1,0 +1,40 @@
+title = "Codédex ML 22: Wine Connoisseur"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/22-wine-connoisseur"]
+lesson = '''
+KNN measures distances. In the wine data, one feature goes up to 1600 and others only to 1, so the large one
+decides nearly everything. StandardScaler brings all features to the same scale: an average of 0,
+and the same spread. A pipeline does the
+scaling and the model in one:
+
+    model = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))
+'''
+task = '''
+Train a KNN with 5 neighbors without scaling (plain) and one with scaling, in a pipeline (scaled).
+Print both scores on the test part.
+'''
+hints = [
+  "Both are trained on X_train and y_train.",
+  "A pipeline has fit and score, like every model.",
+  "The scaled one should be a lot better.",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\d\\.\\d+[\\s\\S]*\\d\\.\\d+", message = "Print both scores."}]
+
+[[codedex.calls]]
+code = "scaled.score(X_test, y_test) > plain.score(X_test, y_test) + 0.1"
+gives = "True"
+
+[[codedex.calls]]
+code = "type(plain).__name__, [type(step).__name__ for _, step in scaled.steps]"
+gives = "('KNeighborsClassifier', ['StandardScaler', 'KNeighborsClassifier'])"

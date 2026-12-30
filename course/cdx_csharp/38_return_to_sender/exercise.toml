@@ -1,0 +1,39 @@
+title = "Codédex C# 38: Return to Sender"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/38-return-to-sender"]
+lesson = '''
+A method with a type in place of void gives a value back with return. The caller can store it
+or print it:
+
+    static int Double(int n) { return n * 2; }
+
+    int result = Double(4);
+'''
+task = '''
+Write a method PointsLeft(int points, int needed) that returns what is left of your points
+after a flight. Print the result for 50000 points and a flight of 35000.
+'''
+hints = [
+  "static int PointsLeft(int points, int needed)",
+  "return points - needed;",
+  "The method does not print; Main does.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\b15000\\s*\\Z", message = "Main should print 15000."}]
+
+[[codedex.calls]]
+code = "PointsLeft(10, 3)"
+gives = "7"
+
+[[codedex.calls]]
+code = "PointsLeft(5, 5)"
+gives = "0"

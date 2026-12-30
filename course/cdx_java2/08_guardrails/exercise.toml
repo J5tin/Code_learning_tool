@@ -1,0 +1,41 @@
+title = "Codédex Java+ 8: Guardrails"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/intermediate-java/08-guardrails"]
+lesson = '''
+A setter can refuse or repair bad values, so the object is always in a sensible state.
+'''
+task = '''
+Write the setters of Speaker:
+
+- setDeviceName(String): an empty name becomes Speaker
+- setVolume(int): above 10 becomes 10, below 0 becomes 0
+'''
+hints = [
+  "deviceName.isEmpty() is true for empty text.",
+  "In setVolume you have three cases.",
+  "if (volume > 10) { this.volume = 10; } else if (volume < 0) ...",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\ASpeaker at 10\\s*\\Z", message = "It should print  Speaker at 10"}]
+
+[[codedex.calls]]
+code = "var s = new Speaker(); s.setVolume(-5); System.out.print(s.getVolume())"
+prints = "0"
+
+[[codedex.calls]]
+code = "var s = new Speaker(); s.setVolume(7); System.out.print(s.getVolume())"
+prints = "7"
+
+[[codedex.calls]]
+code = "var s = new Speaker(); s.setDeviceName(\"Den\"); System.out.print(s.getDeviceName())"
+prints = "Den"

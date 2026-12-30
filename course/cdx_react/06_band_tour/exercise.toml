@@ -1,0 +1,31 @@
+title = "Codédex React 6: Band Tour"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/06-band-tour"]
+lesson = '''
+What stands after return is one element. For more, wrap them in a div, or in <> and </>, which
+leave no trace on the page.
+'''
+task = '''
+Show an h1  Tour Stops  and below it a ul with at least five cities, each in an li.
+'''
+hints = [
+  "An h1 and a ul are two elements, so they need a wrapper.",
+  "<li>Oslo, Rockefeller</li>",
+  "Close the ul, and then the div.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "text(\"h1\") === \"Tour Stops\""
+message = "Show an h1 with  Tour Stops"
+
+[[codedex.page]]
+code = "$$(\"ul > li\").filter((li) => text(li)).length >= 5"
+message = "Show at least five cities in a ul."

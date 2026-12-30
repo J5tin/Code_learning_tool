@@ -1,0 +1,39 @@
+title = "Codédex CSS 26: In the Flex"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/26-in-the-flex"]
+lesson = '''
+display: flex on a box puts its children side by side. The box is the container, its children
+are the items. gap makes space between them, and flex: 1 on an item gives each an equal share.
+
+rem is the text size of the page, usually 16px.
+'''
+task = '''
+Make card-row a flex container with a gap and a padding of 2rem. Give card flex 1, so that the
+three cards share the width.
+'''
+hints = [
+  "display and gap go on the container, flex on the items.",
+  "Add a line to the rule for .card, and write a new one for .card-row.",
+  ".card-row { display: flex; gap: 2rem; padding: 2rem; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "css(\".card-row\", \"display\") === \"flex\""
+message = "Give card-row the display flex."
+
+[[codedex.page]]
+code = "css(\".card-row\", \"column-gap\") === \"2rem\" && sides(\".card-row\", \"padding\", \"2rem\")"
+message = "Give card-row a gap and a padding of 2rem."
+
+[[codedex.page]]
+code = "$$(\".card\").every((card) => css(card, \"flex-grow\") === \"1\")"
+message = "Give card flex 1."

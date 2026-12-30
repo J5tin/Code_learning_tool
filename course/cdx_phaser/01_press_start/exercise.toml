@@ -1,0 +1,49 @@
+title = "Codédex Phaser 1: Press Start"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/phaser/01-press-start"]
+lesson = '''
+Phaser is a JavaScript library for games. It brings what every game needs: pictures, keys, animations, gravity
+and sounds.
+
+You need JavaScript for it: ./learn codedex js. In this course you write game.js; open index.html in your
+browser to play. (It loads Phaser and the pictures from the internet.) The checker plays your game without a
+screen, in a small imitation of Phaser.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "Think of a game you know.",
+  "A game draws itself many times a second.",
+  "The arrow keys or w, a, s and d are the usual ones.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+What does a game do about 60 times a second?
+A: load its pictures
+B: look at the keys, move things, draw the picture
+C: start again
+'''
+answer = "B"
+also = []
+why = "That round is the game loop."
+choose = true
+
+[[questions]]
+name = "2"
+ask = '''
+Two things in a game touch each other. What is that called? (it starts with c)
+'''
+answer = "collision"
+also = ["a collision"]
+why = "Phaser finds collisions for you."
+
+[codedex]
+seen = "page"

@@ -1,0 +1,14 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+What does a game do about 60 times a second?
+A: load its pictures
+B: look at the keys, move things, draw the picture
+C: start again
+
+Answer 1: 
+
+----- 2 -----
+Two things in a game touch each other. What is that called? (it starts with c)
+
+Answer 2: 

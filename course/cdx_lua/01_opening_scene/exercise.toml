@@ -1,0 +1,31 @@
+title = "Codédex Lua 1: Opening Scene"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/01-opening-scene"]
+lesson = '''
+Lua is a small language that many games use for their scripts. It needs no main and no
+semicolons, and a comment starts with two dashes:
+
+    -- a note
+    print("Hello")
+'''
+task = '''
+Recreate the opening of a game you like. Start with a comment that has the name of the
+game, and print at least two lines of text.
+'''
+hints = [
+  "The comment is the first line of the file.",
+  "print needs round brackets and quotes.",
+  "print(\"Hey, you. You are finally awake.\")",
+]
+needs = [
+  {pattern = "\\A\\s*--.*\\w", message = "Start with a comment that has the name of the game.", raw = true},
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "[^\\S\\n]*\\S.*\\n.*\\S", message = "Print at least two lines."}]

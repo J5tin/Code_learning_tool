@@ -1,0 +1,41 @@
+title = "Codédex HTML 14: Myspace Top 8"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/14-myspace-top-8"]
+lesson = '''
+Boxes in boxes: a card is a div with a name and a picture, and all cards are in a wrapper.
+Because the cards share a class, one rule styles them all.
+'''
+task = '''
+Show your top 8 friends (or invent them). Make a div with the id top-8 that holds an h1 and
+eight div elements with the class friend-card. Each card has an h2 with a name and an img with
+an alt. Give .friend-card the style display: inline-block, so that they stand side by side.
+'''
+hints = [
+  "Write one card, check it, and copy it seven times.",
+  "All cards go inside the div with the id top-8.",
+  ".friend-card { display: inline-block; }  goes in a style element.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"#top-8 h1\") !== \"\""
+message = "Put an h1 inside the element with the id top-8."
+
+[[codedex.page]]
+code = "$$(\"#top-8 .friend-card\").length === 8"
+message = "Put eight elements with the class friend-card inside #top-8."
+
+[[codedex.page]]
+code = "$$(\".friend-card\").every((card) => text(card.querySelector(\"h2\") ?? card) && card.querySelector(\"h2\") && card.querySelector(\"img\")?.alt)"
+message = "Each card needs an h2 with a name, and an img with an alt."
+
+[[codedex.page]]
+code = "css(\".friend-card\", \"display\") === \"inline-block\""
+message = "Give .friend-card the style  display: inline-block"

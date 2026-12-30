@@ -1,0 +1,41 @@
+title = "Codédex ML 14: Polynomial Regression"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/14-polynomial-regression"]
+lesson = '''
+Some relations are curved. The trick: give the model x and x squared as two features. It is still
+linear regression, but in the new features:
+
+    curve = PolynomialFeatures(degree=2)
+    X_curved = curve.fit_transform(X)
+'''
+task = '''
+The height of a ball is curved. Let one model learn from X (line_model) and one from the curved
+features (curve_model). Print the score of both with .score(...), rounded to 2 decimals: this is
+R squared.
+'''
+hints = [
+  "line_model = LinearRegression().fit(X, y)",
+  "The curved model needs X_curved in fit and also in score.",
+  "round(curve_model.score(X_curved, y), 2)",
+]
+needs = [
+  {pattern = "PolynomialFeatures\\(", message = "Use PolynomialFeatures."},
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\b0\\.0\\n.*\\b1\\.0\\s*\\Z", message = "The straight line scores 0.0 and the curve 1.0."}]
+
+[[codedex.calls]]
+code = "len(line_model.coef_)"
+gives = "1"
+
+[[codedex.calls]]
+code = "round(float(curve_model.predict(X_curved)[3]))"
+gives = "45"

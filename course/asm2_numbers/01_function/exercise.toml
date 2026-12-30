@@ -1,0 +1,30 @@
+title = 'A function that C can call'
+kind = "test"
+main = "area.s"
+edit = "area.s"
+starter_fails = "tests"
+links = ["https://en.wikipedia.org/wiki/X86_calling_conventions#System_V_AMD64_ABI"]
+lesson = '''
+From here on, you write functions, and a C program tests them. Both sides follow
+the same agreement, the calling convention:
+
+    arguments     rdi, rsi, rdx, rcx, r8, r9   (in this order)
+    result        rax
+    go back       ret
+
+You may freely change those registers, and also r10 and r11. The others, such as
+rbx, belong to your caller.
+'''
+task = '''
+Write  frame(width, height, border):  the area of a picture together with a
+border of that many cm on every side.
+
+    (width + 2 * border) * (height + 2 * border)
+
+You can read the tests in the C file next to yours.
+'''
+hints = [
+  'width is in rdi, height in rsi and border in rdx.',
+  'Doubling is add rdx, rdx. Then add rdx to the other two.',
+  'Finish with mov rax, rdi, then imul rax, rsi, then ret.',
+]

@@ -1,0 +1,35 @@
+title = 'Unit 15: Which method runs?'
+kind = "predict"
+main = "Dispatch"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/15-dynamic-dispatch.html"]
+lesson = '''
+For x.f(arg) Java works in two steps.
+
+1. Compile time: using the compile-time types of x and arg, choose the most
+   specific method that fits, and store its descriptor.
+2. Run time: starting in the run-time class of x, and going up to its parents,
+   run the first method with exactly that descriptor.
+
+So overloading is decided by compile-time types, and overriding by the run-time
+type of x. The run-time type of the argument never matters.
+'''
+task = '''
+Read Dispatch.java and write its output in prediction.txt. For each call, write
+down the descriptor chosen in step 1 first.
+'''
+hints = [
+  'Line 2: Parent only has f(Parent), so step 1 stores f(Parent). Child overrides it.',
+  'For c.f(p), p has compile-time type Parent, so f(Child) does not fit.',
+  'c.f(c) is the only call where step 1 can choose f(Child).',
+]
+
+[[cases]]
+stdout = '''
+Parent.f(Parent)
+Child.f(Parent)
+Child.f(Parent)
+Child.f(Child)
+Child.f(Parent)
+'''

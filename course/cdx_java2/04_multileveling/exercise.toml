@@ -1,0 +1,36 @@
+title = "Codédex Java+ 4: Multileveling"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/intermediate-java/04-multileveling"]
+lesson = '''
+A subclass can have subclasses of its own. Each constructor calls the one directly above.
+'''
+task = '''
+1. Write UrgentNotification, a subclass of PushNotification that adds an int priority.
+   Its constructor takes message, timestamp, appName and priority.
+2. In main, make one called alert:  "Server is down!", "11:30PM", "PagerDuty", 1
+'''
+hints = [
+  "super(...) here means the constructor of PushNotification, which takes three values.",
+  "super(message, timestamp, appName);",
+  "UrgentNotification alert = new UrgentNotification(\"Server is down!\", \"11:30PM\", \"PagerDuty\", 1);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\APagerDuty \\[Priority: 1\\]\\nServer is down!\\n11:30PM\\s*\\Z", message = "main should print the app and priority, the message, and the time."}]
+
+[[codedex.calls]]
+code = "new UrgentNotification(\"a\", \"b\", \"c\", 2) instanceof PushNotification"
+gives = "true"
+
+[[codedex.calls]]
+code = "UrgentNotification.class.getDeclaredFields().length"
+gives = "1"

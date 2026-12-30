@@ -1,0 +1,33 @@
+title = "Codédex 12: Cat Owner"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/12-cat-owner"]
+lesson = '''
+else runs when the if condition was false, so exactly one of the two blocks runs. A
+boolean variable is already a condition: write if (isCatOwner).
+'''
+task = '''
+A pet shop greets its visitors. Make a boolean isCatOwner, set to true.
+
+- Cat owners see:    20% off select cat items with code MEOW2025
+- Everyone else:     Welcome to the Pets Pets Pets store!
+
+Try both values, and leave it at true.
+'''
+hints = [
+  "You need one if and one else.",
+  "The condition is just the variable's name.",
+  "if (isCatOwner) { ... } else { ... }",
+]
+needs = [
+  {pattern = "if\\s*\\(\\s*!?\\s*isCatOwner\\b[\\s\\S]*else", message = "Use if with isCatOwner, and an else."},
+  {pattern = "Pets Pets Pets", message = "Other visitors should be welcomed too."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "^20% off select cat items with code MEOW2025\\s*$", message = "With isCatOwner true, only the cat offer should be printed."}]

@@ -1,0 +1,45 @@
+title = "Codédex Python+ 7: The File Realm"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-python/07-the-file-realm"]
+lesson = '''
+for key, value in d.items() goes through a dictionary with both at once.
+'''
+task = '''
+Write a function write_liked_songs(songs, file_name). songs is a dictionary from a title to
+an artist. The function writes this to the file, and then prints a short message:
+
+    Liked Songs:
+    Ghost by Justin Bieber
+    Mastermind by Taylor Swift
+
+Call it with your own songs and liked_songs.txt.
+'''
+hints = [
+  "Open the file inside the function, with mode 'w'.",
+  "for title, artist in songs.items():",
+  "file.write(f'{title} by {artist}\\n')",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\S", message = "Print a message at the end."}]
+
+[[codedex.calls]]
+code = "write_liked_songs({'A': 'B', 'C': 'D'}, 'x.txt')"
+match = "\\S"
+message = "should print a short message."
+
+[[codedex.calls]]
+code = "open('x.txt').read().strip().split('\\n')"
+gives = "['Liked Songs:', 'A by B', 'C by D']"
+
+[[codedex.calls]]
+code = "open('liked_songs.txt').read().startswith('Liked Songs:\\n')"
+gives = "True"

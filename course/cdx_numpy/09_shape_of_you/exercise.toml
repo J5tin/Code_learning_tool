@@ -1,0 +1,38 @@
+title = "Codédex NumPy 9: Shape of You"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/numpy/09-shape-of-you"]
+lesson = '''
+shape tells the size: (28,) is a plain list of 28 numbers, without rows. (4, 7) is a table of 4
+rows and 7 columns. reshape arranges the same numbers in such a table:
+
+    a.reshape(2, 3)      2 rows, 3 columns
+'''
+task = '''
+The array has the minutes of sport of 28 days. Print its shape. Then make week_results with one
+row for each week (4 rows, 7 columns), and print it.
+'''
+hints = [
+  "shape has no brackets: month_results.shape",
+  "reshape gives a new array back.",
+  "week_results = month_results.reshape(4, 7)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\(28,\\)[\\s\\S]*\\[\\[", message = "Print the shape, (28,), and then the array with four rows."}]
+
+[[codedex.calls]]
+code = "week_results.shape"
+gives = "(4, 7)"
+
+[[codedex.calls]]
+code = "int(week_results[1, 0])"
+gives = "34"

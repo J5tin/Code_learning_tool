@@ -1,0 +1,31 @@
+title = 'Unit 34: A list without an end'
+kind = "test"
+main = "InfiniteListTest"
+edit = "InfiniteList.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/34-infinitelist.html"]
+lesson = '''
+How can a list be infinite? By storing recipes instead of elements. An
+InfiniteList has a recipe for its head (the first element) and one for its tail
+(the rest, which is itself an InfiniteList). Nothing is worked out until you ask.
+
+iterate(1, x -> x * 2) is 1, 2, 4, 8, ... Its tail is iterate(2, x -> x * 2).
+
+Inside the class, prefer the methods head() and tail() to the fields of the same
+name: the fields are only recipes.
+'''
+task = '''
+Complete:
+
+    generate(p)      p's value again and again
+    iterate(x, f)    x, f(x), f(f(x)), ...
+    get(n)           element n, counting from 0
+    map(f)           every element transformed, lazily
+
+Neither generate, iterate nor map may work out any element when called.
+'''
+hints = [
+  'generate: new InfiniteList<>(p, () -> generate(p)). The recursion hides behind the lambda.',
+  'iterate: the head is () -> x, and the tail is () -> iterate(f.transform(x), f).',
+  'map: new InfiniteList<>(() -> f.transform(this.head()), () -> this.tail().map(f))',
+]

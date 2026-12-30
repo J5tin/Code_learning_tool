@@ -1,0 +1,52 @@
+title = "Codédex CSS 4: Selectors Pt. 2"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/04-selectors-2"]
+lesson = '''
+A comma makes one rule for several selectors. > goes one level down: ul > li means an li
+directly inside a ul.
+
+    h1, h2 { color: green; }
+
+text-decoration draws a line at a text. Its values are where (underline), the style (wavy,
+dotted, solid), how thick, and the color.
+'''
+task = '''
+1. ul and ol together: border 1px solid, width 200px
+2. ul: background-color lightgreen
+3. ol: background-color skyblue, color white
+4. li directly in ul: text-decoration underline wavy 3px brown
+5. li directly in ol: text-decoration underline dotted 3px indigo
+'''
+hints = [
+  "Five rules in all.",
+  "The first one has the selector  ul, ol",
+  "ul > li { text-decoration: underline wavy 3px brown; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "[\"ul\", \"ol\"].every((list) => css(list, \"width\") === \"200px\" && sides(list, \"border\", \"1px\", \"solid\"))"
+message = "Give ul and ol a border of 1px solid and a width of 200px."
+
+[[codedex.page]]
+code = "css(\"ul\", \"background-color\") === \"lightgreen\""
+message = "Give ul the background-color lightgreen."
+
+[[codedex.page]]
+code = "css(\"ol\", \"background-color\") === \"skyblue\" && css(\"ol\", \"color\") === \"white\""
+message = "Give ol the background-color skyblue and the color white."
+
+[[codedex.page]]
+code = "[\"underline\", \"wavy\", \"3px\", \"brown\"].every((word) => css(\"ul > li\", \"text-decoration\").includes(word))"
+message = "The li in the ul need the text-decoration  underline wavy 3px brown"
+
+[[codedex.page]]
+code = "[\"underline\", \"dotted\", \"3px\", \"indigo\"].every((word) => css(\"ol > li\", \"text-decoration\").includes(word))"
+message = "The li in the ol need the text-decoration  underline dotted 3px indigo"

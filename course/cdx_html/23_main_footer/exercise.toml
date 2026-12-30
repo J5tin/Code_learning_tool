@@ -1,0 +1,40 @@
+title = "Codédex HTML 23: Main & Footer"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/23-main-footer"]
+lesson = '''
+header, main and footer stand next to each other in the body. &copy; makes the sign ©.
+'''
+task = '''
+Add to your blog, below the header: a main with an h2, and a footer with a line of copyright
+and at least one link.
+'''
+hints = [
+  "main and footer are not inside the header.",
+  "&copy; 2026 Mei",
+  "A list of links works well in a footer too.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "$$(\"header nav a\").length === 3"
+message = "Keep the header with its three links."
+
+[[codedex.page]]
+code = "$$(\"body > main\").length === 1 && text(\"main h2\") !== \"\""
+message = "Add one main directly in the body, with an h2."
+
+[[codedex.page]]
+code = "/©|\\(c\\)|copyright/i.test(text(\"body > footer\"))"
+message = "Add a footer directly in the body, with a line of copyright."
+
+[[codedex.page]]
+code = "$$(\"footer a\").some((a) => a.href && text(a))"
+message = "Put a link in the footer."

@@ -1,0 +1,40 @@
+title = "Codédex HTML 3: Newspaper"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/03-newspaper"]
+lesson = '''
+There are six sizes of headings, from h1 (the largest) to h6. <br> starts a new line. It
+stands alone, without a closing tag.
+'''
+task = '''
+Recreate a newspaper article from the day you were born (or invent one), in a body: an h1
+with the title, an h3 with the date, and at least one p. Use br at least once in the text.
+'''
+hints = [
+  "Use only one h1: it is the title of the page.",
+  "br goes inside a p, where the line should end.",
+  "<p>First line<br>second line</p>",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "$$(\"h1\").length === 1 && text(\"h1\") !== \"\""
+message = "Write the title in one h1."
+
+[[codedex.page]]
+code = "/\\b\\d{1,2}(st|nd|rd|th)?\\b/.test(text(\"h3\")) && /\\b\\d{4}\\b/.test(text(\"h3\"))"
+message = "Write the date in an h3, with the day and the year, such as  19 July 2004"
+
+[[codedex.page]]
+code = "$$(\"p\").some((p) => text(p))"
+message = "Write the article in a p."
+
+[[codedex.page]]
+code = "$$(\"p br\").length >= 1"
+message = "Use br inside a paragraph."

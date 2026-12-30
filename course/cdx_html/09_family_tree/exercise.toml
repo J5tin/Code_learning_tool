@@ -1,0 +1,45 @@
+title = "Codédex HTML 9: Family Tree"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/09-family-tree"]
+lesson = '''
+A list can go inside an item of another list. The inner list stands inside the li:
+
+    <ul>
+      <li>Marge
+        <ul>
+          <li>Bart</li>
+        </ul>
+      </li>
+    </ul>
+'''
+task = '''
+Show a family (yours, or one from a series) as a complete page, with an h1 with the name of
+the family. Make a ul for the parents, with a second ul for the children inside it. The
+children are at least two.
+'''
+hints = [
+  "Start from the shape of a complete page.",
+  "The inner ul comes before the </li> of the parent.",
+  "Indent each level, and you see at once what is inside what.",
+]
+needs = [
+  {pattern = "(?i)<!doctype html>", message = "Start with  <!DOCTYPE html>"},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"title\") !== \"\""
+message = "Give the page a title in its head."
+
+[[codedex.page]]
+code = "text(\"h1\") !== \"\""
+message = "Write the name of the family in an h1."
+
+[[codedex.page]]
+code = "$$(\"ul ul > li\").length >= 2"
+message = "Put a second ul with at least two children inside the first one."

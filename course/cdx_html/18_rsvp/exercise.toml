@@ -1,0 +1,52 @@
+title = "Codédex HTML 18: RSVP"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/18-rsvp"]
+lesson = '''
+Radio buttons with the same name belong together: only one can be chosen. Checkboxes can be
+ticked one by one:
+
+    <input type="radio" name="coming"> Yes
+    <input type="checkbox"> Vegan
+'''
+task = '''
+Make an invitation form with an h2 and a field for the name. Ask whether they are coming, with
+three radio buttons (Yes, No, Maybe), and what they do not eat, with at least three
+checkboxes. Add a submit button.
+'''
+hints = [
+  "Give all three radio buttons the same name.",
+  "The text goes next to the input, not inside it.",
+  "<input type=\"radio\" name=\"coming\"> Maybe",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"form h2\") !== \"\" && $$(\"form input[type=text]\").length >= 1"
+message = "The form needs an h2 and a text field for the name."
+
+[[codedex.page]]
+code = "$$(\"form input[type=radio]\").length === 3"
+message = "Make three radio buttons."
+
+[[codedex.page]]
+code = "$(\"input[type=radio]\").name !== \"\" && new Set($$(\"input[type=radio]\").map((radio) => radio.name)).size === 1"
+message = "Give the three radio buttons the same name, so that only one can be chosen."
+
+[[codedex.page]]
+code = "/yes[\\s\\S]*no[\\s\\S]*maybe/i.test(text(\"form\"))"
+message = "Write Yes, No and Maybe next to them."
+
+[[codedex.page]]
+code = "$$(\"form input[type=checkbox]\").length >= 3"
+message = "Make at least three checkboxes."
+
+[[codedex.page]]
+code = "submits(\"form\")"
+message = "Add a submit button."

@@ -1,0 +1,39 @@
+title = 'Unit 26: A generic array, without warnings'
+kind = "test"
+main = "SeqTest"
+edit = "Seq.java"
+starter_fails = "compile"
+lint = "unchecked,rawtypes"
+links = ["https://nus-cs2030s.github.io/2627-s1/26-unchecked.html"]
+lesson = '''
+new T[size] is impossible, so generic containers create an Object[] and cast it.
+Java warns "unchecked cast", because it cannot check that at run time.
+
+If you can argue that it is safe, you may silence the warning:
+
+    // Explain here why this is safe.
+    @SuppressWarnings("unchecked")
+    T[] temp = (T[]) new Object[size];
+    this.array = temp;
+
+Rules: use it on the smallest possible scope (one variable, not the class), only
+when you are sure, and with a comment saying why.
+
+Never use raw types such as Seq without < >. They switch off all generic checks.
+
+In this exercise, as in the course's exams, warnings count as errors.
+'''
+task = '''
+Remove both warnings: silence the justified one, on a single variable, and fix
+the raw type.
+'''
+hints = [
+  '@SuppressWarnings works on a declaration, not on this.array = ..., so you need a local variable.',
+  'The other warning is in empty: which type argument is missing?',
+  'public static <T> Seq<T> empty() { return new Seq<>(0); }',
+]
+
+[[needs]]
+pattern = '@SuppressWarnings\([^)]*\)\s*(public\s+|static\s+|final\s+|abstract\s+)*(class|Seq\s*\(|<T>|void|int)|rawtypes'
+message = 'Put @SuppressWarnings("unchecked") on one local variable only, and do not silence rawtypes.'
+absent = true

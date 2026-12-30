@@ -1,0 +1,40 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+    SET best TO first item
+    FOR EACH item IN list
+      IF item > best THEN SET best TO item
+    PRINT best
+
+Answer 1: O(n)
+
+----- 2 -----
+    FOR EACH a IN list
+      FOR EACH b IN list
+        PRINT a, b
+    FOR EACH a IN list
+      PRINT a
+
+Answer 2: O(n^2)
+
+----- 3 -----
+    SET i TO 1
+    WHILE i < n
+      PRINT i
+      SET i TO i * 2
+
+Answer 3: O(log n)
+
+----- 4 -----
+    SORTED LIST a, LIST b, both with n items
+    FOR EACH x IN b
+      BINARY SEARCH for x IN a
+
+Answer 4: O(n log n)
+
+----- 5 -----
+    FOR EACH item IN list
+      REPEAT 5 TIMES
+        PRINT item
+
+Answer 5: O(n)

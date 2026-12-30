@@ -1,0 +1,27 @@
+title = "Codédex SQL 14: GROUP BY"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/14-group-by"]
+lesson = '''
+GROUP BY makes a group for each different value, and the aggregate function gives one
+answer for each group:
+
+    SELECT genre, COUNT(*) FROM shows GROUP BY genre;
+'''
+task = '''
+Show each artist in playlist with the average number of plays of their songs.
+'''
+hints = [
+  "You want one row for each artist.",
+  "The two columns are artist and AVG(plays).",
+  "GROUP BY artist",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["playlist"]
+wants = ["SELECT artist, AVG(plays) FROM playlist GROUP BY artist"]

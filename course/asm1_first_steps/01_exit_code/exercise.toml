@@ -1,0 +1,31 @@
+title = 'The smallest program'
+kind = "output"
+main = "exit.s"
+edit = "exit.s"
+starter_fails = "output"
+links = ["https://www.felixcloutier.com/x86/mov"]
+lesson = '''
+Assembly is a list of instructions for the processor, one per line. An
+instruction works on registers: 16 small boxes inside the processor, each
+holding 64 bits. Some of their names are rax, rdi, rsi and rdx.
+
+    mov rdi, 5        put 5 into rdi (the destination comes first)
+    # text            a comment
+
+A program cannot stop or print by itself. It asks the operating system, with a
+system call: put the call's number in rax, its argument in rdi, then syscall.
+Call number 60 is exit, and its argument is the exit code. In a shell, echo $?
+shows the exit code of the last program. 0 means that all went well.
+'''
+task = '''
+The program ends with exit code 0. Make it end with 42.
+'''
+hints = [
+  'The exit code is the argument, which goes in rdi.',
+  'Only one number has to change.',
+  'mov rdi, 42',
+]
+
+[[cases]]
+exit = 42
+stdout = ""

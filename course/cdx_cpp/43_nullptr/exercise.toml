@@ -1,0 +1,34 @@
+title = "Codédex C++ 43: nullptr"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/43-nullptr"]
+lesson = '''
+A pointer that points to nothing should hold nullptr, C++'s null. Using * on it usually crashes the program, so test first.
+'''
+task = '''
+Write a function int read_or_zero(int* p). It returns the number that p points to, or 0
+if p is nullptr. In main, print the result for a pointer to 42 and for nullptr.
+'''
+hints = [
+  "Test before you use the star.",
+  "if (p == nullptr) { return 0; }",
+  "return *p;",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A42\\n0\\s*\\Z", message = "It should print 42 and 0."}]
+
+[[codedex.calls]]
+code = "int n = -3; std::cout << read_or_zero(&n)"
+prints = "-3"
+
+[[codedex.calls]]
+code = "read_or_zero(nullptr)"
+gives = "0"

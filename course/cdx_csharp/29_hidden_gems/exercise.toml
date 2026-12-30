@@ -1,0 +1,27 @@
+title = "Codédex C# 29: Hidden Gems"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/29-hidden-gems"]
+lesson = '''
+Assigning to a position replaces what was there: pets[1] = "fish";
+'''
+task = '''
+Make an array recommendations with four things to do in your city. Replace the second one by
+Visit the waterfront  and print all four, one on each line.
+'''
+hints = [
+  "The second one is at position 1.",
+  "recommendations[1] = \"Visit the waterfront\";",
+  "Print after you replace it.",
+]
+needs = [
+  {pattern = "recommendations\\[1\\]\\s*=\\s*\"", message = "Replace the second one with an assignment."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+\\nVisit the waterfront\\n.+\\n.+\\s*\\Z", message = "Print all four. The second should be  Visit the waterfront"}]

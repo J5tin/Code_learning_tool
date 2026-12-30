@@ -1,0 +1,24 @@
+title = "Codédex SQL 3: Streaming Wars"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/03-streaming-wars"]
+lesson = '''
+DISTINCT leaves out rows that are the same: SELECT DISTINCT year FROM shows;
+'''
+task = '''
+Which streaming services are there? Show each one once. The column is called stream.
+'''
+hints = [
+  "DISTINCT goes right after SELECT.",
+  "You need only one column.",
+  "SELECT DISTINCT stream FROM shows;",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+tables = ["shows"]
+wants = ["SELECT DISTINCT stream FROM shows"]

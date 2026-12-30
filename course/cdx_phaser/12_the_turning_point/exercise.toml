@@ -1,0 +1,49 @@
+title = "Codédex Phaser 12: The Turning Point"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/12-the-turning-point"]
+lesson = '''
+A new state means a new object and the ways in and out. The other states do not change much: that is the point of a state
+machine. What walk and run share goes in a function.
+'''
+task = '''
+Add a state run. In walk, Shift leads to run; in run, letting go of Shift leads back to walk, and letting go of the arrows to
+idle. The hero runs 6 pixels a frame.
+'''
+hints = [
+  "cursors.shift.isDown tells whether Shift is down.",
+  "In walk: if (cursors.shift.isDown) return \"run\";",
+  "In run, copy the code of walk and change the speed and the name.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "\"run\" in states"
+message = "Add a state called run."
+
+[[codedex.page]]
+code = "T.press(\"right\"), T.frames(5), current === \"walk\""
+message = "With only an arrow, the state should be walk."
+
+[[codedex.page]]
+code = "T.press(\"shift\"), T.frames(3), current === \"run\""
+message = "With Shift, the state should become run."
+
+[[codedex.page]]
+code = "T.one = player.x, T.frames(5), player.x === T.one + 30"
+message = "In the state run, the hero should move 6 pixels a frame."
+
+[[codedex.page]]
+code = "T.release(\"shift\"), T.frames(2), current === \"walk\""
+message = "Without Shift, the state should be walk again."
+
+[[codedex.page]]
+code = "T.press(\"shift\"), T.frames(3), T.release(\"right\"), T.frames(2), current === \"idle\""
+message = "Without an arrow, run should lead to idle."

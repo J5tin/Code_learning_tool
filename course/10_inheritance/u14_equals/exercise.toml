@@ -1,0 +1,34 @@
+title = 'Unit 14: Overriding equals properly'
+kind = "test"
+main = "SeatTest"
+edit = "Seat.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/14-polymorphism.html"]
+lesson = '''
+Object's equals compares references, like ==. To compare contents, override it.
+The parameter must be Object. With any other type you overload it instead, and
+library code such as List.contains, which calls equals(Object), never uses yours.
+
+    @Override
+    public boolean equals(Object obj) {
+      if (this == obj) {
+        return true;
+      }
+      if (obj instanceof Dog) {
+        Dog dog = (Dog) obj;
+        return this.name.equals(dog.name);
+      }
+      return false;
+    }
+
+null instanceof Dog is false, so null is handled as well. (In real programs, also
+override hashCode so that HashMap works. This exercise leaves it out.)
+'''
+task = '''
+Two seats are equal if they have the same row and number. Fix equals.
+'''
+hints = [
+  'Why is contains false in the test? Look at the parameter type.',
+  'Change it to Object, check with instanceof, then cast.',
+  'Compare the char and the int with ==.',
+]

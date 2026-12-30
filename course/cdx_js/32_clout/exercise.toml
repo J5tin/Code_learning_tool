@@ -1,0 +1,45 @@
+title = "Codédex JS 32: Clout"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/32-clout"]
+lesson = '''
+sort() without help sorts numbers as text, so 10 comes before 9. Give it a function that
+compares two numbers:
+
+    views.sort(function (a, b) { return a - b; });
+'''
+task = '''
+Write two functions for an array of numbers:
+- mean(views) returns the average
+- median(views) returns the middle number after sorting (the arrays have an odd length)
+
+Print both for the array in the file.
+'''
+hints = [
+  "For the mean, add up in a loop and divide by views.length.",
+  "The middle position is Math.floor(views.length / 2).",
+  "Sort first, then return the item in the middle.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "4625\\.14\\d*[\\s\\S]*5222", message = "The mean is about 4625.14 and the median 5222."}]
+
+[[codedex.calls]]
+code = "mean([1, 2, 6])"
+gives = "3"
+
+[[codedex.calls]]
+code = "median([9, 10, 1])"
+gives = "9"
+
+[[codedex.calls]]
+code = "median([100, 20, 3])"
+gives = "20"

@@ -1,0 +1,37 @@
+title = "Codédex C# 18: Love-Hate Relationship"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/18-love-hate-relationship"]
+lesson = '''
+Strings can be compared with == as well.
+'''
+task = '''
+Ask  Sweet or savory?  and read the answer. For sweet and for savory, print
+THINGS YOU LOVE:  and at least two things that fit, others for each. For anything else, print
+THINGS YOU HATE:  and at least two things.
+'''
+hints = [
+  "if (answer == \"sweet\") ... else if (answer == \"savory\") ... else ...",
+  "Each block has at least three WriteLine statements.",
+  "The lists for sweet and savory should differ.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+differ = "For sweet and for savory, print different things."
+
+[[codedex.checks]]
+stdin = "sweet\n"
+match = [{pattern = "THINGS YOU LOVE:\\n[^\\S\\n]*\\S.*\\n.*\\S", message = "For sweet, print THINGS YOU LOVE: and at least two things."}]
+
+[[codedex.checks]]
+stdin = "savory\n"
+match = [{pattern = "THINGS YOU LOVE:\\n[^\\S\\n]*\\S.*\\n.*\\S", message = "For savory, print THINGS YOU LOVE: and at least two things."}]
+
+[[codedex.checks]]
+stdin = "both\n"
+match = [{pattern = "THINGS YOU HATE:\\n[^\\S\\n]*\\S.*\\n.*\\S", message = "For anything else, print THINGS YOU HATE: and at least two things."}]

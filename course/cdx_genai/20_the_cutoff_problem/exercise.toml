@@ -1,0 +1,48 @@
+title = "Codédex GenAI 20: The Cutoff Problem"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/gen-ai/20-the-cutoff-problem"]
+lesson = '''
+A model learned from texts up to some day: its cutoff. Of what came after, it knows nothing,
+unless a program gives it newer text or lets it search.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "What can change after the cutoff?",
+  "A fact from a hundred years ago does not change.",
+  "Text that you paste into the prompt is there for the model to read.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Which question is risky, if the model cannot search?
+A: Who painted the Mona Lisa?
+B: What is the newest version of Python?
+C: How do I reverse a list in Python?
+'''
+answer = "B"
+also = []
+why = "The newest version changes every year."
+choose = true
+
+[[questions]]
+name = "2"
+ask = '''
+How can you still get a good answer about yesterday's news?
+A: paste the article into the prompt and ask about it
+B: ask again, but more firmly
+'''
+answer = "A"
+also = []
+why = "The model can use everything that is in the prompt."
+choose = true
+
+[codedex]
+seen = "solution"

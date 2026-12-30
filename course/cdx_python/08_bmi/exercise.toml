@@ -1,0 +1,27 @@
+title = "Codédex Python 8: BMI"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/08-bmi"]
+lesson = '''
+** means "to the power of": 5 ** 2 is 25. It goes before * and /.
+'''
+task = '''
+BMI is weight divided by height squared. Set weight = 92.3 and height = 1.86, work out
+bmi and print it.
+'''
+hints = [
+  "Height squared is height ** 2",
+  "You need no brackets here, because ** goes first.",
+  "bmi = weight / height ** 2",
+]
+needs = [
+  {pattern = "bmi\\s*=.*weight.*height", message = "Work out bmi from weight and height."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "26\\.67", message = "The BMI should be about 26.68."}]

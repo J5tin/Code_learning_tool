@@ -1,0 +1,35 @@
+title = "Codédex CLI 6: Scavenger Hunt"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/command-line/06-scavenger-hunt"]
+lesson = '''
+cd, ls, cat and .. are all you need to explore. (Codédex has its own hunt to download.
+Use the same commands there.)
+'''
+task = '''
+You are in the folder hunt. Read clue1.txt, follow the clues, and read the treasure. Then
+print its password with echo as the last command:
+
+    echo the-password
+
+Add commands one by one: each save shows you what they found.
+'''
+hints = [
+  "Start with ls and cat clue1.txt, and save.",
+  "A folder's name may have spaces or not; ls shows you. Here they do not.",
+  "Go into waterfall, then cave, then left, and cat treasure.txt",
+]
+needs = [
+  {pattern = "\\bcat\\s+\\S*treasure\\.txt", message = "Find the treasure and read it with cat."},
+  {pattern = "echo", message = "Print the password with echo at the end."},
+]
+
+[codedex]
+seen = "page"
+place = "hunt"
+start = "hunt"
+
+[[codedex.checks]]
+match = [{pattern = "marigold\\s*\\n(.*\\n)*marigold\\s*\\Z", message = "Follow the clues, and finish with echo and the password."}]

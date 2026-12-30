@@ -1,0 +1,24 @@
+title = "Codédex SQL 4: Rotten Tomatoes"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/04-rotten-tomatoes"]
+lesson = '''
+WHERE keeps only the rows that fit: WHERE year > 2010. You can use =, !=, <, >, <= and >=.
+'''
+task = '''
+A tomatometer below 60 means "rotten". Show every column of the rotten shows.
+'''
+hints = [
+  "WHERE comes after FROM.",
+  "60 itself is still fresh, so use <",
+  "SELECT * FROM shows WHERE tomatometer < 60;",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+tables = ["shows"]
+wants = ["SELECT * FROM shows WHERE tomatometer < 60"]

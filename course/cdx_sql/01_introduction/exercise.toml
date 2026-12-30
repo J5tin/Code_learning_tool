@@ -1,0 +1,29 @@
+title = "Codédex SQL 1: Introduction"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/01-introduction"]
+lesson = '''
+A database keeps data in tables, with rows and columns. You ask it questions in SQL. *
+means "every column", and each statement ends with a semicolon.
+
+The tables here are small ones with invented data. The same SQL works on Codédex's.
+'''
+task = '''
+Show everything in the table shows:
+
+    SELECT * FROM shows;
+'''
+hints = [
+  "You can type the statement from the task.",
+  "Do not forget the semicolon.",
+  "SELECT * FROM shows;",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+tables = ["shows"]
+wants = ["SELECT * FROM shows"]

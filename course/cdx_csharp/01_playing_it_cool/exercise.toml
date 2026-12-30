@@ -1,0 +1,33 @@
+title = "Codédex C# 1: Playing It Cool"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/01-playing-it-cool"]
+lesson = '''
+C# looks a lot like Java. A program starts in Main, inside a class, and a statement ends with
+a semicolon:
+
+    Console.WriteLine("Hello");
+
+Console.WriteLine is what System.out.println is in Java. Keep the class name Program here:
+the checker looks for it.
+'''
+task = '''
+Print:
+
+    Welcome to C#!
+'''
+hints = [
+  "Write your line between the curly brackets of Main.",
+  "Mind the capitals: Console and WriteLine.",
+  "Console.WriteLine(\"Welcome to C#!\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\AWelcome to C#!\\s*\\Z", message = "It should print exactly  Welcome to C#!"}]

@@ -1,0 +1,43 @@
+title = "Codédex C# 14: Plot Twist"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/14-plot-twist"]
+lesson = '''
+else catches all other cases.
+'''
+task = '''
+Read a compatibility from 0 to 1, such as 0.8 (use double.Parse). If it is above 0.75, print
+It's a match!  Otherwise print  Plot twist: you're just friends.
+'''
+hints = [
+  "double.Parse works like int.Parse, for numbers with a point.",
+  "if (compatibility > 0.75) { ... } else { ... }",
+  "Exactly 0.75 is not above it.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "0.8\n"
+match = [{pattern = "It's a match!\\s*\\Z", message = "0.8 should be a match."}]
+
+[[codedex.checks]]
+stdin = "0.75\n"
+match = [{pattern = "just friends\\.\\s*\\Z", message = "0.75 is not above 0.75."}]
+
+[[codedex.checks]]
+stdin = "0.9\n"
+match = [{pattern = "It's a match!\\s*\\Z", message = "0.9 should be a match."}]
+
+[[codedex.checks]]
+stdin = "0.76\n"
+match = [{pattern = "It's a match!\\s*\\Z", message = "0.76 should be a match."}]
+
+[[codedex.checks]]
+stdin = "0.5\n"
+match = [{pattern = "just friends\\.\\s*\\Z", message = "0.5 is not above 0.75."}]

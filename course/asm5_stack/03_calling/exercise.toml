@@ -1,0 +1,27 @@
+title = 'Calling another function'
+kind = "test"
+main = "distance.s"
+edit = "distance.s"
+starter_fails = "tests"
+links = []
+lesson = '''
+A function you call may change every register in the first group: your rdi, rsi
+and the rest are gone when it returns. So anything you still need must wait in a
+saved register, or on the stack.
+
+One more rule: just before a call, rsp must be a multiple of 16. On entry it is 8
+off, because call pushed the return address. An odd number of pushes puts it
+right. If you have an even number, add  sub rsp, 8  and undo it at the end.
+'''
+task = '''
+size(x), given in size.c, returns x without its sign. Write
+
+    distance(a, b, c, d) = size(a - b) + size(c - d)
+
+by calling size twice. size deliberately destroys every register it is allowed to.
+'''
+hints = [
+  'c and d must survive the first call. Work out c - d first, and keep it in rbx.',
+  'After the first call, rax holds size(a - b). It must survive the second call: swap it with rbx.',
+  'push rbx is one push, so rsp is right. Then: sub rdx, rcx / mov rbx, rdx / sub rdi, rsi / call size / mov rdi, rbx / mov rbx, rax / call size / add rax, rbx / pop rbx / ret',
+]

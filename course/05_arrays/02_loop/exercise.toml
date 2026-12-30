@@ -1,0 +1,37 @@
+title = 'Visiting every element'
+kind = "output"
+main = "Steps"
+edit = "Steps.java"
+starter_fails = "crash"
+links = ["https://www.codedex.io/java/23-gibberish"]
+lesson = '''
+Loops and arrays belong together:
+
+    for (int i = 0; i < marks.length; i++) {
+      System.out.println(marks[i]);
+    }
+
+When you do not need the position, the for-each loop is shorter. Read : as "in":
+
+    for (int mark : marks) {
+      System.out.println(mark);
+    }
+'''
+task = '''
+The program should print the total steps and the number of days with at least
+8000. Fix the loop limit and the counting:
+
+    Total: 38500
+    Good days: 3
+'''
+hints = [
+  'Read the crash message: which index was used? Which is the last valid one?',
+  'i < steps.length stops in time. At least 8000 includes 8000 itself.',
+  'if (steps[i] >= 8000) { good++; }',
+]
+
+[[cases]]
+stdout = '''
+Total: 38500
+Good days: 3
+'''

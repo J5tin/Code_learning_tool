@@ -1,0 +1,32 @@
+title = "Codédex C# 9: Math is Mathing"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/09-math-is-mathing"]
+lesson = '''
+As in Java, / between two ints drops the rest, and % gives that rest: 17 / 5 is 3, and
+17 % 5 is 2.
+'''
+task = '''
+23 people want tickets, which come in bundles of 5. Print how many full bundles you can fill,
+and how many people are left:
+
+    Full bundles: 4
+    People without tickets: 3
+'''
+hints = [
+  "Make variables totalPeople and ticketsPerBundle.",
+  "The bundles need / and the people left need %.",
+  "Console.WriteLine(\"Full bundles: \" + totalPeople / ticketsPerBundle);",
+]
+needs = [
+  {pattern = "\\w\\s*/\\s*\\w", message = "Work out the bundles with /"},
+  {pattern = "%", message = "Work out the people left with %"},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AFull bundles: 4\\nPeople without tickets: 3\\s*\\Z", message = "Compare the two lines with those in the task."}]

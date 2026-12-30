@@ -1,0 +1,38 @@
+title = 'Stage review: a generic stack'
+kind = "test"
+main = "StackTest"
+edit = "Stack.java"
+starter_fails = "compile"
+lint = "unchecked,rawtypes"
+links = ["https://nus-cs2030s.github.io/2627-s1/24-generics.html", "https://nus-cs2030s.github.io/2627-s1/26-unchecked.html", "https://nus-cs2030s.github.io/2627-s1/27-wildcard.html"]
+lesson = '''
+Everything about generics in one class. Remember that warnings count as errors.
+
+An abstract type such as Comparable can also have a wildcard. The most flexible
+form for "can be compared" is T extends Comparable<? super T>.
+'''
+task = '''
+From a blank file, write Stack<T> using an array (not ArrayList):
+
+    new Stack<>(int capacity)
+    push(T item)              true, or false if full
+    pop()                     removes and returns the newest item. Throws
+                              java.util.NoSuchElementException if empty
+    size()
+    pushAll(Stack<...> other) pops everything from other onto this one, until
+                              other is empty or this one is full. It should take
+                              any stack whose items fit
+    static largest(Stack<...> stack)
+                              empties a stack of comparable items and returns the
+                              largest, or null if it was empty
+'''
+hints = [
+  'pushAll: other produces Ts, so the parameter is Stack<? extends T>.',
+  'largest: public static <T extends Comparable<? super T>> T largest(Stack<T> stack)',
+  'In pushAll check that this stack has room before you pop, or you lose an item.',
+]
+
+[[needs]]
+pattern = 'ArrayList'
+message = 'Use an array this time.'
+absent = true

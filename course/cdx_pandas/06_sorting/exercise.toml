@@ -1,0 +1,43 @@
+title = "Codédex pandas 6: Sorting"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/pandas/06-sorting"]
+lesson = '''
+    df["new"] = [1, 2, 3]                          a new column
+    df.sort_values("age", ascending=False)         the largest first
+    df.rename(columns={"old": "new"})
+
+The last two give a new table back, so store it: df = df.sort_values("age")
+'''
+task = '''
+Change apps in three steps:
+1. add a column downloaded, with True or False for each app: do you have it?
+2. sort by rating, the highest first
+3. rename the column app_name to name
+
+Print it.
+'''
+hints = [
+  "There are five apps, so the list for downloaded needs five values.",
+  "apps = apps.sort_values(\"rating\", ascending=False)",
+  "apps = apps.rename(columns={\"app_name\": \"name\"})",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "name[\\s\\S]*Tunes[\\s\\S]*MapIt[\\s\\S]*Chatty[\\s\\S]*Notes[\\s\\S]*Snapper", message = "Print the sorted table."}]
+
+[[codedex.calls]]
+code = "list(apps[\"name\"])"
+gives = "['Tunes', 'MapIt', 'Chatty', 'Notes', 'Snapper']"
+
+[[codedex.calls]]
+code = "sorted(apps.columns), str(apps[\"downloaded\"].dtype)"
+gives = "(['downloaded', 'name', 'rating'], 'bool')"

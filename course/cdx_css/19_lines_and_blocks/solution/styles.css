@@ -1,0 +1,23 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header {
+  background-color: indigo;
+  color: white;
+  text-align: center;
+}
+
+section {
+  min-height: 100vh;
+}
+
+nav li {
+  display: inline-block;
+  width: 25%;
+  padding: 7px;
+  background-color: lavender;
+  list-style-type: none;
+}

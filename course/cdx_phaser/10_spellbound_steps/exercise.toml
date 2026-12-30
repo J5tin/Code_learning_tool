@@ -1,0 +1,56 @@
+title = "Codédex Phaser 10: Spellbound Steps"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/phaser/10-spellbound-steps"]
+lesson = '''
+With more moves (walk, run, jump, hurt), a chain of ifs becomes a mess. A state machine helps: the hero is always in exactly
+one state, and there are rules for going from one to another.
+
+    idle -- arrow key --> walk -- Shift --> run
+    walk -- no key --> idle
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "Follow the arrows in the drawing.",
+  "Only one state at a time.",
+  "What happens on the way is a transition.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+The hero is in the state walk, and all keys are let go. What is the new state?
+'''
+answer = "idle"
+also = []
+why = "Without a key, walk goes to idle."
+
+[[questions]]
+name = "2"
+ask = '''
+The hero is in idle. Can it go to run in one step, by this drawing?
+A: no, only by way of walk
+B: yes
+'''
+answer = "A"
+also = []
+why = "There is no arrow from idle to run."
+choose = true
+
+[[questions]]
+name = "3"
+ask = '''
+In how many states can the hero be at the same time?
+'''
+answer = "1"
+also = ["one"]
+why = "Exactly one. That is what makes it easy."
+
+[codedex]
+seen = "solution"

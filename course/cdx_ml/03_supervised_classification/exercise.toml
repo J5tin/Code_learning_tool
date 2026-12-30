@@ -1,0 +1,38 @@
+title = "Codédex ML 3: Supervised Classification"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/03-supervised-classification"]
+lesson = '''
+If the answer is one of a few kinds (spam or not, cat or dog), it is classification. The steps
+stay the same; only the model is another one, here KNeighborsClassifier.
+'''
+task = '''
+Learn from the first 500 tumors, and predict the 501st, which is in new_tumor. Store the result
+in prediction and print it. Was the model right? The answer is df["target"].iloc[500].
+'''
+hints = [
+  "model = KNeighborsClassifier()",
+  "model.fit(X, y)",
+  "prediction = model.predict(new_tumor)",
+]
+needs = [
+  {pattern = "\\.fit\\([\\s\\S]*\\.predict\\(", message = "Use fit and then predict."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\[1\\]", message = "The model should say 1 (benign)."}]
+
+[[codedex.calls]]
+code = "int(list(getattr(prediction, \"flat\", [prediction]))[0])"
+gives = "1"
+
+[[codedex.calls]]
+code = "print({int(m.n_samples_fit_) for m in list(globals().values()) if hasattr(m, \"n_samples_fit_\")})"
+match = "^(\\{500\\}|set\\(\\))$"
+message = "Learn from the first 500 tumors only."

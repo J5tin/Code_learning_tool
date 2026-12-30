@@ -1,0 +1,47 @@
+title = "Codédex JS+ 2: Arrow Logic"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "tests"
+links = ["https://www.codedex.io/intermediate-javascript/02-arrow-logic"]
+lesson = '''
+An arrow function is a shorter way to write a function. The two are the same:
+
+    const double = (n) => { return n * 2; };
+    const double = (n) => n * 2;
+
+Without curly brackets, the result is returned by itself. You know this idea from lambdas in
+Java.
+'''
+task = '''
+Write an arrow function forceEquation that takes mass and acceleration and returns their
+product.
+'''
+hints = [
+  "Two parameters go in round brackets.",
+  "With curly brackets you need return, without them you do not.",
+  "const forceEquation = (mass, acceleration) => mass * acceleration;",
+]
+needs = [
+  {pattern = "=>", message = "Write it as an arrow function."},
+  {pattern = "\\bfunction\\b", message = "Use an arrow, not the word function.", absent = true},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.calls]]
+code = "forceEquation(2, 3)"
+gives = "6"
+
+[[codedex.calls]]
+code = "forceEquation(0, 5)"
+gives = "0"
+
+[[codedex.calls]]
+code = "forceEquation(4, 0)"
+gives = "0"
+
+[[codedex.calls]]
+code = "forceEquation(10, 0.5)"
+gives = "5"

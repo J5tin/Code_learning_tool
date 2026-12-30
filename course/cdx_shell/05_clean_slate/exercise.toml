@@ -1,0 +1,30 @@
+title = "Codédex CLI 5: Clean Slate"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/command-line/05-clean-slate"]
+lesson = '''
+clear empties the screen. Your files stay as they are.
+'''
+task = '''
+You are in house. Go to living-room, then into its shelf. Show books.txt, clear the
+screen, and go back to house.
+'''
+hints = [
+  "You can do both steps down at once: cd living-room/shelf",
+  "You are two folders deep, so go up twice.",
+  "cd ../..",
+]
+needs = [
+  {pattern = "cat[\\s\\S]*\\bclear\\b", message = "Clear the screen after you have seen the books."},
+]
+
+[codedex]
+seen = "page"
+place = "home"
+start = "house"
+ends_in = "house"
+
+[[codedex.checks]]
+match = [{pattern = "The Hobbit", message = "Show books.txt."}]

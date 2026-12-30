@@ -1,0 +1,36 @@
+title = "Codédex HTML 22: The Header"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/22-the-header"]
+lesson = '''
+A header holds what is at the top of every page: the name, and a nav with links in a list.
+Links that start with # go to a place on the same page.
+'''
+task = '''
+Start your blog: a complete page with a header in the body. In it are an h1 and a nav, and in
+the nav a ul with three links: About (#about), Stories (#stories) and Contact (#contact).
+'''
+hints = [
+  "The order from outside to inside: header, nav, ul, li, a.",
+  "The h1 is in the header, but not in the nav.",
+  "<li><a href=\"#about\">About</a></li>",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"body > header h1\") !== \"\""
+message = "Put a header in the body, with an h1 in it."
+
+[[codedex.page]]
+code = "$$(\"header nav ul > li > a\").length === 3"
+message = "Put a nav in the header, with a ul of three links."
+
+[[codedex.page]]
+code = "[\"#about\", \"#stories\", \"#contact\"].every((href, i) => $$(\"nav a\")[i].href === href && text($$(\"nav a\")[i]).toLowerCase() === href.slice(1))"
+message = "The links should say About, Stories and Contact, and go to #about, #stories and #contact, in this order."

@@ -1,0 +1,36 @@
+title = "Codédex Java+ 1: Extends"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/intermediate-java/01-extends"]
+lesson = '''
+class Dog extends Animal gives Dog the fields and methods of Animal, plus what you add.
+Dog is the subclass, Animal the superclass.
+'''
+task = '''
+Write a class Dragon that extends Creature and adds two fields: a String element and a
+boolean canFly. Leave main as it is.
+'''
+hints = [
+  "Dragon already has name, health and habitat. Do not declare them again.",
+  "class Dragon extends Creature { ... }",
+  "Only two lines go inside: String element; and boolean canFly;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "Name: Ember\\nHealth: 100\\nHabitat: Volcano\\nElement: Fire\\nCan fly: true", message = "main should print all five fields."}]
+
+[[codedex.calls]]
+code = "new Dragon() instanceof Creature"
+gives = "true"
+
+[[codedex.calls]]
+code = "Dragon.class.getDeclaredFields().length"
+gives = "2"

@@ -1,0 +1,44 @@
+title = "Codédex Matplotlib 15: Save the Bees"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/15-save-the-bees"]
+lesson = '''
+Often you calculate first and draw then. groupby makes groups of rows with the same value, and
+works out something for each:
+
+    df.groupby("city")["price"].mean()
+
+The result has the cities in its .index and the numbers in its .values.
+'''
+task = '''
+bees.csv has the percentage of bee colonies lost, by state and year. Work out the average loss
+of each state, sorted from the highest to the lowest, in average_loss. Draw it as bars, with a
+title and labels. Which state has it worst?
+'''
+hints = [
+  "df.groupby(\"state\")[\"percent_lost\"].mean()",
+  ".sort_values(ascending=False) at the end sorts it.",
+  "plt.bar(average_loss.index, average_loss.values)",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.calls]]
+code = "[(state, round(float(loss), 1)) for state, loss in average_loss.items()]"
+gives = "[('Texas', 18.0), ('Florida', 15.0), ('Ohio', 11.0), ('Maine', 6.0)]"
+
+[[codedex.calls]]
+code = "print([round(float(p.get_height()), 1) for p in plt.gca().patches])"
+match = "\\[18\\.0, 15\\.0, 11\\.0, 6\\.0\\]"
+message = "Draw the averages as bars, the highest first."
+
+[[codedex.calls]]
+code = "ax = plt.gca(); print(bool(ax.get_title() and ax.get_xlabel() and ax.get_ylabel()))"
+match = "True"
+message = "Give the plot a title and labels for both axes: plt.title, plt.xlabel, plt.ylabel."

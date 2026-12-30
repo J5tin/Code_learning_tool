@@ -1,0 +1,35 @@
+title = "Codédex Python 23: To-Do List"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/23-to-do"]
+lesson = '''
+todo[0] is the first item. A slice takes several: todo[2:5] gives positions 2, 3 and 4.
+The end is not included. A position that does not exist stops the program with an
+IndexError.
+'''
+task = '''
+Make a list called todo with at least eight things. Then print:
+- the first item
+- the second item
+- items 3, 4 and 5 together, as a slice
+'''
+hints = [
+  "Items 3, 4 and 5 are positions 2, 3 and 4.",
+  "The end of a slice is one past the last position you want.",
+  "print(todo[2:5])",
+]
+needs = [
+  {pattern = "todo\\s*\\[\\s*2\\s*:\\s*5\\s*\\]", message = "Take items 3, 4 and 5 with one slice."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A[^\\[].*\\n[^\\[].*\\n\\[.+, .+, .+\\]\\s*\\Z", message = "Print the first item, the second item, and then the slice."}]
+
+[[codedex.calls]]
+code = "len(todo) >= 8"
+gives = "True"

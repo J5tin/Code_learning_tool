@@ -1,0 +1,65 @@
+PRACTICAL 2, PAPER A: SONGS AND PLAYLISTS            120 minutes, 25 marks
+
+Edit Song.java, Playlist.java and Q3.java to Q7.java. Do not add classes,
+or public methods that are not asked for. Transformer.java is given.
+
+Questions 3 to 7 must be FUNCTIONAL: each method is a single return statement,
+with no loops, no if or ?:, and no lambda with a { block }. Otherwise that
+question gets 0. Compare strings with equals.
+
+Marks are also taken off for style (up to 4) and for compiler warnings.
+
+
+Question 1 (4 marks): an immutable Song
+
+Song.java works, but its objects change. Make Song immutable, with only private
+final fields:
+
+  Song like()             a liked version of this song
+  Song trim(int seconds)  a version that is this much shorter, but never below 0
+
+When there would be no difference (already liked, or trimming by 0), return the
+same object. No existing Song may ever change. equals is given: leave it alone.
+
+
+Question 2 (6 marks): a flexible Playlist
+
+A Playlist<T> holds songs of type T, which is Song or a subtype. Write
+
+  of(list)      a class method that makes a playlist. Changing the list
+                afterwards must not change the playlist.
+  songs()       the songs, as a List<T>
+  map(fn)       applies a Transformer to every song. The result may hold any
+                other type of Song.
+
+Make the types of of and map as flexible as possible. Do not use casts.
+
+
+Question 3 (3 marks): Q3.liked
+
+Takes a playlist of any type of song. Returns a Playlist<Song> of only the liked
+songs, each trimmed by 5 seconds, in the same order.
+
+
+Question 4 (3 marks): Q4.average
+
+Returns the average length in whole seconds, rounded down. The playlist is
+never empty, and the total fits in an int.
+
+
+Question 5 (3 marks): Q5.repeat
+
+Returns a Playlist<Song> with each song n times in a row:
+[a, b] with n = 2 becomes [a, a, b, b].
+
+
+Question 6 (3 marks): Q6.byLength
+
+Returns a List<Playlist<Song>>, one playlist for each different length, in the
+order in which the lengths first appear. Songs keep their order.
+
+
+Question 7 (3 marks): Q7.shortestLiked
+
+Returns the title of the shortest liked song, the first one if there are several,
+or "nothing" if no song is liked.

@@ -1,0 +1,38 @@
+title = 'Unit 34: Counting the work: predict the output'
+kind = "predict"
+main = "Trace"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/34-infinitelist.html"]
+lesson = '''
+The simple InfiniteList stores Producers and remembers nothing. Asking for the
+same element again repeats all the work behind it. Tracing this shows why the
+finished version uses Lazy.
+
+Remember: get(n) takes the tail n times, then the head. With iterate, taking a
+tail runs f once.
+'''
+task = '''
+Read Trace.java and write its output in prediction.txt.
+'''
+hints = [
+  'Creating the list prints nothing: iterate only stores recipes.',
+  'get(2) takes two tails: f runs on 1 and then on 2. The result is 3.',
+  'The second get(2) starts again from the beginning. head() of the mapped list needs no tail at all.',
+]
+
+[[cases]]
+stdout = '''
+made
+next 1
+next 2
+3
+next 1
+next 2
+3
+ten 1
+10
+next 1
+ten 2
+20
+'''

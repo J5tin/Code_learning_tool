@@ -1,0 +1,30 @@
+title = 'Single bits'
+kind = "test"
+main = "bits.s"
+edit = "bits.s"
+starter_fails = "tests"
+links = ["https://www.felixcloutier.com/x86/and"]
+lesson = '''
+    and  rax, 1       keep only the lowest bit
+    or   rax, 8       switch on the bit worth 8
+    xor  rax, 8       flip the bit worth 8
+    shl  rax, 3       move left 3 places: times 8
+    shr  rax, 3       move right 3 places: divide by 8, without a sign
+
+    xor  eax, eax     the usual way to write rax = 0
+
+The rightmost bit of a number is 1 exactly when the number is odd.
+
+A shift by a variable amount must have the amount in cl, the low part of rcx.
+'''
+task = '''
+A row of lamps is stored in one number: lamp 0 is the lowest bit. Write
+
+- is_on(lamps, n)     1 if lamp n is on, otherwise 0
+- toggle(lamps, n)    the lamps after flipping lamp n
+'''
+hints = [
+  'Copy n to rcx first, because shifts want the amount in cl.',
+  'is_on: shift lamps right by cl, then keep the lowest bit.',
+  'toggle: make a number with only lamp n on (mov rax, 1, then shl rax, cl), then xor it with lamps.',
+]

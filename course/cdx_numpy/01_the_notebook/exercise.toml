@@ -1,0 +1,28 @@
+title = "Codédex NumPy 1: The Notebook"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/numpy/01-the-notebook"]
+lesson = '''
+Codédex uses a notebook for this course: you type code in a cell and press Shift + Enter to run
+it. Here you write the same code in main.py. One difference: a notebook shows the value of the
+last line by itself, while a file needs print.
+'''
+task = '''
+Print two lines of a film or book that you like. At least one of them should have an
+apostrophe in it.
+'''
+hints = [
+  "In double quotes, an apostrophe needs nothing special.",
+  "In single quotes, write \\'",
+  "print(\"It's gonna be really hard.\")",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A[^\\S\\n]*\\S.*\\n[^\\S\\n]*\\S.*\\s*\\Z", message = "Print two lines."}, {pattern = "'", message = "At least one line should have an apostrophe."}]

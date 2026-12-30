@@ -1,0 +1,33 @@
+title = "Codédex JS+ 3: 99 Bottles"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-javascript/03-99-bottles"]
+lesson = '''
+Template literals can hold calculations: `${i - 1} left`
+'''
+task = '''
+Print the whole song with a loop, from 99 down to 1. For each number:
+
+    99 bottles of pop on the wall
+    99 bottles of pop
+    take one down, pass it around
+    98 bottles of pop on the wall
+
+An empty line between the verses is fine.
+'''
+hints = [
+  "for (let i = 99; i > 0; i--)",
+  "Use backticks and ${i}.",
+  "The last line of a verse uses ${i - 1}.",
+]
+needs = [
+  {pattern = "`[^`]*\\$\\{", message = "Use a template literal."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A99 bottles of pop on the wall\\n99 bottles of pop\\ntake one down, pass it around\\n98 bottles of pop on the wall\\n", message = "The first verse is not right yet."}, {pattern = "\\A(?:\\d+ bottles? of pop on the wall\\n\\d+ bottles? of pop\\ntake one down, pass it around\\n(?:\\d+|no more) bottles? of pop on the wall\\s*){99}\\Z", message = "There should be 99 verses, each with the four lines of the task."}, {pattern = "\\n1 bottles? of pop\\n.*\\n(0|no more) bottles of pop on the wall\\s*\\Z", message = "The last verse should go from 1 to 0."}]

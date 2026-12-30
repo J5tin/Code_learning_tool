@@ -1,0 +1,27 @@
+title = "Codédex DSA 6: Favorite Shows"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/06-favorite-shows"]
+lesson = '''
+Getting an item by its position takes the same time in a short list as in a long one, and so does append, on average.
+'''
+task = '''
+Make a list called favorite_shows with exactly three shows. Print each by its position.
+Then append a fourth, and print the length of the list.
+'''
+hints = [
+  "Positions 0, 1 and 2.",
+  "append comes after the three prints.",
+  "print(len(favorite_shows))",
+]
+needs = [
+  {pattern = "\\.append\\(", message = "Add the fourth show with append."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(?!\\[).+\\n.+\\n.+\\n4\\s*\\Z", message = "Print three shows, then the length, 4."}]

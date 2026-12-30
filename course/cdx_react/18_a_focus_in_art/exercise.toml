@@ -1,0 +1,42 @@
+title = "Codédex React 18: A Focus in Art"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/18-a-focus-in-art"]
+lesson = '''
+An element has the focus when you click on it or reach it with Tab. onFocus and onBlur tell when it
+comes and goes. An img gets it only if you say so: with tabIndex="0", the Tab key stops there too.
+
+In JSX, style takes an object, so there are two pairs of curly brackets:
+
+    <p style={{ width: "50%", backgroundColor: "red" }}>
+'''
+task = '''
+Write a component ZoomableImage with the props imageURL and zoomFactor. It shows an img with tabIndex 0
+and an alt. Its width is 100%, and with the focus zoomFactor times as much: 300% for 3. Show it in App.
+'''
+hints = [
+  "The state isZoomed changes in onFocus and onBlur.",
+  "width: isZoomed ? `${zoomFactor * 100}%` : \"100%\"",
+  "<ZoomableImage imageURL=\"https://...\" zoomFactor={3} />",
+]
+needs = [
+  {pattern = "<ZoomableImage\\s[^>]*zoomFactor=\\{", message = "Show ZoomableImage in App, with a zoomFactor."},
+  {pattern = "zoomFactor\\s*\\*|\\*\\s*(props\\.)?zoomFactor", message = "Work out the width from zoomFactor."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "$(\"img\")?.getAttribute(\"tabindex\") === \"0\" && $(\"img\").alt !== \"\" && $(\"img\").style.width === \"100%\""
+message = "Show an img with a tabIndex of 0, an alt, and a width of 100%."
+
+[[codedex.page]]
+code = "(await focus(\"img\"), parseInt($(\"img\").style.width)) > 100"
+message = "With the focus, the width should be zoomFactor times 100%."
+
+[[codedex.page]]
+code = "(await blur(\"img\"), $(\"img\").style.width) === \"100%\""
+message = "Without the focus, the width should be 100% again."

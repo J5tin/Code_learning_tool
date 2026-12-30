@@ -1,0 +1,41 @@
+title = "Codédex Node 13: Tiny Server"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/13-tiny-server"]
+lesson = '''
+A server waits for requests and answers them. Your browser sends such a request for every
+page:
+
+    const http = require("http");
+
+    const server = http.createServer((request, response) => {
+      response.end("Hello");
+    });
+
+    server.listen(3000, () => { console.log("Ready"); });
+
+3000 is the port: a number that says which program on the computer is meant. When you run it
+yourself, open http://localhost:3000 and stop the server with Ctrl+C.
+'''
+task = '''
+Write a server on port 3000 that answers every request with  Hello from my server!
+When it starts, it prints  Server is running
+'''
+hints = [
+  "You can take the code of the lesson and change the texts.",
+  "response.end sends the answer and closes it.",
+  "server.listen(3000, () => { ... });",
+]
+needs = [
+  {pattern = "Server is running", message = "Print  Server is running  when it starts."},
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.requests]]
+text = "^Hello from my server!$"
+status = "^200$"
+message = "The answer should be  Hello from my server!"

@@ -1,0 +1,50 @@
+title = "Codédex GenAI 23: Trust but Verify"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/23-trust-but-verify"]
+lesson = '''
+Code from a model looks right. Whether it is right shows when you try it, above all with strange
+values: an empty list, capital letters, a zero.
+'''
+task = '''
+A model wrote the two functions in the file. Both work for simple cases, but not for all. Fix
+them:
+
+- average([]) should give 0 in place of an error
+- is_palindrome should ignore capitals, spaces and punctuation:
+  "A man, a plan, a canal: Panama" is one
+
+Print both results for the hard cases.
+'''
+hints = [
+  "if not numbers: return 0",
+  "char.isalnum() is True for letters and digits.",
+  "clean = [c for c in text.lower() if c.isalnum()], and compare it with clean[::-1]",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\b0(\\.0)?\\n.*True\\s*\\Z", message = "Print the two hard cases: 0 and True."}]
+
+[[codedex.calls]]
+code = "float(average([1, 2])), float(average([]))"
+gives = "(1.5, 0.0)"
+
+[[codedex.calls]]
+code = "is_palindrome(\"No lemon, no melon!\")"
+gives = "True"
+
+[[codedex.calls]]
+code = "is_palindrome(\"hello\")"
+gives = "False"
+
+[[codedex.calls]]
+code = "is_palindrome(\"a1\")"
+gives = "False"

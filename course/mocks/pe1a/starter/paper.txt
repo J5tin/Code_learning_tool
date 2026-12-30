@@ -1,0 +1,66 @@
+PRACTICAL 1, PAPER A: THE PLANT NURSERY               90 minutes, 20 marks
+
+Write your classes in this folder. Nursery.java is started for you. Add as many
+other files as you like, one class in each file. The tests use only Nursery.
+
+Marks are taken off for style (up to 4), for compiler warnings, and for asking
+an object what type it is instead of telling it what to do.
+
+A nursery keeps plants in the order they were added, numbered from 0. Each plant
+has a name and the number of days since it was last watered. Its status is
+
+    <name> (<days> days)
+
+Always write "days", even for 1. A plant is WILTED when its days go above the
+limit for its kind.
+
+
+Question 1 (3 marks): ferns
+
+A fern's limit is 3 days.
+
+  Nursery(int max)                   room for at most max plants
+  String addFern(String name, int days)
+                                     adds it, returns "Added: <status>"
+
+    jshell> Nursery n = new Nursery(5)
+    jshell> n.addFern("Lacy", 2)
+    $.. ==> "Added: Lacy (2 days)"
+
+
+Question 2 (4 marks): lists
+
+  String all()       every plant as "<number>: <status>", one per line,
+                     joined by "\n" with no "\n" at the end
+  String wilted()    the same, but only the wilted ones, with their own numbers
+
+Both return "" when there is nothing to show.
+
+
+Question 3 (4 marks): time and water
+
+  void dayPasses()           adds one day to every plant
+  String water(int number)   sets that plant's days to 0,
+                             returns "Watered: <status>" with the new status
+
+
+Question 4 (5 marks): cacti and orchids
+
+  String addCactus(String name, int days)
+  String addOrchid(String name, int days)
+
+A cactus has a limit of 30. It may only be watered after at least 10 days;
+otherwise nothing changes and water returns "Refused: <status>".
+
+An orchid is a kind of fern: same limit, same watering. It also counts how often
+it has been watered since it was added. From the 2nd time on, its status ends
+with " in bloom", as in  "Moth (0 days) in bloom".
+
+
+Question 5 (4 marks): the bill
+
+  int bill()    what it costs to rescue all the wilted plants
+
+Plants that are not wilted cost nothing. A wilted fern costs $5, plus $1 for
+each day above its limit. A wilted orchid costs twice what a fern would. A
+wilted cactus always costs $2.

@@ -1,0 +1,82 @@
+title = 'Unit 2: Subtypes among primitives'
+kind = "verdict"
+main = "Client"
+edit = "answers.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/02-type.html"]
+lesson = '''
+S <: T is read "S is a subtype of T": a value of type S can be used wherever a T
+is expected. For Java's primitive types:
+
+    byte <: short <: int <: long <: float <: double
+                     char <: int
+
+Assigning towards the right is a widening conversion and happens automatically.
+The other direction needs a cast, even when the value would fit. (One exception:
+a constant such as 5 can go into a byte or short if it fits.)
+
+boolean is not related to any of them.
+'''
+task = '''
+For each snippet write ok, error or crash in answers.txt.
+'''
+hints = [
+  'Write the two types down and find them in the chain. Which way does it go?',
+  'Arithmetic on two shorts gives an int.',
+  'long is a subtype of float, although a float cannot hold every long exactly.',
+]
+
+[[snippets]]
+name = "A"
+verdict = "ok"
+code = '''
+int i = 7;
+double d = i;
+'''
+why = 'int <: double.'
+
+[[snippets]]
+name = "B"
+verdict = "error"
+code = '''
+long big = 7;
+int i = big;
+'''
+why = 'long is not a subtype of int. The value 7 would fit, but only the type counts.'
+
+[[snippets]]
+name = "C"
+verdict = "ok"
+code = '''
+long big = 7;
+float f = big;
+'''
+why = 'long <: float in Java, even though precision may be lost.'
+
+[[snippets]]
+name = "D"
+verdict = "error"
+code = '''
+short a = 1;
+short b = 2;
+short c = a + b;
+'''
+why = 'a + b has type int, and int is not a subtype of short.'
+
+[[snippets]]
+name = "E"
+verdict = "ok"
+code = '''
+char c = 'A';
+int i = c;
+'''
+why = 'char <: int. i becomes 65, the code of the letter A.'
+
+[[snippets]]
+name = "F"
+verdict = "error"
+code = '''
+int i = 1;
+boolean b = i;
+'''
+why = 'Unlike in C, boolean has no relation to the numeric types.'

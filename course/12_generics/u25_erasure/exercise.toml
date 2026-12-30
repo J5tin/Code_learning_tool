@@ -1,0 +1,93 @@
+title = 'Unit 25: What is left at run time?'
+kind = "verdict"
+main = "Client"
+edit = "answers.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/25-erasure.html"]
+lesson = '''
+Java checks generics at compile time, and then erases them. List<String> becomes
+just List, T becomes Object (or its bound), and casts are inserted where needed.
+
+So at run time there is no way to tell List<String> from List<Integer>. This has
+consequences:
+
+- instanceof List<String> cannot be checked for an arbitrary object.
+- You cannot write new T[10] or new List<String>[10]. An array must know its
+  exact element type at run time.
+- Two overloads that become the same after erasure clash.
+- Static members are shared by all versions, so they cannot use the class's T.
+'''
+task = '''
+Each snippet is the content of a class. Will it compile? Write ok or error for
+each in answers.txt.
+'''
+hints = [
+  'Rewrite each snippet with the type arguments removed. Does it still make sense?',
+  'Declaring a variable of type T[] is fine. Creating one with new is the problem.',
+  'In E the T is declared by the static method itself, not by the class.',
+]
+
+[[snippets]]
+name = "A"
+verdict = "error"
+code = '''
+void f(List<String> x) { }
+void f(List<Integer> x) { }
+'''
+why = 'Both become f(List) after erasure.'
+member = true
+
+[[snippets]]
+name = "B"
+verdict = "error"
+code = '''
+static class Box<T> {
+  T[] items = new T[10];
+}
+'''
+why = 'The run-time type of T is unknown, so the array cannot be created.'
+member = true
+
+[[snippets]]
+name = "C"
+verdict = "ok"
+code = '''
+static class Box<T> {
+  T[] items;
+}
+'''
+why = 'Declaring is fine. It is new T[...] that is not allowed.'
+member = true
+
+[[snippets]]
+name = "D"
+verdict = "error"
+code = '''
+static class Box<T> {
+  static T last;
+}
+'''
+why = 'There is one static field for Box<String> and Box<Integer> together. What would T be?'
+member = true
+
+[[snippets]]
+name = "E"
+verdict = "ok"
+code = '''
+static class Box<T> {
+  static <T> T same(T t) { return t; }
+}
+'''
+why = "The method has a T of its own, unrelated to the class's T."
+member = true
+
+[[snippets]]
+name = "F"
+verdict = "error"
+code = '''
+boolean f(Object o) {
+  return o instanceof List<String>;
+}
+'''
+why = 'That information no longer exists at run time.'
+member = true

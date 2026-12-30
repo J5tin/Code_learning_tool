@@ -1,0 +1,59 @@
+title = "Codédex ML 6: Recap"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/machine-learning/06-recap"]
+lesson = '''
+Before you choose a model, ask: do my examples have answers? And is the answer a number or a
+kind?
+'''
+task = '''
+Answer the questions in quiz.txt with regression, classification or clustering.
+'''
+hints = [
+  "Without answers in the examples, it is clustering.",
+  "A number that can be a bit more or less: regression.",
+  "A label out of a few: classification.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Predict tomorrow's temperature, from the weather of the last ten years.
+'''
+answer = "regression"
+also = []
+why = "The answer is a number."
+
+[[questions]]
+name = "2"
+ask = '''
+Decide whether an email is spam, from emails that people have marked.
+'''
+answer = "classification"
+also = []
+why = "The answer is one of two kinds."
+
+[[questions]]
+name = "3"
+ask = '''
+Sort customers into groups that shop alike. Nobody knows the groups yet.
+'''
+answer = "clustering"
+also = []
+why = "There are no answers in the examples."
+
+[[questions]]
+name = "4"
+ask = '''
+Recognize which of ten digits somebody has written.
+'''
+answer = "classification"
+also = []
+why = "Ten kinds. That they are digits does not make it regression."
+
+[codedex]
+seen = "none"

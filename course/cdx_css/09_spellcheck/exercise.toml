@@ -1,0 +1,33 @@
+title = "Codédex CSS 9: Spellcheck"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/09-spellcheck"]
+lesson = '''
+span marks a few words in a text, without changing how they look. CSS can then style them.
+
+text-decoration takes a line (underline), a style (wavy), a color and a thickness.
+'''
+task = '''
+Two words on the page are spelled wrong, each in a span. Give span a wavy red underline of 2px,
+and center the h4.
+'''
+hints = [
+  "Centering text: text-align",
+  "The four values of text-decoration have spaces between them.",
+  "text-decoration: underline wavy red 2px;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "css(\"h4\", \"text-align\") === \"center\""
+message = "Center the h4 with text-align."
+
+[[codedex.page]]
+code = "[\"underline\", \"wavy\", \"red\", \"2px\"].every((word) => [\"\", \"-line\", \"-style\", \"-color\", \"-thickness\"].map((kind) => css(\"span\", \"text-decoration\" + kind)).join(\" \").split(\" \").includes(word))"
+message = "Give span the text-decoration  underline wavy red 2px"

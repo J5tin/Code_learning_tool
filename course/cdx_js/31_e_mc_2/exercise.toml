@@ -1,0 +1,36 @@
+title = "Codédex JS 31: E = mc²"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/31-e-mc-2"]
+lesson = '''
+Parameters are names without types: function area(width, height) { ... }
+
+3e8 is a short way to write 300000000.
+'''
+task = '''
+Write a function relativityTheory(mass) that returns mass times the square of the speed of
+light (3e8). Print it for a mass of 2.
+'''
+hints = [
+  "The square is 3e8 ** 2.",
+  "return mass * 3e8 ** 2;",
+  "console.log(relativityTheory(2));",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "180000000000000000|1\\.8e\\+?17", message = "A mass of 2 gives 180000000000000000."}]
+
+[[codedex.calls]]
+code = "relativityTheory(1)"
+gives = "90000000000000000"
+
+[[codedex.calls]]
+code = "relativityTheory(0)"
+gives = "0"

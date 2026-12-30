@@ -1,0 +1,30 @@
+title = "Codédex JS 20: Not Tell Lies"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/20-not-tell-lies"]
+lesson = '''
+The for loop is the one from Java, with let in place of int:
+
+    for (let i = 0; i < 3; i++) { ... }
+'''
+task = '''
+Print this line 100 times:
+
+    I must not tell lies
+'''
+hints = [
+  "Start i at 0.",
+  "The condition i < 100 gives 100 rounds.",
+  "for (let i = 0; i < 100; i++) { ... }",
+]
+needs = [
+  {pattern = "for\\s*\\(|while\\s*\\(", message = "Use a loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(?:[Ii] [Mm]ust [Nn]ot [Tt]ell [Ll]ies.*\\n){100}\\Z", message = "The line should be there exactly 100 times."}]

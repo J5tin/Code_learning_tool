@@ -1,0 +1,27 @@
+title = "Codédex C# 31: Notification Overload"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/31-notification-overload"]
+lesson = '''
+A for loop goes over an array: i runs from 0 to just below its Length.
+'''
+task = '''
+Print every message in the array, with a for loop that uses messages.Length.
+'''
+hints = [
+  "for (int i = 0; i < messages.Length; i++)",
+  "Use < and not <=, because the last position is Length - 1.",
+  "Console.WriteLine(messages[i]);",
+]
+needs = [
+  {pattern = "for\\s*\\([\\s\\S]*messages\\.Length|foreach\\s*\\(", message = "Use a loop that uses messages.Length."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\Awhere are you\\?\\?\\?\\ncheck the group chat\\nwe're ordering food\\nbring snacks\\nsee you soon!\\s*\\Z", message = "Print the five messages, one on each line."}]

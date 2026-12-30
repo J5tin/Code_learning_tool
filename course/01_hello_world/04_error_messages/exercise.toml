@@ -1,0 +1,38 @@
+title = "Reading error messages"
+kind = "output"
+main = "CoffeeShop"
+edit = "CoffeeShop.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/java/04-runescape-logs"]
+lesson = """
+Before Java runs your code, the compiler javac translates it. If it cannot, it
+reports an error like this and nothing runs:
+
+    CoffeeShop.java:3: error: ';' expected
+
+That is the file, the line number, and the problem. Fix the first error, save,
+and look again: one mistake can cause several messages, and fixing one can
+reveal others. The real mistake is sometimes just before the reported line.
+"""
+task = """
+This program has four mistakes. Use the error messages to find them, until it
+prints:
+
+    Welcome to Kopi Corner
+    1. Kopi
+    2. Teh
+    Order at the counter
+"""
+hints = [
+  "Work on one error at a time, starting with the first. Go to the line number it gives.",
+  "Look for: a missing semicolon, a missing double quote, a wrong capital, a missing brace.",
+  "Java cares about capitals: it is System, not system. Every { needs a matching }.",
+]
+
+[[cases]]
+stdout = """
+Welcome to Kopi Corner
+1. Kopi
+2. Teh
+Order at the counter
+"""

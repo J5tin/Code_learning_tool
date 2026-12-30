@@ -1,0 +1,28 @@
+title = "Codédex SQL 18: ALTER TABLE"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/18-alter-table"]
+lesson = '''
+ALTER TABLE changes a table that exists already. The new column starts empty (NULL):
+
+    ALTER TABLE pets
+    ADD COLUMN colour TEXT;
+'''
+task = '''
+Add a text column called website to companies.
+'''
+hints = [
+  "There are two parts: which table, and what to add.",
+  "The type comes after the column's name.",
+  "ADD COLUMN website TEXT;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["companies_filled"]
+state = ["SELECT name, CASE WHEN upper(type) LIKE '%INT%' THEN 'INTEGER' WHEN upper(type) LIKE '%CHAR%' OR upper(type) LIKE '%TEXT%' THEN 'TEXT' ELSE type END AS type FROM pragma_table_info('companies')", "SELECT * FROM companies"]
+state_after = "ALTER TABLE companies ADD COLUMN website TEXT"

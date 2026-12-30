@@ -1,0 +1,43 @@
+title = "Codédex p5.js 3: The Shape Tool"
+kind = "output"
+main = "sketch"
+edit = "sketch.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/p5js/03-the-shape-tool"]
+lesson = '''
+Shapes take a position first, and then a size: ellipse(x, y, 100). The settings before a shape count for all
+that follow:
+
+    stroke(255, 0, 0);     color of the line
+    strokeWeight(8);       its thickness
+    noFill();              nothing inside
+    fill(0, 0, 255);       color inside
+'''
+task = '''
+Draw the five Olympic rings with a size of 100, without a fill and with a line of 10. The blue one is there.
+Add yellow (249, 172, 49), black (0, 0, 0), green (0, 159, 61) and red (223, 0, 36), in this order. Each is 55
+pixels further to the right, and y changes between 55 and 110.
+'''
+hints = [
+  "Each ring needs its own stroke, right before its ellipse.",
+  "The x positions are 55, 110, 165, 220 and 275.",
+  "stroke(249, 172, 49); ellipse(110, 110, 100);",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.page]]
+code = "T.frames(1), T.drawn.length === 5 && T.drawn.every((d) => d.shape === \"ellipse\" && d.at[2] === 100 && d.fill === null && d.weight === 10)"
+message = "Draw five rings of 100 pixels, without a fill and with a line of 10."
+
+[[codedex.page]]
+code = "T.drawn.map((d) => d.at.slice(0, 2)).join(\" \") === \"55,55 110,110 165,55 220,110 275,55\""
+message = "The rings should be at x 55, 110, 165, 220 and 275, with y changing between 55 and 110."
+
+[[codedex.page]]
+code = "T.drawn.map((d) => d.stroke).join(\" \") === \"0,129,200 249,172,49 0,0,0 0,159,61 223,0,36\""
+message = "The colors should be blue, yellow, black, green and red."

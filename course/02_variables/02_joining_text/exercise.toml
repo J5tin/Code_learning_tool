@@ -1,0 +1,36 @@
+title = 'Joining text and changing values'
+kind = "output"
+main = "Player"
+edit = "Player.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/07-id-card"]
+lesson = '''
++ joins text to other values:
+
+    String name = "Mei";
+    System.out.println("Hi " + name + "!");     prints: Hi Mei!
+
+After creating a variable, change it with = and no type:
+
+    int score = 10;
+    score = 25;            now 25, the 10 is gone
+    score = score + 5;     work out the right side first, then store: 30
+
+Shortcuts: score += 5; adds 5, and score++; adds 1.
+'''
+task = '''
+Do not touch the println. Between the comments, raise level by 1 and add 250 to
+coins, so it prints:
+
+    Aisha is level 8 with 1250 coins
+'''
+hints = [
+  'You are changing variables that already exist, so do not write int again.',
+  'level++; adds one. For coins you can use +=.',
+  'The two lines are: level++;  and  coins += 250;',
+]
+
+[[cases]]
+stdout = '''
+Aisha is level 8 with 1250 coins
+'''

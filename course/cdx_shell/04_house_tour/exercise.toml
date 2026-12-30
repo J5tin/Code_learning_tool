@@ -1,0 +1,33 @@
+title = "Codédex CLI 4: House Tour"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/command-line/04-house-tour"]
+lesson = '''
+cat shows the text in a file. .. means "the folder above this one", so cd .. goes up.
+Slashes join steps: cd ../.. goes up twice.
+'''
+task = '''
+You are in house. Where are the peanut butter and the jelly?
+1. Go into the kitchen and look around.
+2. Show the items.txt in fridge, and the one in pantry.
+3. Go back to house.
+'''
+hints = [
+  "You can go in with cd fridge, or stay where you are and use cat fridge/items.txt",
+  "cd .. goes up one folder.",
+  "cd kitchen, ls, cat fridge/items.txt, cat pantry/items.txt, cd ..",
+]
+needs = [
+  {pattern = "\\.\\.", message = "Go back up with  cd .."},
+]
+
+[codedex]
+seen = "page"
+place = "home"
+start = "house"
+ends_in = "house"
+
+[[codedex.checks]]
+match = [{pattern = "fridge\\s+pantry", message = "Look around in the kitchen with ls."}, {pattern = "Jelly", message = "Show what is in the fridge."}, {pattern = "Peanut Butter", message = "Show what is in the pantry."}]

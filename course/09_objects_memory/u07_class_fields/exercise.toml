@@ -1,0 +1,43 @@
+title = 'Unit 7: Class fields and constants'
+kind = "test"
+main = "OrderTest"
+edit = "Order.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/07-static-field.html"]
+lesson = '''
+A static field belongs to the class, not to an object. There is exactly one, and
+you reach it with the class name: Math.PI.
+
+Use static final for constants. final means it can be assigned only once:
+
+    public static final int MAX_PLAYERS = 4;
+
+A named constant replaces a "magic number" that nobody can explain later.
+'''
+task = '''
+Orders are numbered from 1: the first is 1, the next 2, and so on. At the
+moment every order gets number 1.
+
+Also replace the magic number 0.09 with a public constant GST_RATE that cannot
+be changed.
+'''
+hints = [
+  'Which field must be shared by all orders? Which must each order keep?',
+  'Make lastNumber static. number stays an ordinary field.',
+  'public static final double GST_RATE = 0.09;',
+]
+
+[[needs]]
+pattern = 'GST_RATE[\s\S]*GST_RATE'
+message = 'Use GST_RATE in total() as well.'
+
+[[rejects]]
+error = 'cannot assign a value to (static )?final variable'
+code = '''
+class Client {
+  void cheat() {
+    Order.GST_RATE = 0;
+  }
+}
+'''
+message = 'GST_RATE must exist, belong to the class, and be impossible to change.'

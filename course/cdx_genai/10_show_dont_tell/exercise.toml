@@ -1,0 +1,47 @@
+title = "Codédex GenAI 10: Show, Don't Tell"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/10-show-dont-tell"]
+lesson = '''
+Give a model two or three examples, and it copies their form. This is called few-shot
+prompting. It often works better than a long description of what you want.
+'''
+task = '''
+Write a function few_shot(examples, question). examples is a list of pairs (input, output). It
+returns a text with two lines for each example, an empty line after each, and at the end the
+question with an open answer:
+
+    Input: happy
+    Output: sad
+
+    Input: hot
+    Output: cold
+
+    Input: tall
+    Output:
+
+Print it with at least two examples.
+'''
+hints = [
+  "Go over the pairs: for given, wanted in examples:",
+  "Collect the blocks in a list, and join them with \"\\n\\n\".",
+  "The last block is f\"Input: {question}\\nOutput:\"",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "(Input: .+\\nOutput: .+\\n\\n){2,}Input: .+\\nOutput:\\s*\\Z", message = "Print a prompt with at least two examples, as in the task."}]
+
+[[codedex.calls]]
+code = "few_shot([(\"a\", \"b\")], \"c\").strip().split(\"\\n\")"
+gives = "['Input: a', 'Output: b', '', 'Input: c', 'Output:']"
+
+[[codedex.calls]]
+code = "few_shot([], \"c\").strip().split(\"\\n\")"
+gives = "['Input: c', 'Output:']"

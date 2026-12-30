@@ -1,0 +1,44 @@
+title = "Codédex ML 25: Categorical Data"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/25-categorical-data"]
+lesson = '''
+A model cannot calculate with "red" and "blue". Numbers like 1, 2, 3 would suggest an order that
+is not there. One-hot encoding makes a column of zeros and ones for each value:
+
+    pd.get_dummies(df, columns=["color"], dtype=int)
+
+If there is an order (small, medium, large), numbers are fine: df["size"].map({"small": 0, ...})
+'''
+task = '''
+Turn the table into numbers, in encoded: size as 0, 1 and 2 for S, M and L, and color as one-hot
+columns with dtype int. Print it.
+'''
+hints = [
+  "Copy the table first: encoded = shirts.copy()",
+  "encoded[\"size\"] = encoded[\"size\"].map({\"S\": 0, \"M\": 1, \"L\": 2})",
+  "encoded = pd.get_dummies(encoded, columns=[\"color\"], dtype=int)",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "color_blue +color_green +color_red", message = "Print the table with the new columns."}]
+
+[[codedex.calls]]
+code = "[int(n) for n in encoded[\"size\"]]"
+gives = "[1, 0, 2, 1]"
+
+[[codedex.calls]]
+code = "sorted(encoded.columns)"
+gives = "['color_blue', 'color_green', 'color_red', 'price', 'size']"
+
+[[codedex.calls]]
+code = "[int(n) for n in encoded[\"color_red\"]]"
+gives = "[1, 0, 1, 0]"

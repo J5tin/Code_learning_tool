@@ -1,0 +1,33 @@
+title = "Codédex DSA 1: Welcome"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/01-welcome"]
+lesson = '''
+A data structure is a way to keep data; an algorithm is a way to work with it. This course
+uses Python, so do the Codédex Python tasks first.
+
+a_list.sort() puts a list in order. It changes the list and gives nothing back.
+'''
+task = '''
+Make a list called concepts with at least five topics you want to learn, such as stacks,
+queues, graphs and recursion. Sort it, then print it.
+'''
+hints = [
+  "Sort on one line and print on the next.",
+  "print(concepts.sort()) prints None, because sort gives nothing back.",
+  "concepts.sort()  and then  print(concepts)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "^\\[.+\\]", message = "Print the sorted list."}]
+
+[[codedex.calls]]
+code = "len(concepts) >= 5 and concepts == sorted(concepts)"
+gives = "True"

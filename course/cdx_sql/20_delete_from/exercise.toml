@@ -1,0 +1,26 @@
+title = "Codédex SQL 20: DELETE FROM"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/20-delete-from"]
+lesson = '''
+DELETE removes rows. Here too, leaving out WHERE hits every row.
+'''
+task = '''
+Remove BeReal from companies, by its name.
+'''
+hints = [
+  "DELETE FROM, then the table, then WHERE.",
+  "Capitals matter when you compare with =",
+  "WHERE name = 'BeReal'",
+]
+needs = [
+  {pattern = "(?i)where\\s+name\\b", message = "Find it by its name."},
+]
+
+[codedex]
+seen = "solution"
+tables = ["companies_filled"]
+state = ["SELECT * FROM companies ORDER BY id"]
+state_after = "DELETE FROM companies WHERE id = 3"

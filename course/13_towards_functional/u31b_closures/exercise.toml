@@ -1,0 +1,37 @@
+title = 'Unit 31: Closures: predict the output'
+kind = "predict"
+main = "Closures"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/31-functions.html"]
+lesson = '''
+A lambda remembers what it captured, not only its code. The two together are
+called a closure.
+
+Two things to watch:
+
+- Writing a lambda runs nothing. Its body runs each time it is called.
+- A captured local variable is a fixed copy, but a field is read again on every
+  call. That is why functions that depend on fields are not pure.
+'''
+task = '''
+Read Closures.java and write its output in prediction.txt.
+'''
+hints = [
+  '"made" is printed while adder runs, "called" only when the lambda is called.',
+  'addTwo keeps n = 2 and addFive keeps n = 5, even after adder has returned.',
+  'scale is a field, so times uses its value at the moment of the call.',
+]
+
+[[cases]]
+stdout = '''
+made 2
+made 5
+called 2
+3
+called 2
+called 5
+7
+30
+300
+'''

@@ -1,0 +1,50 @@
+title = "Codédex HTML 7: Favorite Band"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/07-favorite-band"]
+lesson = '''
+The first chapter in one page: headings, text, lists, pictures and links.
+'''
+task = '''
+Make a fan page for a band or an artist, with:
+- an h2 with the name, and a picture
+- a paragraph with a link, and something in bold or italic
+- a ul with members or facts, at least two
+- an ol with your top 5 songs
+'''
+hints = [
+  "You have done each of these before. Do them one at a time, and look at the page in between.",
+  "The top 5 needs five li elements.",
+  "h4 is a good size for the titles above the lists.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"h2\") !== \"\""
+message = "Write the name in an h2."
+
+[[codedex.page]]
+code = "$$(\"img\").some((img) => img.src)"
+message = "Show a picture, with a src."
+
+[[codedex.page]]
+code = "$$(\"p a\").some((a) => a.href && text(a))"
+message = "Put a link with an href in the paragraph."
+
+[[codedex.page]]
+code = "$$(\"p b, p i, p strong, p em\").length >= 1"
+message = "Make something in the paragraph bold or italic."
+
+[[codedex.page]]
+code = "$$(\"ul > li\").filter((li) => text(li)).length >= 2"
+message = "The ul needs at least two items."
+
+[[codedex.page]]
+code = "$$(\"ol > li\").length === 5 && $$(\"ol > li\").every((li) => text(li))"
+message = "The ol should have your top 5 songs."

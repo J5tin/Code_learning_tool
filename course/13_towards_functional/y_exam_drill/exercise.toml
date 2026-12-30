@@ -1,0 +1,192 @@
+title = 'Exam drill: nested classes, capture and pure functions'
+kind = "quiz"
+main = "Quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/30-nested.html", "https://nus-cs2030s.github.io/2627-s1/31-function.html", "https://nus-cs2030s.github.io/2627-s1/29-immutability.html"]
+lesson = '''
+A name can hide another. Inside a nested class:
+
+    x            the closest one: local, then field, then outer
+    this.x       this object's field
+    Outer.this.x the enclosing object's field
+
+A local class or lambda captures the local variables it uses. They must be
+effectively final: assigned once, and never changed.
+
+A pure function gives one answer for every input, always the same one, and does
+nothing else: no printing, no changing fields, no exceptions.
+'''
+task = '''
+Answer the questions in quiz.txt. When letters are listed, write every letter
+that fits, or X if none do.
+'''
+hints = [
+  'For 1, start from the innermost place and look outwards for each name.',
+  'Which of the variables in question 3 live on the stack? Only those are copied.',
+  'In question 6, count methods without a body, but not those that every Object already has.',
+]
+
+[[questions]]
+name = "1"
+answer = '9'
+ask = '''
+Questions 1 to 3 use this class.
+
+    class Outer {
+      int x = 1;
+      int y = 2;
+
+      int run(int z) {
+        class Inner {
+          int y = 3;
+
+          int sum(int x) {
+            return x + y + z;
+          }
+        }
+        return new Inner().sum(2);
+      }
+    }
+
+What does  new Outer().run(4)  return?
+'''
+why = "x is the parameter, 2. y is Inner's field, 3. z is captured from run, 4."
+by = "prints"
+proof = '''
+class Outer { int x = 1; int y = 2;
+  int run(int z) { class Inner { int y = 3; int sum(int x) { return x + y + z; } } return new Inner().sum(2); } }
+%%
+System.out.println(new Outer().run(4));
+'''
+
+[[questions]]
+name = "2"
+answer = 'Outer.this.y'
+ask = '''
+Inside sum, which expression gives the y that is 2?
+'''
+why = "this.y would be Inner's own y. Outer.this is the enclosing object."
+by = "prints"
+proof = '''
+class Outer { int x = 1; int y = 2;
+  int run(int z) { class Inner { int y = 3; int sum(int x) { return Outer.this.y; } } return new Inner().sum(2); } }
+%%
+System.out.println(new Outer().run(4) == 2 ? "Outer.this.y" : "?");
+'''
+
+[[questions]]
+name = "3"
+answer = 'z'
+ask = '''
+Which local variable of run does Inner capture?
+'''
+why = "z lives in run's frame, which disappears when run returns, so Inner keeps a copy. The two y's and the parameter x are not captured variables."
+
+[[questions]]
+name = "4"
+answer = 'AD'
+ask = '''
+Which of these compile?
+
+A: int n = 1; Runnable r = () -> System.out.println(n);
+B: int n = 1; n++; Runnable r = () -> System.out.println(n);
+C: int n = 1; Runnable r = () -> n++;
+D: int[] n = {1}; Runnable r = () -> n[0]++;
+'''
+why = 'A captured variable may not change, before or after. In D the variable never changes; only the array it points to does.'
+choose = true
+by = "compiles"
+proof = '''
+
+%%
+A: int n = 1; Runnable r = () -> System.out.println(n);
+B: int n = 1; n++; Runnable r = () -> System.out.println(n);
+C: int n = 1; Runnable r = () -> n++;
+D: int[] n = {1}; Runnable r = () -> n[0]++;
+'''
+
+[[questions]]
+name = "5"
+answer = 'C'
+ask = '''
+Which of these are pure functions?
+
+A: int a(int i) { return 10 / i; }
+B: int b(int i) { this.calls++; return i; }
+C: int c(int i) { int s = 0; for (int k = 0; k < i; k++) { s += k; } return s; }
+D: double d(int i) { return i * Math.random(); }
+'''
+why = 'A throws for 0, B changes a field, and D can give a different result for the same number. Changing a local variable is invisible outside, so C is pure.'
+choose = true
+
+[[questions]]
+name = "6"
+answer = 'ACE'
+ask = '''
+Which of these are functional interfaces?
+
+A: interface A { int f(int x); }
+B: interface B { int f(int x); int g(int x); }
+C: interface C { int f(int x); default int twice(int x) { return f(f(x)); } }
+D: interface D { default int f(int x) { return x; } }
+E: interface E { int f(int x); String toString(); }
+'''
+why = 'Exactly one abstract method is needed. toString does not count, because every object already has one.'
+choose = true
+by = "compiles"
+proof = '''
+
+%%
+A: @FunctionalInterface interface A { int f(int x); }
+B: @FunctionalInterface interface B { int f(int x); int g(int x); }
+C: @FunctionalInterface interface C { int f(int x); default int twice(int x) { return f(f(x)); } }
+D: @FunctionalInterface interface D { default int f(int x) { return x; } }
+E: @FunctionalInterface interface E { int f(int x); String toString(); }
+'''
+
+[[questions]]
+name = "7"
+answer = 'ABC'
+ask = '''
+Function<A, B> has the method  B apply(A a). BiFunction<A, B, C> has  C apply(A a, B b).
+
+    class Text {
+      String word = "tea";
+      String join(String other) { return word + other; }
+      static int size(String s) { return s.length(); }
+    }
+    Text text = new Text();
+
+Which of these compile?
+
+A: Function<String, Integer> f = Text::size;
+B: Function<String, String> f = text::join;
+C: BiFunction<Text, String, String> f = Text::join;
+D: Function<String, String> f = Text::join;
+'''
+why = 'With Class::method on a non-static method, the first argument becomes the target. So Text::join takes a Text and a String, and D has no Text.'
+choose = true
+by = "compiles"
+proof = '''
+class Text { String word = "tea"; String join(String other) { return word + other; } static int size(String s) { return s.length(); } }
+%%
+A: Function<String, Integer> f = Text::size;
+B: Text text = new Text(); Function<String, String> f = text::join;
+C: BiFunction<Text, String, String> f = Text::join;
+D: Function<String, String> f = Text::join;
+'''
+
+[[questions]]
+name = "8"
+answer = 'BD'
+ask = '''
+A class has only private final fields. Which of these still let its objects change?
+
+A: A field is a String, and a getter returns it.
+B: A field is an int[], and a getter returns it.
+C: A method returns a new object with one field different.
+D: The constructor stores a List it was given, without copying it.
+'''
+why = 'Whoever holds the array or the original list can change its contents. A String can never change, and C makes a separate object.'
+choose = true

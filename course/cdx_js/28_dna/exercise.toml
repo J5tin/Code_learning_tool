@@ -1,0 +1,38 @@
+title = "Codédex JS 28: DNA"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/28-dna"]
+lesson = '''
+A random position in an array is Math.floor(Math.random() * items.length).
+'''
+task = '''
+Make an array dnaPieces with "A", "C", "G" and "T". Fill an empty array myDNA with 24
+pieces, each made of three random letters, such as "GAT". Print myDNA.
+'''
+hints = [
+  "Start with  const myDNA = [];  and push in a loop.",
+  "Pick a random letter three times and join them with +.",
+  "dnaPieces[Math.floor(Math.random() * dnaPieces.length)]",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\[[\\s\\S]+\\]", message = "Print the array myDNA."}]
+
+[[codedex.calls]]
+code = "myDNA.length"
+gives = "24"
+
+[[codedex.calls]]
+code = "myDNA.every((piece) => /^[ACGT]{3}$/.test(piece))"
+gives = "true"
+
+[[codedex.calls]]
+code = "new Set(myDNA).size > 3 && new Set(myDNA.join(\"\")).size === 4"
+gives = "true"

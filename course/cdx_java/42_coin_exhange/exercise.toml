@@ -1,0 +1,40 @@
+title = "Codédex 42: Coin Exchange"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/42-coin-exhange"]
+lesson = '''
+random.nextDouble() is a double from 0 up to 1. To stretch it to a range from min to max:
+min + (max - min) * random.nextDouble()
+'''
+task = '''
+Exchange dollars for game money. One dollar buys 0.44 Rupees, 54.87 Gil or 2.23 Golden
+Coins, but each rate changes a little every time.
+
+Read the amount of dollars (a double). For each currency, pick a random change between
+-0.03 and 0.05, and work out  dollars * rate * (1 + change).  Print:
+
+    Your rates today are:
+    Rupees: 44.9 (Rate change: 0.0204)
+    Gil: 5400.1 (Rate change: -0.0158)
+    Golden Coins: 226.3 (Rate change: 0.0148)
+
+You need not round. Use a new random change for each currency.
+'''
+hints = [
+  "A small method that returns a random change saves repeating the formula.",
+  "double change = min + (max - min) * random.nextDouble();",
+  "double rupees = dollars * 0.44 * (1 + change);",
+]
+needs = [
+  {pattern = "nextDouble\\(\\s*\\)[\\s\\S]*nextDouble\\(|Math\\.random", message = "Read the dollars and pick random changes, both with nextDouble()."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "100\n"
+times = 6
+match = [{pattern = "Rupees: 4[2-6]\\.?\\d*(E0)? \\(Rate change: -?\\d", message = "100 dollars should give between 42 and 47 Rupees."}, {pattern = "Gil: 5[3-7]\\d\\d\\.?\\d* \\(Rate change: -?\\d", message = "100 dollars should give between 5300 and 5770 Gil."}, {pattern = "Golden Coins: 2[123]\\d\\.?\\d* \\(Rate change: -?\\d", message = "100 dollars should give between 216 and 235 Golden Coins."}, {pattern = "(?s)\\A(?!.*change: (\\S+)\\).*change: \\1\\))", message = "Use a new random change for each currency."}]

@@ -1,0 +1,21 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+Which element holds the most important links of a site?
+
+Answer 1: 
+
+----- 2 -----
+Which one holds the content that this page is about?
+
+Answer 2: 
+
+----- 3 -----
+Which one fits a single blog post?
+
+Answer 3: 
+
+----- 4 -----
+Which one holds the copyright line at the bottom?
+
+Answer 4: 

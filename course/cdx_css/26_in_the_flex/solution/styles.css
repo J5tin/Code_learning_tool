@@ -1,0 +1,19 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.card {
+  background-color: yellowgreen;
+  border: 2px solid navy;
+  border-radius: 12px;
+  padding: 2rem;
+  flex: 1;
+}
+
+.card-row {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+}

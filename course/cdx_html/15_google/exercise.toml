@@ -1,0 +1,40 @@
+title = "Codédex HTML 15: Google"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/15-google"]
+lesson = '''
+A form collects what people type. input has no closing tag, and its type says what it is:
+
+    <form>
+      <input type="text">
+      <input type="submit" value="Send">
+    </form>
+'''
+task = '''
+Build the first Google page: a complete page with a form that has a p with a short text, a
+field for text, and a submit button that says Google Search.
+'''
+hints = [
+  "Everything goes inside the form.",
+  "The text on a submit button is its value.",
+  "<input type=\"submit\" value=\"Google Search\">",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"form p\") !== \"\""
+message = "Put a p with a short text in the form."
+
+[[codedex.page]]
+code = "$$(\"form input\").some((input) => [\"text\", \"search\"].includes(input.type))"
+message = "Put a field for text in the form."
+
+[[codedex.page]]
+code = "$$(\"form input\").some((input) => input.type === \"submit\" && input.value === \"Google Search\") || $$(\"form button\").some((button) => text(button) === \"Google Search\")"
+message = "Add a submit button that says  Google Search"

@@ -1,0 +1,61 @@
+title = "Codédex Phaser 24: Game Over"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/24-game-over"]
+lesson = '''
+this.physics.pause() stops the physics: nothing moves, falls or bumps any more. But update still runs, so it needs an end of its
+own: if (gameOver) return;  And a text is in the middle of 400, 300 with setOrigin(0.5):
+
+    this.add.text(400, 300, "Hi").setOrigin(0.5);
+
+In hit and collect, this is the scene only if you say so, with two more values:
+
+    this.physics.add.overlap(player, enemy, hit, null, this);
+
+null stands for a test that we do not need.
+'''
+task = '''
+When the last life is lost, set gameOver to true, stop the physics, and show  Game Over  in the middle of the picture. When the last star is
+taken, do the same with  You Win!  After that, the keys do nothing.
+'''
+hints = [
+  "stars.countActive(true) === 0 after the last star.",
+  "A function end(scene, text) for both saves work: this is the scene, so call end(this, \"Game Over\").",
+  "At the start of update: if (gameOver) return;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.frames(30), !gameOver && !/Over|Win/.test(T.words())"
+message = "At the start, the game should not be over."
+
+[[codedex.page]]
+code = "player.setPosition(enemy.x, 500), T.frames(2), player.setPosition(enemy.x, 500), T.frames(2), lives === 1 && !gameOver"
+message = "After two hits, one life should be left."
+
+[[codedex.page]]
+code = "player.setPosition(enemy.x, 500), T.frames(2), gameOver === true && T.paused && /Game Over/.test(T.words())"
+message = "After the third hit, show  Game Over, set gameOver and pause the physics."
+
+[[codedex.page]]
+code = "T.middle(/Game Over/)"
+message = "The text  Game Over  belongs in the middle: at 400, 300 with setOrigin(0.5)."
+
+[[codedex.page]]
+code = "T.one = player.body.velocity.x, T.press(\"right\"), T.frames(3), T.release(), player.body.velocity.x === T.one"
+message = "After the end, the keys should do nothing."
+
+[[codedex.page]]
+code = "gameOver = false, lives = 3, T.paused = false, enemy.setPosition(780, 100), player.setPosition(300, 500), T.frames(2), player.setPosition(400, 500), T.frames(2), gameOver === true && /You Win!/.test(T.words())"
+message = "After the last star, show  You Win!  and end the game."
+
+[[codedex.page]]
+code = "T.middle(/You Win!/)"
+message = "The text  You Win!  belongs in the middle too."

@@ -1,0 +1,40 @@
+title = 'Whole-number division: predict the output'
+kind = "predict"
+main = "Sums"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/java/08-operation-0"]
+lesson = '''
+Java has + - * / and % (remainder). * / % happen before + and -, and brackets
+go first.
+
+The surprise is division. If both numbers are int, the answer is an int and the
+fraction is thrown away, not rounded:
+
+    7 / 2      gives 3
+    7 % 2      gives 1, the remainder
+    7 / 2.0    gives 3.5, because one side is a double
+
++ works from left to right, and joins as soon as one side is text:
+
+    1 + 2 + "a"    gives 3a
+    "a" + 1 + 2    gives a12
+'''
+task = '''
+Read Sums.java, without running it, and write its output in prediction.txt.
+'''
+hints = [
+  'For each division ask: is either side a double? If not, drop the fraction.',
+  'In the average line, the brackets are worked out first, as an int division.',
+  'The first three lines are 3, 2 and 3.4. In the last line, joining starts at once.',
+]
+
+[[cases]]
+stdout = '''
+3
+2
+3.4
+3.0
+14
+Total: 23
+'''

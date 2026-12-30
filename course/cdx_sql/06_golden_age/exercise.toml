@@ -1,0 +1,24 @@
+title = "Codédex SQL 6: Golden Age"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/06-golden-age"]
+lesson = '''
+BETWEEN 5 AND 10 includes both 5 and 10. You can join conditions with AND and OR.
+'''
+task = '''
+Show id, name and year of the shows from 1999 to 2024, both years included.
+'''
+hints = [
+  "Three columns this time.",
+  "BETWEEN takes the smaller number first.",
+  "WHERE year BETWEEN 1999 AND 2024",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+tables = ["shows"]
+wants = ["SELECT id, name, year FROM shows WHERE year BETWEEN 1999 AND 2024"]

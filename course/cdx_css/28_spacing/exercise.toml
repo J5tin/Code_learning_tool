@@ -1,0 +1,40 @@
+title = "Codédex CSS 28: Spacing"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/28-spacing"]
+lesson = '''
+justify-content shares out the free space along the row:
+
+    flex-start       all at the start (as usual)
+    center           all in the middle
+    space-between    the first at the start, the last at the end, the rest between
+'''
+task = '''
+Make card-row a flex container with space between the cards, and a gap of 1rem. Give card a
+width of 200px.
+'''
+hints = [
+  "justify-content belongs to the container.",
+  "There must be free space to share, so do not give the cards flex 1 here.",
+  "justify-content: space-between;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "css(\".card-row\", \"display\") === \"flex\" && css(\".card-row\", \"justify-content\") === \"space-between\""
+message = "Give card-row the display flex and the justify-content space-between."
+
+[[codedex.page]]
+code = "css(\".card-row\", \"column-gap\") === \"1rem\""
+message = "Give card-row a gap of 1rem."
+
+[[codedex.page]]
+code = "css(\".card\", \"width\") === \"200px\" && [\"\", \"0\"].includes(css(\".card\", \"flex-grow\"))"
+message = "Give card a width of 200px, and no flex."

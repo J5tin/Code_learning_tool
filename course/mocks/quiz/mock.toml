@@ -1,0 +1,297 @@
+title = 'Quiz: units 1 to 22'
+minutes = 45
+
+[[questions]]
+name = "1"
+answer = 'B'
+ask = '''
+What does "javac" produce from Main.java?
+
+A: machine code for your processor
+B: bytecode, in Main.class
+C: the program's output
+D: a new Main.java without comments
+'''
+why = 'The java program then runs that bytecode on the virtual machine.'
+choose = true
+marks = 1
+
+[[questions]]
+name = "2"
+answer = 'BC'
+ask = '''
+Which of these does the compiler always report as an error?
+
+A: Overriding a method without writing @Override.
+B: A missing semicolon.
+C: Calling a method that the variable's compile-time type does not have.
+D: Dividing by a variable that is 0.
+'''
+why = '@Override is optional, though wise. Dividing by zero is noticed only while running.'
+choose = true
+marks = 1
+
+[[questions]]
+name = "3"
+answer = 'BD'
+ask = '''
+Which of these compile?
+
+A: int a = 3L;
+B: long b = 'x';
+C: float c = 2.5;
+D: double d = 7 / 2;
+'''
+why = 'char widens to long, and int widens to double. 2.5 is a double and 3L is a long, so A and C would narrow.'
+choose = true
+marks = 1
+by = "compiles"
+proof = '''
+
+%%
+A: int a = 3L;
+B: long b = 'x';
+C: float c = 2.5;
+D: double d = 7 / 2;
+'''
+
+[[questions]]
+name = "4"
+answer = '3.0'
+ask = '''
+What does  System.out.println((double) (7 / 2));  print?
+'''
+why = '7 / 2 is worked out with ints first, giving 3. The cast comes too late.'
+marks = 1
+by = "prints"
+proof = '''
+
+%%
+System.out.println((double) (7 / 2));
+'''
+
+[[questions]]
+name = "5"
+answer = '6'
+ask = '''
+Questions 5 to 7 use this program.
+
+    class Node {
+      private int value;
+      private Node next;
+      private static int made = 0;
+
+      public Node(int value, Node next) {
+        this.value = value;
+        this.next = next;
+        made += 1;
+      }
+
+      public int sum() {
+        if (this.next == null) {
+          return this.value;                       // Line A
+        }
+        return this.value + this.next.sum();
+      }
+    }
+
+    // inside main(String[] args):
+    Node a = new Node(1, null);
+    Node b = new Node(2, a);
+    Node c = new Node(3, b);
+    int total = c.sum();
+
+What is total at the end?
+'''
+why = '3 + (2 + 1).'
+marks = 1
+by = "prints"
+proof = '''
+class Node { int value; Node next; Node(int v, Node n) { value = v; next = n; } int sum() { if (next == null) { return value; } return value + next.sum(); } }
+%%
+Node c = new Node(3, new Node(2, new Node(1, null))); System.out.println(c.sum());
+'''
+
+[[questions]]
+name = "6"
+answer = '4'
+ask = '''
+When Java first reaches Line A, how many frames are on the stack?
+'''
+why = 'main, then sum called on c, on b and on a.'
+marks = 2
+by = "prints"
+proof = '''
+class Node { int value; Node next; Node(int v, Node n) { value = v; next = n; } long sum() { if (next == null) { return StackWalker.getInstance().walk(s -> s.count()); } return next.sum(); } }
+%%
+Node c = new Node(3, new Node(2, new Node(1, null))); System.out.println(c.sum());
+'''
+
+[[questions]]
+name = "7"
+answer = '3'
+ask = '''
+At Line A, how many references in total point to the Node with value 1?
+Count variables on the stack and fields on the heap.
+'''
+why = 'a in main, the next field of the Node with value 2, and this in the last call of sum.'
+marks = 2
+
+[[questions]]
+name = "8"
+answer = 'D'
+ask = '''
+    class Tank {
+      public int litres = 0;
+      public void fill(int n) { this.litres += n; }
+    }
+
+Another class does  tank.litres = -5;  Which idea would have prevented this?
+
+A: Liskov substitution   B: Overloading   C: Dynamic binding   D: Information hiding
+'''
+why = "With a private field, only Tank's own methods could change it, and they could refuse."
+choose = true
+marks = 1
+
+[[questions]]
+name = "9"
+answer = 'B'
+ask = '''
+    if (account.getBalance() >= 50) { account.setBalance(account.getBalance() - 50); }
+
+Which line follows "Tell, Don't Ask"?
+
+A: if (account.hasAtLeast(50)) { account.setBalance(account.getBalance() - 50); }
+B: account.withdraw(50);
+C: Account.withdraw(account.getBalance(), 50);
+'''
+why = 'The account owns the balance, so it should do both the check and the change.'
+choose = true
+marks = 1
+
+[[questions]]
+name = "10"
+answer = '2'
+ask = '''
+Questions 10 to 12 use these classes. Tablet <: Computer <: Device.
+
+    class Repair {
+      void fix(Device d)   { System.out.print("1"); }
+      void fix(Computer c) { System.out.print("2"); }
+    }
+
+    class QuickRepair extends Repair {
+      void fix(Device d) { System.out.print("3"); }
+      void fix(Tablet t) { System.out.print("4"); }
+    }
+
+    // inside main:
+    Repair r = new QuickRepair();
+    Device d = new Tablet();
+    Tablet t = new Tablet();
+
+What does  r.fix(t)  print?
+'''
+why = 'Repair offers fix(Device) and fix(Computer). fix(Computer) is more specific, and QuickRepair does not override it.'
+marks = 2
+by = "prints"
+proof = '''
+class Device { } class Computer extends Device { } class Tablet extends Computer { }
+class Repair { void fix(Device d) { System.out.print("1"); } void fix(Computer c) { System.out.print("2"); } }
+class QuickRepair extends Repair { void fix(Device d) { System.out.print("3"); } void fix(Tablet t) { System.out.print("4"); } }
+%%
+Repair r = new QuickRepair(); r.fix(new Tablet());
+'''
+
+[[questions]]
+name = "11"
+answer = '3'
+ask = '''
+What does  r.fix(d)  print?
+'''
+why = 'd is a Device while compiling, so fix(Device) is chosen. QuickRepair overrides exactly that one.'
+marks = 1
+by = "prints"
+proof = '''
+class Device { } class Computer extends Device { } class Tablet extends Computer { }
+class Repair { void fix(Device d) { System.out.print("1"); } void fix(Computer c) { System.out.print("2"); } }
+class QuickRepair extends Repair { void fix(Device d) { System.out.print("3"); } void fix(Tablet t) { System.out.print("4"); } }
+%%
+Repair r = new QuickRepair(); Device d = new Tablet(); r.fix(d);
+'''
+
+[[questions]]
+name = "12"
+answer = '4'
+ask = '''
+What does  new QuickRepair().fix(t)  print?
+'''
+why = 'Now the compile-time type is QuickRepair, so fix(Tablet) is a candidate, and the most specific one.'
+marks = 1
+by = "prints"
+proof = '''
+class Device { } class Computer extends Device { } class Tablet extends Computer { }
+class Repair { void fix(Device d) { System.out.print("1"); } void fix(Computer c) { System.out.print("2"); } }
+class QuickRepair extends Repair { void fix(Device d) { System.out.print("3"); } void fix(Tablet t) { System.out.print("4"); } }
+%%
+new QuickRepair().fix(new Tablet());
+'''
+
+[[questions]]
+name = "13"
+answer = 'BD'
+ask = '''
+Which of these compile?
+
+A: abstract class P { abstract int f() { return 1; } }
+B: abstract class P { int f() { return 1; } }
+C: interface P { int f(); }   class Q implements P { int f() { return 1; } }
+D: interface P { int f(); }   abstract class Q implements P { }
+'''
+why = 'An abstract method has no body. Interface methods are public, so C makes f less visible. An abstract class need not define everything, and need not have an abstract method.'
+choose = true
+marks = 2
+by = "compiles"
+proof = '''
+
+%%
+A: abstract class P { abstract int f() { return 1; } }
+B: abstract class P { int f() { return 1; } }
+C: interface P { int f(); }   class Q implements P { int f() { return 1; } }
+D: interface P { int f(); }   abstract class Q implements P { }
+'''
+
+[[questions]]
+name = "14"
+answer = 'true false'
+ask = '''
+Java runs with its normal settings. What does this print?
+
+    Integer a = 5000;
+    Integer b = 5000;
+    System.out.println(a.equals(b) + " " + (a == b));
+'''
+why = 'equals compares the numbers. == asks whether they are the same object, and these are two boxes.'
+marks = 1
+by = "prints"
+proof = '''
+
+%%
+Integer a = 5000; Integer b = 5000; System.out.println(a.equals(b) + " " + (a == b));
+'''
+
+[[questions]]
+name = "15"
+answer = 'AC'
+ask = '''
+S <: T. Which of these are true in Java?
+
+A: S[] <: T[]
+B: T[] <: S[]
+C: Assigning an S[] to a T[] variable can lead to an exception later.
+D: ArrayList<S> <: ArrayList<T>
+'''
+why = 'Arrays are covariant, which the compiler cannot make safe, so a wrong store fails while running. Generics are invariant.'
+choose = true
+marks = 2

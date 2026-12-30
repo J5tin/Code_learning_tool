@@ -1,0 +1,48 @@
+title = 'Unit 29: An object that never changes'
+kind = "test"
+main = "MoneyTest"
+edit = "Money.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/29-immutability.html"]
+lesson = '''
+An immutable object never changes after it is made. Sharing it is then always
+safe, and aliasing bugs disappear. "Changing" it means returning a new object:
+
+    Point q = p.moveTo(1, 2);      p stays where it was
+
+To make a class immutable: all fields private final, no method that changes them,
+and the class final, so that no child can break the promise.
+
+Often a private constructor is paired with a static factory method, usually
+called of. It can reuse common objects.
+'''
+task = '''
+Make Money immutable:
+
+- plus(Money other) and times(int n) return a new Money.
+- Money.of(int cents) replaces the constructor, which becomes private.
+- Money.of(0) always returns the very same object.
+- Nobody can extend Money.
+'''
+hints = [
+  'Return Money.of(this.cents + other.cents) instead of changing this.cents.',
+  'Keep the shared object in a field: private static final Money ZERO = new Money(0);',
+  'final class Money, private final int cents, private Money(int cents)',
+]
+
+[[needs]]
+pattern = 'private\s+final\s+int\s+cents'
+message = 'Make the field private final, so that the compiler guards the promise.'
+
+[[needs]]
+pattern = 'final\s+class\s+Money'
+message = 'Make the class final, so that no child can break the promise.'
+
+[[rejects]]
+error = 'private access'
+code = '''
+class Client {
+  Money m = new Money(5);
+}
+'''
+message = 'The constructor should be private.'

@@ -1,0 +1,33 @@
+title = "Codédex C# 30: World Cup"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/30-world-cup"]
+lesson = '''
+You can make an array first and fill it later. Give its size:
+
+    int[] numbers = new int[10];      ten zeros
+    string[] names = new string[10];  ten times null
+
+Its size never changes, and Length tells it.
+'''
+task = '''
+A World Cup has 104 matches. Make a string array matches with room for all of them. Put
+Mexico vs South Africa  in the first place. Print the first match, and the Length.
+'''
+hints = [
+  "string[] matches = new string[104];",
+  "matches[0] = ...",
+  "Length has no brackets in C#.",
+]
+needs = [
+  {pattern = "new\\s+string\\s*\\[\\s*104\\s*\\]", message = "Make the array with new string[104]."},
+  {pattern = "matches\\.Length", message = "Take the size from matches.Length."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AMexico vs South Africa\\n104\\s*\\Z", message = "It should print the first match, and then 104."}]

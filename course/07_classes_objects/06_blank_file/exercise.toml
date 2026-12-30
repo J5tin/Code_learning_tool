@@ -1,0 +1,29 @@
+title = 'Vending machine, from a blank file'
+kind = "test"
+main = "VendingMachineTest"
+edit = "VendingMachine.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/java/37-good-coffee-great-coffee"]
+lesson = '''
+Design before typing. What must the object remember between calls? Those are the
+fields. What can people ask it to do? Those are the public methods. Everything
+else is private.
+'''
+task = '''
+Write the class VendingMachine for one kind of drink:
+
+    new VendingMachine(price, stock)    both whole numbers
+    insert(coins)                       adds money (ignore 0 or less)
+    buy()                               true if there is enough money and stock.
+                                        Takes the price and one drink.
+                                        Otherwise false, and nothing changes
+    refund()                            returns the money left and sets it to 0
+    getStock()                          drinks left
+
+All methods are public and all fields private.
+'''
+hints = [
+  'Three fields: price, stock and the money currently inserted.',
+  'In buy, check first and return false early. Only then change the fields.',
+  'In refund, save the money in a variable before setting the field to 0.',
+]

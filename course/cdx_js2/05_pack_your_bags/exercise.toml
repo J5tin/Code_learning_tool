@@ -1,0 +1,40 @@
+title = "Codédex JS+ 5: Pack Your Bags"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-javascript/05-pack-your-bags"]
+lesson = '''
+Three dots in the parameters collect all that is left into an array (rest). Three dots in an
+array spread one out again (spread):
+
+    const f = (first, ...others) => [first, ...others];
+'''
+task = '''
+Write an arrow function planVacation that takes destinationOne, destinationTwo and any
+number of moreDestinations, and returns one flat array of all of them. Print it for four
+places.
+'''
+hints = [
+  "The rest parameter comes last: ...moreDestinations",
+  "Spread it into the new array, or you get an array inside an array.",
+  "return [destinationOne, destinationTwo, ...moreDestinations];",
+]
+needs = [
+  {pattern = "\\.\\.\\.\\s*moreDestinations", message = "Collect the other places with three dots: ...moreDestinations"},
+  {pattern = "planVacation\\s*=\\s*\\([^)]*\\)\\s*=>", message = "Write planVacation as an arrow function."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\[[\\s\\S]+\\]", message = "Print the array for four places."}]
+
+[[codedex.calls]]
+code = "planVacation(\"a\", \"b\")"
+gives = "[ 'a', 'b' ]"
+
+[[codedex.calls]]
+code = "planVacation(\"a\", \"b\", \"c\", \"d\", \"e\")"
+gives = "[ 'a', 'b', 'c', 'd', 'e' ]"

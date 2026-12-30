@@ -1,0 +1,42 @@
+title = 'Unit 35: From loops to streams'
+kind = "test"
+main = "OrdersTest"
+edit = "Orders.java"
+starter_fails = "source"
+links = ["https://nus-cs2030s.github.io/2627-s1/35-stream.html"]
+lesson = '''
+A Stream is Java's own lazy sequence. You build one, add intermediate operations,
+and finish with one terminal operation:
+
+    Stream.of(3, 8, 5)
+        .filter(x -> x > 4)        intermediate, lazy
+        .map(x -> x * 10)          intermediate, lazy
+        .reduce(0, (a, b) -> a + b)       terminal: runs it all, gives 130
+
+    list.stream()                      from a List
+    IntStream.rangeClosed(1, 5)        1 to 5, primitive ints
+    Stream.iterate(1, x -> x * 2)      infinite, so use limit(n) or takeWhile(...)
+
+Other terminal operations: count(), toList(), anyMatch, allMatch, noneMatch.
+
+A stream can be used only once.
+'''
+task = '''
+Rewrite each method as one stream pipeline, without loops or if:
+
+    total(prices)             the sum of all prices of at least 10
+    names(words)              words longer than 3 letters, in capitals
+    isPrime(n)                n is at least 2, and nothing from 2 to n - 1
+                              divides it
+    firstSquares(n)           the first n square numbers: 1, 4, 9, ...
+'''
+hints = [
+  'total: filter, then reduce(0, (a, b) -> a + b).',
+  'isPrime: n >= 2 && IntStream.range(2, n).noneMatch(d -> n % d == 0)',
+  'firstSquares: Stream.iterate(1, x -> x + 1).map(x -> x * x).limit(n).toList()',
+]
+
+[[needs]]
+pattern = '\bfor\s*\(|\bwhile\s*\(|\bif\s*\(|forEach'
+message = 'Use stream operations only: no loops, no if and no forEach.'
+absent = true

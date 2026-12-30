@@ -1,0 +1,36 @@
+title = "Codédex React 33: Now Loading"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/33-now-loading"]
+lesson = '''
+Tell people that something is on its way: a state isLoading, true at first, false when the data is there.
+'''
+task = '''
+Show  Loading...  in a p at first. After 3 seconds, set by a setTimeout in an effect, show  Done loading!  in its
+place. Clear the timer in the function that the effect returns.
+'''
+hints = [
+  "const [isLoading, setIsLoading] = useState(true);",
+  "const timer = setTimeout(() => setIsLoading(false), 3000);",
+  "return () => clearTimeout(timer);",
+]
+needs = [
+  {pattern = "useEffect\\([\\s\\S]*clearTimeout\\(", message = "Start the timer in an effect, and clear it with clearTimeout."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"p\") === \"Loading...\""
+message = "At first, show  Loading..."
+
+[[codedex.page]]
+code = "(await wait(2900), text(\"p\")) === \"Loading...\""
+message = "Before 3 seconds are over, it should still say  Loading..."
+
+[[codedex.page]]
+code = "(await wait(200), text(\"p\")) === \"Done loading!\""
+message = "After 3 seconds, show  Done loading!"

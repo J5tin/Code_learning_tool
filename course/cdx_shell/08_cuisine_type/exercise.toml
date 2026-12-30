@@ -1,0 +1,27 @@
+title = "Codédex CLI 8: Cuisine Type"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/command-line/08-cuisine-type"]
+lesson = '''
+touch makes a new, empty file, if there is none with that name yet.
+'''
+task = '''
+You are in the folder recipe. Make a folder called american in it, go into it, and make
+an empty file called grilled-cheese.txt there.
+'''
+hints = [
+  "Three commands: mkdir, cd, touch.",
+  "The file must be inside american, so cd comes first.",
+  "touch grilled-cheese.txt",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+place = "recipe1"
+start = "recipe"
+ends_in = "recipe/american"
+files = [{path = "recipe/american/grilled-cheese.txt", is = "\\A\\Z"}]

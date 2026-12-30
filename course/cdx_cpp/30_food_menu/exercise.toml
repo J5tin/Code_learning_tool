@@ -1,0 +1,33 @@
+title = "Codédex C++ 30: Food Menu"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/30-food-menu"]
+lesson = '''
+Naming a piece of work makes main easy to read.
+'''
+task = '''
+Write a void function welcome that prints a greeting and this menu, and call it from
+main:
+
+    1. Cheeseburger
+    2. Fries
+    3. Soda
+    4. Ice Cream
+    5. Cookie
+'''
+hints = [
+  "The greeting can be anything.",
+  "Every line ends with \\n.",
+  "main only has to say welcome();",
+]
+needs = [
+  {pattern = "void\\s+welcome\\s*\\(\\s*\\)\\s*\\{", message = "Write a function void welcome()."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+\\n(.*\\n)*1\\..*Cheeseburger\\n2\\..*Fries\\n3\\..*Soda\\n4\\..*Ice Cream\\n5\\..*Cookie\\s*\\Z", message = "Print a greeting, then the five lines of the menu."}]

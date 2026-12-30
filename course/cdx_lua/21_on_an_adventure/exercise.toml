@@ -1,0 +1,48 @@
+title = "Codédex Lua 21: On an Adventure"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/21-on-an-adventure"]
+lesson = '''
+Several classes that work together. A table can also use names as keys, like a dictionary:
+self.spells[spell.name] = spell
+'''
+task = '''
+Write three classes, each with new:
+
+- Spell:new(name, damage)
+- Enemy:new(name, hp), with takeDamage(amount) that lowers hp and prints
+      Orc took 30 damage. HP is now 20
+- Player:new(name), with an empty table spells, and
+  - learnSpell(spell) stores the spell under its name
+  - castSpell(name, enemy) makes the enemy take the damage of that spell. If the player has
+    not learned it, it prints  Mei hasn't learned Fireball
+
+Let a player try a spell, learn it, and cast it on an enemy.
+'''
+hints = [
+  "Each class needs its own __index.",
+  "castSpell looks up  self.spells[name]  and tests whether it is nil.",
+  "enemy:takeDamage(self.spells[name].damage)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = ".+ hasn't learned .+\\n[\\s\\S]*.+ took \\d+ damage\\. HP is now -?\\d+", message = "Try a spell first, then learn it and cast it."}]
+
+[[codedex.calls]]
+code = "local p, e = Player:new(\"A\"), Enemy:new(\"Rat\", 9); p:castSpell(\"Zap\", e); print(e.hp)"
+prints = "A hasn't learned Zap\n9"
+
+[[codedex.calls]]
+code = "local p, e = Player:new(\"A\"), Enemy:new(\"Rat\", 9); p:learnSpell(Spell:new(\"Zap\", 4)); p:castSpell(\"Zap\", e)"
+prints = "Rat took 4 damage. HP is now 5"
+
+[[codedex.calls]]
+code = "local a, b = Player:new(\"A\"), Player:new(\"B\"); a:learnSpell(Spell:new(\"Zap\", 4)); b:castSpell(\"Zap\", Enemy:new(\"Rat\", 9))"
+prints = "B hasn't learned Zap"

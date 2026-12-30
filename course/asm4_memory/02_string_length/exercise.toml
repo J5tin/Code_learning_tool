@@ -1,0 +1,23 @@
+title = 'Until the zero byte'
+kind = "test"
+main = "length.s"
+edit = "length.s"
+starter_fails = "tests"
+links = ["https://www.felixcloutier.com/x86/movzx"]
+lesson = '''
+A C string is a row of bytes with a byte 0 after the last letter. There is no
+stored length: you walk until you meet the 0.
+
+    movzx eax, byte ptr [rdi]     read one byte, fill the rest with zeros
+    cmp   byte ptr [rdi], 0       or compare it directly in memory
+
+Read only as much as you mean. mov rax, [rdi] would take 8 letters at once.
+'''
+task = '''
+Write length_of(text), which counts the letters before the zero byte.
+'''
+hints = [
+  'Count in rax, starting at 0, and use it as the index too.',
+  'The letter to test is at [rdi + rax].',
+  'cmp byte ptr [rdi + rax], 0, then je .Ldone, inc rax and jump back.',
+]

@@ -1,0 +1,86 @@
+Write each answer after "Answer N:" and save. Spaces do not matter, but capitals do.
+
+1. Questions 1 to 3 use this program. FormError <: InputError <: Exception.
+
+    static void send(Exception problem) throws Exception {
+      try {
+        System.out.print("A");
+        if (problem != null) {
+          throw problem;
+        }
+        System.out.print("B");
+      } catch (InputError e) {
+        System.out.print("C");
+      } finally {
+        System.out.print("D");
+      }
+      System.out.print("E");
+    }
+
+What does  send(new FormError())  print?
+
+Answer 1: ACDE
+
+2. What does  send(null)  print?
+
+Answer 2: ABDE
+
+3. What does this print?
+
+    try {
+      send(new Exception());
+    } catch (Exception e) {
+      System.out.print("F");
+    }
+
+Answer 3: ADF
+
+4. Which of these compile?
+
+A: try { throw new Exception(); } catch (RuntimeException e) { } catch (Exception e) { }
+B: try { throw new Exception(); } catch (Exception e) { } catch (RuntimeException e) { }
+C: throw new IllegalStateException();
+D: Runnable r = () -> { throw new Exception(); };
+
+Answer 4: AC
+
+5.     interface Swims { }
+    class Duck { }
+    final class Rock { }
+
+Which casts compile? (They may still crash.)
+
+A: Object o = new Duck(); Rock r = (Rock) o;
+B: Duck d = new Duck(); Swims s = (Swims) d;
+C: Rock r = new Rock(); Swims s = (Swims) r;
+D: Object o = "7"; Integer i = (Integer) o;
+
+Answer 5: ABD
+
+6.     Object[] things = new Integer[2];
+    things[0] = "seven";
+
+This compiles. Which exception does it throw?
+
+Answer 6: ArrayStoreException
+
+7. Which of these compile?
+
+A: Double d = 1;
+B: double d = Integer.valueOf(1);
+C: Long n = 1;
+D: Integer i = 1L;
+
+Answer 7: B
+
+8. What does this return?
+
+    static int f() {
+      try {
+        return 1;
+      } finally {
+        return 2;
+      }
+    }
+
+Answer 8: zzz

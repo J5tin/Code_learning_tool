@@ -1,0 +1,39 @@
+title = "Codédex 7: ID Card"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/07-id-card"]
+lesson = '''
+Each kind of value has its own type: String for text, char for one character in single
+quotes, int, double, and boolean for true or false.
+'''
+task = '''
+Make an ID card. Create these variables with your own details (or invented ones):
+
+    name         text
+    state        text (your country or region)
+    gender       one character
+    age          a whole number
+    organDonor   true or false
+
+Then print them in that order, one on each line.
+'''
+hints = [
+  "Two are String, one is char, one is int and one is boolean.",
+  "A char has single quotes: 'F'. true and false have no quotes.",
+  "boolean organDonor = false;",
+]
+needs = [
+  {pattern = "String\\s+name\\s*=", message = "name should be a String."},
+  {pattern = "char\\s+gender\\s*=", message = "gender should be a char."},
+  {pattern = "int\\s+age\\s*=", message = "age should be an int."},
+  {pattern = "boolean\\s+organDonor\\s*=", message = "organDonor should be a boolean."},
+  {pattern = "println\\(\\s*name\\s*\\)[\\s\\S]*println\\(\\s*state\\s*\\)[\\s\\S]*println\\(\\s*gender\\s*\\)[\\s\\S]*println\\(\\s*age\\s*\\)[\\s\\S]*println\\(\\s*organDonor\\s*\\)", message = "Print each of the five variables, in the order of the task."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "^.+\\n.+\\n.\\n\\d+\\n(true|false)\\s*$", message = "Print the five variables in order, one on each line."}]

@@ -1,0 +1,31 @@
+title = "Codédex SQL 23: Locked In"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/23-locked-in"]
+lesson = '''
+A primary key identifies a row in its own table, such as authors.id. A foreign key is a column that refers to a key of a table, usually the
+primary key of another one.
+'''
+task = '''
+Which column of books is the foreign key, and to which primary key does it point? Answer
+in a comment of this form (a comment starts with --):
+
+    -- books.??? points to ???.???
+
+Then show both tables, to check.
+'''
+hints = [
+  "Look for the column in books that holds numbers of authors.",
+  "A primary key is usually called id.",
+  "-- books.author_id points to authors.id",
+]
+needs = [
+  {pattern = "--.*author_id.*authors\\.id", message = "Write the comment: which column of books points to which column of authors?", raw = true},
+]
+
+[codedex]
+seen = "solution"
+tables = ["library"]
+wants = ["SELECT * FROM books", "SELECT * FROM authors"]

@@ -1,0 +1,52 @@
+title = "Codédex DSA 4: Efficiency"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/04-efficiency"]
+lesson = '''
+Two ways to find a number in a sorted list:
+- linear search looks at every item from the start
+- binary search looks in the middle and throws away half each time
+
+For 100000 numbers, that is up to 100000 looks against 17.
+'''
+task = '''
+Both functions should return how many items they looked at. linear_looks is done. Finish
+binary_looks: add 1 to looks each time it checks a middle item.
+
+Then print both for the number 90000, in this form:
+
+    Linear: 90000
+    Binary: 17        (your number may differ a little)
+'''
+hints = [
+  "Count inside the loop, once for each round.",
+  "looks += 1  goes right after the while line.",
+  "print('Linear:', linear_looks(numbers, 90000))",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\ALinear: 90000\\nBinary: 1[4-7]\\s*\\Z", message = "Linear search needs 90000 looks, binary search about 16."}]
+
+[[codedex.calls]]
+code = "binary_looks([1, 2, 3], 2)"
+gives = "1"
+
+[[codedex.calls]]
+code = "binary_looks([1, 2, 3], 3)"
+gives = "2"
+
+[[codedex.calls]]
+code = "binary_looks([], 3)"
+gives = "0"
+
+[[codedex.calls]]
+code = "linear_looks([1, 2, 3], 3)"
+gives = "3"

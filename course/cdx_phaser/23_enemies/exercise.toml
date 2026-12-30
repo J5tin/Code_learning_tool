@@ -1,0 +1,41 @@
+title = "Codédex Phaser 23: Enemies"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/23-enemies"]
+lesson = '''
+An enemy can walk by itself: give it a velocity, let it bounce with setBounce(1, 0) and keep it in the game with
+setCollideWorldBounds(true). Then it turns around at each edge.
+'''
+task = '''
+Add an enemy at 700, 500 that stands on the ground, starts with a velocity of -100 and turns around at the edges. When the hero
+touches it, one of the 3 lives is lost, and the hero goes back to 100, 450. Show  Lives: 3  at 16, 50.
+'''
+hints = [
+  "enemy = this.physics.add.sprite(700, 500, \"enemy\"); and a collider with the ground.",
+  "this.physics.add.overlap(player, enemy, hit);",
+  "In hit: lives -= 1, setText, and player.setPosition(100, 450).",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.words() === \"Score: 0 | Lives: 3\" && T.seen(\"enemy\").length === 1"
+message = "Show the score, the text  Lives: 3  and an enemy."
+
+[[codedex.page]]
+code = "T.frames(60), Math.abs(enemy.x - 600) < 5 && enemy.y > 480 && enemy.y < 530"
+message = "The enemy should walk to the left on the ground, with a velocity of -100."
+
+[[codedex.page]]
+code = "player.setPosition(enemy.x - 60, 500), T.frames(60), lives === 2 && /Lives: 2/.test(T.words()) && player.x < 150"
+message = "When it touches the hero, one life should be lost, and the hero should be back at 100, 450."
+
+[[codedex.page]]
+code = "player.setPosition(400, 100), player.body.allowGravity = false, player.setVelocity(0, 0), enemy.setPosition(60, 500), enemy.setVelocityX(-100), T.frames(90), enemy.body.velocity.x > 0"
+message = "At the edge, the enemy should turn around."

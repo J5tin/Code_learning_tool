@@ -1,0 +1,50 @@
+title = "Codédex GenAI 7: The Prompt is Everything"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/gen-ai/07-the-prompt-is-everything"]
+lesson = '''
+What you type is the prompt. A model only has that to go by: a vague question gets an average
+answer. Say who it is for, how long it may be, and in what form you want it.
+
+The tasks of this chapter happen in a chat on Codédex. The questions here prepare you for them.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "Look for the prompt that leaves the least to guess.",
+  "Length, form and reader are the usual things to add.",
+  "A model often guesses what you meant. If you invite it to ask back, it is more likely to do so.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Which prompt gives you more control over the answer?
+A: Explain selfies
+B: Explain selfies to someone from the year 1800, with one comparison, in at most 50 words
+'''
+answer = "B"
+also = []
+why = "B says for whom, how, and how long."
+choose = true
+
+[[questions]]
+name = "2"
+ask = '''
+What is missing in "Write about dogs, in at most 100 words"?
+A: the length
+B: the subject
+C: who it is for, and in what form
+'''
+answer = "C"
+also = []
+why = "A poem for children and an article for vets would both fit."
+choose = true
+
+[codedex]
+seen = "solution"

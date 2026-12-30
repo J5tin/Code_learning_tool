@@ -1,0 +1,31 @@
+title = "Codédex JS 36: Pokémon"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/36-pokemon"]
+lesson = '''
+You can change a property, and also add one that was not there:
+
+    pet.age = 4;
+    pet.isHungry = true;
+'''
+task = '''
+Make an object pokemon with name, type and level. Add a property isCaught with false, and
+print the object. Then set isCaught to true, give the Pokémon a new name, and print the
+object again.
+'''
+hints = [
+  "Leave isCaught out of the curly brackets at the start.",
+  "pokemon.isCaught = false;",
+  "Print it twice: before and after the change.",
+]
+needs = [
+  {pattern = "isCaught[\"']?\\]?\\s*=\\s*false[\\s\\S]*isCaught[\"']?\\]?\\s*=\\s*true", message = "Set isCaught to false, and later to true."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "isCaught: false[\\s\\S]*isCaught: true", message = "Print the object twice: before and after it was caught."}, {pattern = "name: ('[^'\\n]*'|\"[^\"\\n]*\")[\\s\\S]*isCaught: false[\\s\\S]*name: (?!\\1)[\\s\\S]*isCaught: true", message = "The second time, the Pokémon should have a new name."}]

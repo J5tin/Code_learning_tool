@@ -1,0 +1,27 @@
+title = 'Jumping over code'
+kind = "test"
+main = "larger.s"
+edit = "larger.s"
+starter_fails = "tests"
+links = ["https://www.felixcloutier.com/x86/jcc"]
+lesson = '''
+There is no if. Instead, compare, then jump to a label when a condition holds:
+
+        cmp     rdi, rsi
+        jge     big_enough      # jump if rdi >= rsi, signed
+        ...                     # runs only if rdi < rsi
+    big_enough:
+
+It feels backwards: you jump to SKIP the body, so you write the opposite of the
+condition in your head. jmp jumps always.
+
+A label that starts with .L stays private to the file: .Ldone, for example.
+'''
+task = '''
+Write larger(a, b), which returns the larger of two signed numbers.
+'''
+hints = [
+  'Start by assuming that a is the answer: mov rax, rdi',
+  'Compare, and jump to the end if that was right.',
+  'cmp rdi, rsi, then jge .Ldone, then mov rax, rsi, then .Ldone: ret',
+]

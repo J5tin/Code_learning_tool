@@ -1,0 +1,35 @@
+title = "Codédex Git 10: Merges"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/git-github/10-merges"]
+lesson = '''
+git merge NAME brings the commits of another branch into the one you are on. To keep your
+own branch up to date, merge main into it.
+'''
+task = '''
+In sandbox, main has a commit that your branch mei-tan/edit does not have. Go to your
+branch, and merge main into it.
+'''
+hints = [
+  "You must be on the branch that should receive the commits.",
+  "git checkout mei-tan/edit",
+  "git merge main",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+setup = "git init -q sandbox; cd sandbox; echo \"# Sandbox\" > README.md; git add .; git commit -qm \"Start\"; git checkout -q -b mei-tan/edit; echo \"Mine\" > mei.txt; git add .; git commit -qm \"Add my file\"; git checkout -q main; echo \"Hello from Sam\" > sam.txt; git add .; git commit -qm \"Add a hello from Sam\""
+
+[[codedex.after]]
+code = "git -C sandbox ls-tree --name-only mei-tan/edit | tr '\\n' ' '"
+pattern = "README\\.md mei\\.txt sam\\.txt"
+message = "mei-tan/edit should have the files of both branches: mei.txt and sam.txt."
+
+[[codedex.after]]
+code = "git -C sandbox ls-tree --name-only main | tr '\\n' ' '"
+pattern = "^README\\.md sam\\.txt $"
+message = "main should stay as it was. Merge main into your branch, not the other way round."

@@ -1,0 +1,32 @@
+title = "Codédex C++ 41: A Few Pointers"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/41-a-few-pointers"]
+lesson = '''
+A pointer is a variable that holds an address. Its type has a star:
+
+    int score = 10;
+    int* p = &score;      // p points to score
+
+A Java reference is much like a pointer.
+'''
+task = '''
+Make a double called price with the value 4.5, and a pointer to it called pointer. Print
+the pointer, and on the next line &price. They should be the same.
+'''
+hints = [
+  "The pointer's type is double*",
+  "double* pointer = &price;",
+  "std::cout << pointer << \"\\n\";",
+]
+needs = [
+  {pattern = "double\\s*\\*\\s*pointer\\s*=\\s*&\\s*price|pointer\\s*=\\s*&\\s*price", message = "Let pointer hold the address of price."},
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(0x[0-9a-f]+)\\n\\1\\s*\\Z", message = "Both lines should show the same address."}]

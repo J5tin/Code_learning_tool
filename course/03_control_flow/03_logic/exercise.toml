@@ -1,0 +1,33 @@
+title = 'And, or, not: predict the output'
+kind = "predict"
+main = "Logic"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/java/13-dog-owner"]
+lesson = '''
+Combine conditions with:
+
+    a && b    and: true only if both are true
+    a || b    or: true if at least one is true
+    !a        not: flips true and false
+
+&& is worked out before ||, like * before +. Java also stops early: if the left
+side of && is false, or the left side of || is true, it never looks at the right.
+'''
+task = '''
+Read Logic.java, without running it, and write its output in prediction.txt.
+'''
+hints = [
+  'Write down true or false for each small comparison first, then combine them.',
+  'Line 3: do the && part first, then the ||.',
+  'In the last line, count is 0, so the left side is false and 10 / count never runs.',
+]
+
+[[cases]]
+stdout = '''
+true
+false
+true
+false
+false
+'''

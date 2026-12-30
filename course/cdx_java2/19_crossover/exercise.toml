@@ -1,0 +1,46 @@
+title = "Codédex Java+ 19: Crossover"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-java/19-crossover"]
+lesson = '''
+A class can extend only one class, but implement several interfaces:
+
+    class Phone extends Device implements Camera, Radio { ... }
+'''
+task = '''
+Write two interfaces: Flyable with String fly(), and Swimmable with String swim(). Then
+write a class Duck that extends Bird and implements both:
+
+    fly() returns    Quacky flies
+    swim() returns   Quacky swims
+
+The constructor takes the name. In main, make a duck and print both.
+'''
+hints = [
+  "extends comes before implements, and a comma goes between the interfaces.",
+  "The name lives in Bird, which gives it through getName().",
+  "class Duck extends Bird implements Flyable, Swimmable",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = ".+ flies\\n.+ swims", message = "Print fly() and swim() of your duck."}]
+
+[[codedex.calls]]
+code = "((Flyable) new Duck(\"A\")).fly()"
+gives = "A flies"
+
+[[codedex.calls]]
+code = "((Swimmable) new Duck(\"B\")).swim()"
+gives = "B swims"
+
+[[codedex.calls]]
+code = "new Duck(\"C\") instanceof Bird"
+gives = "true"

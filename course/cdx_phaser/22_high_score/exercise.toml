@@ -1,0 +1,38 @@
+title = "Codédex Phaser 22: High Score"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/22-high-score"]
+lesson = '''
+Text on the screen, and how to change it later:
+
+    label = this.add.text(16, 16, "Hello", { fontSize: "32px", fill: "#ffffff" });
+    label.setText("Bye");
+'''
+task = '''
+Show  Score: 0  at 16, 16. Each star gives 10 points, and the text shows the new score.
+'''
+hints = [
+  "scoreText is a variable outside, because create and collect need it.",
+  "score += 10; and then setText.",
+  "scoreText.setText(\"Score: \" + score);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.words() === \"Score: 0\""
+message = "At the start, show  Score: 0"
+
+[[codedex.page]]
+code = "T.press(\"right\"), T.frames(80), T.release(), T.seen(\"star\").length === 1 && T.words() === \"Score: 10\""
+message = "After the first star, the text should be  Score: 10"
+
+[[codedex.page]]
+code = "T.press(\"right\"), T.frames(45), T.release(), T.words() === \"Score: 20\""
+message = "After the second star, the text should be  Score: 20"

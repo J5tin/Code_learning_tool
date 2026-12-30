@@ -1,0 +1,37 @@
+title = "Codédex GenAI 18: Embeddings Recap"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/18-embeddings-recap"]
+lesson = '''
+Your search finds only the same words: a search for kitten misses the cat. Real embeddings are
+learned, so that cat and kitten get similar numbers. The comparison is the same as yours.
+'''
+task = '''
+The file has small embeddings of six words, with made-up numbers. Write a function
+most_similar(word) that returns the other word with the highest cosine similarity. Print it for
+cat and for car.
+'''
+hints = [
+  "The word itself does not count: skip it.",
+  "Keep the best score so far, or use max with a key.",
+  "max((w for w in embeddings if w != word), key=lambda w: cosine_similarity(...))",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*kitten\\n.*truck\\s*\\Z", message = "It should print kitten and then truck."}]
+
+[[codedex.calls]]
+code = "most_similar(\"dog\")"
+gives = "'cat'"
+
+[[codedex.calls]]
+code = "most_similar(\"truck\")"
+gives = "'car'"

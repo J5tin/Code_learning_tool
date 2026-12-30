@@ -1,0 +1,34 @@
+title = "Codédex Node 9: Blank Page"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/09-blank-page"]
+lesson = '''
+fs.unlink(name, (err) => { ... }) deletes a file. It does not go to a bin: it is gone. So
+take care which name you write.
+'''
+task = '''
+Delete diary.txt. Print one of:
+
+    Diary deleted!
+    Error deleting the diary
+'''
+hints = [
+  "It works like writeFile, without a text.",
+  "Test err inside the function.",
+  "fs.unlink(\"diary.txt\", (err) => { ... });",
+]
+needs = [
+  {pattern = "Error deleting", message = "Print the other message when there is an error."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\ADiary deleted!\\s*\\Z", message = "It should print  Diary deleted!"}]
+
+[[codedex.calls]]
+code = "require(\"fs\").existsSync(\"diary.txt\")"
+gives = "false"

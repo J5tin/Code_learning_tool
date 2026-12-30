@@ -1,0 +1,50 @@
+title = "Codédex React 29: Color Effects II"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/29-color-effects-ii"]
+lesson = '''
+An effect that starts something must stop it too. The function it returns does that, before the next run and
+when the component goes away:
+
+    useEffect(() => {
+      const id = setInterval(tick, 1000);
+      return () => clearInterval(id);
+    }, [running]);
+'''
+task = '''
+Show a button that says  Start, and after a click  Stop, and so on. While it runs, a p counts up every 2
+seconds from 0. After Stop, the number stays.
+'''
+hints = [
+  "Two states: running and count.",
+  "In the effect: if (!running) return;  and then the interval.",
+  "setCount((c) => c + 1) in the interval, so that it does not see an old count.",
+]
+needs = [
+  {pattern = "useEffect\\(", message = "Start the interval in an effect."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"button\") === \"Start\" && text(\"p\") === \"0\""
+message = "At the start, the button says  Start  and the p says 0."
+
+[[codedex.page]]
+code = "(await wait(5000), text(\"p\")) === \"0\""
+message = "Before the click, nothing should count."
+
+[[codedex.page]]
+code = "(await click(\"button\"), await wait(6000), text(\"button\") + text(\"p\")) === \"Stop3\""
+message = "Six seconds after the click, the p should say 3 and the button  Stop"
+
+[[codedex.page]]
+code = "(await click(\"button\"), await wait(6000), text(\"button\") + text(\"p\")) === \"Start3\""
+message = "After Stop, the number should stay at 3."
+
+[[codedex.page]]
+code = "(await click(\"button\"), await wait(4000), text(\"p\")) === \"5\""
+message = "After another Start, it should go on from there, at the same speed."

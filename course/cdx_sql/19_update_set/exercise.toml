@@ -1,0 +1,32 @@
+title = "Codédex SQL 19: UPDATE SET"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/19-update-set"]
+lesson = '''
+UPDATE changes rows. Without WHERE it changes every row, so look twice.
+
+    UPDATE pets
+    SET age = 4
+    WHERE name = 'Kiko';
+'''
+task = '''
+Fill in the websites in companies, by id. Then show the whole table.
+
+    1 x.com       2 duolingo.com       3 bereal.com       4 codedex.io
+'''
+hints = [
+  "Four UPDATE statements, each with its own WHERE.",
+  "Text goes in single quotes.",
+  "UPDATE companies SET website = 'x.com' WHERE id = 1;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["companies_website"]
+state = ["SELECT * FROM companies ORDER BY id"]
+state_after = "UPDATE companies SET website = CASE id WHEN 1 THEN 'x.com' WHEN 2 THEN 'duolingo.com' WHEN 3 THEN 'bereal.com' ELSE 'codedex.io' END"
+shows = ["SELECT * FROM companies"]

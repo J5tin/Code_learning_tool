@@ -1,0 +1,30 @@
+title = "Codédex Python 26: Mixtape"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/26-mixtape"]
+lesson = '''
+for can go straight through a list, without positions:
+
+    for name in names:
+      print(name)
+'''
+task = '''
+Make a list called playlist with at least five songs, each like 'Artist - Song'. Print
+them one on each line with a for loop.
+'''
+hints = [
+  "Pick a name for one item: song.",
+  "You do not need range or [ ].",
+  "for song in playlist:",
+]
+needs = [
+  {pattern = "for\\s+\\w+\\s+in\\s+", message = "Use a for loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A([^\\[].*\\S - \\S.*\\n){4}.*\\S - \\S", message = "Print at least five songs, each on its own line, like  Artist - Song"}]

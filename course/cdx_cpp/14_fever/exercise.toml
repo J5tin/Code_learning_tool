@@ -1,0 +1,33 @@
+title = "Codédex C++ 14: Fever"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/14-fever"]
+lesson = '''
+Comparisons are the same as in Java: >, <, >=, <=, == and !=.
+'''
+task = '''
+Ask for a temperature in °F (a double). At 100 or more print  You have a fever.  and
+otherwise  You do not have a fever.
+
+(Codédex's sample sets the temperature in the code instead of asking.)
+'''
+hints = [
+  "double temp; and std::cin >> temp;",
+  "100 itself counts as a fever.",
+  "if (temp >= 100)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "100\n"
+match = [{pattern = "You have a fever", message = "100 is a fever."}]
+
+[[codedex.checks]]
+stdin = "99.9\n"
+match = [{pattern = "You do not have a fever", message = "99.9 is not a fever."}]

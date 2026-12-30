@@ -1,0 +1,31 @@
+title = 'Giving an answer back'
+kind = "test"
+main = "MoneyTest"
+edit = "Money.java"
+starter_fails = "tests"
+links = ["https://www.codedex.io/java/29-return-bins"]
+lesson = '''
+return hands a value back to the caller. The type before the name says which
+type comes back:
+
+    public static int add(int a, int b) {
+      return a + b;
+    }
+
+    int sum = add(2, 3);      sum is 5
+
+Returning is not printing. A returned value can be stored and used again, but
+nothing appears on the screen. return also ends the method at once.
+'''
+task = '''
+Complete the methods so that they return their answers and print nothing:
+
+    withTax(100.0)          109.0, adding 9% tax
+    change(20.0, 12.5)      7.5, the amount paid minus the cost
+    larger(4, 9)            9
+'''
+hints = [
+  'Replace the return 0 lines. Nothing here needs println.',
+  '9% more is the price times 1.09.',
+  'larger: if (a > b) { return a; } return b;',
+]

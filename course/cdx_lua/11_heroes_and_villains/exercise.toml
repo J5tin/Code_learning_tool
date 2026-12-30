@@ -1,0 +1,40 @@
+title = "Codédex Lua 11: Heroes & Villains"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/11-heroes-and-villains"]
+lesson = '''
+A table is a list in curly brackets. Its positions start at 1, not 0:
+
+    pets = {"cat", "dog"}
+    print(pets[1])          cat
+
+A table can hold other tables under names:
+
+    zoo = {birds = {"owl", "finch"}, fish = {"carp", "eel"}}
+    print(zoo.birds[2])     finch
+'''
+task = '''
+Make a table characters with two lists in it: heroes with link, mario and zelda, and
+villains with ganon, bowser and wario. Print the second hero and the third villain, each
+taken from the table.
+'''
+hints = [
+  "characters = { heroes = {...}, villains = {...} }",
+  "Commas go between the two lists as well.",
+  "print(characters.heroes[2])",
+]
+needs = [
+  {pattern = "characters(\\.heroes|\\[[\"']heroes[\"']\\])\\s*\\[", message = "Take the hero from the table."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*mario\\n.*wario\\s*\\Z", message = "The second hero is mario, and the third villain is wario."}]
+
+[[codedex.calls]]
+code = "#characters.heroes + #characters.villains"
+gives = "6"

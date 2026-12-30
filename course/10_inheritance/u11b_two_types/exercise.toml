@@ -1,0 +1,85 @@
+title = 'Unit 11: Compile-time and run-time types'
+kind = "verdict"
+main = "Client"
+edit = "answers.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/11-inheritance.html"]
+lesson = '''
+    Animal a = new Dog();
+
+a has two types. Its compile-time type is Animal, as declared: this never
+changes. Its run-time type is Dog, the class of the actual object.
+
+The compiler looks only at the compile-time type. So a.bark() is refused, even
+though the object is a Dog. A cast, (Dog) a, tells the compiler to trust you.
+Java checks at run time, and throws ClassCastException if you were wrong.
+
+The compiler refuses a cast that can never work, such as Dog to Cat.
+'''
+task = '''
+In every snippet:
+
+    class Animal { }
+    class Dog extends Animal { void bark() { } }
+    class Puppy extends Dog { }
+    class Cat extends Animal { }
+
+Write ok, error or crash for each in answers.txt.
+'''
+hints = [
+  'For each assignment, compare compile-time types only. Is the right a subtype of the left?',
+  'For each cast: could it ever work? If yes it compiles. Then check the real object.',
+  'In D the object is a plain Animal. In E it really is a Puppy.',
+]
+
+[[snippets]]
+name = "A"
+verdict = "ok"
+code = 'Animal a = new Puppy();'
+why = 'Puppy <: Dog <: Animal.'
+
+[[snippets]]
+name = "B"
+verdict = "error"
+code = '''
+Animal a = new Dog();
+a.bark();
+'''
+why = 'The compile-time type Animal has no bark().'
+
+[[snippets]]
+name = "C"
+verdict = "error"
+code = '''
+Animal a = new Dog();
+Dog d = a;
+'''
+why = 'Animal is not a subtype of Dog. Narrowing needs a cast.'
+
+[[snippets]]
+name = "D"
+verdict = "crash"
+code = '''
+Animal a = new Animal();
+Dog d = (Dog) a;
+'''
+why = 'It could work, so it compiles. This object is not a Dog: ClassCastException.'
+
+[[snippets]]
+name = "E"
+verdict = "ok"
+code = '''
+Animal a = new Puppy();
+Dog d = (Dog) a;
+d.bark();
+'''
+why = 'The object is a Puppy, which is a Dog.'
+
+[[snippets]]
+name = "F"
+verdict = "error"
+code = '''
+Dog d = new Dog();
+Cat c = (Cat) d;
+'''
+why = 'No object can be both a Dog and a Cat, so the compiler refuses.'

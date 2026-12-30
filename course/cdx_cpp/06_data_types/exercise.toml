@@ -1,0 +1,36 @@
+title = "Codédex C++ 6: Data Types"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/06-data-types"]
+lesson = '''
+The basic types look like Java's:
+
+    int year = 2026;
+    double price = 5.5;
+    char grade = 'A';
+    bool open = true;
+    std::string name = "Mei";      // needs #include <string> at the top
+
+Three differences: bool is short, std::string has a small s, and cout prints a bool as 1
+or 0. You can chain with <<:  std::cout << name << "\n";
+'''
+task = '''
+Make one variable of each of the five types, about you, and print them one on each line
+in this order: string, int, double, char, bool.
+'''
+hints = [
+  "std::string name = \"Mei\";",
+  "Send each one to cout, followed by \"\\n\".",
+  "std::cout << name << \"\\n\";",
+]
+needs = [
+  {pattern = "string\\s+\\w+\\s*=[\\s\\S]*int\\s+\\w+\\s*=[\\s\\S]*double\\s+\\w+\\s*=[\\s\\S]*char\\s+\\w+\\s*=[\\s\\S]*bool\\s+\\w+\\s*=", message = "Make a string, an int, a double, a char and a bool, in that order."},
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+\\n-?\\d+\\n-?[\\d.]+\\n.\\n[01]\\s*\\Z", message = "Print the five variables, one on each line."}]

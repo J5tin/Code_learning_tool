@@ -1,0 +1,21 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.card {
+  background-color: yellowgreen;
+  border: 2px solid navy;
+  border-radius: 12px;
+  padding: 2rem;
+  width: 150px;
+  height: 150px;
+}
+
+.card-row {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 2rem;
+}

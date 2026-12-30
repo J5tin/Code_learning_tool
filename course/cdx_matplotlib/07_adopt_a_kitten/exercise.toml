@@ -1,0 +1,46 @@
+title = "Codédex Matplotlib 7: Adopt a Kitten"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/07-adopt-a-kitten"]
+lesson = '''
+The columns of a pandas table can go straight into a plot: plt.plot(df["x"], df["y"]). And
+plt.grid(True) draws a grid.
+'''
+task = '''
+Draw the adoptions of kittens by month, from df: in the color salmon, with a grid, a title and
+labels for both axes.
+'''
+hints = [
+  "df[\"month\"] is for the x axis.",
+  "color=\"salmon\"",
+  "plt.grid(True)",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.calls]]
+code = "print([int(n) for n in plt.gca().lines[0].get_ydata()] == [int(n) for n in df[\"adoptions\"]])"
+match = "True"
+message = "Draw the adoptions."
+
+[[codedex.calls]]
+code = "import matplotlib.colors; print(matplotlib.colors.to_hex(plt.gca().lines[0].get_color()))"
+match = "#fa8072"
+message = "The line should be salmon."
+
+[[codedex.calls]]
+code = "print(any(g.get_visible() for g in plt.gca().get_xgridlines()))"
+match = "True"
+message = "Add a grid."
+
+[[codedex.calls]]
+code = "ax = plt.gca(); print(bool(ax.get_title() and ax.get_xlabel() and ax.get_ylabel()))"
+match = "True"
+message = "Give the plot a title and labels for both axes: plt.title, plt.xlabel, plt.ylabel."

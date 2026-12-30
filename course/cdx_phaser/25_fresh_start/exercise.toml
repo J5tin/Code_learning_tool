@@ -1,0 +1,42 @@
+title = "Codédex Phaser 25: Fresh Start"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/25-fresh-start"]
+lesson = '''
+this.scene.restart() runs create again, so everything is in its place. But your own variables outside keep their values: set them
+back yourself. A single key has an event too:
+
+    this.input.keyboard.on("keydown-R", () => { ... });
+'''
+task = '''
+With the key R, the game starts again at any time: 3 lives, a score of 0, gameOver false.
+'''
+hints = [
+  "Set score, lives and gameOver back before you restart.",
+  "The event goes in create, where this is the scene.",
+  "this.scene.restart();",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "player.setPosition(300, 500), T.frames(2), score === 10 && T.restarts === 0"
+message = "The game should work as before."
+
+[[codedex.page]]
+code = "T.press(\"R\"), T.release(), T.frames(2), T.restarts === 1"
+message = "With R, restart the scene with this.scene.restart()."
+
+[[codedex.page]]
+code = "score === 0 && lives === 3 && T.words() === \"Score: 0 | Lives: 3\" && T.seen(\"star\").length === 2"
+message = "After the restart, there should be 3 lives, a score of 0 and both stars."
+
+[[codedex.page]]
+code = "[1, 2, 3].forEach(() => { player.setPosition(enemy.x, 500); T.frames(2); }), gameOver === true && (T.press(\"R\"), T.release(), T.frames(3), gameOver === false && lives === 3 && !/Over/.test(T.words()))"
+message = "R should also work after Game Over, and set gameOver back to false."

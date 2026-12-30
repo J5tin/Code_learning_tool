@@ -1,0 +1,32 @@
+title = "Codédex Node 19: Oh, CRUD"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/19-oh-crud"]
+lesson = '''
+Almost every app does four things with data: create, read, update and delete. Each has its
+HTTP method:
+
+    POST       create
+    GET        read (what a browser does for a page)
+    PUT, PATCH update: PUT replaces it all, PATCH changes a part
+    DELETE     delete
+'''
+task = '''
+Think of an app you use. Print five lines: App name: and its name, and then an example for
+each of Create:, Read:, Update: and Delete:
+'''
+hints = [
+  "Five console.log statements.",
+  "What do you create in the app? A message, a post, a song list?",
+  "console.log(\"Update: change a typo in a message\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "(?i)\\AApp name: *\\S.*\\nCreate: *\\S.*\\nRead: *\\S.*\\nUpdate: *\\S.*\\nDelete: *\\S.*\\s*\\Z", message = "Print App name:, Create:, Read:, Update: and Delete:, each with an example after it."}]

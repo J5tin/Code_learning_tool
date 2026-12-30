@@ -1,0 +1,73 @@
+title = 'Bus fare, from a blank file'
+kind = "output"
+main = "Fare"
+edit = "Fare.java"
+starter_fails = "missing"
+links = ["https://www.codedex.io/java/14-rollercoaster"]
+lesson = '''
+Before you type, write the rules as plain sentences and decide which must be
+checked first. Then test the boundaries in your head: the exact ages where the
+answer changes.
+'''
+task = '''
+Write the class Fare. It reads an age and a distance in km, both whole numbers,
+and prints one line:
+
+    Free       under 7, whatever the distance
+    $1         from 7 to 18, or 60 and over
+    $2         everyone else, up to and including 10 km
+    $3         everyone else, further than 10 km
+'''
+hints = [
+  'Check the free rule first. After that you know the age is at least 7.',
+  'The $1 rule joins two conditions with ||.',
+  'if (age < 7) ... else if (age <= 18 || age >= 60) ... else if (km <= 10) ... else ...',
+]
+
+[[cases]]
+stdin = '''
+6 30
+'''
+stdout = '''
+Free
+'''
+
+[[cases]]
+stdin = '''
+7 30
+'''
+stdout = '''
+$1
+'''
+
+[[cases]]
+stdin = '''
+18 3
+'''
+stdout = '''
+$1
+'''
+
+[[cases]]
+stdin = '''
+60 30
+'''
+stdout = '''
+$1
+'''
+
+[[cases]]
+stdin = '''
+19 10
+'''
+stdout = '''
+$2
+'''
+
+[[cases]]
+stdin = '''
+59 11
+'''
+stdout = '''
+$3
+'''

@@ -1,0 +1,37 @@
+title = 'Unit 35: flatMap, and streams from scratch'
+kind = "test"
+main = "PuzzlesTest"
+edit = "Puzzles.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/35-stream.html"]
+lesson = '''
+If f gives a whole stream for each element, map(f) makes a stream of streams.
+flatMap(f) joins them into one flat stream:
+
+    Stream.of("ab", "c").flatMap(s -> s.chars().mapToObj(c -> (char) c))
+                                       a, b, c
+
+flatMap also replaces nested loops: for every x, make a stream over y.
+
+    IntStream.rangeClosed(1, 3).boxed()      a Stream<Integer> of 1, 2, 3
+'''
+task = '''
+One pipeline each, without loops or if:
+
+    words(lines)      all the words of all the lines, in order
+    pairs(n)          "1-2", "1-3", "2-3", ... all pairs a-b with
+                      1 <= a < b <= n, ordered by a and then b
+    collatz(n)        the sequence from n down to 1: halve an even number,
+                      otherwise times 3 plus 1. collatz(6) is
+                      6, 3, 10, 5, 16, 8, 4, 2, 1
+'''
+hints = [
+  'words: lines.stream().flatMap(line -> Stream.of(line.split(" ")))',
+  "pairs: for each a, the stream of b from a + 1 to n, mapped to a + \"-\" + b. b can only see a if it is inside a's lambda.",
+  'collatz: the three-argument Stream.iterate(n, x -> x != 1, next) stops before 1. Use Stream.concat(..., Stream.of(1)) to add it.',
+]
+
+[[needs]]
+pattern = '\bfor\s*\(|\bwhile\s*\(|\bif\s*\(|forEach'
+message = 'Use stream operations only: no loops, no if and no forEach.'
+absent = true

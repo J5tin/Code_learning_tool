@@ -1,0 +1,30 @@
+title = "Codédex JS 10: Planet Weight"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/10-planet-weight"]
+lesson = '''
+const also works for a value that you calculate once.
+'''
+task = '''
+Make a const earthWeight with a weight of your choice. On Mars you weigh 0.38 times as
+much: store that in marsWeight. Print a line of text, and then marsWeight.
+'''
+hints = [
+  "Multiply with *",
+  "Two console.log statements, the second without quotes.",
+  "const marsWeight = earthWeight * 0.38;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*[A-Za-z][\\s\\S]*\\d", message = "Print a line of text and the weight."}]
+
+[[codedex.calls]]
+code = "Math.abs(marsWeight - earthWeight * 0.38) < 0.001"
+gives = "true"

@@ -1,0 +1,41 @@
+title = "Codédex Python 41: Countdown"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/41-countdown"]
+lesson = '''
+Your own files are modules too. bday_messages.py is next to your main.py, and
+import bday_messages makes its variable bday_messages.random_message available.
+
+datetime works with dates. Taking one date from another gives a difference with .days:
+
+    today = datetime.date.today()
+    party = datetime.date(2027, 5, 1)
+    print((party - today).days)
+'''
+task = '''
+Print how many days it is until your next birthday, in this form:
+
+    My next birthday is 97 days away!
+
+If it is today, print bday_messages.random_message instead. Use your own date, and one
+that is not in the past.
+
+On Codédex, bday_messages.py is a second file, which you may have to write there.
+'''
+hints = [
+  "import datetime, bday_messages",
+  "Compare two dates with ==",
+  "days_away = my_next_birthday - today  and then  days_away.days",
+]
+needs = [
+  {pattern = "bday_messages\\.random_message", message = "Print bday_messages.random_message on the day itself."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AMy next birthday is \\d+ days away!\\s*\\Z|birthday!|special day|around the sun", message = "It should print  My next birthday is ... days away!  with a number that is not negative."}]

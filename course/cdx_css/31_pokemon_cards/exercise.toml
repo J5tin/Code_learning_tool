@@ -1,0 +1,47 @@
+title = "Codédex CSS 31: Pokémon Cards"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/31-pokemon-cards"]
+lesson = '''
+The last task: a collection of cards that react to the mouse. :hover is true while the mouse is
+over an element, and transition makes the change smooth:
+
+    .button { transition: transform 0.3s; }
+    .button:hover { transform: scale(1.1); }
+
+(On Codédex the cards also turn over. Compare the task there.)
+'''
+task = '''
+1. collection (a class): a flex container that wraps, with the items in the middle
+   (justify-content) and a gap of 2rem
+2. card: width 200px, border-radius 12px, and a transition of transform in 0.3s
+3. card, while the mouse is over it: transform scale(1.1)
+'''
+hints = [
+  "There is no space before :hover.",
+  "The transition goes in the normal rule for .card, not in the one with :hover.",
+  ".card:hover { transform: scale(1.1); }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "css(\".collection\", \"display\") === \"flex\" && css(\".collection\", \"flex-wrap\") === \"wrap\" && css(\".collection\", \"justify-content\") === \"center\" && css(\".collection\", \"column-gap\") === \"2rem\""
+message = "collection: display flex, flex-wrap wrap, justify-content center, gap 2rem."
+
+[[codedex.page]]
+code = "css(\".card\", \"width\") === \"200px\" && css(\".card\", \"border-radius\") === \"12px\""
+message = "card: width 200px, border-radius 12px."
+
+[[codedex.page]]
+code = "/(transform|all|^)\\s*(0?\\.30*s|300ms)/.test(css(\".card\", \"transition\"))"
+message = "card: a transition of transform in 0.3s."
+
+[[codedex.page]]
+code = "css(\".card\", \"transform\") === \"\" && css(\".card\", \"transform\", \"hover\") === \"scale(1.1)\""
+message = "Only while the mouse is over a card, it should have the transform scale(1.1)."

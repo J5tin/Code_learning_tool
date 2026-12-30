@@ -1,0 +1,4 @@
+actual = [10, 12, 14, 15, 25, 18, 40, 20]
+predicted = [10, 12, 13, 16, 20, 23, 30, 30]
+
+# Write your code here

@@ -1,0 +1,36 @@
+title = "Codédex C# 12: Weekend Plans"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/12-weekend-plans"]
+lesson = '''
+An if runs its block only if the condition is true:
+
+    if (raining)
+    {
+      Console.WriteLine("Stay in");
+    }
+'''
+task = '''
+Make a bool rinkOpen, and set it to true. If the rink is open, print  Let's go skating!  Try
+it with false as well: then nothing should be printed.
+'''
+hints = [
+  "A bool is a condition by itself: you do not need == true.",
+  "if (rinkOpen) { ... }",
+  "Leave it at true when you are done.",
+]
+needs = [
+  {pattern = "if\\s*\\(\\s*rinkOpen", message = "Use rinkOpen in an if."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\ALet's go skating!\\s*\\Z", message = "With rinkOpen at true, it should print  Let's go skating!"}]
+
+[[codedex.swaps]]
+set = {rinkOpen = "false"}
+match = [{pattern = "\\A\\s*\\Z", message = "When the rink is closed, nothing should be printed."}]

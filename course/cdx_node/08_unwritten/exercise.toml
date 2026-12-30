@@ -1,0 +1,33 @@
+title = "Codédex Node 8: Unwritten"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/08-unwritten"]
+lesson = '''
+fs.writeFile makes a new file, or replaces what is in an old one:
+
+    fs.writeFile("notes.txt", "New text", (err) => { ... });
+'''
+task = '''
+Replace the text in diary.txt by a message to your younger self. When it is written, print:
+
+    Diary rewritten!
+'''
+hints = [
+  "The function gets only err, because there is no data.",
+  "Print the message inside the function, if there was no error.",
+  "fs.writeFile(\"diary.txt\", message, (err) => { ... });",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\ADiary rewritten!\\s*\\Z", message = "It should print  Diary rewritten!"}]
+
+[[codedex.calls]]
+code = "/\\w/.test(require(\"fs\").readFileSync(\"diary.txt\", \"utf8\")) && !require(\"fs\").readFileSync(\"diary.txt\", \"utf8\").includes(\"worst day ever\")"
+gives = "true"

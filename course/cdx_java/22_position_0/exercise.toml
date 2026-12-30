@@ -1,0 +1,32 @@
+title = "Codédex 22: Position 0"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/22-position-0"]
+lesson = '''
+Positions in an array start at 0, so the first item is drinks[0] and the second drinks[1].
+'''
+task = '''
+A drinks machine holds these, in this order, in a String array called sodaDrinks:
+
+    Dr Pepper, Orange Fanta, Coke, Japanese Soda, Sprite, Poppi
+
+Print the second, the third and the fifth drink, one on each line, by position.
+'''
+hints = [
+  "Second means position 1.",
+  "You want positions 1, 2 and 4.",
+  "System.out.println(sodaDrinks[1]);",
+]
+needs = [
+  {pattern = "\"Dr Pepper\"[\\s\\S]*\"Orange Fanta\"[\\s\\S]*\"Coke\"[\\s\\S]*\"Japanese Soda\"[\\s\\S]*\"Sprite\"[\\s\\S]*\"Poppi\"", message = "Keep the six drinks as they are."},
+  {pattern = "sodaDrinks\\s*\\[", message = "Take the drinks from the array by position."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AOrange Fanta\\nCoke\\nSprite\\s*\\Z", message = "It should print Orange Fanta, Coke and Sprite."}]

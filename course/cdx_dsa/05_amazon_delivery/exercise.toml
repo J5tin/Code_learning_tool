@@ -1,0 +1,37 @@
+title = "Codédex DSA 5: Amazon Delivery"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/05-amazon-delivery"]
+lesson = '''
+Choosing the structure is half the work. Ask what you need to do most: look things up by
+a number or name? Keep an order? Avoid doubles?
+'''
+task = '''
+You deliver packages. Each has an ID number and an address.
+1. Print a sentence that says which data structure you would use, and why.
+2. Make a dictionary called packages that maps at least five IDs to addresses.
+3. Print a sentence that describes a sensible order for the deliveries.
+'''
+hints = [
+  "You will look addresses up by ID, so a dictionary fits.",
+  "packages = {1: '123 Main St', 2: '456 Elm St', ...}",
+  "Your sentences need only make sense: nearest first, then one round trip, for example.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*[Dd]ict.*\\n.{20,}", message = "Print your two sentences: the data structure (a dictionary), then the route."}]
+
+[[codedex.calls]]
+code = "isinstance(packages, dict) and len(packages) >= 5"
+gives = "True"
+
+[[codedex.calls]]
+code = "all(isinstance(k, int) for k in packages)"
+gives = "True"

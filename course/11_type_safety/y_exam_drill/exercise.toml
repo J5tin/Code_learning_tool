@@ -1,0 +1,213 @@
+title = 'Exam drill: exceptions, casts and wrappers'
+kind = "quiz"
+main = "Quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/23-exception.html", "https://nus-cs2030s.github.io/2627-s1/21-casting.html", "https://nus-cs2030s.github.io/2627-s1/22-variance.html", "https://nus-cs2030s.github.io/2627-s1/20-wrapper.html"]
+lesson = '''
+To follow an exception, ask of the innermost try around it: is there a matching
+catch? If not, run its finally, and ask the same of the next try outside it. When
+this method has none left, the exception goes to the caller. Lines after the throw
+are skipped.
+
+    FormError <: InputError <: Exception
+
+catch (InputError e) also catches a FormError, because a FormError is one.
+'''
+task = '''
+Answer the questions in quiz.txt. Write printed letters without spaces.
+'''
+hints = [
+  'finally always runs, on the way out as well.',
+  'After a catch block finishes, the program carries on below the whole try.',
+  'For casts, ask two questions: could it ever work (compiler), and is it that type now (running)?',
+]
+
+[[questions]]
+name = "1"
+answer = 'ACDE'
+ask = '''
+Questions 1 to 3 use this program. FormError <: InputError <: Exception.
+
+    static void send(Exception problem) throws Exception {
+      try {
+        System.out.print("A");
+        if (problem != null) {
+          throw problem;
+        }
+        System.out.print("B");
+      } catch (InputError e) {
+        System.out.print("C");
+      } finally {
+        System.out.print("D");
+      }
+      System.out.print("E");
+    }
+
+What does  send(new FormError())  print?
+'''
+why = 'A FormError is an InputError, so it is caught here. Then finally runs, and the method carries on.'
+by = "prints"
+proof = '''
+class InputError extends Exception { } class FormError extends InputError { }
+class T { static void send(Exception problem) throws Exception {
+  try { System.out.print("A"); if (problem != null) { throw problem; } System.out.print("B"); }
+  catch (InputError e) { System.out.print("C"); } finally { System.out.print("D"); }
+  System.out.print("E"); } }
+%%
+T.send(new FormError());
+'''
+
+[[questions]]
+name = "2"
+answer = 'ABDE'
+ask = '''
+What does  send(null)  print?
+'''
+why = 'Nothing is thrown, so catch is skipped. finally still runs.'
+by = "prints"
+proof = '''
+class InputError extends Exception { } class FormError extends InputError { }
+class T { static void send(Exception problem) throws Exception {
+  try { System.out.print("A"); if (problem != null) { throw problem; } System.out.print("B"); }
+  catch (InputError e) { System.out.print("C"); } finally { System.out.print("D"); }
+  System.out.print("E"); } }
+%%
+T.send(null);
+'''
+
+[[questions]]
+name = "3"
+answer = 'ADF'
+ask = '''
+What does this print?
+
+    try {
+      send(new Exception());
+    } catch (Exception e) {
+      System.out.print("F");
+    }
+'''
+why = 'Exception is not an InputError, so it is not caught inside send. finally runs on the way out, E is skipped, and the caller catches it.'
+by = "prints"
+proof = '''
+class InputError extends Exception { } class FormError extends InputError { }
+class T { static void send(Exception problem) throws Exception {
+  try { System.out.print("A"); if (problem != null) { throw problem; } System.out.print("B"); }
+  catch (InputError e) { System.out.print("C"); } finally { System.out.print("D"); }
+  System.out.print("E"); } }
+%%
+try { T.send(new Exception()); } catch (Exception e) { System.out.print("F"); }
+'''
+
+[[questions]]
+name = "4"
+answer = 'AC'
+ask = '''
+Which of these compile?
+
+A: try { throw new Exception(); } catch (RuntimeException e) { } catch (Exception e) { }
+B: try { throw new Exception(); } catch (Exception e) { } catch (RuntimeException e) { }
+C: throw new IllegalStateException();
+D: Runnable r = () -> { throw new Exception(); };
+'''
+why = "B's second catch can never be reached. D's lambda throws a checked exception that Runnable does not allow. Unchecked exceptions need no declaration."
+choose = true
+by = "compiles"
+proof = '''
+
+%%
+A: try { throw new Exception(); } catch (RuntimeException e) { } catch (Exception e) { }
+B: try { throw new Exception(); } catch (Exception e) { } catch (RuntimeException e) { }
+C: throw new IllegalStateException();
+D: Runnable r = () -> { throw new Exception(); };
+'''
+
+[[questions]]
+name = "5"
+answer = 'ABD'
+ask = '''
+    interface Swims { }
+    class Duck { }
+    final class Rock { }
+
+Which casts compile? (They may still crash.)
+
+A: Object o = new Duck(); Rock r = (Rock) o;
+B: Duck d = new Duck(); Swims s = (Swims) d;
+C: Rock r = new Rock(); Swims s = (Swims) r;
+D: Object o = "7"; Integer i = (Integer) o;
+'''
+why = 'A subclass of Duck might implement Swims, so B could work. Rock is final, so no such subclass can exist and C is refused.'
+choose = true
+by = "compiles"
+proof = '''
+interface Swims { } class Duck { } final class Rock { }
+%%
+A: Object o = new Duck(); Rock r = (Rock) o;
+B: Duck d = new Duck(); Swims s = (Swims) d;
+C: Rock r = new Rock(); Swims s = (Swims) r;
+D: Object o = "7"; Integer i = (Integer) o;
+'''
+
+[[questions]]
+name = "6"
+answer = 'ArrayStoreException'
+ask = '''
+    Object[] things = new Integer[2];
+    things[0] = "seven";
+
+This compiles. Which exception does it throw?
+'''
+why = 'Java arrays are covariant, so the compiler allows the first line. The array remembers that it holds Integers and refuses the String.'
+by = "prints"
+proof = '''
+
+%%
+try { Object[] things = new Integer[2]; things[0] = "seven"; } catch (RuntimeException e) { System.out.println(e.getClass().getSimpleName()); }
+'''
+
+[[questions]]
+name = "7"
+answer = 'B'
+ask = '''
+Which of these compile?
+
+A: Double d = 1;
+B: double d = Integer.valueOf(1);
+C: Long n = 1;
+D: Integer i = 1L;
+'''
+why = 'Java will unbox and then widen, as in B. It will not widen and then box, as A and C would need.'
+choose = true
+by = "compiles"
+proof = '''
+
+%%
+A: Double d = 1;
+B: double d = Integer.valueOf(1);
+C: Long n = 1;
+D: Integer i = 1L;
+'''
+
+[[questions]]
+name = "8"
+answer = '2'
+ask = '''
+What does this return?
+
+    static int f() {
+      try {
+        return 1;
+      } finally {
+        return 2;
+      }
+    }
+'''
+why = 'A return in finally replaces the first one. It also hides exceptions, so never write this.'
+by = "prints"
+proof = '''
+class T { static int f() { try { return 1; } finally { return 2; } } }
+%%
+System.out.println(T.f());
+'''

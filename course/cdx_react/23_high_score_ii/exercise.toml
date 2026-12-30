@@ -1,0 +1,48 @@
+title = "Codédex React 23: High Score II"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/23-high-score-ii"]
+lesson = '''
+A form that is submitted loads the page again, and your state is gone. Prevent that:
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      ...
+    }
+
+    <form onSubmit={handleSubmit}>
+'''
+task = '''
+Show a form with an input for a name and a submit button, and a ul of the names so far. On submit:
+- if the name has more than 3 characters, alert  Name must be 3 characters or less.
+- otherwise, add the name to the ul as an li, and empty the input
+'''
+hints = [
+  "Two states: name and scores, an array.",
+  "alert(\"...\") as in plain JavaScript.",
+  "setScores([...scores, name]); setName(\"\");",
+]
+needs = [
+  {pattern = "preventDefault\\(\\s*\\)", message = "Call e.preventDefault() in handleSubmit."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "$(\"form input\") !== null && $(\"form button\") !== null && $$(\"li\").length === 0"
+message = "Show a form with an input and a button, and an empty ul."
+
+[[codedex.page]]
+code = "(await type(\"input\", \"MEI\"), await submit(\"form\"), $$(\"li\").map((li) => text(li)).join()) === \"MEI\" && $(\"input\").value === \"\""
+message = "A name of 3 characters should go into the ul, and the input should be empty again."
+
+[[codedex.page]]
+code = "(await type(\"input\", \"ARJUN\"), await submit(\"form\"), $$(\"li\").length) === 1 && /3 characters or less/.test(alerts.join())"
+message = "For a longer name, show the alert and add nothing."
+
+[[codedex.page]]
+code = "(await type(\"input\", \"BO\"), await submit(\"form\"), $$(\"li\").map((li) => text(li)).join()) === \"MEI,BO\""
+message = "The next name should come after the first."

@@ -1,0 +1,35 @@
+title = "Codédex 9: Escape Room"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/09-escape-room"]
+lesson = '''
+Scanner reads what the user types. It needs an import at the very top, and nextLine()
+gives a whole line. print (without ln) keeps the cursor on the same line.
+'''
+task = '''
+Build an escape room riddle. Ask any riddle, read the answer, then print:
+
+    You answered the following word!
+    (their answer)
+    Congrats on getting the clue!
+'''
+hints = [
+  "Above the class: import java.util.Scanner;",
+  "Make the scanner with  Scanner scanner = new Scanner(System.in);",
+  "String answer = scanner.nextLine();  then print answer without quotes.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "an echo\n"
+match = [{pattern = "\\?[\\s\\S]*You answered the following word!\\s*\\nan echo\\s*\\nCongrats on getting the clue!", message = "Ask your riddle, then print the three lines, with the whole answer in the middle."}]
+
+[[codedex.checks]]
+stdin = "the wind\n"
+match = [{pattern = "You answered the following word!\\s*\\nthe wind\\s*\\n", message = "Print the answer that was typed."}]

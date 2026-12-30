@@ -1,0 +1,34 @@
+title = "Codédex CSS 7: Measurements"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/07-measurements"]
+lesson = '''
+px is a fixed size. % is a part of the box around it, so it changes with the window:
+
+    width: 100px;
+    width: 50%;
+'''
+task = '''
+Give the picture with the id absolute a width of 100px, and the one with the id relative a
+width of 50%. Then make your browser window smaller and compare.
+'''
+hints = [
+  "There is no space between the number and the unit.",
+  "Use the two ids as selectors.",
+  "#relative { width: 50%; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "css(\"#absolute\", \"width\") === \"100px\""
+message = "absolute should have a width of 100px."
+
+[[codedex.page]]
+code = "css(\"#relative\", \"width\") === \"50%\""
+message = "relative should have a width of 50%."

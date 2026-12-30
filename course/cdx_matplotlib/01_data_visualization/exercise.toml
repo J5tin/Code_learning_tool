@@ -1,0 +1,36 @@
+title = "Codédex Matplotlib 1: Data Visualization"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/01-data-visualization"]
+lesson = '''
+A picture shows what a table hides. Matplotlib draws them. Codédex shows the picture below the
+cell of the notebook. Here, the checker saves yours as plot.png, next to your file: open it to
+look at your plot.
+'''
+task = '''
+The code draws a line plot, but it does not show it yet. Add plt.show() at the end, and give
+the plot the title  Action movies  Then open plot.png. In which year was the dip?
+'''
+hints = [
+  "plt.title(\"Action movies\")",
+  "The title goes before plt.show().",
+  "The dip was in 2020: the cinemas were closed.",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.calls]]
+code = "ax = plt.gca(); print(ax.get_title())"
+match = "(?i)action movies"
+message = "Give the plot the title  Action movies"
+
+[[codedex.calls]]
+code = "ax = plt.gca(); print(len(ax.lines))"
+prints = "1"

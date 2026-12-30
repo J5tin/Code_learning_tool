@@ -1,0 +1,38 @@
+title = "Codédex DSA 10: Selection Sort II"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/10-selection-sort-ii"]
+lesson = '''
+Now repeat that round. In round j, the first j items are already in place, so search only
+from position j, and swap the smallest to position j.
+'''
+task = '''
+Finish the selection sort: put the search inside a second loop, so that the whole list is
+sorted. Print it:
+
+    [2, 4, 8, 15]
+
+Do not use sort() or sorted().
+'''
+hints = [
+  "The outer loop: for j in range(len(my_list)):",
+  "In each round, lowest_index starts at j, and the inner loop looks at the items after it.",
+  "for i in range(j + 1, len(my_list)):  and at the end  swap(my_list, lowest_index, j)",
+]
+needs = [
+  {pattern = "swap\\([\\s\\S]*swap\\(", message = "Use the swap function."},
+  {pattern = "\\.sort\\(|sorted\\(", message = "Do the sorting yourself.", absent = true},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\[2, 4, 8, 15\\]\\s*\\Z", message = "It should end with [2, 4, 8, 15]"}]
+
+[[codedex.calls]]
+code = "my_list"
+gives = "[2, 4, 8, 15]"

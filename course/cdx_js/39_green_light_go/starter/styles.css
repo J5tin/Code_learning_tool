@@ -1,0 +1,13 @@
+#traffic-light {
+  width: 120px;
+  padding: 10px;
+  background: black;
+}
+
+.light {
+  width: 100px;
+  height: 100px;
+  margin: 10px;
+  border-radius: 50%;
+  background-color: dimgray;
+}

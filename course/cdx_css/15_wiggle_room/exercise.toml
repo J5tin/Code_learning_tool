@@ -1,0 +1,42 @@
+title = "Codédex CSS 15: Wiggle Room"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/15-wiggle-room"]
+lesson = '''
+padding takes one to four values:
+
+    padding: 10px;                  all sides
+    padding: 10px 20px;             top and bottom, left and right
+    padding: 1px 2px 3px 4px;       top, right, bottom, left (clockwise)
+
+padding-left and so on set one side.
+'''
+task = '''
+Give post-wrapper a padding of 50px on the top, the right and the left, and 0 at the bottom.
+Give post-list 40px on the right only.
+'''
+hints = [
+  "Clockwise from the top: top, right, bottom, left.",
+  "0 needs no unit.",
+  "padding: 50px 50px 0 50px;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "[\"top\", \"right\", \"left\"].every((side) => css(\".post-wrapper\", \"padding-\" + side) === \"50px\")"
+message = "post-wrapper should have a padding of 50px on the top, right and left."
+
+[[codedex.page]]
+code = "/^0(px)?$/.test(css(\".post-wrapper\", \"padding-bottom\") || \"0\")"
+message = "The bottom of post-wrapper should have a padding of 0."
+
+[[codedex.page]]
+code = "css(\"#post-list\", \"padding-right\") === \"40px\" && [\"top\", \"bottom\", \"left\"].every((side) => /^(0(px)?)?$/.test(css(\"#post-list\", \"padding-\" + side)))"
+message = "post-list should have a padding of 40px on the right only."

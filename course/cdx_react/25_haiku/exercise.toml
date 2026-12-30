@@ -1,0 +1,37 @@
+title = "Codédex React 25: Haiku"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/25-haiku"]
+lesson = '''
+What the page shows can often be worked out from the state while it is drawn. Then it needs no state of
+its own.
+'''
+task = '''
+Show a select with the options --Select a theme--, Nature and Love (values: empty, nature and love). Below
+it, show the three lines of the poem for the chosen theme, each in a p. Without a theme, show none.
+'''
+hints = [
+  "One state is enough: theme.",
+  "haikus[theme] is undefined for an empty theme.",
+  "{theme && haikus[theme].map((line) => <p key={line}>{line}</p>)}",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "$$(\"option\").map((o) => o.value).join() === \",nature,love\" && $$(\"p\").length === 0"
+message = "Show a select with the three options, and no poem yet."
+
+[[codedex.page]]
+code = "(await type(\"select\", \"love\"), $$(\"p\").map((p) => text(p)).join(\"|\")) === \"Your name on my phone|The whole crowded train goes dim|I miss my station\""
+message = "For love, show the three lines of that poem, each in a p."
+
+[[codedex.page]]
+code = "(await type(\"select\", \"\"), $$(\"p\").length) === 0"
+message = "Without a theme, the poem should go away."

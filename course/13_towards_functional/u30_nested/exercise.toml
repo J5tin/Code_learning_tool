@@ -1,0 +1,39 @@
+title = 'Unit 30: Nested classes'
+kind = "test"
+main = "ChainTest"
+edit = "Chain.java"
+starter_fails = "reject"
+links = ["https://nus-cs2030s.github.io/2627-s1/30-nested-classes.html"]
+lesson = '''
+A class that only serves another belongs inside it, usually private:
+
+- A static nested class belongs to the outer class. It has no outer object.
+- An inner class (not static) belongs to an outer object, and can use its fields.
+  Its full reference to that object is Outer.this.
+
+Use static unless you need the outer object. Inside a generic class, an inner
+class can use the outer T, while a static one needs its own type parameter.
+'''
+task = '''
+Node is an implementation detail of Chain. Hide it: move it into Chain as a
+private static nested class. Then complete last(), which returns the item that was
+added first, or null if the chain is empty.
+'''
+hints = [
+  'Move the whole Node class inside the braces of Chain, and add private static.',
+  'It needs its own type parameter: private static class Node<T>.',
+  'last: follow node.next until it is null, starting at this.head.',
+]
+
+[[needs]]
+pattern = 'private\s+(final\s+)?static\s+(final\s+)?class\s+Node|static\s+private\s+(final\s+)?class\s+Node'
+message = 'Make Node a private static nested class.'
+
+[[rejects]]
+error = 'cannot find symbol'
+code = '''
+class Client {
+  Node<String> node = null;
+}
+'''
+message = 'Other classes can still use Node.'

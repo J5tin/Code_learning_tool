@@ -1,0 +1,66 @@
+title = "Codédex Python+ 19: Wealth Manager"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/intermediate-python/19-wealth-manager"]
+lesson = '''
+raise ValueError('message') stops a method and reports a bad value. setUp runs before every
+test, so that each starts with a fresh object:
+
+    def setUp(self):
+      self.account = BankAccount(100)
+'''
+task = '''
+Write a class BankAccount whose constructor takes a starting balance (0 if left out).
+
+- deposit(amount) raises ValueError if the amount is 0 or less
+- withdraw(amount) raises ValueError if it is 0 or less, or more than the balance
+
+Then write TestBankAccount with setUp and at least five tests, for the good cases and the
+errors. (On Codédex the class and the tests are in two files.)
+'''
+hints = [
+  "def __init__(self, balance=0):",
+  "Check first and raise; change the balance only after that.",
+  "with self.assertRaises(ValueError): self.account.withdraw(200)",
+]
+needs = [
+  {pattern = "def\\s+setUp\\(", message = "Make the account in setUp."},
+  {pattern = "__name__", message = "Put  if __name__ == '__main__':  above unittest.main()."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.calls]]
+code = "BankAccount().balance"
+gives = "0"
+
+[[codedex.calls]]
+code = "a = BankAccount(10); a.deposit(5); a.withdraw(15); print(a.balance)"
+prints = "0"
+
+[[codedex.calls]]
+code = "BankAccount(5).withdraw(6)"
+gives = "an error: ValueError: *"
+
+[[codedex.calls]]
+code = "BankAccount(5).withdraw(-1)"
+gives = "an error: ValueError: *"
+
+[[codedex.calls]]
+code = "BankAccount(5).deposit(0)"
+gives = "an error: ValueError: *"
+
+[[codedex.calls]]
+code = "names = [n for n in dir(TestBankAccount) if n.startswith('test')]; tried = lambda n: __import__('unittest').TestCase.run(TestBankAccount(n)).wasSuccessful(); print(len(names) >= 5, all([tried(n) for n in names]))"
+prints = "True True"
+
+[[codedex.calls]]
+code = "BankAccount.withdraw = lambda self, amount: None; print(all([tried(n) for n in names]))"
+prints = "False"
+
+[[codedex.calls]]
+code = "BankAccount.deposit = BankAccount.withdraw; print(sum([not tried(n) for n in names]) >= 3)"
+prints = "True"

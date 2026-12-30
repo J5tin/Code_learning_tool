@@ -1,0 +1,27 @@
+title = "Codédex CLI 7: Recipes"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/command-line/07-recipes"]
+lesson = '''
+mkdir (make directory) makes a new folder.
+'''
+task = '''
+Make a folder called recipe. Then use ls to see that it is there.
+'''
+hints = [
+  "mkdir takes the name of the new folder.",
+  "ls shows what is in the folder you are in.",
+  "mkdir recipe",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+place = "home"
+files = [{path = "recipe", is = "dir"}]
+
+[[codedex.checks]]
+match = [{pattern = "\\brecipe\\b", message = "Show the new folder with ls."}]

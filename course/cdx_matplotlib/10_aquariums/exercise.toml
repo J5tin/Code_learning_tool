@@ -1,0 +1,36 @@
+title = "Codédex Matplotlib 10: Aquariums"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/10-aquariums"]
+lesson = '''
+Bars compare things that are not in an order, like cities or animals:
+
+    plt.bar(names, numbers)
+'''
+task = '''
+Draw a bar chart with the number of sharks in each aquarium, with a title and labels.
+'''
+hints = [
+  "plt.bar takes the names first, then the numbers.",
+  "df[\"aquarium\"] and df[\"shark\"]",
+  "A title, xlabel and ylabel, as always.",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.calls]]
+code = "print([int(p.get_height()) for p in plt.gca().patches])"
+match = "\\[5, 4, 7, 2\\]"
+message = "Draw four bars, for the sharks."
+
+[[codedex.calls]]
+code = "ax = plt.gca(); print(bool(ax.get_title() and ax.get_xlabel() and ax.get_ylabel()))"
+match = "True"
+message = "Give the plot a title and labels for both axes: plt.title, plt.xlabel, plt.ylabel."

@@ -1,0 +1,39 @@
+title = "Codédex Phaser 3: Ready, Set, Config"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/03-ready-set-config"]
+lesson = '''
+A game starts from an object with its settings, usually called config:
+
+    const config = {
+      type: Phaser.AUTO,
+      width: 640,
+      height: 480,
+      backgroundColor: "#87ceeb",
+    };
+
+    new Phaser.Game(config);
+'''
+task = '''
+Make a game that is 800 wide and 600 high, with a backgroundColor of your choice.
+'''
+hints = [
+  "Commas go between the settings.",
+  "A color is a text: \"#8ace00\"",
+  "new Phaser.Game(config);  comes after the object.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "T.config_?.width === 800 && T.config_.height === 600"
+message = "The game should be 800 wide and 600 high."
+
+[[codedex.page]]
+code = "/^#[0-9a-f]{3,6}$/i.test(T.config_.backgroundColor)"
+message = "Give it a backgroundColor, such as \"#8ace00\"."

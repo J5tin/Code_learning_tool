@@ -1,0 +1,51 @@
+title = "Codédex pandas 10: Double Booking"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/pandas/10-double-booking"]
+lesson = '''
+    df.duplicated()                        True for each copy of an earlier row
+    df.drop_duplicates()                   without the copies
+    df.drop_duplicates(subset=["room"])    only the first row for each room
+'''
+task = '''
+From the table bookings, make:
+
+    unique    without the rows that are complete copies
+    first     from unique, only the first booking of each room and night together
+
+Print both.
+'''
+hints = [
+  "The first step needs no subset.",
+  "Two columns in the subset: [\"room\", \"night\"]",
+  "first = unique.drop_duplicates(subset=[\"room\", \"night\"])",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "Lena[\\s\\S]*Sam", message = "Print both tables."}]
+
+[[codedex.calls]]
+code = "shown_(unique)"
+match = "True"
+message = "Print unique."
+
+[[codedex.calls]]
+code = "shown_(first)"
+match = "True"
+message = "Print first."
+
+[[codedex.calls]]
+code = "list(unique[\"guest\"])"
+gives = "['Mei', 'Arjun', 'Lena', 'Sam']"
+
+[[codedex.calls]]
+code = "list(first[\"guest\"])"
+gives = "['Mei', 'Arjun', 'Sam']"

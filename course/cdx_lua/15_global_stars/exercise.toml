@@ -1,0 +1,38 @@
+title = "Codédex Lua 15: Global Stars"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/15-global-stars"]
+lesson = '''
+A variable is global in Lua, unless you write local: then it exists only in its block, or
+in its file. Local ones are safer and faster, so use local when you can.
+'''
+task = '''
+Make a local variable score with 0. Write a function setup() that sets score to 0, and a
+function add_points() that adds 10. Call setup once and add_points twice, and print:
+
+    Player's score is: 20
+'''
+hints = [
+  "local score = 0  goes at the top, outside the functions.",
+  "Inside the functions, do not write local again: that would make a new variable.",
+  "print(\"Player's score is: \" .. score)",
+]
+needs = [
+  {pattern = "local\\s+score\\b", message = "Make score a local variable."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\APlayer's score is: 20\\s*\\Z", message = "After two calls of add_points, the score should be 20."}]
+
+[[codedex.calls]]
+code = "add_points(); print(score)"
+prints = "30"
+
+[[codedex.calls]]
+code = "setup(); print(score)"
+prints = "0"

@@ -1,0 +1,35 @@
+title = "Codédex Python 25: Reading List"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/25-reading-list"]
+lesson = '''
+Lists can change:
+
+    books.append('Emma')      adds at the end
+    books.remove('Emma')      takes out the first match
+    books.pop(1)              takes out position 1
+'''
+task = '''
+Start with this list called books and print it:
+
+    'Harry Potter', '1984', 'The Fault in Our Stars', 'The Mom Test', 'Life in Code'
+
+Then add 'Pachinko', remove 'The Fault in Our Stars' by name, take out position 1 with
+pop, and print the list again.
+'''
+hints = [
+  "Do the three steps in the order given. The positions shift after each one.",
+  "After the first print: append, remove, pop, print.",
+  "books.pop(1) takes out '1984'.",
+]
+needs = [
+  {pattern = "\\.append\\([\\s\\S]*\\.remove\\([\\s\\S]*\\.pop\\(\\s*1\\s*\\)", message = "Use append, then remove, then pop(1)."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A\\['Harry Potter', '1984', 'The Fault.*\\]\\n\\['Harry Potter', 'The Mom Test', 'Life in Code', 'Pachinko'\\]\\s*\\Z", message = "The second list should be Harry Potter, The Mom Test, Life in Code, Pachinko."}]

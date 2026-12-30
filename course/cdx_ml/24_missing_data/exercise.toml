@@ -1,0 +1,37 @@
+title = "Codédex ML 24: Missing Data"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/24-missing-data"]
+lesson = '''
+SimpleImputer fills gaps, with the mean, the median or the most common value:
+
+    imputer = SimpleImputer(strategy="median")
+    filled = imputer.fit_transform(X)
+
+The median is the one in the middle, or halfway between the two in the middle. A single extreme
+value moves it much less than the mean.
+'''
+task = '''
+Fill the gaps of X with the median, and store the result in filled. Print it. Then fill X with the
+mean, and print the values used, imputer.statistics_, for both.
+'''
+hints = [
+  "Two imputers, with strategy=\"median\" and strategy=\"mean\".",
+  "fit_transform learns the values and fills the gaps.",
+  "statistics_ has an underscore at the end: it was learned.",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "27\\.5 +115\\.[\\s\\S]*28\\.75 +2332\\.5", message = "Print filled, and then the values used: 27.5 and 115 for the median, 28.75 and 2332.5 for the mean."}]
+
+[[codedex.calls]]
+code = "[float(n) for n in filled[1]], [float(n) for n in filled[2]]"
+gives = "([30.0, 115.0], [27.5, 120.0])"

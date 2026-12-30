@@ -1,0 +1,37 @@
+title = "Codédex C++ 22: 99 Bottles"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/22-99-bottles"]
+lesson = '''
+i-- makes i one smaller, so a for loop can count down.
+'''
+task = '''
+Print the whole song, from 99 down to 1. For each number:
+
+    99 bottles of beer on the wall
+    99 bottles of beer
+    Take one down, pass it around
+    98 bottles of beer on the wall
+
+An empty line between the verses is fine.
+'''
+hints = [
+  "for (int i = 99; i > 0; i--)",
+  "The last line of a verse uses i - 1.",
+  "std::cout << i - 1 << \" bottles of beer on the wall\\n\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A99 bottles of beer on the wall\\n99 bottles of beer\\n.*\\n98 bottles of beer on the wall", message = "The first verse is not right yet."}, {pattern = "\\n1 bottles? of beer on the wall\\n1 bottles? of beer\\n.*\\n0 bottles of beer on the wall\\s*\\Z", message = "The last verse should go from 1 to 0."}]
+
+[[codedex.calls]]
+code = "std::string all; for (int i = 99; i > 0; i--) { std::string n = std::to_string(i), m = std::to_string(i - 1); all += n + \" bottles of beer on the wall\" + n + \" bottles of beer\" + \"Take one down, pass it around\" + m + \" bottles of beer on the wall\"; } std::string got = printed(learner_main), flat; for (char c : got) if (c != 10) flat += c; for (std::string one : {\"1 bottle of beer\"}) for (size_t at; (at = flat.find(\"around\" + one)) != std::string::npos || (at = flat.find(\"wall\" + one)) != std::string::npos;) flat.insert(flat.find(\"1 bottle of\", at) + 8, \"s\"); std::cout << (flat == all)"
+match = "true"
+message = "One of the 99 verses is not right. Compare the words with those in the task."

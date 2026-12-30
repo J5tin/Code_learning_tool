@@ -1,0 +1,33 @@
+title = "Codédex CLI 12: Music Playlists"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/command-line/12-music-playlists"]
+lesson = '''
+Everything from this chapter. ls -R lists a folder and everything below it.
+'''
+task = '''
+Build a music library.
+1. Make a folder music-library and go into it.
+2. In it, make three folders: rock, hip-hop and favorites.
+3. Make three song files: tubthumping.txt, nights.txt and gangnam-style.txt, each with a
+   line of text about the song.
+4. Move tubthumping.txt to rock, and the other two to hip-hop.
+5. Copy nights.txt to favorites.
+6. Show everything with ls -R.
+'''
+hints = [
+  "mkdir can make several folders at once: mkdir rock hip-hop favorites",
+  "echo \"Nights - a favourite\" > nights.txt makes the file and fills it.",
+  "After step 4, nights.txt is in hip-hop: cp hip-hop/nights.txt favorites/",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+files = [{path = "music-library/rock/tubthumping.txt", is = "\\w"}, {path = "music-library/hip-hop/nights.txt", is = "\\w"}, {path = "music-library/hip-hop/gangnam-style.txt", is = "\\w"}, {path = "music-library/favorites/nights.txt", is = "\\w"}, {path = "music-library/nights.txt", is = "gone"}, {path = "music-library/tubthumping.txt", is = "gone"}]
+
+[[codedex.checks]]
+match = [{pattern = "hip-hop:\\s*\\ngangnam-style\\.txt\\s+nights\\.txt", message = "Show everything with ls -R at the end."}]

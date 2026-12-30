@@ -1,0 +1,54 @@
+title = "Codédex Matplotlib 14: Multiline Expenses"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/14-multiline-expenses"]
+lesson = '''
+In this file, all kinds of expenses are in one column, one below the other. To draw a line for
+each kind, go over the different values and filter:
+
+    for kind in df["kind"].unique():
+        part = df[df["kind"] == kind]
+'''
+task = '''
+Read expenses.csv (columns month, category and amount). Draw a line for each category in one
+plot, with a marker "o" at the points and the category as its label. Add a title, labels and a
+legend.
+'''
+hints = [
+  "df[\"category\"].unique() gives the different categories.",
+  "In the loop: filter, then ax.plot(part[\"month\"], part[\"amount\"], marker=\"o\", label=category)",
+  "Title, labels and legend come after the loop.",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.calls]]
+code = "print(sorted(l.get_label() for l in plt.gca().lines))"
+match = "\\['Gas', 'Power', 'Rent'\\]"
+message = "Draw a line for each of the three categories, with the category as its label."
+
+[[codedex.calls]]
+code = "print({l.get_label(): [int(y) for y in l.get_ydata()] for l in plt.gca().lines} == {\"Rent\": [900, 900, 950], \"Gas\": [90, 70, 40], \"Power\": [60, 65, 80]})"
+match = "True"
+message = "Each line should have only the amounts of its own category."
+
+[[codedex.calls]]
+code = "print({l.get_marker() for l in plt.gca().lines})"
+match = "^\\{'o'\\}"
+message = "Mark the points with marker=\"o\"."
+
+[[codedex.calls]]
+code = "print(plt.gca().get_legend() is not None)"
+match = "True"
+message = "Add a legend."
+
+[[codedex.calls]]
+code = "ax = plt.gca(); print(bool(ax.get_title() and ax.get_xlabel() and ax.get_ylabel()))"
+match = "True"
+message = "Give the plot a title and labels for both axes: plt.title, plt.xlabel, plt.ylabel."

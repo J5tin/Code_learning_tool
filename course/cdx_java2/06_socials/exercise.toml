@@ -1,0 +1,47 @@
+title = "Codédex Java+ 6: Socials"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/intermediate-java/06-socials"]
+lesson = '''
+The chapter in one task: extends, super, @Override and access levels.
+'''
+task = '''
+Write three classes. Fields are protected unless the task says otherwise.
+
+Post: username, content, likes. display() prints
+    alex: Best coffee - 42 likes
+
+MediaPost extends Post, with a String mediaType. display() prints
+    jordan posted a Photo: Sunset - 128 likes
+
+Story extends MediaPost, with an int duration and a private int viewCount that starts at
+0. watch() adds a view and getViewCount() returns them. display() prints
+    robin's Story (Video, 15s): Backstage - 89 likes - 0 views
+
+Each constructor takes the superclass's values first, then its own.
+'''
+hints = [
+  "Do the classes one at a time, and save after each.",
+  "Every subclass constructor starts with super(...). viewCount is not a parameter.",
+  "new Story(\"robin\", \"Backstage\", 89, \"Video\", 15)",
+]
+needs = [
+  {pattern = "private\\s+int\\s+viewCount", message = "viewCount should be private."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "^alex: Best coffee - 42 likes\\njordan posted a Photo: Sunset - 128 likes\\nrobin's Story \\(Video, 15s\\): Backstage - 89 likes - 0 views", message = "The first three lines are not right yet."}, {pattern = "89 likes - 2 views\\nTotal views: 2\\s*\\Z", message = "After two views, the story should show 2 views."}]
+
+[[codedex.calls]]
+code = "new Story(\"a\", \"b\", 1, \"c\", 2) instanceof MediaPost"
+gives = "true"
+
+[[codedex.calls]]
+code = "new MediaPost(\"a\", \"b\", 1, \"c\") instanceof Post"
+gives = "true"

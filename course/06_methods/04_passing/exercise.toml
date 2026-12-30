@@ -1,0 +1,32 @@
+title = 'What a method can change: predict the output'
+kind = "predict"
+main = "Passing"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/java/31-earths-moon"]
+lesson = '''
+Java copies each argument into the parameter.
+
+- For an int, the number is copied. Changing the parameter does nothing to the
+  caller's variable.
+- For an array, the arrow is copied. Both arrows reach the same array, so
+  changing an element is visible to the caller. Pointing the parameter at a new
+  array is not.
+'''
+task = '''
+Read Passing.java, without running it, and write its output in prediction.txt.
+'''
+hints = [
+  'addOne receives a copy of the number 5.',
+  "fill changes an element of the caller's own array.",
+  'replace only moves its own copy of the arrow. The last line uses a returned value.',
+]
+
+[[cases]]
+stdout = '''
+5
+7
+7
+5
+10
+'''

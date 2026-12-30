@@ -1,0 +1,29 @@
+title = 'Unit 21: Casting carefully'
+kind = "test"
+main = "FinderTest"
+edit = "Finder.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/21-casting.html"]
+lesson = '''
+A general method such as findLargest(HasArea[]) returns a HasArea. The caller may
+want the Circle back, and must cast. The compiler accepts that, but if the
+largest thing happens to be a Square, the program crashes.
+
+So cast only when you can be sure. Usually that means checking with instanceof
+first:
+
+    if (thing instanceof Circle) {
+      Circle circle = (Circle) thing;
+    }
+
+Newer Java can do both at once: if (thing instanceof Circle circle) { ... }
+'''
+task = '''
+totalText(Object[] things) should add up the lengths of the Strings and ignore
+everything else, including null. It crashes with ClassCastException. Fix it.
+'''
+hints = [
+  'Which elements of the array are safe to cast?',
+  'null instanceof String is false, so one check covers both problems.',
+  'if (thing instanceof String) { total += ((String) thing).length(); }',
+]

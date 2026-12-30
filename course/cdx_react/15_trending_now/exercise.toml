@@ -1,0 +1,46 @@
+title = "Codédex React 15: Trending Now"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/15-trending-now"]
+lesson = '''
+Data goes down step by step: App has it, TrendingList gets the list, Movie gets one film.
+'''
+task = '''
+Write two components:
+- Movie, with the props title, year and image: a div with the class movie, with an img (the title is the
+  alt), an h3 with the title, and an h4  Released in 2001
+- TrendingList, with the prop movies: an h2  Trending Now  and a Movie for each
+
+App shows TrendingList with the movies of the file.
+'''
+hints = [
+  "<TrendingList movies={movies} />",
+  "In TrendingList: movies.map((movie) => <Movie key={movie.title} title={movie.title} ... />)",
+  "<Movie key={movie.title} {...movie} /> gives all fields as props at once.",
+]
+needs = [
+  {pattern = "<TrendingList\\s", message = "Show TrendingList in App."},
+  {pattern = "<Movie\\s", message = "Show each film with the component Movie."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "text(\"h2\") === \"Trending Now\" && $$(\".movie\").length === 3"
+message = "Show the h2  Trending Now  and three films."
+
+[[codedex.page]]
+code = "$$(\".movie h3\").map((h) => text(h)).join() === \"Spirited Away,Up,Coco\" && $$(\".movie h4\").map((h) => text(h)).join() === \"Released in 2001,Released in 2009,Released in 2017\""
+message = "Each film needs its title in an h3, and  Released in  and the year in an h4."
+
+[[codedex.page]]
+code = "$$(\".movie img\").every((img, i) => img.alt === text($$(\".movie h3\")[i]) && /example/.test(img.src))"
+message = "Each film needs its picture, with the title as alt."
+
+[[codedex.page]]
+code = "!warned.some((line) => /key/.test(line))"
+message = "Give each Movie a key."

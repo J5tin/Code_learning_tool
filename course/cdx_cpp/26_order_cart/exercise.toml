@@ -1,0 +1,29 @@
+title = "Codédex C++ 26: Order Cart"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/26-order-cart"]
+lesson = '''
+push_back(x) adds at the end, and pop_back() removes the last item.
+'''
+task = '''
+1. Make a vector of strings called cart with "pizza", "salad" and "cola".
+2. Add "sauce", then change your mind and remove it with pop_back.
+3. Print the items, one on each line, and then the size.
+'''
+hints = [
+  "cart.push_back(\"sauce\");",
+  "pop_back takes nothing between its brackets.",
+  "Print cart[0], cart[1], cart[2], then cart.size().",
+]
+needs = [
+  {pattern = "cart\\.push_back\\([\\s\\S]*cart\\.pop_back\\(\\s*\\)", message = "Use push_back, then pop_back."},
+  {pattern = "push_back\\(\\s*\"sauce\"\\s*\\)", message = "Add \"sauce\"."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\Apizza\\nsalad\\ncola\\n3\\s*\\Z", message = "It should print pizza, salad, cola and 3."}]

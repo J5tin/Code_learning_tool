@@ -1,0 +1,24 @@
+title = "Codédex SQL 12: Total Playtime"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/12-total-playtime"]
+lesson = '''
+SUM(column) adds up a whole column.
+'''
+task = '''
+How many seconds does the whole playlist last?
+'''
+hints = [
+  "Add up the column duration.",
+  "The column goes in the brackets.",
+  "SELECT SUM(duration) FROM playlist;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["playlist"]
+wants = ["SELECT SUM(duration) FROM playlist"]

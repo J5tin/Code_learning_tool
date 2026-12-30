@@ -1,0 +1,27 @@
+title = 'Working with text'
+kind = "test"
+main = "WordsTest"
+edit = "Words.java"
+starter_fails = "tests"
+links = ["https://www.codedex.io/java/38-word-counter"]
+lesson = '''
+Useful String methods:
+
+    s.length()              s.charAt(0)            s.toUpperCase()
+    s.substring(1, 3)       positions 1 and 2      s.contains("a")
+    s.split(" ")            an array of the pieces
+    s.equals(t)             same text?
+
+Compare text with equals, not ==. == asks whether it is the same object.
+Strings never change: s.toUpperCase() returns a new String and leaves s alone.
+'''
+task = '''
+    isYes(answer)      true for "yes" in any mix of capitals
+    initials(name)     first letter of each word: "ada lovelace" gives "AL"
+    reverse(text)      "stop" gives "pots"
+'''
+hints = [
+  'answer.toLowerCase().equals("yes") handles every mix of capitals.',
+  "For initials, split on \" \" and add each word's charAt(0) to a result that starts as \"\".",
+  'For reverse, loop from text.length() - 1 down to 0, adding charAt(i) each time.',
+]

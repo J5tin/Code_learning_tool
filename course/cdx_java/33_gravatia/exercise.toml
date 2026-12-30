@@ -1,0 +1,35 @@
+title = "Codédex 33: Gravatia"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/33-gravatia"]
+lesson = '''
+new makes an object from a class. A dot reaches its fields: pet.name = "Kiko";
+'''
+task = '''
+Make a Neopet called gravatia in main and fill in its fields: Gravatia, Eyrie, Blue,
+'F' and no scarf. Then print, using the fields:
+
+    Name: Gravatia
+    Species: Eyrie
+    Color: Blue
+    Gender: F
+    Does Gravatia have a scarf? false
+'''
+hints = [
+  "Neopet gravatia = new Neopet();",
+  "Set each field with a dot: gravatia.species = \"Eyrie\";",
+  "System.out.println(\"Name: \" + gravatia.name);",
+]
+needs = [
+  {pattern = "new\\s+Neopet\\s*\\(", message = "Make the pet with new Neopet()."},
+  {pattern = "\\.\\s*species\\s*=", message = "Fill in the fields with a dot."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AName: Gravatia\\nSpecies: Eyrie\\nColor: Blue\\nGender: F\\nDoes Gravatia have a scarf\\? false\\s*\\Z", message = "Compare your five lines with the ones in the task."}]

@@ -1,0 +1,39 @@
+title = "Codédex 39: Is This Your Card?"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/39-is-this-your-card"]
+lesson = '''
+Random gives random numbers: random.nextInt(10) is 0 to 9, so add 1 for 1 to 10.
+'''
+task = '''
+Ask the user to think of a number between 1 and 10 and type it in. The computer guesses
+a random number from 1 to 10. Print the guess and whether it was right:
+
+    The computer guesses: 7
+    The computer guessed wrong!
+
+(or  The computer guessed right!)
+'''
+hints = [
+  "You need two imports: java.util.Scanner and java.util.Random.",
+  "int guess = random.nextInt(10) + 1;",
+  "Compare the two ints with ==",
+]
+needs = [
+  {pattern = "nextInt\\(\\s*10\\s*\\)\\s*\\+\\s*1|1\\s*\\+\\s*\\w+\\.nextInt\\(\\s*10\\s*\\)|nextInt\\(\\s*1\\s*,\\s*11\\s*\\)|Math\\.random\\(\\)\\s*\\*\\s*10", message = "Pick a random number from 1 to 10."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "4\n"
+times = 8
+match = [{pattern = "guesses: ([1235-9]|10)\\s*\\n.*guessed wrong!|guesses: 4\\s*\\n.*guessed right!", message = "The last line does not fit the guess. The user typed 4."}]
+
+[[codedex.checks]]
+stdin = "8\n"
+times = 8
+match = [{pattern = "guesses: ([1-79]|10)\\s*\\n.*guessed wrong!|guesses: 8\\s*\\n.*guessed right!", message = "The last line does not fit the guess. The user typed 8."}]

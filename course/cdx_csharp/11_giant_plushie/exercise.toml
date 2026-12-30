@@ -1,0 +1,36 @@
+title = "Codédex C# 11: Giant Plushie"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/11-giant-plushie"]
+lesson = '''
+Reading, counting and joining, all in one program.
+'''
+task = '''
+A giant plushie costs 50 tickets. Ask how many tickets the user has, and print how many
+plushies they can get and how many tickets are left:
+
+    How many tickets do you have?
+    120
+    Plushies: 2
+    Tickets left over: 20
+'''
+hints = [
+  "Read the number with int.Parse(Console.ReadLine()).",
+  "Use / for the plushies and % for what is left.",
+  "int costPerPlushie = 50;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "120\n"
+match = [{pattern = "Plushies: 2\\nTickets left over: 20\\s*\\Z", message = "With 120 tickets, there are 2 plushies and 20 tickets left."}]
+
+[[codedex.checks]]
+stdin = "49\n"
+match = [{pattern = "Plushies: 0\\nTickets left over: 49\\s*\\Z", message = "With 49 tickets, there is no plushie."}]

@@ -1,0 +1,9 @@
+import pandas as pd
+
+letters = pd.DataFrame({
+  "to": ["Mei", "Arjun", "Lena", "Sam"],
+  "address": ["1 Kent Ridge", None, "5 Main Street", "9 Hill Road"],
+  "weight": [20.0, 30.0, None, 40.0]
+})
+
+# Write your code here

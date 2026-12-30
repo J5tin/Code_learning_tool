@@ -1,0 +1,39 @@
+title = "Codédex Java+ 10: Backdoors"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/intermediate-java/10-backdoors"]
+lesson = '''
+Private fields are private to subclasses too. A Healer must use setHealth like everyone
+else, so the limits of 0 and 100 always hold.
+'''
+task = '''
+Write Healer, a subclass of Hero. Its constructor takes a name and a health. Its method
+heal(Hero ally) gives the ally 30 health.
+
+In main, Mira (health 90) heals Bram (health 85), who ends with 100, not 115.
+'''
+hints = [
+  "health is private in Hero, so ally.health does not work here.",
+  "Read with the getter, write with the setter.",
+  "ally.setHealth(ally.getHealth() + 30);",
+]
+needs = [
+  {pattern = "private\\s+int\\s+health", message = "Leave health private."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\ABram: 100\\s*\\Z", message = "It should print  Bram: 100"}]
+
+[[codedex.calls]]
+code = "var h = new Hero(\"A\", 10); new Healer(\"B\", 1).heal(h); System.out.print(h.getHealth())"
+prints = "40"
+
+[[codedex.calls]]
+code = "var b = new Healer(\"B\", 1); b.heal(b); System.out.print(b.getHealth())"
+prints = "31"

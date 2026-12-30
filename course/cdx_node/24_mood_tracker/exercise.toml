@@ -1,0 +1,77 @@
+title = "Codédex Node 24: Mood Tracker"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/24-mood-tracker"]
+lesson = '''
+All the methods in one server. This is what the inside of most web apps looks like.
+'''
+task = '''
+Write a server on port 3000 with a variable mood, empty at first.
+
+    GET       Current mood: happy    or, if there is none,    No mood yet.
+    POST      stores the text, and answers with status 201   Mood posted!
+    PATCH     replaces the mood     Mood updated!    (No mood yet. with 404 if there is none)
+    DELETE    empties it            Mood deleted!
+
+Anything else gets status 405.
+'''
+hints = [
+  "POST and PATCH both need the text of the request.",
+  "201 means created: response.writeHead(201);",
+  "For PATCH, test in the function for \"end\" whether there is a mood.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.requests]]
+text = "^No mood yet\\.$"
+status = "^200$"
+message = "Without a mood, a GET should answer  No mood yet."
+
+[[codedex.requests]]
+method = "PATCH"
+body = "calm"
+status = "^404$"
+text = "^No mood yet\\.$"
+message = "PATCH without a mood should give status 404 and  No mood yet."
+
+[[codedex.requests]]
+method = "POST"
+body = "happy"
+status = "^201$"
+text = "^Mood posted!$"
+message = "A POST should give status 201 and  Mood posted!"
+
+[[codedex.requests]]
+text = "^Current mood: happy$"
+message = "After that, a GET should answer  Current mood: happy"
+
+[[codedex.requests]]
+method = "PATCH"
+body = "sleepy"
+status = "^200$"
+text = "^Mood updated!$"
+message = "PATCH should answer  Mood updated!"
+
+[[codedex.requests]]
+text = "^Current mood: sleepy$"
+message = "After the PATCH, the mood should be sleepy."
+
+[[codedex.requests]]
+method = "DELETE"
+text = "^Mood deleted!$"
+message = "DELETE should answer  Mood deleted!"
+
+[[codedex.requests]]
+text = "^No mood yet\\.$"
+message = "After the DELETE, there should be no mood."
+
+[[codedex.requests]]
+method = "PUT"
+status = "^405$"
+message = "Anything else should get status 405."

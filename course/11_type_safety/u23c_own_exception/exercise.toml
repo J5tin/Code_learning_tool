@@ -1,0 +1,46 @@
+title = 'Unit 23: Your own exception'
+kind = "test"
+main = "LiftTest"
+edit = "Lift.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/23-exception.html"]
+lesson = '''
+Make an exception by extending an existing one:
+
+    class TooColdException extends Exception {
+      public TooColdException(String message) {
+        super(message);
+      }
+    }
+
+Extend Exception for a checked one and RuntimeException for an unchecked one.
+
+Throw before changing anything, so that a failed call leaves the object as it
+was. Do not catch an exception just to ignore it.
+'''
+task = '''
+Write OverweightException, a checked exception. Then change Lift.enter so that it
+throws one instead of returning false when a person would make the load exceed the
+limit. Its message says how much too much, for example:
+
+    12 kg over
+
+enter now returns nothing. tryAll(int[] weights) lets people in one by one, skips
+anyone who does not fit, and returns how many entered.
+'''
+hints = [
+  'enter needs: public void enter(int weight) throws OverweightException',
+  'Compute the excess, load + weight - limit. If it is above 0, throw before adding.',
+  'In tryAll, the try and catch go inside the loop, so that one failure does not end it.',
+]
+
+[[rejects]]
+error = 'unreported exception'
+code = '''
+class Client {
+  void ride(Lift lift) {
+    lift.enter(1);
+  }
+}
+'''
+message = 'OverweightException must be checked, so that clients cannot forget it.'

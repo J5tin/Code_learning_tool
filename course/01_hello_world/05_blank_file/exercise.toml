@@ -1,0 +1,50 @@
+title = "From a blank file"
+kind = "output"
+main = "MoviePoster"
+edit = "MoviePoster.java"
+starter_fails = "missing"
+links = ["https://www.codedex.io/java/05-spotify-wrapped"]
+lesson = """
+Some characters need a backslash in front when they are inside quotes:
+
+    \\"   a double quote
+    \\\\   a single backslash
+
+So System.out.println("She said \\"hi\\""); prints: She said "hi"
+
+Without the backslash, Java would think the text had ended early.
+"""
+task = """
+Write a whole program from memory: the class MoviePoster, its main method, and
+statements that print:
+
+    ==== NOW SHOWING ====
+    "The Last Semicolon"
+    Seats: A1\\A2
+
+    Bring popcorn!
+
+The fourth line is empty. Try not to look back at the earlier exercises.
+"""
+hints = [
+  "You need three layers: the class, then main inside it, then the print statements.",
+  "The first two lines are: public class MoviePoster {  and  public static void main(String[] args) {",
+  "Put \\\" around the title and \\\\ between A1 and A2. System.out.println(); prints the empty line.",
+]
+
+[[needs]]
+pattern = 'class\s+MoviePoster\b'
+message = "The output is right. Now put your code inside a class called MoviePoster."
+
+[[needs]]
+pattern = 'public\s+static\s+void\s+main\s*\('
+message = "The output is right. Now write main in full: public static void main(String[] args)"
+
+[[cases]]
+stdout = """
+==== NOW SHOWING ====
+"The Last Semicolon"
+Seats: A1\\A2
+
+Bring popcorn!
+"""

@@ -1,0 +1,29 @@
+title = "Codédex 25: Clue"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/25-clue"]
+lesson = '''
+Arrays.sort also works for Strings. It compares character by character, and digits come
+before letters.
+'''
+task = '''
+The clue is hidden in six passkeys. Sort them, then join the first three into one long
+passphrase and print it.
+'''
+hints = [
+  "Sort first. Then you want positions 0, 1 and 2.",
+  "+ joins Strings.",
+  "System.out.println(passkeys[0] + passkeys[1] + passkeys[2]);",
+]
+needs = [
+  {pattern = "Arrays\\.sort", message = "Sort the passkeys with Arrays.sort."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "^1221211223094230482243082304920394\\s*\\Z", message = "It should end with the first three sorted passkeys, joined together."}]

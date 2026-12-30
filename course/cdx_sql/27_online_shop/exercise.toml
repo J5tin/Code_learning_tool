@@ -1,0 +1,30 @@
+title = "Codédex SQL 27: Online Shop"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/27-online-shop"]
+lesson = '''
+A final task that joins the chapters. You can GROUP BY after a JOIN. COUNT(order_id)
+counts only the rows where order_id is not NULL, while COUNT(*) counts them all.
+'''
+task = '''
+customers has id, name and city. orders has order_id, customer_id, product and price.
+Write three statements:
+1. each order's product with the name of the customer who bought it
+2. every customer's name and how many orders they have, also those with 0
+3. each customer's name and the total they spent, the largest first, only for customers
+   with orders
+'''
+hints = [
+  "Number 1 is an inner join on orders.customer_id = customers.id",
+  "Number 2 needs LEFT JOIN from customers, COUNT(order_id) and GROUP BY.",
+  "Number 3: SUM(price), GROUP BY customers.id, ORDER BY SUM(price) DESC",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+tables = ["shop"]
+wants = ["SELECT product, name FROM orders JOIN customers ON customer_id = customers.id", "SELECT name, COUNT(order_id) FROM customers LEFT JOIN orders ON customer_id = customers.id GROUP BY customers.id", "SELECT name, SUM(price) FROM orders JOIN customers ON customer_id = customers.id GROUP BY customers.id ORDER BY 2 DESC"]

@@ -1,0 +1,25 @@
+title = "Codédex SQL 7: ORDER BY"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/07-order-by"]
+lesson = '''
+ORDER BY sorts the result: from small to large, or from large to small with DESC. It comes after WHERE.
+'''
+task = '''
+Show name, genre, stream and tomatometer of all shows, with the best score first.
+'''
+hints = [
+  "Best first means from large to small.",
+  "ORDER BY takes the column to sort by.",
+  "ORDER BY tomatometer DESC",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["shows"]
+ordered = true
+wants = ["SELECT name, genre, stream, tomatometer FROM shows ORDER BY tomatometer DESC"]

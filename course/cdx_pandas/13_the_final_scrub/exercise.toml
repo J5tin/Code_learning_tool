@@ -1,0 +1,42 @@
+title = "Codédex pandas 13: The Final Scrub"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/pandas/13-the-final-scrub"]
+lesson = '''
+All steps together, in a good order: first the texts (so that copies look the same), then the
+duplicates, then the missing and the impossible values.
+'''
+task = '''
+Clean the table orders, and store the result in clean:
+1. item without spaces at the ends, in small letters
+2. without duplicated rows
+3. without rows that have no price
+4. only rows with a price above 0
+
+Print clean, and then the sum of its prices.
+'''
+hints = [
+  "Make a copy first: clean = orders.copy()",
+  "Clean the texts before you call drop_duplicates.",
+  "clean = clean[clean[\"price\"] > 0]",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "14\\.0\\s*\\Z", message = "The sum of the prices should be 14.0."}]
+
+[[codedex.calls]]
+code = "shown_(clean)"
+match = "True"
+message = "Print the table clean, and then the sum."
+
+[[codedex.calls]]
+code = "list(clean[\"item\"]), [float(p) for p in clean[\"price\"]]"
+gives = "(['tea', 'cake', 'cake'], [3.0, 5.0, 6.0])"

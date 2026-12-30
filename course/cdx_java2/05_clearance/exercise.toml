@@ -1,0 +1,42 @@
+title = "Codédex Java+ 5: Clearance"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-java/05-clearance"]
+lesson = '''
+Who may use a member?
+
+    private      only the class itself
+    protected    also subclasses (and the same package)
+    public       everyone
+
+A subclass cannot touch a private field, but it can call a public getter.
+'''
+task = '''
+Give FileItem's fields the right access: fileName and owner protected, fileSize private.
+Add a public getter getFileSize(). Then finish showDetails in SharedFile, so that main
+prints:
+
+    plan.pdf | Owner: Roger | Shared with: Team | Size: 2048KB
+'''
+hints = [
+  "The words go in front of the types: protected String fileName;",
+  "In showDetails you can use fileName and owner directly, but not fileSize.",
+  "fileName + \" | Owner: \" + owner + \" | Shared with: \" + sharedWith + \" | Size: \" + getFileSize() + \"KB\"",
+]
+needs = [
+  {pattern = "private\\s+int\\s+fileSize", message = "fileSize should be private."},
+  {pattern = "protected\\s+String\\s+fileName[\\s\\S]*protected\\s+String\\s+owner|protected\\s+String\\s+owner[\\s\\S]*protected\\s+String\\s+fileName", message = "fileName and owner should be protected."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\Aplan\\.pdf \\| Owner: Roger \\| Shared with: Team \\| Size: 2048KB\\s*\\Z", message = "Compare the line with the one in the task."}]
+
+[[codedex.calls]]
+code = "new FileItem(\"a\", 5, \"b\").getFileSize()"
+gives = "5"

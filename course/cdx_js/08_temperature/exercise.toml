@@ -1,0 +1,28 @@
+title = "Codédex JS 8: Temperature"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/08-temperature"]
+lesson = '''
+The operators are the same as in Java: + - * / and %. Numbers with
+and without a point are of the same kind, so 7 / 2 is 3.5.
+'''
+task = '''
+Make a variable temp_f with 56, a temperature in Fahrenheit. Work out temp_c, in Celsius:
+take away 32, then divide by 1.8. Print temp_c.
+'''
+hints = [
+  "Without brackets, the division goes first.",
+  "Use the variable temp_f in the formula.",
+  "let temp_c = (temp_f - 32) / 1.8;",
+]
+needs = [
+  {pattern = "temp_c\\s*=[^;\\n]*temp_f", message = "Work out temp_c from temp_f."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A\\D*(?<!-)(?<!- )13\\.3\\d*\\D*\\s*\\Z", message = "56 degrees Fahrenheit is about 13.3 degrees Celsius."}]

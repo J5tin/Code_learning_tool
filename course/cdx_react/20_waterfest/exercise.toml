@@ -1,0 +1,43 @@
+title = "Codédex React 20: WaterFest"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/20-waterfest"]
+lesson = '''
+Clicks, keys and the mouse together, as on a real event page.
+'''
+task = '''
+Show an invitation with an h2 and two buttons:
+
+    Interested (0)       Going (0)
+
+A click adds 1 to its own number. While the mouse is on Going, a p with the class hint shows a text of your
+own, such as  Bring a towel!
+'''
+hints = [
+  "Two states for the numbers, one for the hint.",
+  "<button onClick={() => setGoing(going + 1)}>Going ({going})</button>",
+  "onMouseOver and onMouseLeave on the second button.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"h2\") !== \"\" && $$(\"button\").map((b) => text(b)).join() === \"Interested (0),Going (0)\""
+message = "Show an h2 and the buttons  Interested (0)  and  Going (0)"
+
+[[codedex.page]]
+code = "(await click(button(\"Interested\")), await click(button(\"Going\")), await click(button(\"Going\")), $$(\"button\").map((b) => text(b)).join()) === \"Interested (1),Going (2)\""
+message = "Each button should count its own clicks."
+
+[[codedex.page]]
+code = "$(\".hint\") === null && (await over(button(\"Going\")), text(\".hint\")) !== \"\""
+message = "Show the hint only when the mouse is on Going."
+
+[[codedex.page]]
+code = "(await out(button(\"Going\")), $(\".hint\")) === null"
+message = "Without the mouse, the hint should go away."

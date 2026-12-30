@@ -1,0 +1,41 @@
+title = "Codédex HTML 24: Blog Posts"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/24-blog-posts"]
+lesson = '''
+section divides the main into parts with a subject of their own. Each post is an article.
+Now the links in the header need places to go to: ids.
+'''
+task = '''
+Fill the main: a section with the id about, with an h2 and a p. And a section with the id
+stories, with an h2 and at least two article elements. Each article has an h3 and a p.
+'''
+hints = [
+  "The ids are what the links point to, without the #.",
+  "Both articles are inside the second section.",
+  "<section id=\"stories\">",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "text(\"main > section#about h2\") !== \"\" && text(\"section#about p\") !== \"\""
+message = "Put a section with the id about in the main, with an h2 and a p."
+
+[[codedex.page]]
+code = "text(\"main > section#stories h2\") !== \"\""
+message = "Put a section with the id stories in the main, with an h2."
+
+[[codedex.page]]
+code = "$$(\"section#stories > article\").length >= 2"
+message = "Put at least two articles in the section stories."
+
+[[codedex.page]]
+code = "$$(\"article\").every((article) => text(article.querySelector(\"h3\")) && article.querySelectorAll(\"p\").some((p) => text(p)))"
+message = "Each article needs an h3 and a p, with a text in both."

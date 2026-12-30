@@ -1,0 +1,39 @@
+title = "Codédex C++ 32: Conversion"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/32-conversion"]
+lesson = '''
+return gives a value back. In int maths, 5 / 9 is 0, so the order matters:
+(f - 32) * 5 / 9 multiplies first.
+'''
+task = '''
+Write a function temp_conversion that takes a temperature in °F as an int and returns it
+in °C as an int (the rest is simply dropped). Print the result for 100, which is 37.
+'''
+hints = [
+  "int temp_conversion(int number)",
+  "Multiply by 5 before you divide by 9.",
+  "return (number - 32) * 5 / 9;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A37\\s*\\Z", message = "100 °F should give 37."}]
+
+[[codedex.calls]]
+code = "temp_conversion(212)"
+gives = "100"
+
+[[codedex.calls]]
+code = "temp_conversion(32)"
+gives = "0"
+
+[[codedex.calls]]
+code = "temp_conversion(14)"
+gives = "-10"

@@ -1,0 +1,30 @@
+title = "Codédex 19: Hit the Breaks"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/19-hit-the-breaks"]
+lesson = '''
+break leaves the loop at once. % gives the remainder, so i % 2 == 0 means "i is even".
+'''
+task = '''
+Loop over 1 to 10. At the first number that can be divided by both 2 and 3, print this
+line and stop the loop:
+
+    Break at 6
+'''
+hints = [
+  "Divisible by 2 and by 3: two conditions joined with &&",
+  "Print the line first, then break.",
+  "if (i % 2 == 0 && i % 3 == 0) { System.out.println(\"Break at \" + i); break; }",
+]
+needs = [
+  {pattern = "%", message = "Find the number with %."},
+  {pattern = "\\bbreak\\s*;", message = "Leave the loop with break."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "^Break at 6\\s*\\Z", message = "It should end with  Break at 6"}]

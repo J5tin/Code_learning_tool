@@ -1,0 +1,36 @@
+title = "Codédex CLI 9: Grilled Cheese"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/command-line/09-grilled-cheese"]
+lesson = '''
+> sends output into a file instead of to the screen, and replaces what was in the file.
+>> adds it at the end.
+
+    echo "Buy milk" >> list.txt
+'''
+task = '''
+You are in american, which has an empty grilled-cheese.txt. Use echo and >> to write a
+recipe into it:
+- a line  Ingredients:  and at least two ingredients
+- a line  Instructions:  and at least two steps
+
+Show the file at the end.
+'''
+hints = [
+  "One echo for each line, all with >>",
+  "Put the text in double quotes.",
+  "echo \"- Bread\" >> grilled-cheese.txt   and at the end  cat grilled-cheese.txt",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+place = "recipe2"
+start = "recipe/american"
+files = [{path = "recipe/american/grilled-cheese.txt", is = "\\AIngredients:\\n.+\\n(.+\\n)+Instructions:\\n.+\\n.+"}]
+
+[[codedex.checks]]
+match = [{pattern = "Ingredients:", message = "Show the file with cat at the end."}]

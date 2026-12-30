@@ -1,0 +1,41 @@
+title = "Codédex JS+ 7: On the Side"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-javascript/07-on-the-side"]
+lesson = '''
+JavaScript does one thing at a time. Slow work, such as waiting or loading, happens on the
+side, and your function is called when it is done:
+
+    setTimeout(() => { console.log("later"); }, 1000);     after 1000 milliseconds
+
+The code below it does not wait. That is what asynchronous means.
+'''
+task = '''
+Print these three lines in this order. The third must come from a setTimeout of 100
+milliseconds that is written above the line that prints Waiting...
+
+    Order placed
+    Waiting...
+    Food is here!
+
+So the last line comes from the timer.
+'''
+hints = [
+  "First console.log, then setTimeout, then console.log again.",
+  "What is inside the function of setTimeout runs last.",
+  "setTimeout(() => { console.log(\"Food is here!\"); }, 100);",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\AOrder placed\\nWaiting\\.\\.\\.\\nFood is here!\\s*\\Z", message = "The three lines should come out in the order of the task."}]
+
+[[codedex.swaps]]
+before = "const real_ = setTimeout;\nsetTimeout = (act, ms, ...rest) => { console.log(\"setTimeout with \" + ms); return real_(act, ms, ...rest); };\n"
+match = [{pattern = "setTimeout with", message = "Use setTimeout."}, {pattern = "setTimeout with 100\\n", message = "The setTimeout should wait for 100 milliseconds."}, {pattern = "setTimeout with 100\\nWaiting\\.\\.\\.\\nFood", message = "Write the setTimeout above the line that prints Waiting..."}]

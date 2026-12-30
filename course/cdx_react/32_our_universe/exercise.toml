@@ -1,0 +1,48 @@
+title = "Codédex React 32: Our Universe"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/32-our-universe"]
+lesson = '''
+Data from a server is loaded in an effect with an empty array, so once:
+
+    useEffect(() => {
+      async function load() {
+        const response = await fetch(address);
+        setPicture(await response.json());
+      }
+      load();
+    }, []);
+
+Until it is there, the state is null, so test for that. (The checker answers in place of the real server.)
+'''
+task = '''
+Load a picture of the day from the address in the file. The answer has a title, a url and an explanation.
+Show an h1  Picture of the Day  from the start, and when the data is there, the title in an h2, the picture,
+and the explanation in a p.
+'''
+hints = [
+  "const [picture, setPicture] = useState(null);",
+  "{picture && ( <div> ... </div> )}",
+  "<img src={picture.url} alt={picture.title} />",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+answers = {"https://api.nasa.gov/planetary/apod" = {title = "The Horsehead Nebula", url = "https://example.com/horse.jpg", explanation = "A cloud that looks like a horse."}}
+
+[[codedex.page]]
+code = "text(\"h1\") === \"Picture of the Day\" && text(\"h2\") === \"The Horsehead Nebula\""
+message = "Show the h1, and the title from the server in an h2."
+
+[[codedex.page]]
+code = "$(\"img\")?.src === \"https://example.com/horse.jpg\" && text(\"p\") === \"A cloud that looks like a horse.\""
+message = "Show the picture from url, and the explanation in a p."
+
+[[codedex.page]]
+code = "fetched.length === 1"
+message = "Load the data only once: give the effect an empty array."

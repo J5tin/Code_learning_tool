@@ -1,0 +1,37 @@
+title = "Codédex React 14: Quiz"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/14-quiz"]
+lesson = '''
+State of one component can go to others as props. When it changes, they are drawn again too.
+
+A button gets a function with onClick, and calls it at each click:
+
+    <button onClick={() => setCount(count + 1)}>More</button>
+'''
+task = '''
+Write a component Question with the prop question, which returns it in a p. App keeps the questions of
+the file in useState, and shows each with Question. A button  Add  adds a third question of your own.
+'''
+hints = [
+  "const [questions, setQuestions] = useState([...]);",
+  "A new array, not push: setQuestions([...questions, \"New?\"])",
+  "{questions.map((q) => <Question key={q} question={q} />)}",
+]
+needs = [
+  {pattern = "<Question\\s", message = "Show each question with the component Question."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "$$(\"p\").map((p) => text(p)).join(\"|\") === \"What is the meaning of life?|Do fish get thirsty?\""
+message = "Show the two questions at the start, each in a p."
+
+[[codedex.page]]
+code = "(await click(button(\"Add\")), $$(\"p\").map((p) => text(p)).join(\"|\")).startsWith(\"What is the meaning of life?|Do fish get thirsty?|\") && $$(\"p\").length === 3 && text($$(\"p\")[2]) !== \"\""
+message = "A click on Add should show a third question below the two."

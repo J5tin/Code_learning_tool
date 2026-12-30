@@ -1,0 +1,46 @@
+title = "Codédex DSA 11: Counting steps"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/11-efficiency"]
+lesson = '''
+To compare algorithms, count steps instead of seconds. Seconds depend on the computer;
+steps do not.
+
+Selection sort compares each item with all that come after it. For n items that is
+(n - 1) + (n - 2) + ... + 1 comparisons, or n * (n - 1) / 2.
+'''
+task = '''
+Write comparisons(n), which returns how many comparisons selection sort makes for n
+items. Count them with two loops, not with the formula: the outer loop goes over every
+position j, the inner one over every position after j.
+
+Print it for 10, 100 and 1000. See what happens when n gets 10 times as large.
+'''
+hints = [
+  "Start a counter at 0 and add 1 in the inner loop.",
+  "The positions after j are range(j + 1, n)",
+  "for j in range(n):  for i in range(j + 1, n):  count += 1",
+]
+needs = [
+  {pattern = "for[\\s\\S]*for", message = "Count with two loops."},
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\b45\\n.*\\b4950\\n.*\\b499500\\s*\\Z", message = "It should print 45, 4950 and 499500."}]
+
+[[codedex.calls]]
+code = "comparisons(1)"
+gives = "0"
+
+[[codedex.calls]]
+code = "comparisons(0)"
+gives = "0"
+
+[[codedex.calls]]
+code = "comparisons(4)"
+gives = "6"

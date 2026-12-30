@@ -1,0 +1,43 @@
+title = "Codédex Matplotlib 5: Gas & Electric Bills"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/05-gas-and-electric-bills"]
+lesson = '''
+Call plt.plot more than once, and all lines go in the same picture. Give each a label, and
+plt.legend() explains them:
+
+    plt.plot(x, tea, label="Tea")
+'''
+task = '''
+Draw the gas and the electricity bills of a year in one plot, each with a label. Add a title,
+labels for both axes, and a legend. As a third line, draw the total of the two.
+'''
+hints = [
+  "Adding two arrays adds the numbers one by one: gas + electric",
+  "plt.legend() goes after the lines and before plt.show().",
+  "plt.plot(months, gas + electric, label=\"Total\")",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.calls]]
+code = "print(sorted([int(y) for y in l.get_ydata()] for l in plt.gca().lines) == sorted([int(y) for y in bills] for bills in (gas, electric, gas + electric)))"
+match = "True"
+message = "Draw three lines: gas, electricity, and their total."
+
+[[codedex.calls]]
+code = "print(len(plt.gca().get_legend().get_texts()) if plt.gca().get_legend() else 0)"
+match = "^3"
+message = "Give each line a label, and add plt.legend()."
+
+[[codedex.calls]]
+code = "ax = plt.gca(); print(bool(ax.get_title() and ax.get_xlabel() and ax.get_ylabel()))"
+match = "True"
+message = "Give the plot a title and labels for both axes: plt.title, plt.xlabel, plt.ylabel."

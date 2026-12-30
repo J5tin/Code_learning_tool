@@ -1,0 +1,46 @@
+title = "Codédex Java+ 18: Contract"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-java/18-contract"]
+lesson = '''
+An interface is a list of methods that a class promises to have. Those methods are public,
+so yours must say public as well:
+
+    interface Playable { void play(); }
+
+    class Piano implements Playable {
+      public void play() { ... }
+    }
+'''
+task = '''
+Write an interface Payable with one method, int amountDue(). Two classes implement it:
+
+- Invoice takes hours and rate (int) and is due hours * rate
+- Ticket takes a price (int) and is due that price
+
+A static method Main.totalDue(Payable[] bills) adds them up. Print the total for an
+invoice of 3 hours at 50 and a ticket of 20: 170.
+'''
+hints = [
+  "Write implements, not extends.",
+  "public int amountDue() in both classes.",
+  "int sum = 0; for (Payable bill : bills) { sum += bill.amountDue(); }",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A170\\s*\\Z", message = "The total should be 170."}]
+
+[[codedex.calls]]
+code = "Payable.class.isInterface()"
+gives = "true"
+
+[[codedex.calls]]
+code = "Main.totalDue(new Payable[] {() -> 5, new Ticket(1), new Invoice(2, 2)})"
+gives = "10"

@@ -1,0 +1,31 @@
+title = "Codédex 11: Oatmeal"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/11-oatmeal"]
+lesson = '''
+if runs its block only when the condition is true.
+'''
+task = '''
+Make an int called oats with the value 2. If there are more than 0 oats, print:
+
+    Let's make oatmeal today!
+
+Then try it with 0 oats, to see nothing being printed. Put 2 back at the end.
+'''
+hints = [
+  "The condition goes in round brackets, the block in curly ones.",
+  "\"More than 0\" is  oats > 0",
+  "if (oats > 0) { ... }",
+]
+needs = [
+  {pattern = "int\\s+oats\\s*=", message = "Make an int called oats."},
+  {pattern = "if\\s*\\(\\s*(oats\\s*(>\\s*0|>=\\s*1)|0\\s*<\\s*oats)\\s*\\)", message = "Print it only if oats is more than 0."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "^Let's make oatmeal today!", message = "With 2 oats, it should print  Let's make oatmeal today!"}]

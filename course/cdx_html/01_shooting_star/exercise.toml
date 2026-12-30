@@ -1,0 +1,37 @@
+title = "Codédex HTML 1: Shooting Star"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/01-shooting-star"]
+lesson = '''
+HTML describes a web page with tags. Most come in pairs, with the text between them:
+
+    <h2>A heading</h2>
+    <p>A paragraph</p>
+
+Open index.html in your browser to see your page. (In VS Code: right-click the file and
+copy its path into the address bar.) Press y to copy it when it passes.
+'''
+task = '''
+A shooting star! Write today's date in an h2, with the day, the month and
+the year (such as 30 December 2026), and your wish in a p below it.
+'''
+hints = [
+  "A closing tag has a slash: </h2>",
+  "The date goes between <h2> and </h2>.",
+  "<p>I wish for a day without bugs.</p>",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "/\\b\\d{1,2}(st|nd|rd|th)?\\b/.test(text(\"h2\")) && /\\b20\\d\\d\\b/.test(text(\"h2\"))"
+message = "Write the date in an h2, with the day and the year, such as  30 December 2026"
+
+[[codedex.page]]
+code = "text(\"p\").length > 2"
+message = "Write your wish in a p."

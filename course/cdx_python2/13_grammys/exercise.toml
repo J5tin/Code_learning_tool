@@ -1,0 +1,39 @@
+title = "Codédex Python+ 13: Grammys"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-python/13-grammys"]
+lesson = '''
+Three functions that take a function:
+
+    filter(f, items)      keeps the items for which f gives True
+    map(f, items)         the result of f for each item
+    reduce(f, items, 0)   combines all items into one (from functools import reduce)
+
+filter and map need list(...) around them to print.
+'''
+task = '''
+Each song in playlist is a tuple with a title and a length in seconds. Make and print:
+
+    long_songs    the songs longer than 300 seconds, with filter
+    titles        only the titles, with map
+    total         the total length, with reduce
+'''
+hints = [
+  "You can write a small function with def, or a lambda: lambda song: song[1] > 300",
+  "list(map(lambda song: song[0], playlist))",
+  "reduce(lambda total, song: total + song[1], playlist, 0)",
+]
+needs = [
+  {pattern = "\\bfilter\\(", message = "Use filter for the long songs."},
+  {pattern = "\\bmap\\(", message = "Use map for the titles."},
+  {pattern = "\\breduce\\(", message = "Use reduce for the total."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\[\\('Undertow', 301\\), \\('Tides', 412\\)\\]\\n.*\\['Slow Train', 'Undertow', 'Static', 'Tides', 'Even'\\]\\n.*\\b1421\\s*\\Z", message = "Print the two long songs, the five titles, and the total, 1421."}]

@@ -1,0 +1,31 @@
+title = "Codédex JS 3: Letter Tree"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/03-letter-tree"]
+lesson = '''
+Spaces inside the quotes are printed as they are. Each console.log starts a new line.
+'''
+task = '''
+Print this tree:
+
+       a
+      b c
+     d e f
+    g h i j
+       k
+'''
+hints = [
+  "Use five console.log statements.",
+  "The first line has three spaces before the a.",
+  "console.log(\"  b c\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A   a *\\n  b c *\\n d e f *\\ng h i j *\\n   k *\\s*\\Z", message = "Compare the spaces at the start of each line."}]

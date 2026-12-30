@@ -1,0 +1,39 @@
+title = "Codédex JS 33: Palindrome"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/33-palindrome"]
+lesson = '''
+A text has positions too: word[0] is the first letter. word.toLowerCase() makes small
+letters.
+'''
+task = '''
+Write a function isPalindrome(word) that returns true if the word reads the same backwards,
+ignoring capitals. Print it for Racecar.
+'''
+hints = [
+  "Build the reversed word in a loop from the last position down to 0.",
+  "Compare the reversed word with the small-letter version.",
+  "return reversed === lower;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\Atrue\\s*\\Z", message = "Racecar is a palindrome, so it should print true."}]
+
+[[codedex.calls]]
+code = "isPalindrome(\"Noon\")"
+gives = "true"
+
+[[codedex.calls]]
+code = "isPalindrome(\"Java\")"
+gives = "false"
+
+[[codedex.calls]]
+code = "isPalindrome(\"abca\")"
+gives = "false"

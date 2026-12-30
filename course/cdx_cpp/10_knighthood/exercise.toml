@@ -1,0 +1,29 @@
+title = "Codédex C++ 10: Knighthood"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/10-knighthood"]
+lesson = '''
+A std::string can go in the middle of a chain of <<.
+'''
+task = '''
+Make a string called name with any name. Print at least three lines of a ceremony. The
+last line has the name in it, taken from the variable:
+
+    Arise, Brienne, a knight of the Seven Kingdoms.
+'''
+hints = [
+  "Include <string> at the top.",
+  "The name splits the sentence in two pieces of text.",
+  "std::cout << \"Arise, \" << name << \", a knight of the Seven Kingdoms.\\n\";",
+]
+needs = [
+  {pattern = "<<\\s*name\\s*<<", message = "Print the variable name inside the last line."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+\\n.+\\n(.*\\n)*.*Arise, \\S.*, a knight", message = "End with  Arise, (name), a knight of the Seven Kingdoms."}]

@@ -1,0 +1,39 @@
+title = 'Unit 33: When does it run? Predict the output'
+kind = "predict"
+main = "Delay"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/33-lazy.html"]
+lesson = '''
+Arguments are normally worked out before the method is called: eager evaluation.
+Passing a Producer passes the recipe instead of the result:
+
+    log(slowText());            always does the slow work
+    log(() -> slowText());      does it only if log calls produce()
+
+A plain Producer repeats the work on every call. A Lazy<T> remembers the first
+result and reuses it. That is called memoization. It is only right for pure
+functions, where a second run would give the same value anyway.
+'''
+task = '''
+Read Delay.java and write its output in prediction.txt. Lazy.java is there too.
+'''
+hints = [
+  'work("A") runs before eager starts. For "B" there is only a recipe.',
+  'pick never touches its second argument when the first is true.',
+  'lazy.get() prints "working on C" only the first time.',
+]
+
+[[cases]]
+stdout = '''
+working on A
+eager starts
+pick starts
+pick starts
+working on B
+working on B
+2
+lazy made
+working on C
+2
+'''

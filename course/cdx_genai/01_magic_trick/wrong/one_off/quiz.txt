@@ -1,0 +1,21 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+What does a language model do, at its core?
+A: it looks up answers in a database
+B: it predicts what comes next in a text
+C: it understands you like a person does
+
+Answer 1: nope
+
+----- 2 -----
+"Life is like a box of ____" Which word would a model that read a lot of English put there?
+
+Answer 2: chocolates
+
+----- 3 -----
+You ask the same thing twice and get two different answers. Why?
+A: the model learned something in between
+B: it picks among several likely words, partly by chance
+
+Answer 3: B

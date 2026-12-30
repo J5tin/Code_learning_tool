@@ -1,0 +1,40 @@
+title = "Codédex JS 41: Hotline Bling"
+kind = "output"
+main = "script"
+edit = "script.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/41-hotline-bling"]
+lesson = '''
+An image shows the file in its src. Changing src in JavaScript changes the picture:
+
+    document.getElementById("photo").src = "cat.png";
+'''
+task = '''
+The page has two pictures with a heading each, and both say Watch and Learn. In script.js,
+change only the second one: set the src of the element second-picture to yes.png, and the
+text of second-heading to  Learn by Doing
+
+(The two pictures are not on your disk: only their names count here.)
+'''
+hints = [
+  "You need getElementById twice.",
+  "Use .src for the picture and .innerText for the heading.",
+  "document.getElementById(\"second-heading\").innerText = \"Learn by Doing\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "/yes\\.png$/.test($(\"#second-picture\").src)"
+message = "The second picture should have the src yes.png."
+
+[[codedex.page]]
+code = "text(\"#second-heading\") === \"Learn by Doing\""
+message = "The second heading should say  Learn by Doing"
+
+[[codedex.page]]
+code = "/no\\.png$/.test($(\"#first-picture\").src) && text(\"#first-heading\") === \"Watch and Learn\""
+message = "Leave the first picture and heading as they are."

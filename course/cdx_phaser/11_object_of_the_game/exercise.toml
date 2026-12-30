@@ -1,0 +1,44 @@
+title = "Codédex Phaser 11: Object of the Game"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/11-object-of-the-game"]
+lesson = '''
+Each state can be an object with functions: enter runs once when the hero gets into the state, and update in every frame. update
+returns the name of the next state (its own name, if nothing changes). One object holds them all:
+
+    states[current].update()
+'''
+task = '''
+The state idle and the change of states are there. Write the state walk:
+- enter plays the animation walk-right
+- update moves the hero 3 pixels a frame with the arrows and returns "walk". Without an arrow, it returns "idle"
+'''
+hints = [
+  "Write enter() { ... }, and update() { ... }, as in idle.",
+  "player.anims.play(\"walk-right\") in enter, not in update.",
+  "return \"idle\" at the end of update.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "typeof states.walk.enter === \"function\" && typeof states.walk.update === \"function\""
+message = "The state walk needs the functions enter and update."
+
+[[codedex.page]]
+code = "T.press(\"right\"), T.frames(6), current === \"walk\" && player.playing === \"walk-right\" && player.x >= 415"
+message = "With the right arrow, the state should be walk, with the animation, and the hero should move."
+
+[[codedex.page]]
+code = "T.release(), T.frames(2), current === \"idle\" && player.playing === null"
+message = "Without a key, the state should be idle again."
+
+[[codedex.page]]
+code = "T.one = player.x, T.press(\"left\"), T.frames(6), player.x <= T.one - 15"
+message = "The left arrow should move the hero to the left."

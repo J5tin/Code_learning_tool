@@ -1,0 +1,36 @@
+title = "Codédex Git 12: Yearbook"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/git-github/12-yearbook"]
+lesson = '''
+The whole round, as you would do it for an open source project: fork, clone, branch, change,
+commit, push, pull request.
+'''
+task = '''
+Clone your fork  https://github.com/mei-tan/yearbook.git  and go into it. Make a branch
+add-mei and go to it. Add a file mei.md with a sentence about yourself. Commit it, and push
+the branch to origin.
+'''
+hints = [
+  "Take it step by step: clone, cd, checkout -b, echo, add, commit, push.",
+  "echo \"I like chess.\" > mei.md",
+  "git push -u origin add-mei",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+setup = "git init -q --bare .github/mei-tan/yearbook.git; git init -q /tmp/w; cd /tmp/w; echo \"# Yearbook\" > README.md; git add .; git commit -qm \"Start\"; git push -q https://github.com/mei-tan/yearbook.git main"
+
+[[codedex.after]]
+code = "git --git-dir .github/mei-tan/yearbook.git show add-mei:mei.md 2>&1"
+pattern = "^(?!fatal).*\\w"
+message = "mei.md is not on GitHub yet, on the branch add-mei."
+
+[[codedex.after]]
+code = "git --git-dir .github/mei-tan/yearbook.git ls-tree --name-only main | tr '\\n' ' '"
+pattern = "^README\\.md $"
+message = "main should stay as it was."

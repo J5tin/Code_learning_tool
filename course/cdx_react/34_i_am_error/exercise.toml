@@ -1,0 +1,46 @@
+title = "Codédex React 34: I Am Error"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/34-i-am-error"]
+lesson = '''
+fetch fails in two ways: without a connection it throws an error, and if the server says no, response.ok is
+false. Treat both the same:
+
+    try {
+      const response = await fetch(address);
+      if (!response.ok) throw new Error("Failed to fetch data");
+      ...
+    } catch (error) {
+      setError(error.message);
+    }
+'''
+task = '''
+Load the address in the file in an effect. If all goes well, show an h2 with  Yay, no errors!  Otherwise show an h2
+with the message of the error, which is  Failed to fetch data  if the server says no.
+'''
+hints = [
+  "A state error with null at first, and one that says whether it is done, if you like.",
+  "Both kinds of errors end in catch.",
+  "<h2>{error ? error : \"Yay, no errors!\"}</h2>",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+answers = {"https://jsonplaceholder.typicode.com/posts/1" = {id = 1, title = "Hi"}}
+
+[[codedex.page]]
+code = "fetched.length >= 1 && text(\"h2\") === \"Yay, no errors!\""
+message = "If the server answers, show  Yay, no errors!"
+
+[[codedex.page]]
+code = "(await restart((w) => { w.broken = true; }), text(\"h2\")) === \"Failed to fetch data\""
+message = "If the server says no (response.ok is false), show  Failed to fetch data"
+
+[[codedex.page]]
+code = "(await restart((w) => { w.broken = false; w.offline = true; }), /fetch/i.test(text(\"h2\")) && !/Yay/.test(text(\"h2\")))"
+message = "Without a connection, show the message of the error."

@@ -1,0 +1,26 @@
+title = "Codédex C# 3: Dream Journal"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/03-dream-journal"]
+lesson = '''
+Each WriteLine prints one line, in the order you write them.
+'''
+task = '''
+Write down a dream (or make one up): a title, a line of dashes, and at least three lines about
+the dream.
+'''
+hints = [
+  "At least five WriteLine statements in all.",
+  "The second line has only dashes.",
+  "Console.WriteLine(\"---------------\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\w.*\\n-{3,}\\n([^\\S\\n]*\\S.*\\n){2,}.*\\S", message = "Print a title, a line of dashes, and at least three more lines."}]

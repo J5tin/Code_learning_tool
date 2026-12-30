@@ -1,0 +1,33 @@
+title = "Codédex Lua 3: Score Calculation"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/03-score-calculation"]
+lesson = '''
++ - * and / work as you expect, and / always gives a number with a point: 7 / 2 is 3.5.
+print can take several values, with commas between them.
+'''
+task = '''
+Make variables kills (10), assists (5) and deaths (2). Work out the KDA ratio: kills and
+assists together, divided by deaths. Print it like this:
+
+    Your KDA ratio is 7.5
+'''
+hints = [
+  "Without brackets, only the assists would be divided.",
+  "Store the result in a variable first.",
+  "print(\"Your KDA ratio is\", kda)",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\AYour KDA ratio is\\s+7\\.5\\s*\\Z", message = "It should print  Your KDA ratio is 7.5"}]
+
+[[codedex.swaps]]
+set = {kills = "4", assists = "2", deaths = "4"}
+match = [{pattern = "\\AYour KDA ratio is\\s+1\\.5\\s*\\Z", message = "It should print  Your KDA ratio is 1.5  Work it out from the three variables."}]

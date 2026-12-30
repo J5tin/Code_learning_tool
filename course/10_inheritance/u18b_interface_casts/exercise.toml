@@ -1,0 +1,79 @@
+title = 'Unit 18: Casting to an interface'
+kind = "verdict"
+main = "Client"
+edit = "answers.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/18-interface.html"]
+lesson = '''
+Casting between two unrelated classes is refused, because no object can be both.
+With an interface, Java is more careful. A child class might implement the
+interface later, so the cast could work, and it compiles.
+
+Unless the class is final: then no such child can ever exist.
+'''
+task = '''
+In every snippet:
+
+    interface Swims { void swim(); }
+    class Bird { }
+    class Duck extends Bird implements Swims { public void swim() { } }
+    final class Hen extends Bird { }
+
+Write ok, error or crash for each in answers.txt.
+'''
+hints = [
+  'Assigning without a cast still needs a subtype, judged by compile-time types.',
+  'For a cast to Swims ask: could a child of this class implement Swims?',
+  'Bird is not final, so C and D compile. What is the real object in each?',
+]
+
+[[snippets]]
+name = "A"
+verdict = "ok"
+code = '''
+Swims s = new Duck();
+s.swim();
+'''
+why = 'Duck <: Swims.'
+
+[[snippets]]
+name = "B"
+verdict = "error"
+code = '''
+Bird b = new Duck();
+Swims s = b;
+'''
+why = 'Bird is not a subtype of Swims, whatever the object is.'
+
+[[snippets]]
+name = "C"
+verdict = "ok"
+code = '''
+Bird b = new Duck();
+Swims s = (Swims) b;
+'''
+why = 'A Bird might swim, so it compiles, and this one does.'
+
+[[snippets]]
+name = "D"
+verdict = "crash"
+code = '''
+Bird b = new Bird();
+Swims s = (Swims) b;
+'''
+why = 'It compiles for the same reason, but this object cannot: ClassCastException.'
+
+[[snippets]]
+name = "E"
+verdict = "error"
+code = '''
+Hen h = new Hen();
+Swims s = (Swims) h;
+'''
+why = 'Hen is final and does not implement Swims, so this can never work.'
+
+[[snippets]]
+name = "F"
+verdict = "error"
+code = 'Swims s = new Swims();'
+why = 'An interface cannot be instantiated.'

@@ -1,0 +1,38 @@
+title = "Codédex C# 7: Party Animal"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/07-party-animal"]
+lesson = '''
+Pick the type that fits: counted things are int, money with cents is double.
+'''
+task = '''
+Plan a party with four variables, and print each on its own line:
+
+    partyTheme      its theme
+    guests          how many people come
+    costPerGuest    with cents
+    surpriseParty   whether it is a surprise
+'''
+hints = [
+  "The types are string, int, double and bool.",
+  "A double can be written as 15.75.",
+  "double costPerGuest = 15.75;",
+]
+needs = [
+  {pattern = "string\\s+partyTheme\\b", message = "Make a string called partyTheme."},
+  {pattern = "int\\s+guests\\b", message = "Make an int called guests."},
+  {pattern = "double\\s+costPerGuest\\b", message = "Make a double called costPerGuest."},
+  {pattern = "bool\\s+surpriseParty\\b", message = "Make a bool called surpriseParty."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+\\n\\d+\\n\\d+(\\.\\d+)?\\n(True|False)\\s*\\Z", message = "Print the four variables, one on each line."}]
+
+[[codedex.swaps]]
+set = {partyTheme = "\"Robots\"", guests = "7", costPerGuest = "3.25", surpriseParty = "true"}
+match = [{pattern = "\\ARobots\\n7\\n.*3\\.25.*\\nTrue\\s*\\Z", message = "Print the variables themselves, in the order of the task."}]

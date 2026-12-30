@@ -1,0 +1,37 @@
+title = "Codédex React 22: High Score I"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/22-high-score-i"]
+lesson = '''
+In a controlled input, the state holds the text. value shows it, and onChange stores each change:
+
+    <input value={name} onChange={(e) => setName(e.target.value)} />
+'''
+task = '''
+Show an input for a name, and below it a p that repeats it while you type:  Top Score: MEI
+The name is always shown in capital letters, in the input as well.
+'''
+hints = [
+  "Store the capital letters: setName(e.target.value.toUpperCase())",
+  "Both the input and the p use the state name.",
+  "<p>Top Score: {name}</p>",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "$(\"input\") !== null && text(\"p\") === \"Top Score:\""
+message = "Show an input and a p with  Top Score:"
+
+[[codedex.page]]
+code = "(await type(\"input\", \"mei\"), text(\"p\")) === \"Top Score: MEI\""
+message = "When you type mei, the p should say  Top Score: MEI"
+
+[[codedex.page]]
+code = "$(\"input\").value === \"MEI\""
+message = "The input should show the capital letters too: use value={name}."

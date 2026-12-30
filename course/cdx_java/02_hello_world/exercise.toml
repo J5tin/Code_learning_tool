@@ -1,0 +1,27 @@
+title = "Codédex 2: Hello World"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/02-hello-world"]
+lesson = '''
+println prints whatever is between the quotes, exactly as you typed it.
+'''
+task = '''
+Greet yourself. Use your own name in place of Ellie, and keep the comma and the !
+
+    Hello, Ellie!
+'''
+hints = [
+  "Only the name changes. The rest must match exactly.",
+  "Check for the comma after Hello and the ! at the end, both inside the quotes.",
+  "System.out.println(\"Hello, Ellie!\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "^Hello, (?!Name!).+!\\s*$", message = "It should look like  Hello, Ellie!  with your own name."}]

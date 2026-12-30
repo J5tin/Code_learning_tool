@@ -1,0 +1,33 @@
+title = "Codédex C# 48: Hot Ones"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/48-hot-ones"]
+lesson = '''
+The class Math has ready-made methods: Math.Max(a, b), Math.Min(a, b), Math.Abs(n).
+'''
+task = '''
+Print the hottest and the mildest sauce of the list. Go over it with foreach, and use Math.Max
+and Math.Min:
+
+    Hottest sauce: 2000000 SHU
+    Mildest sauce: 10000 SHU
+'''
+hints = [
+  "Start both with the first element of the list.",
+  "highest = Math.Max(highest, rating);",
+  "foreach (int rating in sauceRatings)",
+]
+needs = [
+  {pattern = "Math\\.Max\\(", message = "Use Math.Max."},
+  {pattern = "Math\\.Min\\(", message = "Use Math.Min."},
+  {pattern = "for(each)?\\s*\\(", message = "Go over the list with a loop."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AHottest sauce: 2000000 SHU\\nMildest sauce: 10000 SHU\\s*\\Z", message = "Compare the two lines with those in the task."}]

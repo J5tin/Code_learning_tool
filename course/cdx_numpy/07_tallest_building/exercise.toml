@@ -1,0 +1,39 @@
+title = "Codédex NumPy 7: Tallest Building"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/numpy/07-tallest-building"]
+lesson = '''
+A calculation with an array works on every element at once, without a loop:
+
+    prices * 1.09
+'''
+task = '''
+The array has the height of the seven tallest buildings, in feet. One foot is 0.3048 meters.
+Make an array tallest_buildings_meters with the heights in meters, and print it.
+'''
+hints = [
+  "You need no loop.",
+  "Multiply the whole array by 0.3048.",
+  "tallest_buildings_meters = tallest_buildings * 0.3048",
+]
+needs = [
+  {pattern = "\\bfor\\b", message = "Do it without a loop: multiply the array itself.", absent = true},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "828\\.\\d+", message = "Print the heights in meters. The first is about 828."}]
+
+[[codedex.calls]]
+code = "[round(float(h)) for h in tallest_buildings_meters]"
+gives = "[828, 679, 632, 601, 599, 554, 541]"
+
+[[codedex.calls]]
+code = "numbers_([828, 679, 632, 601, 599, 554, 541], 0.6)"
+match = "True"
+message = "Print all seven heights."

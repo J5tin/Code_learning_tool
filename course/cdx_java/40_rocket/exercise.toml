@@ -1,0 +1,39 @@
+title = "Codédex 40: Rocket"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/40-rocket"]
+lesson = '''
+Math.round(x) rounds to the nearest whole number. For a double it gives a long, so an
+int needs a cast: (int) Math.round(x)
+'''
+task = '''
+Write a method launchCalculator that takes a speed and a time (both double). It works out
+distance = speed * time, prints the rounded distance, and also returns it as an int:
+
+    Rounded distance: 18754 meters
+
+Call it from main with 2500.5 and 7.5.
+'''
+hints = [
+  "public static int launchCalculator(double speed, double time)",
+  "Multiply first, then round.",
+  "int rounded = (int) Math.round(speed * time);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "^Rounded distance: 18754 meters\\s*\\Z", message = "For 2500.5 and 7.5 it should print  Rounded distance: 18754 meters"}]
+
+[[codedex.calls]]
+code = "Main.launchCalculator(1.5, 1.0)"
+gives = "2"
+
+[[codedex.calls]]
+code = "Main.launchCalculator(2.4, 1.0)"
+gives = "2"

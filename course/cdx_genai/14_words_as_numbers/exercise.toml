@@ -1,0 +1,44 @@
+title = "Codédex GenAI 14: Words as Numbers"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/14-words-as-numbers"]
+lesson = '''
+The simplest vector for a word: a 1 at its own position in the vocabulary, and 0 elsewhere.
+This is called one-hot. The Hamming distance counts at how many positions two vectors differ.
+'''
+task = '''
+With the vocab in the file, write:
+
+- one_hot(word, vocab), which returns the vector as a list
+- hamming(v1, v2), which returns the number of positions that differ
+
+Print the vector of dog, and the distances cat - dog and cat - Tuesday. What do you notice?
+'''
+hints = [
+  "[0] * len(vocab) makes a list of zeros, and vocab.index(word) is the position.",
+  "zip(v1, v2) gives the numbers in pairs.",
+  "Every two words are equally far apart: one-hot knows nothing about meaning.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\[0, 1, 0, 0, 0\\][\\s\\S]*2[\\s\\S]*2", message = "Print the vector of dog, and the two distances, which are both 2."}]
+
+[[codedex.calls]]
+code = "one_hot(\"b\", [\"a\", \"b\"])"
+gives = "[0, 1]"
+
+[[codedex.calls]]
+code = "hamming([1, 2, 3], [1, 0, 0])"
+gives = "2"
+
+[[codedex.calls]]
+code = "hamming([1], [1])"
+gives = "0"

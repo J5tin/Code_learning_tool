@@ -1,0 +1,42 @@
+title = "Codédex JS 26: Music Playlist"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/26-music-playlist"]
+lesson = '''
+Arrays have methods that change them:
+
+    push(x)       add at the end          pop()      remove the last
+    unshift(x)    add at the front        shift()    remove the first
+'''
+task = '''
+Make an array musicPlaylist with five songs. Then, in this order:
+1. remove the first song
+2. remove the last song
+3. add one song at the end
+4. add two songs at the front
+Print the array.
+'''
+hints = [
+  "shift and unshift work at the front.",
+  "unshift can take two values at once.",
+  "musicPlaylist.unshift(\"...\", \"...\");",
+]
+needs = [
+  {pattern = "\\.shift\\(\\s*\\)[\\s\\S]*\\.pop\\(\\s*\\)[\\s\\S]*\\.push\\([\\s\\S]*\\.unshift\\(", message = "Use shift, pop, push and unshift, in this order."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\[[\\s\\S]+\\]", message = "Print the array at the end."}]
+
+[[codedex.swaps]]
+set = {musicPlaylist = "[\"one\", \"two\", \"three\", \"four\", \"five\"]"}
+match = [{pattern = "\\[\\s*(?:'[^'\\n]*'|\"[^\"\\n]*\"),\\s*(?:'[^'\\n]*'|\"[^\"\\n]*\"),\\s*'two',\\s*'three',\\s*'four',\\s*(?:'[^'\\n]*'|\"[^\"\\n]*\")\\s*\\]\\s*\\Z", message = "There should be two new songs at the front, then two, three and four, and one new song at the end."}]
+
+[[codedex.calls]]
+code = "musicPlaylist.length"
+gives = "6"

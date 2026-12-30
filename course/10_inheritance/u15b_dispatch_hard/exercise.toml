@@ -1,0 +1,33 @@
+title = 'Unit 15: Harder: inherited overloads and static'
+kind = "predict"
+main = "Zoo"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/15-dynamic-dispatch.html"]
+lesson = '''
+Three extra points:
+
+- Inherited methods also take part in step 1. A child can have overloads that
+  come from its parent.
+- Static methods are not overridden. Only the compile-time type counts.
+- A call inside an inherited method, such as this.name(), still goes through both
+  steps, so the child's version runs.
+'''
+task = '''
+Read Zoo.java and write its output in prediction.txt.
+'''
+hints = [
+  'dog.meet("x"): Dog has meet(Dog), and inherits meet(Object). Which one fits a String?',
+  "a.meet(dog): a's compile-time type is Animal, so step 1 can only choose meet(Object).",
+  'intro() is written in Animal, but this is a Dog. kind() is static, so look at the declared type.',
+]
+
+[[cases]]
+stdout = '''
+I am Rex
+meets a dog
+meets something
+meets something
+meets something
+animal dog
+'''

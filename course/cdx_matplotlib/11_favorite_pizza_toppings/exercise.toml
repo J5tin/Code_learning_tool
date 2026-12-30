@@ -1,0 +1,55 @@
+title = "Codédex Matplotlib 11: Favorite Pizza Toppings"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/11-favorite-pizza-toppings"]
+lesson = '''
+A pie shows parts of a whole:
+
+    plt.pie(numbers, labels=names, autopct="%d%%")
+
+autopct writes the percentage in each piece. explode pulls pieces out: one number for each, 0
+for those that stay.
+'''
+task = '''
+Draw the orders as a pie, with the toppings as labels and the percentages. Pull out only the
+first piece, by 0.1, and add a title.
+'''
+hints = [
+  "explode needs a number for each of the five pieces.",
+  "explode=[0.1, 0, 0, 0, 0]",
+  "A pie has no axes, so it needs no labels for them.",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.calls]]
+code = "print(len(plt.gca().patches))"
+match = "^5"
+message = "Draw a pie with five pieces."
+
+[[codedex.calls]]
+code = "t = [x.get_text() for x in plt.gca().texts]; print(\"Cheese\" in t and \"Olives\" in t)"
+match = "True"
+message = "Use the toppings as labels."
+
+[[codedex.calls]]
+code = "print(any(\"%\" in x.get_text() for x in plt.gca().texts))"
+match = "True"
+message = "Show the percentages with autopct."
+
+[[codedex.calls]]
+code = "print([round(float((p.center[0] ** 2 + p.center[1] ** 2) ** 0.5), 2) for p in plt.gca().patches])"
+match = "\\[0\\.1, 0\\.0, 0\\.0, 0\\.0, 0\\.0\\]"
+message = "Pull out only the first piece, by 0.1."
+
+[[codedex.calls]]
+code = "print(plt.gca().get_title())"
+match = "\\S"
+message = "Add a title."

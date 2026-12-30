@@ -1,0 +1,23 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+Which use fits a language model best?
+A: the exact sum of a long list of numbers
+B: a first draft of a letter that you then edit
+C: the only source for a medical decision
+
+Answer 1: 
+
+----- 2 -----
+You want a model to play a guessing game with you. What belongs in the prompt?
+A: the rules, the number of questions, and what it must not tell
+B: only "Let's play"
+
+Answer 2: 
+
+----- 3 -----
+A model wrote code for your homework. What should you be able to do before you use it?
+A: copy it fast
+B: explain it, test it, and know whether your course allows it
+
+Answer 3: 

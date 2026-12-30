@@ -1,0 +1,63 @@
+title = "Codédex Python 33: Drive-Thru"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/33-drive-thru"]
+lesson = '''
+One function shows, another looks something up. main code below ties them together.
+'''
+task = '''
+Write two functions:
+
+- welcome() prints a greeting and this menu:
+
+    1. Cheeseburger
+    2. Fries
+    3. Soda
+    4. Ice Cream
+    5. Cookie
+
+- get_item(x) returns the name of item x as text, or 'invalid option' for any other
+  number
+
+Then call welcome(), ask for a number, and print the item. Emoji are welcome.
+'''
+hints = [
+  "get_item is an if / elif chain with a return in each branch.",
+  "welcome only prints, so it needs no return.",
+  "print(get_item(int(input('What would you like to order? '))))",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "2\n"
+match = [{pattern = "1\\..*Cheeseburger\\n2\\..*Fries\\n3\\..*Soda\\n4\\..*Ice Cream\\n5\\..*Cookie[\\s\\S]*Fries\\s*\\Z", message = "Show the menu, then the item for 2, which is Fries."}]
+
+[[codedex.calls]]
+code = "'Cheeseburger' in get_item(1)"
+gives = "True"
+
+[[codedex.calls]]
+code = "'Soda' in get_item(3)"
+gives = "True"
+
+[[codedex.calls]]
+code = "'Ice Cream' in get_item(4)"
+gives = "True"
+
+[[codedex.calls]]
+code = "'Cookie' in get_item(5)"
+gives = "True"
+
+[[codedex.calls]]
+code = "get_item(6)"
+gives = "'invalid option'"
+
+[[codedex.calls]]
+code = "get_item(0)"
+gives = "'invalid option'"

@@ -1,0 +1,29 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+Which word declares a variable that cannot get a new value later?
+
+Answer 1: const
+
+----- 2 -----
+What does this do?
+    const list = [1, 2];
+    list.push(3);
+A: it stops with an error, because list is a const
+B: list is now [1, 2, 3]
+
+Answer 2: B
+
+----- 3 -----
+What does this do?
+    if (true) { let x = 5; }
+    console.log(x);
+A: it prints 5
+B: it stops with an error, because x does not exist there
+
+Answer 3: B
+
+----- 4 -----
+What does  console.log(`${3 + 4}`);  print?
+
+Answer 4: 7

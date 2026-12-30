@@ -1,0 +1,34 @@
+title = "Codédex C# 49: Color Generator"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/49-color-generator"]
+lesson = '''
+Random makes random numbers. Next(a, b) gives one from a up to b, without b itself:
+
+    Random random = new Random();
+    int die = random.Next(1, 7);
+'''
+task = '''
+Print a random color with three numbers from 0 to 255:
+
+    RGB: 12, 200, 7
+'''
+hints = [
+  "The second number of Next is not included, so it should be 256.",
+  "You need three numbers, but only one Random.",
+  "Console.WriteLine(\"RGB: \" + red + \", \" + green + \", \" + blue);",
+]
+needs = [
+  {pattern = "new\\s+Random\\(|Random\\.Shared", message = "Use Random."},
+  {pattern = "Next\\(\\s*(0\\s*,\\s*)?(?!0\\s*,|256\\s*\\))\\d+\\s*\\)", message = "Each number should go from 0 to 255: Next(0, 256).", absent = true},
+  {pattern = "Next\\(\\s*(0\\s*,\\s*)?256\\s*\\)", message = "Each number should go from 0 to 255: Next(0, 256)."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+times = 3
+match = [{pattern = "\\ARGB: \\d{1,3}, \\d{1,3}, \\d{1,3}\\s*\\Z", message = "Print the three numbers as in the task."}, {pattern = "\\ARGB: (?!(\\d+), \\1, \\1\\s*\\Z)((25[0-5]|2[0-4]\\d|1?\\d?\\d)(, |\\s*\\Z)){3}", message = "Each of the three numbers should be a random one of its own, from 0 to 255."}]

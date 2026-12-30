@@ -1,0 +1,37 @@
+title = "Codédex GenAI 17: Semantic Search"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/17-semantic-search"]
+lesson = '''
+Now a search engine: turn the question and all texts into vectors, and sort the texts by how
+similar they are to the question.
+'''
+task = '''
+Write a function search(query, documents) that returns a list of pairs (score, document), the
+most similar first. The functions you need from before are in the file. Print the best result
+for "cat mat".
+'''
+hints = [
+  "Build the vocabulary from the query and all documents: [query] + documents",
+  "results.append((score, doc)) for each document.",
+  "results.sort(reverse=True) puts the highest score first.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "0\\.47\\d*.*the cat sat on the warm mat", message = "The best result for \"cat mat\" is the first document, with about 0.47."}]
+
+[[codedex.calls]]
+code = "[doc for score, doc in search(\"a dog\", [\"my cat\", \"a dog\", \"a cat\"])]"
+gives = "['a dog', 'a cat', 'my cat']"
+
+[[codedex.calls]]
+code = "len(search(\"x\", documents))"
+gives = "4"

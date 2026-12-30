@@ -1,0 +1,49 @@
+title = 'Unit 24: A box for any type'
+kind = "test"
+main = "PairTest"
+edit = "Pair.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/24-generics.html"]
+lesson = '''
+A class using Object can hold anything, but then the compiler no longer knows
+what is inside, and you need casts that may crash. A generic class takes the type
+as a parameter:
+
+    class Box<T> {
+      private T item;
+      public Box(T item) { this.item = item; }
+      public T get() { return this.item; }
+    }
+
+    Box<String> box = new Box<>("hi");
+    String s = box.get();          no cast needed
+
+T is a type parameter. String is the type argument. Box<String> is a
+parameterized type.
+
+A static method declares its own type parameters, before the return type:
+
+    static <T> Box<T> of(T item) { ... }
+'''
+task = '''
+Make Pair generic in two types, S and T, so that no casts are needed. Then add:
+
+    swap()                a new Pair<T, S> with the two parts exchanged
+    Pair.of(first, second)     a static generic method that creates a pair
+'''
+hints = [
+  'class Pair<S, T>, then replace each Object by S or T.',
+  'swap returns new Pair<>(this.second, this.first), and its type is Pair<T, S>.',
+  'public static <S, T> Pair<S, T> of(S first, T second)',
+]
+
+[[rejects]]
+error = 'incompatible types'
+code = '''
+class Client {
+  Integer wrong(Pair<String, Integer> pair) {
+    return pair.getFirst();
+  }
+}
+'''
+message = 'The compiler should know that the first part is a String.'

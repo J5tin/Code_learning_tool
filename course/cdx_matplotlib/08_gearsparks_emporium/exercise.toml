@@ -1,0 +1,37 @@
+title = "Codédex Matplotlib 8: Gearspark's Emporium"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/08-gearsparks-emporium"]
+lesson = '''
+Data often comes in a CSV file: a table as text, with commas. pandas reads it:
+
+    df = pd.read_csv("sales.csv")
+'''
+task = '''
+sales.csv has the weekly sales of a fantasy shop, with the columns Day, Weapon and Potion. Read
+it into df, and draw the weapons sold on each day. Add a title and labels.
+'''
+hints = [
+  "The file is next to yours, so its name is enough.",
+  "Column names have a capital here.",
+  "plt.plot(df[\"Day\"], df[\"Weapon\"])",
+]
+needs = [
+  {pattern = "read_csv\\(", message = "Read the file with pd.read_csv."},
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.calls]]
+code = "print([int(n) for n in plt.gca().lines[0].get_ydata()])"
+match = "\\[12, 9, 15, 11, 22, 30, 18\\]"
+message = "Draw the column Weapon."
+
+[[codedex.calls]]
+code = "ax = plt.gca(); print(bool(ax.get_title() and ax.get_xlabel() and ax.get_ylabel()))"
+match = "True"
+message = "Give the plot a title and labels for both axes: plt.title, plt.xlabel, plt.ylabel."

@@ -1,0 +1,59 @@
+title = "Codédex DSA 19: Review"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/19-review"]
+lesson = '''
+The last one combines structure and speed.
+'''
+task = '''
+Write two functions, both O(n), so without a loop inside a loop:
+
+    count_words(words)       returns a dictionary with how often each word occurs
+    pair_with_sum(items, s)  returns True if two different positions hold numbers that
+                             add up to s
+
+Print count_words(['a', 'b', 'a']) and pair_with_sum([1, 5, 9], 14).
+'''
+hints = [
+  "counts.get(word, 0) gives 0 for a word that is not in the dictionary yet.",
+  "For each x, the partner is s - x. Has it come by already?",
+  "Check for the partner before you add x to the set, or a number could pair with itself.",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A\\{'a': 2, 'b': 1\\}\\nTrue\\s*\\Z", message = "It should print {'a': 2, 'b': 1} and True."}]
+
+[[codedex.calls]]
+code = "count_words([])"
+gives = "{}"
+
+[[codedex.calls]]
+code = "count_words(['x', 'x', 'x'])"
+gives = "{'x': 3}"
+
+[[codedex.calls]]
+code = "pair_with_sum([7, 1], 14)"
+gives = "False"
+
+[[codedex.calls]]
+code = "pair_with_sum([7, 7], 14)"
+gives = "True"
+
+[[codedex.calls]]
+code = "pair_with_sum([], 0)"
+gives = "False"
+
+[[codedex.calls]]
+code = "pair_with_sum(list(range(200000)), -1)"
+gives = "False"
+
+[[codedex.calls]]
+code = "count_words(list(range(200000)))[199999]"
+gives = "1"

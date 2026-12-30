@@ -1,0 +1,48 @@
+title = "Codédex Matplotlib 12: Box Office Sales"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/12-box-office-sales"]
+lesson = '''
+There is a second way to write a plot, which you need for larger pictures. fig is the whole
+picture, and ax the axes in it:
+
+    fig, ax = plt.subplots()
+    ax.plot(x, y)
+    ax.set_title("...")
+    ax.set_xlabel("...")
+'''
+task = '''
+Draw the sales of both films with fig, ax = plt.subplots() and ax.plot. Add a title, labels for
+both axes and a legend, all through ax.
+'''
+hints = [
+  "What was plt.title is now ax.set_title.",
+  "The legend is ax.legend(), and the lines need labels for it.",
+  "ax.plot(df[\"week\"], df[\"comedy\"], label=\"Comedy\")",
+]
+needs = [
+  {pattern = "subplots\\(\\s*\\)", message = "Start with  fig, ax = plt.subplots()"},
+  {pattern = "plt\\.plot\\(", message = "Draw with ax.plot this time.", absent = true},
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.calls]]
+code = "print(sorted([float(y) for y in l.get_ydata()] for l in ax.lines) == sorted([float(y) for y in df[name]] for name in (\"comedy\", \"drama\")))"
+match = "True"
+message = "Draw both films with ax.plot: comedy and drama."
+
+[[codedex.calls]]
+code = "print(ax.get_legend() is not None)"
+match = "True"
+message = "Add a legend with ax.legend()."
+
+[[codedex.calls]]
+code = "print(bool(ax.get_title() and ax.get_xlabel() and ax.get_ylabel()))"
+match = "True"
+message = "Give the plot a title and labels for both axes: plt.title, plt.xlabel, plt.ylabel."

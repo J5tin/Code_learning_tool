@@ -1,0 +1,41 @@
+title = "Codédex ML 11: Evaluating a Linear Regression Model"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/11-evaluating-a-linear-regression-model"]
+lesson = '''
+How wrong is a model? Two common numbers:
+
+- the mean squared error (MSE): the average of the squared mistakes. Smaller is better.
+- R squared: 1 is perfect, and 0 is no better than always saying the average.
+
+    from sklearn.metrics import mean_squared_error, r2_score
+'''
+task = '''
+Write your own mse(actual, predicted). Then print your result for the lists in the file, that of
+mean_squared_error, and the r2_score. The first two should be equal.
+'''
+hints = [
+  "sum((a - p) ** 2 for a, p in zip(actual, predicted)) / len(actual)",
+  "In sklearn, the true values come first: r2_score(actual, predicted)",
+  "Three lines with print.",
+]
+needs = [
+  {pattern = "mean_squared_error\\(\\s*\\w[\\s\\S]*r2_score\\(\\s*\\w|r2_score\\(\\s*\\w[\\s\\S]*mean_squared_error\\(\\s*\\w", message = "Use mean_squared_error and r2_score too."},
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "0\\.375[\\s\\S]*0\\.375[\\s\\S]*0\\.925", message = "It should print 0.375 twice, and then 0.925."}]
+
+[[codedex.calls]]
+code = "float(mse([1, 2], [3, 2]))"
+gives = "2.0"
+
+[[codedex.calls]]
+code = "float(mse([4], [1]))"
+gives = "9.0"

@@ -1,0 +1,50 @@
+title = "Codédex Java+ 20: Tickets"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-java/20-tickets"]
+lesson = '''
+Abstract classes and interfaces together: the class holds what all share, the interface
+says what some can do.
+'''
+task = '''
+Write an abstract class Ticket with a private String event, set by a constructor, an
+abstract int price(), and label(), which returns  Jazz Night: $30.
+
+Write an interface Refundable with int refund().
+
+- StandardTicket: the price is 30
+- VipTicket: the price is 100, and it is Refundable; the refund is half the price
+
+Main.refunds(Ticket[] tickets), static, returns the sum of all refunds that are possible.
+'''
+hints = [
+  "Only VipTicket implements Refundable.",
+  "In refunds, test each ticket: if (ticket instanceof Refundable refundable)",
+  "refund() can return price() / 2.",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\S", message = "Print something from main, such as the labels."}]
+
+[[codedex.calls]]
+code = "new StandardTicket(\"Jazz Night\").label()"
+gives = "Jazz Night: $30"
+
+[[codedex.calls]]
+code = "new VipTicket(\"A\").label()"
+gives = "A: $100"
+
+[[codedex.calls]]
+code = "Main.refunds(new Ticket[] {new StandardTicket(\"a\"), new VipTicket(\"b\"), new VipTicket(\"c\")})"
+gives = "100"
+
+[[codedex.calls]]
+code = "java.lang.reflect.Modifier.isAbstract(Ticket.class.getModifiers()) && Refundable.class.isInterface()"
+gives = "true"

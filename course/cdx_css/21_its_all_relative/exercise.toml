@@ -1,0 +1,32 @@
+title = "Codédex CSS 21: It's All Relative"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/21-its-all-relative"]
+lesson = '''
+position: relative moves a box from where it would be. top: 20px pushes it 20px down, away from
+the top. The space where it was stays empty.
+'''
+task = '''
+Change notification: position relative, and 20px down from its place.
+'''
+hints = [
+  "Change the line with position, and add one.",
+  "Down means away from the top.",
+  "top: 20px;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "css(\"#notification\", \"position\") === \"relative\""
+message = "Set the position of notification to relative."
+
+[[codedex.page]]
+code = "css(\"#notification\", \"top\") === \"20px\" || css(\"#notification\", \"bottom\") === \"-20px\""
+message = "Move it down with  top: 20px"

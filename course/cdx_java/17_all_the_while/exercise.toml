@@ -1,0 +1,30 @@
+title = "Codédex 17: All the While"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/17-all-the-while"]
+lesson = '''
+To repeat something n times, count from 0 while the counter is less than n.
+'''
+task = '''
+Cheer for your team: use a while loop to print one line 15 times. Any cheer will do:
+
+    LET'S GO MICHIGAN!!!!
+
+(Codédex's sample starts at 0 and uses <=, which gives 16. Here, print exactly 15.)
+'''
+hints = [
+  "Count the times in an int that starts at 0.",
+  "From 0 while less than 15 is exactly 15 rounds.",
+  "int i = 0; while (i < 15) { ... i++; }",
+]
+needs = [
+  {pattern = "while\\s*\\(", message = "Use a while loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(\\S.*)\\n(\\1\\n){13}\\1\\s*\\Z", message = "It should print the same line exactly 15 times."}]

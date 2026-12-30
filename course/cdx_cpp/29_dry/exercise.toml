@@ -1,0 +1,27 @@
+title = "Codédex C++ 29: D.R.Y."
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/29-dry"]
+lesson = '''
+A function looks like a Java method without a class: return type, name, parameters. Put it above main, where you call it.
+'''
+task = '''
+Write a function cheer that returns nothing and prints one line of your choice. Call it
+three times from main.
+'''
+hints = [
+  "\"Returns nothing\" is void.",
+  "void cheer() { ... }  goes above main.",
+  "cheer();",
+]
+needs = [
+  {pattern = "void\\s+cheer\\s*\\(\\s*\\)\\s*\\{", message = "Write a function void cheer()."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A([^\\S\\n]*\\S.*)\\n\\1\\n\\1\\s*\\Z", message = "Three calls should print the same line three times."}]

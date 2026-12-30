@@ -1,0 +1,47 @@
+title = "Codédex Node 20: GET Counter"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/20-get-counter"]
+lesson = '''
+request.method tells you the method. A variable outside the function keeps its value from one
+request to the next, as long as the server runs.
+
+(A real browser also asks for /favicon.ico, so there you may see two visits at a time.)
+'''
+task = '''
+Write a server on port 3000 that counts the GET requests. It answers each with the number so
+far:
+
+    Visitors: 1
+
+Other methods are not counted, and get status 405.
+'''
+hints = [
+  "let visitors = 0;  goes outside createServer.",
+  "if (request.method === \"GET\") { visitors++; ... }",
+  "405 means that the method is not allowed. Do not forget response.end() there.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.requests]]
+text = "^Visitors: 1$"
+message = "The first visitor should see  Visitors: 1"
+
+[[codedex.requests]]
+text = "^Visitors: 2$"
+message = "The second visitor should see  Visitors: 2"
+
+[[codedex.requests]]
+method = "DELETE"
+status = "^405$"
+message = "Methods other than GET should get the status 405."
+
+[[codedex.requests]]
+text = "^Visitors: 3$"
+message = "Only GET requests should be counted."

@@ -1,0 +1,29 @@
+title = "Codédex C# 47: Souvenir Haul"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/47-souvenir-haul"]
+lesson = '''
+Count tells the length of a List, and Remove takes out an element by its value.
+'''
+task = '''
+Make a List<string> souvenirs with Magnet, Snow globe, Plushie, Sweatshirt and Postcard. Your
+suitcase is too heavy: print the Count, remove Plushie and Sweatshirt, and print the Count
+again.
+'''
+hints = [
+  "An array has Length, a List has Count.",
+  "souvenirs.Remove(\"Plushie\");",
+  "It should print 5 and then 3.",
+]
+needs = [
+  {pattern = "souvenirs\\.Remove", message = "Take them out with Remove."},
+  {pattern = "souvenirs\\.Count[\\s\\S]*souvenirs\\.Count", message = "Print souvenirs.Count twice."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*5\\n.*3\\s*\\Z", message = "It should print 5, and after that 3."}]

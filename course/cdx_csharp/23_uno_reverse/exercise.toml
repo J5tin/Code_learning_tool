@@ -1,0 +1,27 @@
+title = "Codédex C# 23: Uno Reverse"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/23-uno-reverse"]
+lesson = '''
+A for loop can count down: start high, test with >= and use i--.
+'''
+task = '''
+An elevator goes down from floor 0 to floor -13. Print every floor, and then
+The doors open...
+'''
+hints = [
+  "for (int floor = 0; floor >= -13; floor--)",
+  "Print the last line after the loop, not in it.",
+  "That makes 14 floors.",
+]
+needs = [
+  {pattern = "for\\s*\\(", message = "Use a for loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A0\\n-1\\n(-\\d+\\n){11}-13\\nThe doors open\\.\\.\\.\\s*\\Z", message = "It should print 0 to -13, and then  The doors open..."}]

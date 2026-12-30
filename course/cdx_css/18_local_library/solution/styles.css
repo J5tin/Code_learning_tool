@@ -1,0 +1,22 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+header {
+  height: 200px;
+  background-image: url("books.jpg");
+  background-size: cover;
+}
+
+.nav-item {
+  border: 3px solid purple;
+  border-radius: 5px;
+  padding: 5px;
+  margin: 10px;
+}
+
+#welcome {
+  margin: 0 5em;
+}

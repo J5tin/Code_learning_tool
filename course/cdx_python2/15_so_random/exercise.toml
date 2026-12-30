@@ -1,0 +1,44 @@
+title = "Codédex Python+ 15: So Random"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-python/15-so-random"]
+lesson = '''
+The chapter in one task: map, filter, a comprehension and random.
+'''
+task = '''
+Make fantasy usernames from the two lists in the file.
+1. Use map to make capped, the suffixes with a capital first letter ('storm' -> 'Storm').
+2. Make names, a list of 10 random names such as 'Golden Storm'.
+3. Use filter to make fire_names, only the names with Fire in them.
+
+Print names and fire_names.
+'''
+hints = [
+  "text.capitalize() gives a capital first letter.",
+  "[random.choice(prefixes) + ' ' + random.choice(capped) for i in range(10)]",
+  "list(filter(lambda name: 'Fire' in name, names))",
+]
+needs = [
+  {pattern = "\\bmap\\([\\s\\S]*\\bfilter\\(", message = "Use map for the suffixes and filter for the fire names."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\[.+\\]\\n.*\\[.*\\]\\s*\\Z", message = "Print the ten names, then the fire names."}]
+
+[[codedex.calls]]
+code = "capped"
+gives = "['Storm', 'Song', 'Fire', 'Blade', 'Whisper']"
+
+[[codedex.calls]]
+code = "len(names), all(n.split(' ')[0] in prefixes and n.split(' ')[1] in capped for n in names)"
+gives = "(10, True)"
+
+[[codedex.calls]]
+code = "fire_names == [n for n in names if 'Fire' in n]"
+gives = "True"

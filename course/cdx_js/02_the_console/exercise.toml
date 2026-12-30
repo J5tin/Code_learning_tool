@@ -1,0 +1,28 @@
+title = "Codédex JS 2: The Console"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/02-the-console"]
+lesson = '''
+The console is the place where a program prints. In a browser it is hidden: F12 opens it.
+Text goes in double or single quotes. Statements end with a semicolon.
+'''
+task = '''
+Print a sentence about your favorite food:
+
+    My favorite food is lamb over rice!
+'''
+hints = [
+  "Start the sentence with  My favorite food is",
+  "Everything goes inside one pair of quotes.",
+  "console.log(\"My favorite food is ... !\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\AMy favorite food is \\S.*", message = "It should start with  My favorite food is"}]

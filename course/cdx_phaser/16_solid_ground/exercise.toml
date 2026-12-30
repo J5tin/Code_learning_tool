@@ -1,0 +1,39 @@
+title = "Codédex Phaser 16: Solid Ground"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/16-solid-ground"]
+lesson = '''
+Phaser stops things only if you tell it which ones bump into each other:
+
+    this.physics.add.collider(ball, walls);
+
+setCollideWorldBounds(true) keeps a thing inside the game, and setBounce(0.5) lets it jump back with half its speed.
+'''
+task = '''
+Make the hero land on the ground, with a bounce of 0.2, and keep it inside the game.
+'''
+hints = [
+  "Three lines at the end of create.",
+  "The collider takes the player and the group ground.",
+  "player.setBounce(0.2);  player.setCollideWorldBounds(true);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "player.body.bounce.y === 0.2"
+message = "Give the player a bounce of 0.2."
+
+[[codedex.page]]
+code = "T.frames(240), player.y > 480 && player.y < 530 && player.body.touching.down"
+message = "The hero should land on the ground and stay there: add a collider."
+
+[[codedex.page]]
+code = "player.setVelocityX(-300), T.frames(60), player.x >= 0 && player.x < 60"
+message = "The hero should not leave the game on the left: setCollideWorldBounds(true)."

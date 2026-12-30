@@ -1,0 +1,53 @@
+title = "Codédex 41: Bells"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/41-bells"]
+lesson = '''
+private fields can only be used inside their class. Other code goes through its methods.
+Compare text with equals, or equalsIgnoreCase if capitals do not matter.
+'''
+task = '''
+Write a class MusicDownloader with these private fields, set by a constructor in this
+order: songName, artistName, album, fileLink (all String), releaseYear (int).
+
+Add a method showFileLink(String songName). If the name matches this song, ignoring
+capitals, it prints the first line below, otherwise the second:
+
+    Link for Pink Pony Club is: https://example.com/pony.mp3
+    Song not found.
+
+In main, make a song and call showFileLink with its name.
+'''
+hints = [
+  "In the method, songName is the parameter and this.songName is the field.",
+  "Do not compare text with ==",
+  "if (this.songName.equalsIgnoreCase(songName))",
+]
+needs = [
+  {pattern = "private\\s+(final\\s+)?String\\s+[^;()]*\\bsongName\\b", message = "Make the field songName private."},
+  {pattern = "private\\s+(final\\s+)?String\\s+[^;()]*\\bartistName\\b", message = "Make the field artistName private."},
+  {pattern = "private\\s+(final\\s+)?String\\s+[^;()]*\\balbum\\b", message = "Make the field album private."},
+  {pattern = "private\\s+(final\\s+)?String\\s+[^;()]*\\bfileLink\\b", message = "Make the field fileLink private."},
+  {pattern = "private\\s+(final\\s+)?int\\s+[^;()]*\\breleaseYear\\b", message = "Make the field releaseYear private."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "Link for .+ is: \\S+", message = "Show the link of your song from main."}]
+
+[[codedex.calls]]
+code = "new MusicDownloader(\"Hi\", \"B\", \"C\", \"link.mp3\", 2020).showFileLink(new String(\"Hi\"))"
+prints = "Link for Hi is: link.mp3"
+
+[[codedex.calls]]
+code = "new MusicDownloader(\"Hi\", \"B\", \"C\", \"link.mp3\", 2020).showFileLink(\"HI\")"
+match = "\\ALink for (HI|Hi) is: link\\.mp3\\s*\\Z"
+message = "should find the song, because capitals do not matter."
+
+[[codedex.calls]]
+code = "new MusicDownloader(\"Hi\", \"B\", \"C\", \"link.mp3\", 2020).showFileLink(\"Ho\")"
+prints = "Song not found."

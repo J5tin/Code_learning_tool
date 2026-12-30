@@ -1,0 +1,26 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+Linear search, best case
+
+Answer 1: O(1)
+
+----- 2 -----
+Linear search, average case (the target is in the list once, and every place is equally likely)
+
+Answer 2: O(n)
+
+----- 3 -----
+Binary search, best case
+
+Answer 3: O(1)
+
+----- 4 -----
+Selection sort, best case
+
+Answer 4: O(n^2)
+
+----- 5 -----
+Insertion sort, best case (the list is already sorted)
+
+Answer 5: O(n)

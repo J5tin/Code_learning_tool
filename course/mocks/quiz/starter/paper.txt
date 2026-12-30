@@ -1,0 +1,152 @@
+QUIZ                                                 45 minutes, 20 marks
+
+Write each answer after its "Answer N:" line. When letters are listed, write
+every letter that fits, such as AC, or X if none do. Spaces never matter, but
+capitals do.
+
+1. (1 mark) What does "javac" produce from Main.java?
+
+A: machine code for your processor
+B: bytecode, in Main.class
+C: the program's output
+D: a new Main.java without comments
+
+Answer 1: 
+
+2. (1 mark) Which of these does the compiler always report as an error?
+
+A: Overriding a method without writing @Override.
+B: A missing semicolon.
+C: Calling a method that the variable's compile-time type does not have.
+D: Dividing by a variable that is 0.
+
+Answer 2: 
+
+3. (1 mark) Which of these compile?
+
+A: int a = 3L;
+B: long b = 'x';
+C: float c = 2.5;
+D: double d = 7 / 2;
+
+Answer 3: 
+
+4. (1 mark) What does  System.out.println((double) (7 / 2));  print?
+
+Answer 4: 
+
+5. (1 mark) Questions 5 to 7 use this program.
+
+    class Node {
+      private int value;
+      private Node next;
+      private static int made = 0;
+
+      public Node(int value, Node next) {
+        this.value = value;
+        this.next = next;
+        made += 1;
+      }
+
+      public int sum() {
+        if (this.next == null) {
+          return this.value;                       // Line A
+        }
+        return this.value + this.next.sum();
+      }
+    }
+
+    // inside main(String[] args):
+    Node a = new Node(1, null);
+    Node b = new Node(2, a);
+    Node c = new Node(3, b);
+    int total = c.sum();
+
+What is total at the end?
+
+Answer 5: 
+
+6. (2 marks) When Java first reaches Line A, how many frames are on the stack?
+
+Answer 6: 
+
+7. (2 marks) At Line A, how many references in total point to the Node with value 1?
+Count variables on the stack and fields on the heap.
+
+Answer 7: 
+
+8. (1 mark)     class Tank {
+      public int litres = 0;
+      public void fill(int n) { this.litres += n; }
+    }
+
+Another class does  tank.litres = -5;  Which idea would have prevented this?
+
+A: Liskov substitution   B: Overloading   C: Dynamic binding   D: Information hiding
+
+Answer 8: 
+
+9. (1 mark)     if (account.getBalance() >= 50) { account.setBalance(account.getBalance() - 50); }
+
+Which line follows "Tell, Don't Ask"?
+
+A: if (account.hasAtLeast(50)) { account.setBalance(account.getBalance() - 50); }
+B: account.withdraw(50);
+C: Account.withdraw(account.getBalance(), 50);
+
+Answer 9: 
+
+10. (2 marks) Questions 10 to 12 use these classes. Tablet <: Computer <: Device.
+
+    class Repair {
+      void fix(Device d)   { System.out.print("1"); }
+      void fix(Computer c) { System.out.print("2"); }
+    }
+
+    class QuickRepair extends Repair {
+      void fix(Device d) { System.out.print("3"); }
+      void fix(Tablet t) { System.out.print("4"); }
+    }
+
+    // inside main:
+    Repair r = new QuickRepair();
+    Device d = new Tablet();
+    Tablet t = new Tablet();
+
+What does  r.fix(t)  print?
+
+Answer 10: 
+
+11. (1 mark) What does  r.fix(d)  print?
+
+Answer 11: 
+
+12. (1 mark) What does  new QuickRepair().fix(t)  print?
+
+Answer 12: 
+
+13. (2 marks) Which of these compile?
+
+A: abstract class P { abstract int f() { return 1; } }
+B: abstract class P { int f() { return 1; } }
+C: interface P { int f(); }   class Q implements P { int f() { return 1; } }
+D: interface P { int f(); }   abstract class Q implements P { }
+
+Answer 13: 
+
+14. (1 mark) Java runs with its normal settings. What does this print?
+
+    Integer a = 5000;
+    Integer b = 5000;
+    System.out.println(a.equals(b) + " " + (a == b));
+
+Answer 14: 
+
+15. (2 marks) S <: T. Which of these are true in Java?
+
+A: S[] <: T[]
+B: T[] <: S[]
+C: Assigning an S[] to a T[] variable can lead to an exception later.
+D: ArrayList<S> <: ArrayList<T>
+
+Answer 15: 

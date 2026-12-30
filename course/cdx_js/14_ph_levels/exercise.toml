@@ -1,0 +1,34 @@
+title = "Codédex JS 14: pH Levels"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/14-ph-levels"]
+lesson = '''
+else if adds more cases. The first condition that is true wins.
+'''
+task = '''
+Make a const ph with the value 4. Print Basic if it is above 7, Acidic if it is below 7,
+and Neutral if it is exactly 7.
+'''
+hints = [
+  "Two conditions and an else.",
+  "Neutral is what remains.",
+  "if (ph > 7) ... else if (ph < 7) ... else ...",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AAcidic\\s*\\Z", message = "A ph of 4 is Acidic."}]
+
+[[codedex.swaps]]
+set = {ph = "7"}
+match = [{pattern = "\\ANeutral\\s*\\Z", message = "It should print  Neutral"}]
+
+[[codedex.swaps]]
+set = {ph = "8"}
+match = [{pattern = "\\ABasic\\s*\\Z", message = "It should print  Basic"}]

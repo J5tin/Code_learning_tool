@@ -1,0 +1,27 @@
+title = "Codédex C++ 28: Sum of Even, Product of Odd"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/28-sum-of-even-product-of-odd"]
+lesson = '''
+A sum starts at 0. A product starts at 1, because anything times 0 is 0.
+'''
+task = '''
+For {2, 4, 3, 6, 1, 9, 8, 0, 8, 5, 7, 3, 3}, print the sum of the even numbers and then the
+product of the odd ones, each on its own line.
+'''
+hints = [
+  "One loop with an if and an else.",
+  "Even means num % 2 == 0.",
+  "sum += n;  or  product *= n;",
+]
+needs = [
+  {pattern = "for\\s*\\(|while\\s*\\(", message = "Use a loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\b28\\n.*\\b8505\\s*\\Z", message = "It should print 28 and 8505."}]

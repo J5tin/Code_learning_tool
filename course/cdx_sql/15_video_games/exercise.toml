@@ -1,0 +1,28 @@
+title = "Codédex SQL 15: Video Games"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/15-video-games"]
+lesson = '''
+Three questions about one table show what this chapter can do.
+'''
+task = '''
+The table games has id, title, year, genre, language, players (in millions) and
+metascore. Write three statements:
+1. title, year and players of the game with the most players
+2. each language and how many games were written in it
+3. each genre and its average metascore
+'''
+hints = [
+  "Number 1 uses MAX(players) next to title and year.",
+  "Numbers 2 and 3 need GROUP BY.",
+  "SELECT language, COUNT(*) FROM games GROUP BY language;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["games"]
+wants = ["SELECT title, year, MAX(players) FROM games", "SELECT language, COUNT(*) FROM games GROUP BY language", "SELECT genre, AVG(metascore) FROM games GROUP BY genre"]

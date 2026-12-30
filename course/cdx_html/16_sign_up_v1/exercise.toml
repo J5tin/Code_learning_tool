@@ -1,0 +1,39 @@
+title = "Codédex HTML 16: Sign Up v1"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/16-sign-up-v1"]
+lesson = '''
+More types of input: email checks for an @, and password hides what you type.
+'''
+task = '''
+Make a form to sign up, with an h2, and three fields with a text in front of each: Username,
+Email and Password. Each has its fitting type. Add a submit button.
+'''
+hints = [
+  "type=\"text\", type=\"email\" and type=\"password\"",
+  "<br> puts each field on its own line.",
+  "<input type=\"submit\">",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"form h2\") !== \"\""
+message = "Put an h2 in the form."
+
+[[codedex.page]]
+code = "[\"text\", \"email\", \"password\"].every((type) => $$(`form input[type=${type}]`).length === 1)"
+message = "The form needs one input of each type: text, email and password."
+
+[[codedex.page]]
+code = "/username[\\s\\S]*email[\\s\\S]*password/i.test(text(\"form\"))"
+message = "Write Username, Email and Password in front of the fields."
+
+[[codedex.page]]
+code = "submits(\"form\")"
+message = "Add a submit button."

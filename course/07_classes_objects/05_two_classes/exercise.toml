@@ -1,0 +1,26 @@
+title = 'Objects working together'
+kind = "test"
+main = "CartTest"
+edit = "Cart.java"
+starter_fails = "tests"
+links = ["https://www.codedex.io/java/36-virtual-pet"]
+lesson = '''
+Objects can hold other objects. Each public class lives in its own file, and
+Java finds the others in the same folder.
+
+You can have an array of objects. It starts full of null, which means "no object
+here". Calling a method on null crashes with NullPointerException.
+'''
+task = '''
+Item.java is finished: read it, but do not change it. Complete Cart:
+
+    add(item)       stores the item in the next free place. Returns false, and
+                    stores nothing, if the cart is full
+    total()         the price of everything in the cart
+    mostExpensive() the name of the dearest item, or "nothing" if empty
+'''
+hints = [
+  'count says how many are stored, so the next free place is items[count].',
+  'Loop with i < count, not items.length, or you will meet null.',
+  'Ask an item with items[i].getPrice() and items[i].getName().',
+]

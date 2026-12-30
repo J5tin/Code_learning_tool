@@ -1,0 +1,45 @@
+title = "Codédex DSA 2: Data Structures"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/02-data-structures"]
+lesson = '''
+Three of Python's own structures:
+
+    ['a', 'b']                      list: in order, by position
+    {'name': 'Mei', 'age': 19}      dictionary: looks a value up by its key
+    {'a', 'b'}                      set: no order, and nothing twice
+'''
+task = '''
+Make and print these, in this order:
+
+    friends    a list with at least three names
+    song       a dictionary with the keys name, artist and year
+    places     a set with at least three places
+'''
+hints = [
+  "Dictionaries and sets both use curly brackets. A dictionary has a colon in each pair.",
+  "Look at the three lines in the lesson.",
+  "song = {'name': 'Swimming', 'artist': 'Flawed Mangoes', 'year': 2024}",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A\\[.+\\]\\n\\{.+:.+\\}\\n\\{.+\\}\\s*\\Z", message = "Print the list, the dictionary and the set, one on each line."}]
+
+[[codedex.calls]]
+code = "type(friends).__name__, type(song).__name__, type(places).__name__"
+gives = "('list', 'dict', 'set')"
+
+[[codedex.calls]]
+code = "sorted(song)"
+gives = "['artist', 'name', 'year']"
+
+[[codedex.calls]]
+code = "len(friends) >= 3 and len(places) >= 3"
+gives = "True"

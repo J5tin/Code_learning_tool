@@ -1,0 +1,39 @@
+title = 'Address or contents? Predict the output'
+kind = "predict"
+main = "peek.s"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = []
+lesson = '''
+    lea rax, nums[rip]      the ADDRESS of nums
+    mov rax, nums[rip]      the 8 bytes stored there
+
+Data directives lay values out one after another:
+
+    .quad  1, 2       8 bytes each
+    .long  1, 2       4 bytes each
+    .byte  1, 2       1 byte each
+
+x86 is little-endian: the lowest byte of a number is stored first. 0x0102 as a
+.long is the four bytes 02 01 00 00.
+
+Do not name a label byte, word or offset: those words already mean something in
+this syntax, and the assembler will quietly read the wrong address.
+'''
+task = '''
+show.c prints what each function returns. Write the five lines in prediction.txt.
+'''
+hints = [
+  'nums[rip + 8] is 8 bytes after nums, so it is the second .quad.',
+  'second reads the element at index 2 and adds it to the one at index 0.',
+  'low reads only the first stored byte of 0x0102, and next reads the byte after it.',
+]
+
+[[cases]]
+stdout = '''
+first 20
+second 40
+low 2
+next 1
+gap 36
+'''

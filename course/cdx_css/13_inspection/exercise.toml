@@ -1,0 +1,68 @@
+title = "Codédex CSS 13: Inspection"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/css/13-inspection"]
+lesson = '''
+Every element is a box, with four layers from inside to outside:
+
+    content    the text or picture
+    padding    space inside the border
+    border     the edge
+    margin     space outside the border
+
+width sets the content only. A box of width 100px, with 10px padding and a 2px border on both
+sides, is 124px wide in all. In your browser, right-click an element and choose Inspect to see
+its box.
+'''
+task = '''
+Answer the questions in quiz.txt with a word or a number.
+'''
+hints = [
+  "Padding and border count twice: left and right.",
+  "The background color of a box also covers its padding, but not its margin.",
+  "Draw the box on paper and add up.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Which layer is between the content and the border?
+'''
+answer = "padding"
+also = []
+why = "padding is inside the border, margin outside."
+
+[[questions]]
+name = "2"
+ask = '''
+A box has width 100px, padding 10px, border 5px. How wide is it from border to border?
+'''
+answer = "130"
+also = ["130px"]
+why = "100 + 2 * 10 + 2 * 5 = 130."
+
+[[questions]]
+name = "3"
+ask = '''
+Which property makes space between two boxes, outside of their borders?
+'''
+answer = "margin"
+also = []
+why = "margin is the outermost layer."
+
+[[questions]]
+name = "4"
+ask = '''
+The same box gets  box-sizing: border-box;  Then width counts from border to border. How wide
+is it now?
+'''
+answer = "100"
+also = ["100px"]
+why = "With border-box, padding and border are part of the width."
+
+[codedex]
+seen = "none"

@@ -1,0 +1,41 @@
+title = 'Keeping fields private'
+kind = "test"
+main = "AccountTest"
+edit = "Account.java"
+starter_fails = "reject"
+links = ["https://www.codedex.io/java/33-gravatia"]
+lesson = '''
+If a field is open, any code can break your object:
+
+    account.balance = -5000;
+
+private lets only code inside the same class use it. Others must go through your
+methods, which can check first:
+
+    private int balance;
+
+    public void deposit(int amount) { ... }
+    public int getBalance() { return balance; }
+
+This also checks what must NOT work: the checker tries to use the field from
+outside, and expects Java to refuse.
+'''
+task = '''
+Make balance private. Everything else already works.
+'''
+hints = [
+  'You only need to add one word.',
+  'It goes before the type of the field.',
+  'private int balance;',
+]
+
+[[rejects]]
+error = 'private access'
+code = '''
+class Client {
+  void cheat(Account account) {
+    account.balance = 1000000;
+  }
+}
+'''
+message = 'Other classes can still change balance directly.'

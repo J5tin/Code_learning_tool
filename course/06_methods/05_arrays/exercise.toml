@@ -1,0 +1,34 @@
+title = 'Methods that search arrays'
+kind = "test"
+main = "SearchTest"
+edit = "Search.java"
+starter_fails = "tests"
+links = ["https://www.codedex.io/java/30-voicemail"]
+lesson = '''
+A method can take an array and return an array:
+
+    public static int[] firstTwo(int[] values) {
+      return new int[] {values[0], values[1]};
+    }
+
+When searching, return as soon as you find something. Only after the whole loop
+can you be sure that it is missing:
+
+    for (int value : values) {
+      if (value == wanted) {
+        return true;
+      }
+    }
+    return false;
+'''
+task = '''
+    indexOf(values, wanted)    the first position of wanted, or -1 if missing
+    doubled(values)            a new array with every value times 2
+
+doubled must leave the original array unchanged.
+'''
+hints = [
+  'indexOf needs the position, so use a for loop with i, not for-each.',
+  'The return -1 goes after the loop, not in an else inside it.',
+  'doubled: int[] result = new int[values.length]; fill it in a loop; return result;',
+]

@@ -1,0 +1,38 @@
+title = "Codédex 10: Club Penguin"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/10-club-penguin"]
+lesson = '''
+A program often follows three steps: read input, work something out, print the result.
+Multiplying an int by a double gives a double.
+'''
+task = '''
+In Club Penguin, one coin is worth 0.0045 dollars. Ask how many coins the player has
+(a whole number), and print what they are worth:
+
+    How many coins do you have? 2000
+    You have: $9.0
+
+Keep the rate in a double variable.
+'''
+hints = [
+  "nextInt() reads a whole number.",
+  "dollars = coins * rate, and dollars must be a double.",
+  "System.out.println(\"You have: $\" + dollars);",
+]
+needs = [
+  {pattern = "double\\s+\\w+\\s*=\\s*0?\\.0045", message = "Keep the rate 0.0045 in a double variable."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "2000\n"
+match = [{pattern = "\\$\\s*9(\\.0+)?\\s*$", message = "2000 coins are worth $9.0"}]
+
+[[codedex.checks]]
+stdin = "100\n"
+match = [{pattern = "\\$\\s*0\\.4[45]", message = "100 coins are worth $0.45"}]

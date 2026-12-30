@@ -1,0 +1,52 @@
+title = "Codédex 32: Neopet"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/32-neopet"]
+lesson = '''
+A class describes a kind of object. Its fields say what each object remembers. A file
+may hold a second class, without the word public.
+'''
+task = '''
+Above Main, write a class Neopet with five fields and nothing else:
+
+    name, species, color     text
+    gender                   one character
+    hasScarf                 true or false
+
+Then print a big NEOPET banner from main: any text art, at least three lines.
+'''
+hints = [
+  "A field is a variable that you declare directly inside the class, not in a method.",
+  "class Neopet { String name; ... }",
+  "char gender;  and  boolean hasScarf;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = ".+\\n.+\\n.+", message = "Print a banner of at least three lines."}]
+
+[[codedex.calls]]
+code = "new Neopet().name"
+gives = "null"
+
+[[codedex.calls]]
+code = "new Neopet().species"
+gives = "null"
+
+[[codedex.calls]]
+code = "new Neopet().color"
+gives = "null"
+
+[[codedex.calls]]
+code = "(int) new Neopet().gender"
+gives = "0"
+
+[[codedex.calls]]
+code = "new Neopet().hasScarf"
+gives = "false"

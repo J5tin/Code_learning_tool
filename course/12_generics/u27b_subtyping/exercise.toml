@@ -1,0 +1,77 @@
+title = 'Unit 27: Subtyping with wildcards'
+kind = "verdict"
+main = "Client"
+edit = "answers.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/27-wildcard.html"]
+lesson = '''
+If S <: T, then:
+
+    List<S> and List<T>                      not related (invariant)
+    List<S>            <: List<? extends S>  <: List<? extends T>   (covariant)
+    List<T>            <: List<? super T>    <: List<? super S>     (contravariant)
+    List<anything>     <: List<?>
+
+List<?> is a list of one specific but unknown type, so you cannot add to it
+(except null). List<Object> is a list that accepts everything.
+'''
+task = '''
+Remember Integer <: Number <: Object. Write ok, error or crash for each snippet
+in answers.txt.
+'''
+hints = [
+  'Without a wildcard on the left, the type arguments must be identical.',
+  'With ? extends you may read but not add. With ? super you may add.',
+  'In E, what you take out of List<? super Integer> is only known to be an Object.',
+]
+
+[[snippets]]
+name = "A"
+verdict = "error"
+code = 'List<Number> list = new ArrayList<Integer>();'
+why = 'Invariant: List<Integer> is not a List<Number>.'
+
+[[snippets]]
+name = "B"
+verdict = "ok"
+code = '''
+List<? extends Number> list = new ArrayList<Integer>(List.of(1, 2));
+Number n = list.get(0);
+'''
+why = 'Whatever is inside is some kind of Number.'
+
+[[snippets]]
+name = "C"
+verdict = "error"
+code = '''
+List<? extends Number> list = new ArrayList<Integer>();
+list.add(5);
+'''
+why = 'The list might be a List<Double>, so adding an Integer is refused.'
+
+[[snippets]]
+name = "D"
+verdict = "ok"
+code = '''
+List<? super Integer> list = new ArrayList<Number>();
+list.add(5);
+'''
+why = 'Any list of a supertype of Integer accepts an Integer.'
+
+[[snippets]]
+name = "E"
+verdict = "error"
+code = '''
+List<? super Integer> list = new ArrayList<Number>(List.of(1));
+Integer i = list.get(0);
+'''
+why = 'It might be a List<Object>, so only Object is certain.'
+
+[[snippets]]
+name = "F"
+verdict = "ok"
+code = '''
+List<?> list = new ArrayList<String>(List.of("a"));
+Object o = list.get(0);
+'''
+why = 'Any list is a List<?>, and everything is an Object.'

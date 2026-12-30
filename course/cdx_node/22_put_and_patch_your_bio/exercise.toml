@@ -1,0 +1,53 @@
+title = "Codédex Node 22: PUT and PATCH Your Bio"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/22-put-and-patch-your-bio"]
+lesson = '''
+PUT replaces a thing as a whole. PATCH changes a part of it.
+'''
+task = '''
+Write a server on port 3000 with a variable bio, which starts as  I like cats.
+
+- GET answers with the bio
+- PUT replaces it by the text of the request, and answers with the new bio
+- PATCH adds a space and the text to the end, and answers with the new bio
+
+Other methods get status 404.
+'''
+hints = [
+  "Declare bio outside createServer, so that it stays.",
+  "PUT and PATCH both need the text, so collect the pieces for both, and decide in \"end\".",
+  "bio += \" \" + body;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.requests]]
+text = "^I like cats\\.$"
+message = "At the start, a GET should answer  I like cats."
+
+[[codedex.requests]]
+method = "PATCH"
+body = "And tea."
+text = "^I like cats\\. And tea\\.$"
+message = "PATCH should add a space and the new text to the end, and answer with the bio."
+
+[[codedex.requests]]
+method = "PUT"
+body = "I like dogs."
+text = "^I like dogs\\.$"
+message = "PUT should replace the whole bio."
+
+[[codedex.requests]]
+text = "^I like dogs\\.$"
+message = "After the PUT, a GET should answer with the new bio."
+
+[[codedex.requests]]
+method = "DELETE"
+status = "^404$"
+message = "Other methods should get status 404."

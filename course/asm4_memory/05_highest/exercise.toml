@@ -1,0 +1,26 @@
+title = 'Stage review: where is the highest?'
+kind = "test"
+main = "highest.s"
+edit = "highest.s"
+starter_fails = "compile"
+links = []
+lesson = '''
+int is 4 bytes in C and in Java. Reading one into a 64-bit register must keep
+its sign:
+
+    movsxd rax, dword ptr [rdi + rcx * 4]     4 bytes, sign kept
+
+Reading into eax clears the upper half, which turns -1 into a large positive
+number. That is a very common bug. Comparing 32-bit names, such as eax and edx,
+also works, because then only those 32 bits count.
+'''
+task = '''
+Write highest.s from a blank file. highest(temperatures, count) takes an array of
+4-byte ints and returns the INDEX of the highest one: the first, if several are
+equal. count is at least 1.
+'''
+hints = [
+  'Keep the best index in rax, starting at 0, and the best value in another register.',
+  'Start the loop at index 1. Only when the new value is greater, update both.',
+  'cmp r8d, edx followed by jle .Lskip leaves out values that are equal or lower.',
+]

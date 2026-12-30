@@ -1,0 +1,38 @@
+title = "Codédex C# 50: Banned Words"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/50-banned-words"]
+lesson = '''
+A string has methods, all with a capital: ToLower(), ToUpper(), Contains("...").
+'''
+task = '''
+The file has a message and a list of banned words. Print for each of the words whether the
+message contains it. Capital letters should make no difference:
+
+    Contains 'boo': True
+'''
+hints = [
+  "Turn the message into small letters first, once.",
+  "foreach (string word in bannedWords)",
+  "Console.WriteLine($\"Contains '{word}': {lower.Contains(word)}\");",
+]
+needs = [
+  {pattern = "\\.Contains\\(", message = "Use Contains."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AContains 'boo': (True|False)\\nContains 'silly': (True|False)\\nContains 'loser': (True|False)\\s*\\Z", message = "Print a line for each of the three words, as in the task."}]
+
+[[codedex.swaps]]
+set = {message = "\"BOO! That was a silly idea.\""}
+match = [{pattern = "\\AContains 'boo': True\\nContains 'silly': True\\nContains 'loser': False\\s*\\Z", message = "boo and silly are in the message, loser is not. Capital letters make no difference."}]
+
+[[codedex.swaps]]
+set = {message = "\"What a Loser...\""}
+match = [{pattern = "\\AContains 'boo': False\\nContains 'silly': False\\nContains 'loser': True\\s*\\Z", message = "Only loser is in this message. Capital letters make no difference."}]

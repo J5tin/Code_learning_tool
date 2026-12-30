@@ -1,0 +1,42 @@
+title = "Codédex C# 15: Basement Show"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/15-basement-show"]
+lesson = '''
+else if tests the next condition, only if the ones before it were false.
+'''
+task = '''
+Read the noise level of a concert, and print:
+
+    below 40        No complaints yet
+    40 to 70        The neighbors are getting annoyed
+    above 70        We're gonna get shut down!
+'''
+hints = [
+  "Start with the lowest level.",
+  "In the else if, you already know that the level is at least 40.",
+  "else if (noiseLevel <= 70)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "39\n"
+match = [{pattern = "\\ANo complaints yet\\s*\\Z", message = "39 is below 40."}]
+
+[[codedex.checks]]
+stdin = "40\n"
+match = [{pattern = "\\AThe neighbors are getting annoyed\\s*\\Z", message = "40 annoys the neighbors."}]
+
+[[codedex.checks]]
+stdin = "70\n"
+match = [{pattern = "\\AThe neighbors are getting annoyed\\s*\\Z", message = "70 still only annoys the neighbors."}]
+
+[[codedex.checks]]
+stdin = "71\n"
+match = [{pattern = "shut down!\\s*\\Z", message = "71 is too loud."}]

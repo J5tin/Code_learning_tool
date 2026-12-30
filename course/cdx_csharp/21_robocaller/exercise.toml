@@ -1,0 +1,29 @@
+title = "Codédex C# 21: Robocaller"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/21-robocaller"]
+lesson = '''
+A while loop can also count: give a counter a start, test it, and change it in the loop. If
+you forget to change it, the loop never ends.
+'''
+task = '''
+Print this line four times, with a while loop and a counter called count:
+
+    Your car's warranty is about to expire.
+'''
+hints = [
+  "Start with int count = 1;",
+  "while (count <= 4) { ... }",
+  "count++ goes at the end of the block.",
+]
+needs = [
+  {pattern = "while\\s*\\([^)]*count", message = "Use a while loop that tests count."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(Your car's warranty is about to expire\\.\\s*){4}\\Z", message = "It should print the line four times."}]

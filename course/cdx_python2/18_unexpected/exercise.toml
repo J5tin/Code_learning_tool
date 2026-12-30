@@ -1,0 +1,40 @@
+title = "Codédex Python+ 18: Unexpected"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/intermediate-python/18-unexpected"]
+lesson = '''
+A test can also check that something fails as it should:
+
+    with self.assertRaises(ValueError):
+      int('abc')
+'''
+task = '''
+The file has get_sqrt and divide. Write a class TestUnexpected with four tests:
+
+    test_sqrt               get_sqrt(144) is 12
+    test_sqrt_negative      get_sqrt(-1) raises ValueError
+    test_divide             divide(10, 4) is 2.5
+    test_divide_by_zero     divide(4, 0) raises ZeroDivisionError
+'''
+hints = [
+  "The call that fails goes inside the with block.",
+  "You do not raise anything yourself.",
+  "with self.assertRaises(ZeroDivisionError):  and then, indented,  divide(4, 0)",
+]
+needs = [
+  {pattern = "__name__", message = "Put  if __name__ == '__main__':  above unittest.main()."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.calls]]
+code = "tried = lambda name: __import__('unittest').TestCase.run(TestUnexpected(name)).wasSuccessful(); print(*[tried(n) for n in ('test_sqrt', 'test_sqrt_negative', 'test_divide', 'test_divide_by_zero')])"
+prints = "True True True True"
+
+[[codedex.calls]]
+code = "g = TestUnexpected.test_sqrt.__globals__; g['get_sqrt'] = lambda n: 0; g['divide'] = lambda a, b: 0; print(*[tried(n) for n in ('test_sqrt', 'test_sqrt_negative', 'test_divide', 'test_divide_by_zero')])"
+prints = "False False False False"

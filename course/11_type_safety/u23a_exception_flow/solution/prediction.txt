@@ -1,0 +1,8 @@
+after 1
+finally 1
+end 1
+caught two
+finally 2
+end 2
+finally 3
+main caught three

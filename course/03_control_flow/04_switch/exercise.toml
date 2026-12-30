@@ -1,0 +1,64 @@
+title = 'Choosing with switch'
+kind = "output"
+main = "Drinks"
+edit = "Drinks.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/15-coffee-order"]
+lesson = '''
+switch picks a branch by value:
+
+    switch (day) {
+      case 1:
+        System.out.println("Monday");
+        break;
+      case 2:
+        System.out.println("Tuesday");
+        break;
+      default:
+        System.out.println("Another day");
+    }
+
+Without break, Java carries on into the next case. That is called falling
+through. default runs when nothing matches.
+'''
+task = '''
+Ordering a drink prints several lines at once. Fix it, and add a default that
+prints "Not on the menu". The menu is: 1 Kopi, 2 Teh, 3 Milo.
+'''
+hints = [
+  'What happens after println in case 1? Is there anything to stop it?',
+  'Each case needs break; as its last line.',
+  'default: goes after case 3, just before the closing }.',
+]
+
+[[cases]]
+stdin = '''
+1
+'''
+stdout = '''
+Kopi
+'''
+
+[[cases]]
+stdin = '''
+2
+'''
+stdout = '''
+Teh
+'''
+
+[[cases]]
+stdin = '''
+3
+'''
+stdout = '''
+Milo
+'''
+
+[[cases]]
+stdin = '''
+9
+'''
+stdout = '''
+Not on the menu
+'''

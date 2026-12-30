@@ -1,0 +1,66 @@
+title = "Codédex Node 14: Deep Dive"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/nodejs/14-deep-dive"]
+lesson = '''
+Every answer has a status code: 200 means OK, 404 not found, 500 an error in the server. The
+headers say more about the answer, for example its type:
+
+    response.writeHead(200, { "Content-Type": "text/plain" });
+
+text/plain is ordinary text, and text/html a web page.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "Codes that start with 4 mean that the request was wrong, and with 5 that the server was.",
+  "The order is: request, then response.",
+  "The browser reads the Content-Type to decide how to show the answer.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+You ask for a page that does not exist. Which status code do you get?
+'''
+answer = "404"
+also = []
+why = "Not found is 404."
+
+[[questions]]
+name = "2"
+ask = '''
+And which one if all is well?
+'''
+answer = "200"
+also = []
+why = "200 means OK."
+
+[[questions]]
+name = "3"
+ask = '''
+A server sends <h1>Hi</h1> with the type text/plain. What does the browser show?
+A: a large heading Hi
+B: the text <h1>Hi</h1>, with the tags
+'''
+answer = "B"
+also = []
+why = "Only with text/html does the browser read the tags."
+choose = true
+
+[[questions]]
+name = "4"
+ask = '''
+http.createServer((a, b) => ...) What is the usual name of a?
+'''
+answer = "request"
+also = []
+why = "First comes the request, then the response."
+
+[codedex]
+seen = "none"

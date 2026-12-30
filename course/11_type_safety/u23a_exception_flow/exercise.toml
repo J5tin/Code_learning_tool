@@ -1,0 +1,39 @@
+title = 'Unit 23: Following an exception: predict the output'
+kind = "predict"
+main = "Flow"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/23-exception.html"]
+lesson = '''
+    try {
+      ...code that may throw...
+    } catch (IllegalArgumentException e) {
+      ...runs only if that kind of exception was thrown in the try...
+    } finally {
+      ...always runs...
+    }
+
+When an exception is thrown, the rest of the try is skipped. The first catch whose
+type fits runs. If none fits, the method ends (after its finally) and the caller
+gets the exception. If nobody catches it, the program crashes.
+'''
+task = '''
+Read Flow.java and write its output in prediction.txt.
+'''
+hints = [
+  'Follow one call at a time. test(1) throws nothing, so catch is skipped.',
+  'For 2, "after" is never printed, because throw leaves the try at once.',
+  "For 3, no catch in test fits. finally still runs, then main's catch takes over.",
+]
+
+[[cases]]
+stdout = '''
+after 1
+finally 1
+end 1
+caught two
+finally 2
+end 2
+finally 3
+main caught three
+'''

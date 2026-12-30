@@ -1,0 +1,37 @@
+title = "Codédex React 39: Paper Route"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/39-paper-route"]
+lesson = '''
+Routes and links can come from data, with map, like every other element.
+'''
+task = '''
+Make a map of a town from the places in the file: a nav with a Link for each place, and a Route for each that shows its
+name in an h2 and its text in a p.
+'''
+hints = [
+  "places.map((place) => <Link key={place.path} to={place.path}>{place.name}</Link>)",
+  "The Route elements can come from map as well, inside Routes.",
+  "One component Place with props is enough for all.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+router = true
+
+[[codedex.page]]
+code = "$$(\"nav a\").map((a) => text(a)).join() === \"House,Garden,School,Museum\" && text(\"h2\") === \"House\""
+message = "Show a link for each place, and the House at the start."
+
+[[codedex.page]]
+code = "(await click(button(\"Museum\")), text(\"h2\") + \"|\" + text(\"p\")) === \"Museum|Please do not touch the bones.\""
+message = "The link Museum should show the name and the text of the museum."
+
+[[codedex.page]]
+code = "(await click(button(\"Garden\")), text(\"p\")) === \"The tomatoes are ripe.\""
+message = "The link Garden should show the text of the garden."

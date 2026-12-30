@@ -1,0 +1,30 @@
+title = "Codédex C# 24: Mystery Machine"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/24-mystery-machine"]
+lesson = '''
+A total starts at 0 and grows in the loop: total += 5 is short for total = total + 5.
+'''
+task = '''
+Each of the 5 levers of a time machine adds 3 to timeDistortion. Pull them in a for loop, and
+print the result once, at the end:
+
+    Time distortion: 15
+'''
+hints = [
+  "Declare timeDistortion before the loop.",
+  "timeDistortion += 3; goes in the loop.",
+  "Print after the closing bracket of the loop.",
+]
+needs = [
+  {pattern = "for\\s*\\(", message = "Use a for loop."},
+  {pattern = "\\+=\\s*3|\\+\\s*3", message = "Add 3 in the loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\ATime distortion: 15\\s*\\Z", message = "It should print one line:  Time distortion: 15"}]

@@ -1,0 +1,32 @@
+title = "Codédex SQL 8: NYC Restaurants"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/08-nyc-restaurants"]
+lesson = '''
+Text in a condition goes in single quotes: WHERE cuisine = 'Thai'
+'''
+task = '''
+The table restaurants has id, name, cuisine, neighborhood and price ('$' to '$$$'). Write
+seven statements, in this order:
+1. everything
+2. each cuisine once
+3. the Chinese restaurants, all columns
+4. the Italian ones, all columns
+5. those in Greenpoint, all columns
+6. the cheap ones, with price '$', all columns
+7. the expensive ones, with price '$$$', all columns
+'''
+hints = [
+  "Numbers 3 to 7 have the same shape; only the condition changes.",
+  "Number 2 needs DISTINCT.",
+  "SELECT * FROM restaurants WHERE price = '$';",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["restaurants"]
+wants = ["SELECT * FROM restaurants", "SELECT DISTINCT cuisine FROM restaurants", "SELECT * FROM restaurants WHERE cuisine = 'Chinese'", "SELECT * FROM restaurants WHERE cuisine = 'Italian'", "SELECT * FROM restaurants WHERE neighborhood = 'Greenpoint'", "SELECT * FROM restaurants WHERE price = '$'", "SELECT * FROM restaurants WHERE price = '$$$'"]

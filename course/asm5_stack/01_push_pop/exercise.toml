@@ -1,0 +1,33 @@
+title = 'The stack: predict the output'
+kind = "predict"
+main = "stack.s"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = []
+lesson = '''
+rsp points at the top of the stack. The stack grows DOWN, to lower addresses:
+
+    push rax      rsp = rsp - 8, then store rax at [rsp]
+    pop  rcx      load rcx from [rsp], then rsp = rsp + 8
+
+The last value in is the first one out. call pushes the address to come back to,
+and ret pops it. So at your ret, rsp must be exactly where it was when your
+function started, or you "return" to a random place.
+'''
+task = '''
+show.c calls each function and prints the result. Write the four lines in
+prediction.txt.
+'''
+hints = [
+  'In swap, the first pop gets the value that was pushed last.',
+  '[rsp + 8] is the value pushed just before the top one.',
+  'In depth, two pushes move rsp down by 16. The subtraction is old minus new.',
+]
+
+[[cases]]
+stdout = '''
+swap -65
+under 22
+depth 16
+changed 7
+'''

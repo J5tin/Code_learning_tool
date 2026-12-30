@@ -1,0 +1,84 @@
+Write each answer after "Answer N:" and save. Spaces do not matter, but capitals do.
+
+1. What does this give?
+
+    Stream.iterate(1, x -> x + 1)
+        .map(i -> Stream.of(1, 1, i))
+        .limit(4)
+        .distinct()
+        .count()
+
+Answer 1: 
+
+2. The same with flatMap:
+
+    Stream.iterate(1, x -> x + 1)
+        .flatMap(i -> Stream.of(1, 1, i))
+        .limit(6)
+        .distinct()
+        .count()
+
+Answer 2: 
+
+3. Which of these end?
+
+A: Stream.generate(() -> 0).distinct().count()
+B: Stream.generate(() -> 0).anyMatch(x -> x == 0)
+C: Stream.generate(() -> 0).allMatch(x -> x == 0)
+D: Stream.generate(() -> 0).takeWhile(x -> x > 5).count()
+
+Answer 3: 
+
+4. What does this print? Everything is on one line.
+
+    Stream.of(1, 2, 3, 4, 5, 6)
+        .filter(x -> { System.out.print("f" + x + " "); return x % 2 == 0; })
+        .map(x -> { System.out.print("m" + x + " "); return x * 10; })
+        .limit(2)
+        .forEach(x -> { });
+
+Answer 4: 
+
+5. What does this give?
+
+    Stream.of(1, 2, 3, 4).reduce(0, (a, x) -> 2 * a + x)
+
+Answer 5: 
+
+6.     class Clip {                                    // keeps numbers from going below 0
+      private final int v;
+      private Clip(int v) { this.v = v; }
+      static Clip of(int v) { return new Clip(v); }
+      Clip flatMap(Function<Integer, Clip> f) { return f.apply(Math.max(0, this.v)); }
+    }
+
+Which laws does Clip break?  A: left identity   B: right identity   C: associativity
+
+A law must hold for EVERY Clip, including Clip.of(-1).
+Write every letter that fits.
+
+Answer 6: 
+
+7.     class Steps {                                   // counts the steps taken
+      final int v;
+      final int n;
+      Steps(int v, int n) { this.v = v; this.n = n; }
+      static Steps of(int v) { return new Steps(v, 1); }
+      Steps flatMap(Function<Integer, Steps> f) {
+        Steps next = f.apply(this.v);
+        return new Steps(next.v, this.n + next.n);
+      }
+    }
+
+Which laws does Steps break?  A: left identity   B: right identity   C: associativity
+
+Answer 7: 
+
+8. How many times is "work" printed?
+
+    Producer<Integer> s = () -> { System.out.println("work"); return 1; };
+    Lazy<Integer> a = Lazy.of(s);
+    Lazy<Integer> b = Lazy.of(s);
+    int total = a.get() + a.get() + b.get() + s.produce();
+
+Answer 8: 

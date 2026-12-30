@@ -1,0 +1,56 @@
+title = 'Loops inside loops'
+kind = "output"
+main = "Stairs"
+edit = "Stairs.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/20-playing-cards"]
+lesson = '''
+A loop can hold another loop. The inner one runs completely for every round of
+the outer one:
+
+    for (int row = 1; row <= 2; row++) {
+      for (int col = 1; col <= 3; col++) {
+        System.out.print("*");
+      }
+      System.out.println();
+    }
+
+This prints two rows of ***. The inner limit can depend on the outer variable.
+'''
+task = '''
+Read n and print a staircase of n rows. Row 1 has one #, row 2 has two, and so
+on. For n = 3:
+
+    #
+    ##
+    ###
+
+The program prints a square at the moment.
+'''
+hints = [
+  'How many # does row 1 need? Row 2? Which variable has that number?',
+  "Only the inner loop's limit has to change.",
+  'for (int col = 1; col <= row; col++)',
+]
+
+[[cases]]
+stdin = '''
+3
+'''
+stdout = '''
+#
+##
+###
+'''
+
+[[cases]]
+stdin = '''
+5
+'''
+stdout = '''
+#
+##
+###
+####
+#####
+'''

@@ -1,0 +1,43 @@
+title = "Codédex C++ 18: Trivia Quiz"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/18-trivia-quiz"]
+lesson = '''
+Compare a std::string with ==. That is fine in C++, unlike in Java. cin >> reads one word.
+'''
+task = '''
+Make a quiz with three questions. The answers to 1 and 2 are numbers, the answer to 3 is
+a word:
+
+    Q1 The longest river?      1) Missouri  2) Nile  3) Amazon      (2)
+    Q2 Bones in the body?      1) 92        2) 150   3) 206         (3)
+    Q3 A food that never spoils?                                    (honey or Honey)
+
+After each answer print  Correct!  or  Sorry.  At the end print the score:
+
+    You got 2 out of 3
+'''
+hints = [
+  "Start int score = 0; and do score++; for a right answer.",
+  "Q3 needs a std::string, and || between the two spellings.",
+  "if (answer3 == \"honey\" || answer3 == \"Honey\")",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "2\n3\nhoney\n"
+match = [{pattern = "Correct![\\s\\S]*Correct![\\s\\S]*Correct![\\s\\S]*You got 3 out of 3", message = "Three right answers give 3 out of 3."}]
+
+[[codedex.checks]]
+stdin = "1\n3\nHoney\n"
+match = [{pattern = "Sorry[\\s\\S]*Correct![\\s\\S]*Correct![\\s\\S]*You got 2 out of 3", message = "1, 3 and Honey give 2 out of 3."}]
+
+[[codedex.checks]]
+stdin = "2\n1\nmilk\n"
+match = [{pattern = "Correct![\\s\\S]*Sorry[\\s\\S]*Sorry[\\s\\S]*You got 1 out of 3", message = "2, 1 and milk give 1 out of 3."}]

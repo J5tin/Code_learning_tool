@@ -1,0 +1,49 @@
+title = "Codédex C++ 15: Levels and Ranks"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/15-levels-and-ranks"]
+lesson = '''
+else if tests from the top, and the first match wins. So each test only needs an upper
+limit.
+'''
+task = '''
+Ask for a level (a whole number, 1 or more) and print the rank:
+
+    1-5 Bronze    6-10 Silver    11-15 Gold    16-20 Platinum    21 and up Diamond
+'''
+hints = [
+  "Below 6 is Bronze. What is below 11, if it was not Bronze?",
+  "Four tests and an else.",
+  "if (level < 6) ... else if (level < 11) ... else if (level < 16) ...",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "5\n"
+match = [{pattern = "Bronze\\s*\\Z", message = "Level 5 is Bronze."}]
+
+[[codedex.checks]]
+stdin = "6\n"
+match = [{pattern = "Silver\\s*\\Z", message = "Level 6 is Silver."}]
+
+[[codedex.checks]]
+stdin = "10\n"
+match = [{pattern = "Silver\\s*\\Z", message = "Level 10 is Silver."}]
+
+[[codedex.checks]]
+stdin = "11\n"
+match = [{pattern = "Gold\\s*\\Z", message = "Level 11 is Gold."}]
+
+[[codedex.checks]]
+stdin = "20\n"
+match = [{pattern = "Platinum\\s*\\Z", message = "Level 20 is Platinum."}]
+
+[[codedex.checks]]
+stdin = "21\n"
+match = [{pattern = "Diamond\\s*\\Z", message = "Level 21 is Diamond."}]

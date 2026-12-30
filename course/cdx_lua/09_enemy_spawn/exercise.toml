@@ -1,0 +1,33 @@
+title = "Codédex Lua 9: Enemy Spawn"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/09-enemy-spawn"]
+lesson = '''
+A for loop has a start, an end (included), and if you like a step:
+
+    for i = 1, 3 do ... end           1 2 3
+    for i = 10, 0, -5 do ... end      10 5 0
+'''
+task = '''
+Count down from 3 to 1. Each enemy has 30 health for its number:
+
+    Enemy #3 spawned with 90 HP
+    Enemy #2 spawned with 60 HP
+    Enemy #1 spawned with 30 HP
+'''
+hints = [
+  "The step is -1.",
+  "for i = 3, 1, -1 do",
+  "print(\"Enemy #\" .. i .. \" spawned with \" .. i * 30 .. \" HP\")",
+]
+needs = [
+  {pattern = "for\\b", message = "Use a for loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AEnemy #3 spawned with 90 HP\\nEnemy #2 spawned with 60 HP\\nEnemy #1 spawned with 30 HP\\s*\\Z", message = "Compare the three lines with those in the task."}]

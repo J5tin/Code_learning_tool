@@ -1,0 +1,41 @@
+title = 'Unit 38: Going parallel safely'
+kind = "test"
+main = "SurveyTest"
+edit = "Survey.java"
+starter_fails = "source"
+links = ["https://nus-cs2030s.github.io/2627-s1/38-parallel.html"]
+lesson = '''
+Concurrent: several tasks are in progress, perhaps by taking turns on one
+processor. Parallel: several really run at the same moment. All parallel programs
+are concurrent, but not the other way round.
+
+.parallel() splits a stream over several threads. The answer stays correct only
+if the lambdas
+
+- do not interfere: they do not change the source,
+- are stateless: they do not depend on anything that may change,
+- have no side effects, such as adding to a shared list or counter.
+
+If two threads do count++ together, one of the updates may be lost.
+'''
+task = '''
+Both methods work, but only one thread at a time. Rewrite each as one parallel
+stream pipeline without side effects:
+
+    countLong(words)      how many words have more than 4 letters
+    squares(n)            the squares of 1 to n, in order
+'''
+hints = [
+  'Do not count or add by hand. Let count() and toList() do it: they are safe.',
+  'words.parallelStream(), or .stream().parallel()',
+  'squares: IntStream.rangeClosed(1, n).parallel().mapToObj(x -> x * x).toList()',
+]
+
+[[needs]]
+pattern = '\bfor\s*\(|\bwhile\s*\(|forEach|\.add\(|\+\+'
+message = 'No loops, forEach, add or ++: those are how parallel code goes wrong.'
+absent = true
+
+[[needs]]
+pattern = '(?s)parallel.*parallel'
+message = 'Make both pipelines parallel.'

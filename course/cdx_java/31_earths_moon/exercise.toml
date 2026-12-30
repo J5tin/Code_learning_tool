@@ -1,0 +1,43 @@
+title = "Codédex 31: Earth's Moon"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/31-earths-moon"]
+lesson = '''
+A method that returns a value lets main decide what to do with the answer.
+'''
+task = '''
+Gravity is 9.81 on Earth and 1.62 on the Moon. Write a method that returns what someone
+weighs on the Moon, which is weight * (1.62 / 9.81):
+
+    public static double earthMoonWeight(String name, int weight, String unit)
+
+Call it from main and print a sentence with the name, both weights and the unit:
+
+    Hi Max! Your weight on Earth is 30lbs and on the moon it is about 4.95lbs.
+
+(You do not have to round. The method does not use name and unit. That is how Codédex
+has it.)
+'''
+hints = [
+  "The method only calculates and returns. main does the printing.",
+  "Keep the answer in main: double moonWeight = earthMoonWeight(name, 30, unit);",
+  "return weight * (1.62 / 9.81);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\d+[\\s\\S]*\\d+\\.\\d+", message = "Print a sentence with both weights."}]
+
+[[codedex.calls]]
+code = "Math.round(Main.earthMoonWeight(\"A\", 981, \"kg\"))"
+gives = "162"
+
+[[codedex.calls]]
+code = "Math.round(Main.earthMoonWeight(\"A\", 0, \"kg\"))"
+gives = "0"

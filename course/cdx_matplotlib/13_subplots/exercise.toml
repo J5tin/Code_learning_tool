@@ -1,0 +1,51 @@
+title = "Codédex Matplotlib 13: Subplots"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/13-subplots"]
+lesson = '''
+plt.subplots(rows, columns) puts several plots in one picture. axes is then an array:
+
+    fig, axes = plt.subplots(2, 1)
+    axes[0].bar(...)
+    axes[1].bar(...)
+
+plt.tight_layout() keeps them from overlapping.
+'''
+task = '''
+Draw a bar chart for each student, one below the other: 3 rows, 1 column. The title of each is
+the name of the student, and the label of its y axis is Score.
+'''
+hints = [
+  "axes[0], axes[1] and axes[2]",
+  "A loop is shorter: for ax, name in zip(axes, [\"Mei\", \"Arjun\", \"Lena\"]):",
+  "ax.bar(df[\"exam\"], df[name]) and ax.set_title(name)",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.calls]]
+code = "print((len(plt.gcf().axes), len({round(float(a.get_position().x0), 2) for a in plt.gcf().axes})))"
+match = "\\(3, 1\\)"
+message = "Make 3 rows and 1 column with plt.subplots."
+
+[[codedex.calls]]
+code = "print([a.get_title() for a in plt.gcf().axes])"
+match = "\\['Mei', 'Arjun', 'Lena'\\]"
+message = "The titles should be Mei, Arjun and Lena, in this order."
+
+[[codedex.calls]]
+code = "print([[int(p.get_height()) for p in a.patches] for a in plt.gcf().axes])"
+match = "\\[\\[90, 85, 80\\], \\[85, 87, 82\\], \\[88, 90, 84\\]\\]"
+message = "Each plot needs the three scores of its own student, as bars."
+
+[[codedex.calls]]
+code = "print([a.get_ylabel() for a in plt.gcf().axes])"
+match = "\\['Score', 'Score', 'Score'\\]"
+message = "The label of each y axis should be Score."

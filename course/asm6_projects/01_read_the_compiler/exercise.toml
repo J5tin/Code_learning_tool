@@ -1,0 +1,38 @@
+title = 'Reading what a compiler wrote: predict the output'
+kind = "predict"
+main = "mystery.s"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://godbolt.org"]
+lesson = '''
+Compilers write assembly all day. To see it for your own C code:
+
+    gcc -O1 -S -masm=intel -o - file.c
+
+They like short forms:
+
+    test edi, edi / je     is it zero?
+    lea                    sums and small multiplications
+    cmovl rax, rdx         mov, but only if the last comparison said "less"
+    shl, sar               multiply or divide by 2, 4, 8 ...
+    xor eax, eax           zero
+
+To understand such code, name each register, then write one line of Java for each
+instruction. Try it with real numbers.
+'''
+task = '''
+mystery.s holds three functions in that style. show.c calls each of them. Write
+the output in prediction.txt.
+'''
+hints = [
+  'a: 6 is copied, then rdi * 4 + rdi gives 30, and that is doubled.',
+  'b keeps the smaller or larger of two numbers. Look at which one cmovl replaces.',
+  'c: rax starts at 0. Each turn adds the lowest bit of rdi, then rdi is halved. What does that count?',
+]
+
+[[cases]]
+stdout = '''
+a 60
+b 3 3
+c 3 2
+'''

@@ -1,0 +1,35 @@
+title = "Codédex Lua 20: Spells"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/20-spells"]
+lesson = '''
+The same pattern again, so that it sticks. A method can take other values besides self.
+'''
+task = '''
+Write a class Spell whose new takes name, damage and manaCost. Its method cast(caster,
+target) prints two lines:
+
+    Wizard casts Fireball on Goblin!
+    It deals 30 damage and costs 20 mana.
+
+Make two spells and cast both.
+'''
+hints = [
+  "Start with  Spell = {}  and  Spell.__index = Spell",
+  "caster and target are parameters, the rest comes from self.",
+  "fireball = Spell:new(\"Fireball\", 30, 20)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(.+ casts .+ on .+!\\nIt deals \\d+ damage and costs \\d+ mana\\.\\s*){2}\\Z", message = "Cast two spells, with two lines each, as in the task."}]
+
+[[codedex.calls]]
+code = "local a, b = Spell:new(\"Zap\", 1, 2), Spell:new(\"Boom\", 3, 4); a:cast(\"Mei\", \"Rat\")"
+prints = "Mei casts Zap on Rat!\nIt deals 1 damage and costs 2 mana."

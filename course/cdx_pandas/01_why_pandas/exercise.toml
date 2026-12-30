@@ -1,0 +1,32 @@
+title = "Codédex pandas 1: Why pandas?"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/pandas/01-why-pandas"]
+lesson = '''
+pandas works with tables. A table is called a DataFrame. In the notebook of Codédex you see a
+table by typing its name; in a file you need print.
+'''
+task = '''
+Print the DataFrame movies, and then its shape: the number of rows and columns.
+'''
+hints = [
+  "print(movies)",
+  "shape has no round brackets.",
+  "print(movies.shape)",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "title +year +rating[\\s\\S]*Coco[\\s\\S]*\\(4, 3\\)\\s*\\Z", message = "Print the table, and then its shape, (4, 3)."}]
+
+[[codedex.calls]]
+code = "shown_(movies, movies.shape)"
+match = "True"
+message = "Print the whole table movies, and then its shape."

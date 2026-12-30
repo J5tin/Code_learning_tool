@@ -1,0 +1,51 @@
+title = "Codédex Phaser 8: Onward, Hero"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/08-onward-hero"]
+lesson = '''
+A spritesheet is one picture with many small ones (frames) in a row, all of the same size. Load it in preload with the size
+of one frame, and add it in create as a sprite, not as an image:
+
+    this.load.spritesheet("bird", address, { frameWidth: 20, frameHeight: 24 });
+    const bird = this.add.sprite(100, 100, "bird");
+
+An animation shows some of the frames one after the other:
+
+    this.anims.create({
+      key: "fly",
+      frames: this.anims.generateFrameNumbers("bird", { start: 0, end: 5 }),
+      frameRate: 10,
+      repeat: -1,          for ever
+    });
+
+    bird.play("fly");
+'''
+task = '''
+Load the hero as a spritesheet (its frames are 32 wide and 48 high). The frames 5 to 8 show it walking to the right: make
+the animation walk-right, 10 frames a second, for ever. Add the hero as a sprite at 400, 300, and play it.
+'''
+hints = [
+  "this.load.spritesheet(\"hero\", address, { frameWidth: 32, frameHeight: 48 });",
+  "Only a sprite can be animated: this.add.sprite, not image.",
+  "Create the animation before you play it.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.loaded.hero?.kind === \"sheet\" && T.loaded.hero.frameWidth === 32 && T.loaded.hero.frameHeight === 48"
+message = "Load hero as a spritesheet, with frames of 32 by 48."
+
+[[codedex.page]]
+code = "T.animations[\"walk-right\"]?.frames + \"\" === \"5,6,7,8\" && T.animations[\"walk-right\"].frameRate === 10 && T.animations[\"walk-right\"].repeat === -1"
+message = "The animation walk-right should have the frames 5 to 8, 10 a second, repeated for ever (-1)."
+
+[[codedex.page]]
+code = "T.seen(\"hero\")[0]?.kind === \"sprite\" && T.seen(\"hero\")[0].playing === \"walk-right\""
+message = "Add the hero as a sprite, and play walk-right."

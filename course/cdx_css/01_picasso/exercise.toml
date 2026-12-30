@@ -1,0 +1,43 @@
+title = "Codédex CSS 1: Picasso"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/01-picasso"]
+lesson = '''
+CSS (Cascading Style Sheets) says how a page looks. It lives in its own file, styles.css, and
+index.html fetches it with this line in its head:
+
+    <link href="styles.css" rel="stylesheet" />
+
+A rule names what it is about, and then sets properties: h1 { color: red; }
+
+In this course you edit styles.css. Open index.html in your browser to see the result, and
+press F5 after each change.
+'''
+task = '''
+A pizza shop has a page, but no colors. In styles.css, give the body a background-color of
+your choice, and the h1 another color.
+'''
+hints = [
+  "Two rules, one for body and one for h1.",
+  "Each line ends with a semicolon.",
+  "body { background-color: cornsilk; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "css(\"body\", \"background-color\") !== \"transparent\""
+message = "Give the body a background-color."
+
+[[codedex.page]]
+code = "css(\"h1\", \"color\") !== \"\""
+message = "Give the h1 a color."
+
+[[codedex.page]]
+code = "css(\"h1\", \"color\") !== css(\"p\", \"color\")"
+message = "The h1 should have a color of its own."

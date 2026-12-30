@@ -1,0 +1,35 @@
+title = "Codédex JS 13: Good Afternoon"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/13-good-afternoon"]
+lesson = '''
+else runs when the condition is false, so exactly one of the two blocks runs.
+'''
+task = '''
+Make a variable hour with 15. Before 12, print Good morning. Otherwise print:
+
+    Good afternoon
+'''
+hints = [
+  "Start from the code of the previous task.",
+  "else has no condition.",
+  "if (hour < 12) { ... } else { ... }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AGood afternoon.*\\s*\\Z", message = "With hour at 15, it should print  Good afternoon"}]
+
+[[codedex.swaps]]
+set = {hour = "11"}
+match = [{pattern = "\\AGood morning.*\\s*\\Z", message = "11 is before 12, so it should print  Good morning"}]
+
+[[codedex.swaps]]
+set = {hour = "12"}
+match = [{pattern = "\\AGood afternoon.*\\s*\\Z", message = "12 is not before 12, so it should print  Good afternoon"}]

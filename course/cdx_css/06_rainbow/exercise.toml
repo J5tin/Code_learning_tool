@@ -1,0 +1,41 @@
+title = "Codédex CSS 6: Rainbow"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/06-rainbow"]
+lesson = '''
+Here are three ways to write a color:
+
+    green                 one of about 140 names
+    rgb(0, 128, 0)        red, green and blue, each from 0 to 255
+    #008000               the same three numbers, in base 16
+'''
+task = '''
+Color the three headings by their ids, each in another way:
+- first-color: green, by its name
+- second-color: purple, with rgb (128 red, no green, 128 blue)
+- third-color: orange, as #ffa500
+'''
+hints = [
+  "The property for the color of text is color.",
+  "rgb(128, 0, 128)",
+  "#third-color { color: #ffa500; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "css(\"#first-color\", \"color\") === \"green\""
+message = "first-color should be green, by its name."
+
+[[codedex.page]]
+code = "css(\"#second-color\", \"color\").replace(/[\\s,]+/g, \" \").replace(\"( \", \"(\") === \"rgb(128 0 128)\""
+message = "second-color should be  rgb(128, 0, 128)"
+
+[[codedex.page]]
+code = "css(\"#third-color\", \"color\") === \"#ffa500\""
+message = "third-color should be  #ffa500"

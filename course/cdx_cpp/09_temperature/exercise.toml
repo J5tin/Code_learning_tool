@@ -1,0 +1,27 @@
+title = "Codédex C++ 9: Temperature"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/09-temperature"]
+lesson = '''
+As in Java, dividing two ints drops the rest: 7 / 2 is 3. With a double it is 3.5.
+'''
+task = '''
+Turn 63 °F into Celsius with C = (F - 32) / 1.8. Use two doubles, fahrenheit and celsius,
+and print a sentence that contains the answer.
+'''
+hints = [
+  "Keep the brackets.",
+  "You can chain text and numbers with <<",
+  "std::cout << \"It is \" << celsius << \" °C.\\n\";",
+]
+needs = [
+  {pattern = "celsius\\s*=[^;]*fahrenheit", message = "Work out celsius from fahrenheit."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "17\\.22", message = "63 °F is about 17.22 °C."}]

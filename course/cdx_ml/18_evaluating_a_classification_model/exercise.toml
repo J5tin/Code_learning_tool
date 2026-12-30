@@ -1,0 +1,40 @@
+title = "Codédex ML 18: Evaluating a Classification Model"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/18-evaluating-a-classification-model"]
+lesson = '''
+Accuracy is the share of right answers. It can mislead: if 99 of 100 people are healthy, always
+saying "healthy" gives 99%. So look at one kind more closely:
+
+    precision = of those the model called sick, how many are?
+    recall    = of those who are sick, how many did it find?
+'''
+task = '''
+Write accuracy(actual, predicted), precision(actual, predicted) and recall(actual, predicted). 1
+means sick, 0 healthy. If nobody was called sick, precision is 0; if nobody is sick, recall is 0.
+Print the three for the data in the file.
+'''
+hints = [
+  "Count the hits first: actual and predicted are both 1.",
+  "precision = hits / predicted.count(1)",
+  "recall = hits / actual.count(1)",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*0\\.7\\n.*0\\.66\\d*\\n.*0\\.5\\s*\\Z", message = "It should print 0.7, about 0.67 and 0.5."}]
+
+[[codedex.calls]]
+code = "float(accuracy([1, 0], [1, 1])), float(precision([1, 0], [1, 1])), float(recall([1, 0], [1, 1]))"
+gives = "(0.5, 0.5, 1.0)"
+
+[[codedex.calls]]
+code = "float(precision([1, 0], [0, 0])), float(recall([0, 0], [1, 0]))"
+gives = "(0.0, 0.0)"

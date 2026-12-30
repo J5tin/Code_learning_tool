@@ -1,0 +1,28 @@
+title = "Codédex C++ 7: Declaration"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/07-declaration-of-independence"]
+lesson = '''
+You can declare a variable first and give it a value later. Do not read it
+before that: Java refuses to compile that, but C++ may let it through with a random value.
+'''
+task = '''
+Declare an int called independence without a value. On the next line, set it to 1776.
+Then print it.
+'''
+hints = [
+  "Declaring:  int independence;",
+  "Setting does not repeat the type.",
+  "independence = 1776;",
+]
+needs = [
+  {pattern = "int\\s+independence\\s*;[\\s\\S]*independence\\s*=\\s*1776", message = "First declare it without a value, then set it."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "^1776\\s*$", message = "It should print 1776."}]

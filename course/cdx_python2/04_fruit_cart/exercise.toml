@@ -1,0 +1,43 @@
+title = "Codédex Python+ 4: Fruit Cart"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-python/04-fruit-cart"]
+lesson = '''
+Sets work as in maths:
+
+    a | b    in a or b (union)
+    a & b    in both (intersection)
+    a - b    in a but not in b (difference)
+'''
+task = '''
+Make two sets, my_fruits and friend_fruits, with at least three fruits each and at least
+one in common. Work out union_result, intersection_result, and difference_result (mine but
+not my friend's). Print the three, one on each line.
+'''
+hints = [
+  "Sets use curly brackets without colons.",
+  "The order in which a set prints can change. That is normal.",
+  "difference_result = my_fruits - friend_fruits",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\{.+\\}\\n.*\\{.+\\}\\n.*(\\{.+\\}|set\\(\\))", message = "Print the three results, one on each line."}]
+
+[[codedex.calls]]
+code = "union_result == my_fruits | friend_fruits"
+gives = "True"
+
+[[codedex.calls]]
+code = "intersection_result == my_fruits & friend_fruits and len(intersection_result) >= 1"
+gives = "True"
+
+[[codedex.calls]]
+code = "difference_result == my_fruits - friend_fruits"
+gives = "True"

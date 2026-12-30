@@ -1,0 +1,39 @@
+title = 'Stage review: build Maybe yourself'
+kind = "test"
+main = "MaybeTest"
+edit = "Maybe.java"
+starter_fails = "compile"
+lint = "unchecked,rawtypes"
+links = ["https://nus-cs2030s.github.io/2627-s1/30-nested-classes.html", "https://nus-cs2030s.github.io/2627-s1/32-box-maybe.html"]
+lesson = '''
+Maybe combines the ideas of this stage: immutability, factory methods, private
+nested classes, wildcards and functions as values.
+
+The elegant design uses polymorphism instead of ifs: an abstract class Maybe with
+two private nested children, Some and None. Each child does the right thing.
+
+none() returns one shared object. Casting it to Maybe<T> needs the same care as in
+unit 26, and is safe because None never holds a value.
+'''
+task = '''
+From a blank file, write abstract class Maybe<T>:
+
+    static of(value)       none for null, otherwise some
+    static some(value)     may hold null as well
+    static none()          always the same object
+    map(f)                 some(f(value)), or none
+    filter(c)              this if it is none or passes, otherwise none
+    flatMap(f)             f returns a Maybe. The result is not nested
+    orElse(other)          the value, or other
+    orElseGet(producer)    the value, or what the producer makes. The producer
+                           must not run if there is a value
+    toString()             "[value]" or "[]"
+
+Use PECS for the parameters. Warnings count as errors. Try it without opening the
+Maybe.java that came with the previous exercise.
+'''
+hints = [
+  'private static class None extends Maybe<Object>, and private static class Some<T> extends Maybe<T>.',
+  'public abstract <R> Maybe<R> map(Transformer<? super T, ? extends R> f); and the same idea for the others.',
+  "flatMap's parameter is Transformer<? super T, ? extends Maybe<? extends R>>. Its result needs an unchecked cast to Maybe<R>, on a local variable.",
+]

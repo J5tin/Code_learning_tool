@@ -1,0 +1,35 @@
+title = "Codédex C# 32: Emotional Support Plushie"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/32-emotional-support-plushie"]
+lesson = '''
+foreach goes over the elements themselves, without positions:
+
+    foreach (string pet in pets)
+    {
+      Console.WriteLine(pet);
+    }
+'''
+task = '''
+Make an array toys with at least six toys, and print them all with a loop, each with its
+number in front, from 1 on:
+
+    1. Teddy bear
+'''
+hints = [
+  "With a for loop, the number is i + 1.",
+  "Brackets: (i + 1) + \". \" + toys[i]",
+  "Without the brackets, the 1 would be joined as text.",
+]
+needs = [
+  {pattern = "string\\[\\]\\s+toys", message = "Make a string array called toys."},
+  {pattern = "for(each)?\\s*\\(", message = "Use a loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A1\\. .+\\n2\\. .+\\n3\\. .+\\n4\\. .+\\n5\\. .+\\n6\\. .+", message = "Print at least six toys, numbered from 1."}]

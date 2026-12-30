@@ -1,0 +1,22 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+Which layer is between the content and the border?
+
+Answer 1: 
+
+----- 2 -----
+A box has width 100px, padding 10px, border 5px. How wide is it from border to border?
+
+Answer 2: 
+
+----- 3 -----
+Which property makes space between two boxes, outside of their borders?
+
+Answer 3: 
+
+----- 4 -----
+The same box gets  box-sizing: border-box;  Then width counts from border to border. How wide
+is it now?
+
+Answer 4: 

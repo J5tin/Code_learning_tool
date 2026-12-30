@@ -1,0 +1,29 @@
+title = "Codédex Node 5: Golden Record"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/05-golden-record"]
+lesson = '''
+A template literal in backticks may run over several lines, and keeps them all. Good for
+drawings. In it, write \` for a backtick and \\ for a backslash.
+'''
+task = '''
+The Voyager probes carry a golden record with greetings for aliens. Print your own greeting:
+one single template literal, with at least two lines of text and a drawing, of at least five
+lines in all. One line of the drawing has only signs, such as  /\_/\
+'''
+hints = [
+  "Start with  console.log(`  and type away.",
+  "The new lines inside the backticks are printed.",
+  "Look out for backslashes in your drawing: each needs a second one.",
+]
+needs = [
+  {pattern = "`[^`]*\\n[^`]*\\n[^`]*\\n[^`]*\\n[^`]*`", message = "Use one template literal of at least five lines."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\w.*\\n(.*\\n){3,}.*", message = "Print at least five lines."}, {pattern = "^[^\\S\\n]*[^A-Za-z0-9\\s][^A-Za-z0-9\\n]*$", message = "Add a drawing, with a line that has only signs, such as  /\\_/\\"}]

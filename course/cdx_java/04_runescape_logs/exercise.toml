@@ -1,0 +1,40 @@
+title = "Codédex 4: RuneScape Logs"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/04-runescape-logs"]
+lesson = '''
+A comment is a note that Java ignores:
+
+    // one line
+    /* several
+       lines */
+
+You often inherit code with comments that say what still needs doing.
+'''
+task = '''
+The game's start screen needs tidying. The three comments say what to do. The result:
+
+    Welcome to RuneScape
+    Choosing a Display Name
+
+The big comment must stay, with the two facts filled in: RuneScape is from 2001 and is
+a fantasy game. Codédex's own file is worded differently, but the three jobs are
+alike. This time, edit the file there by hand instead of pasting.
+'''
+hints = [
+  "The first comment wants the ??? replaced. The other two are about the text below them.",
+  "Java cares about capitals inside quotes: Runescape is not RuneScape.",
+  "Write 2001 and fantasy in the comment, a capital S in RuneScape, and Name without the double m.",
+]
+needs = [
+  {pattern = "/\\*[\\s\\S]*2001[\\s\\S]*antasy[\\s\\S]*\\*/", message = "Fill in the big comment: the year 2001, and that it is a fantasy game.", raw = true},
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "^Welcome to RuneScape$", message = "The first line should be  Welcome to RuneScape"}, {pattern = "^Choosing a Display Name$", message = "The second line still has a typo."}]

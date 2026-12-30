@@ -1,0 +1,28 @@
+title = "Codédex C# 52: Graduation Party"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/52-graduation-party"]
+lesson = '''
+The last one, and it is all yours. Everything of the course may go in.
+'''
+task = '''
+Print an invitation to your graduation party: with a frame, a line with INVITED in it, and at
+least ten lines. Use at least one method of your own (besides Main) and one loop.
+'''
+hints = [
+  "A method that prints one line of the frame is a good start.",
+  "A loop can print the empty lines.",
+  "new string('*', 40)  makes a text of 40 stars.",
+]
+needs = [
+  {pattern = "(static\\s+[\\w<>\\[\\]]+\\s+\\w+\\s*\\([^)]*\\)\\s*(\\{|=>)[\\s\\S]*){2}", message = "Write at least one method of your own, besides Main."},
+  {pattern = "\\b(for|foreach|while)\\s*\\(", message = "Use a loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "(?i)invited", message = "Print a line with INVITED in it."}, {pattern = "\\A(.*\\n){9}.*\\S", message = "Print at least ten lines."}]

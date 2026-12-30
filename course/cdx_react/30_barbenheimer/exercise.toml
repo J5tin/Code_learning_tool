@@ -1,0 +1,45 @@
+title = "Codédex React 30: Barbenheimer"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/30-barbenheimer"]
+lesson = '''
+Some values are needed everywhere, like a theme. With a context, you do not have to hand them down through
+every component:
+
+    const ThemeContext = createContext();                       1. make it
+    <ThemeContext.Provider value={theme}> ... </...>            2. give a value to all inside
+    const theme = useContext(ThemeContext);                     3. use it, however deep
+'''
+task = '''
+App keeps the theme, barbie at first, and gives it to all with a ThemeContext, together with a function toggle.
+Two components without props use the context:
+- Switcher: a button  Switch to oppenheimer  (or  Switch to barbie) that changes the theme
+- Home: an h1 with the current theme
+'''
+hints = [
+  "value={{ theme, toggle }} gives an object with both.",
+  "const { theme, toggle } = useContext(ThemeContext);",
+  "The context is made outside of the components.",
+]
+needs = [
+  {pattern = "createContext\\(", message = "Make a context with createContext."},
+  {pattern = "useContext\\([\\s\\S]*useContext\\(", message = "Both components should use the context."},
+  {pattern = "<Home\\s*/>|<Home>\\s*</Home>", message = "Show Home without props."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"h1\") === \"barbie\" && text(\"button\") === \"Switch to oppenheimer\""
+message = "At the start, the h1 says barbie and the button  Switch to oppenheimer"
+
+[[codedex.page]]
+code = "(await click(\"button\"), text(\"h1\") + text(\"button\")) === \"oppenheimerSwitch to barbie\""
+message = "A click should switch both."
+
+[[codedex.page]]
+code = "(await click(\"button\"), text(\"h1\")) === \"barbie\""
+message = "A second click should switch back."

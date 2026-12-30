@@ -1,0 +1,88 @@
+title = 'Unit 8: Class methods have no this'
+kind = "verdict"
+main = "Client"
+edit = "answers.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/08-static-method.html"]
+lesson = '''
+A static method belongs to the class. It is called without an object, so there is
+no this, and it cannot use instance fields or instance methods directly.
+
+An instance method can use everything, static or not.
+
+The usual main is static, so that Java can call it without creating an object.
+(Newer Java also accepts other forms. This course uses the static one.)
+'''
+task = '''
+Each snippet is the content of a class, not of main. Will the class compile?
+Write ok or error for each in answers.txt.
+'''
+hints = [
+  'For each static method ask: does it use something that belongs to one object?',
+  'A static method may still use an object that it is given or creates itself.',
+  'B and D are the ones with no object to work on.',
+]
+
+[[snippets]]
+name = "A"
+verdict = "ok"
+code = '''
+int size;
+static int count;
+int both() {
+  return size + count;
+}
+'''
+why = 'An instance method can use both kinds of field.'
+member = true
+
+[[snippets]]
+name = "B"
+verdict = "error"
+code = '''
+int size;
+static int getSize() {
+  return size;
+}
+'''
+why = 'Whose size? A static method has no object.'
+member = true
+
+[[snippets]]
+name = "C"
+verdict = "ok"
+code = '''
+int size;
+static int sizeOf(Client c) {
+  return c.size;
+}
+'''
+why = 'Here there is an object: the parameter c.'
+member = true
+
+[[snippets]]
+name = "D"
+verdict = "error"
+code = '''
+static int count;
+static void reset() {
+  this.count = 0;
+}
+'''
+why = 'There is no this in a static method. Write Client.count or count.'
+member = true
+
+[[snippets]]
+name = "E"
+verdict = "error"
+code = '''
+void hello() {
+  System.out.println("hello");
+}
+static void twice() {
+  hello();
+  hello();
+}
+'''
+why = 'hello() needs an object, and twice() has none.'
+member = true

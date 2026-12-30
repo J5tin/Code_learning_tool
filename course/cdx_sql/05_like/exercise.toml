@@ -1,0 +1,30 @@
+title = "Codédex SQL 5: LIKE"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/05-like"]
+lesson = '''
+LIKE compares text with a pattern, in which % stands for anything, or nothing:
+
+    'Ro%'    starts with Ro
+    '%ing'   ends with ing
+    '%ar%'   has ar in it
+
+In this database, capitals make no difference to LIKE.
+'''
+task = '''
+Show every column of the shows whose genre has com in it, such as Comedy and Romcom.
+'''
+hints = [
+  "com can be anywhere, so there may be something before and after it.",
+  "The pattern goes in single quotes.",
+  "WHERE genre LIKE '%com%'",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+tables = ["shows"]
+wants = ["SELECT * FROM shows WHERE genre LIKE '%com%'"]

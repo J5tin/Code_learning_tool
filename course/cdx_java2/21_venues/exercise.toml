@@ -1,0 +1,57 @@
+title = "Codédex Java+ 21: Venues"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-java/21-venues"]
+lesson = '''
+The last task uses all four ideas: inheritance, encapsulation, polymorphism and
+abstraction.
+'''
+task = '''
+Write an abstract class Venue with private fields String name and int capacity, and a
+private int sold that starts at 0. The constructor takes a name and a capacity.
+
+- boolean sell(int count): if there is room for all of them, and count is above 0, adds
+  them and returns true. Otherwise nothing changes and it returns false.
+- int left() returns the free places
+- abstract int seatPrice()
+- int revenue() returns the number sold times seatPrice()
+
+Club has seat price 25. Stadium has 60, but 80 once at least half of its places are sold.
+In main, sell some tickets and print the revenue.
+'''
+hints = [
+  "Room for all: count <= left(). Adding to sold first could overflow for a huge count.",
+  "Stadium cannot see sold, but it can use left(). Give it a way to know the capacity: keep its own copy, or add a getter.",
+  "Half sold means  left() <= capacity / 2",
+]
+needs = [
+  {pattern = "private\\s+int\\s+capacity[\\s\\S]*private\\s+int\\s+sold|private\\s+int\\s+sold[\\s\\S]*private\\s+int\\s+capacity", message = "capacity and sold should be private."},
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\d+", message = "Print a revenue from main."}]
+
+[[codedex.calls]]
+code = "Venue v = new Club(\"a\", 3); System.out.print(v.sell(4) + \" \" + v.sell(3) + \" \" + v.sell(1) + \" \" + v.left() + \" \" + v.revenue())"
+prints = "false true false 0 75"
+
+[[codedex.calls]]
+code = "Venue v = new Club(\"a\", 3); System.out.print(v.sell(-1) + \" \" + v.sell(0) + \" \" + v.left())"
+prints = "false false 3"
+
+[[codedex.calls]]
+code = "Venue v = new Stadium(\"a\", 10); v.sell(4); System.out.print(v.revenue()); v.sell(1); System.out.print(\" \" + v.revenue())"
+prints = "240 400"
+
+[[codedex.calls]]
+code = "Venue v = new Stadium(\"a\", 5); v.sell(2); System.out.print(v.revenue()); v.sell(1); System.out.print(\" \" + v.revenue())"
+prints = "120 240"
+
+[[codedex.calls]]
+code = "Venue v = new Club(\"a\", 3); v.sell(1); System.out.print(v.sell(Integer.MAX_VALUE))"
+prints = "false"

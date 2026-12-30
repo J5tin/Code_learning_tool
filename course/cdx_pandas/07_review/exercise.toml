@@ -1,0 +1,47 @@
+title = "Codédex pandas 7: Review"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/pandas/07-review"]
+lesson = '''
+The first chapter in one task: look, pick columns, filter and sort. You can also add up or
+average a column: df["price"].sum() and df["price"].mean()
+
+After sorting, the number in front of a row is still its old one. iloc counts from the top
+instead:
+
+    df.iloc[0]              the row that is first now
+    df.iloc[0]["name"]      its name
+'''
+task = '''
+From the table of cafes, make:
+
+    cheap        cafes with a price below 6, sorted by rating, the highest first
+    best         the name of the first of them (a text)
+    mean_price   the average price of all cafes
+
+Print the three.
+'''
+hints = [
+  "Filter first, then sort the result.",
+  "cheap.iloc[0] is the first row, and cheap.iloc[0][\"name\"] its name.",
+  "cafes[\"price\"].mean()",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "Brew Crew[\\s\\S]*Bean There[\\s\\S]*Grounded[\\s\\S]*Brew Crew[\\s\\S]*5\\.6", message = "Print cheap, best and mean_price."}]
+
+[[codedex.calls]]
+code = "list(cheap[\"name\"])"
+gives = "['Brew Crew', 'Bean There', 'Grounded']"
+
+[[codedex.calls]]
+code = "str(best), round(float(mean_price), 2)"
+gives = "('Brew Crew', 5.6)"

@@ -1,0 +1,37 @@
+title = "Codédex CSS 14: Profile Status"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/14-profile-status"]
+lesson = '''
+border-radius rounds the corners of a box. With 50%, a square becomes a circle.
+'''
+task = '''
+A profile page needs some shape:
+- top-img: border 12px solid green, border-radius 50%, and 10em for width and height
+- post-wrapper (a class): border 2px solid grey, border-radius 5px
+'''
+hints = [
+  "top-img is an id, post-wrapper a class.",
+  "The circle works because width and height are the same.",
+  ".post-wrapper { border: 2px solid grey; border-radius: 5px; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "sides(\"#top-img\", \"border\", \"12px\", \"solid\", \"green\")"
+message = "Give top-img the border  12px solid green"
+
+[[codedex.page]]
+code = "css(\"#top-img\", \"border-radius\") === \"50%\" && css(\"#top-img\", \"width\") === \"10em\" && css(\"#top-img\", \"height\") === \"10em\""
+message = "Make top-img a circle: width and height 10em, border-radius 50%."
+
+[[codedex.page]]
+code = "$$(\".post-wrapper\").every((div) => sides(div, \"border\", \"2px\", \"solid\", \"grey\") && css(div, \"border-radius\") === \"5px\")"
+message = "Give post-wrapper the border  2px solid grey  and a border-radius of 5px."

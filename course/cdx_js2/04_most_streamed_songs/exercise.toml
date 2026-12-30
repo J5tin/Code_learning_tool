@@ -1,0 +1,33 @@
+title = "Codédex JS+ 4: Most Streamed Songs"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-javascript/04-most-streamed-songs"]
+lesson = '''
+Two loops that look alike:
+
+    for (const song of songs)     each item of an array
+    for (const key in song)       each property name of an object; song[key] is its value
+'''
+task = '''
+Use the array in the file. For each song print the values of all its properties, one on
+each line, with an empty line after each song. Use for...of and for...in, not the names of
+the properties.
+'''
+hints = [
+  "The outer loop goes over the array with of, the inner one over the object with in.",
+  "Inside, song[key] is the value.",
+  "console.log();  prints an empty line.",
+]
+needs = [
+  {pattern = "for\\s*\\([^)]*\\bof\\b", message = "Go over the array with for...of."},
+  {pattern = "for\\s*\\([^)]*\\bin\\b", message = "Go over each song with for...in."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\ABlinding Lights\\nThe Weeknd\\n4260\\n\\nShape of You\\nEd Sheeran\\n3901\\n\\nSomeone You Loved\\nLewis Capaldi\\n3413\\s*\\Z", message = "Print title, artist and streams of each song, with an empty line after each."}]

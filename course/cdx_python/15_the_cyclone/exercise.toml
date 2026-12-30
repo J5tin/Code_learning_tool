@@ -1,0 +1,44 @@
+title = "Codédex Python 15: The Cyclone"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/15-the-cyclone"]
+lesson = '''
+Python writes and, or and not as words.
+'''
+task = '''
+The Cyclone costs 10 credits, and you must be at least 137 cm tall. Ask for the height,
+then the credits (whole numbers), and print one of:
+
+    Enjoy the ride!
+    You are not tall enough to ride.
+    You don't have enough credits to ride.
+    You are not tall enough, nor do you have enough credits.
+'''
+hints = [
+  "Two yes/no questions give four cases.",
+  "Naming them helps: tall_enough = height >= 137",
+  "if tall_enough and enough_credits:   elif enough_credits:   elif tall_enough:   else:",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "137\n10\n"
+match = [{pattern = "Enjoy the ride!\\s*\\Z", message = "Exactly 137 cm and 10 credits are enough."}]
+
+[[codedex.checks]]
+stdin = "136\n10\n"
+match = [{pattern = "not tall enough to ride\\.\\s*\\Z", message = "136 cm with 10 credits is only too short."}]
+
+[[codedex.checks]]
+stdin = "137\n9\n"
+match = [{pattern = "don't have enough credits to ride\\.\\s*\\Z", message = "137 cm with 9 credits is only short of credits."}]
+
+[[codedex.checks]]
+stdin = "100\n1\n"
+match = [{pattern = "nor do you have enough credits\\.\\s*\\Z", message = "With 100 cm and 1 credit, both are missing."}]

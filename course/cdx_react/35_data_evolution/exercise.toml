@@ -1,0 +1,39 @@
+title = "Codédex React 35: Data Evolution"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/35-data-evolution"]
+lesson = '''
+Keep the whole list in the state, and work out what to show from it: pokemon.filter(...). The list itself
+stays as it is, so the filter can be taken back.
+'''
+task = '''
+Load the list from the address in the file: the answer has an array results of objects with a name. Show the
+names in a ul. Above it, an input filters: only names that start with what is typed, in capital or small
+letters.
+'''
+hints = [
+  "Two states: pokemon (an empty array at first) and search.",
+  "pokemon.filter((p) => p.name.startsWith(search.toLowerCase()))",
+  "setPokemon(data.results)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+answers = {"https://pokeapi.co/api/v2/pokemon" = {results = [{name = "bulbasaur"}, {name = "charmander"}, {name = "charizard"}, {name = "squirtle"}]}}
+
+[[codedex.page]]
+code = "$$(\"ul > li\").map((li) => text(li)).join() === \"bulbasaur,charmander,charizard,squirtle\""
+message = "Show all names from the server in a ul."
+
+[[codedex.page]]
+code = "(await type(\"input\", \"Char\"), $$(\"li\").map((li) => text(li)).join()) === \"charmander,charizard\""
+message = "With  Char  in the input, only charmander and charizard should be there."
+
+[[codedex.page]]
+code = "(await type(\"input\", \"\"), $$(\"li\").length) === 4"
+message = "With an empty input, all four should be back."

@@ -1,0 +1,40 @@
+title = "Codédex React 27: Cookie Clicker"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/27-cookie-clicker"]
+lesson = '''
+Functions with a name such as useState or useEffect (use, and then a capital letter) are hooks. Call them at the top of a component, never in an if or a
+loop.
+
+If a new value depends on the old, give the set function a function: setCount((c) => c + 1). Then two
+changes at once both count.
+'''
+task = '''
+Show a p  0 Cookies  and a button  Bake. Each click adds one cookie. A second button  Double shift  adds two at once.
+Try it by calling the set function twice: that works only if you give it a function.
+'''
+hints = [
+  "setCookies((c) => c + 1)",
+  "With setCookies(cookies + 1) twice, only one would be added.",
+  "A handler with two lines: function handleDouble() { ... }",
+]
+needs = [
+  {pattern = "set\\w+\\(\\s*(\\(?\\s*\\w+\\s*\\)?\\s*=>|function)", message = "Give the set function a function: setCookies((c) => c + 1)"},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"p\") === \"0 Cookies\""
+message = "At the start, show  0 Cookies"
+
+[[codedex.page]]
+code = "(await click(button(\"Bake\")), text(\"p\").replace(/Cookie$/, \"Cookies\")) === \"1 Cookies\""
+message = "A click on Bake should add one."
+
+[[codedex.page]]
+code = "(await click(button(\"Double shift\")), text(\"p\")) === \"3 Cookies\""
+message = "A click on Double shift should add two."

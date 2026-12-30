@@ -1,0 +1,37 @@
+title = "Codédex Git 6: Read Me"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/git-github/06-read-me"]
+lesson = '''
+A file README.md in the top folder tells visitors what the project is. GitHub shows it on the
+page of the repo. It is written in Markdown: # makes a heading, and - an item of a list.
+
+Usually you write it in your editor. In a terminal, > puts text in a new file.
+'''
+task = '''
+In terminal-game, make a README.md that starts with a heading, such as  # Terminal Game
+Commit it, and push it to origin.
+'''
+hints = [
+  "echo \"# Terminal Game\" > README.md",
+  "After that: add, commit, push.",
+  "git push -u origin main",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+setup = "git init -q --bare .github/mei-tan/terminal-game.git; git init -q terminal-game; cd terminal-game; git remote add origin https://github.com/mei-tan/terminal-game.git; echo 'print(\"Ready?\")' > game.py; git add .; git commit -qm \"Add the game\"; git push -q -u origin main"
+
+[[codedex.after]]
+code = "cat terminal-game/README.md"
+pattern = "^# *\\w"
+message = "README.md should start with a heading:  # Terminal Game"
+
+[[codedex.after]]
+code = "git --git-dir .github/mei-tan/terminal-game.git ls-tree --name-only main | tr '\\n' ' '"
+pattern = "README\\.md"
+message = "README.md is not on GitHub yet. Did you add, commit and push it?"

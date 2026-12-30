@@ -1,0 +1,178 @@
+title = 'Exam drill: inference, erasure and wildcards'
+kind = "quiz"
+main = "Quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/28-type-inference.html", "https://nus-cs2030s.github.io/2627-s1/27-wildcard.html", "https://nus-cs2030s.github.io/2627-s1/25-erasure.html", "https://nus-cs2030s.github.io/2627-s1/24-generics.html"]
+lesson = '''
+To infer T, collect every constraint, then solve:
+
+- Target:   where the result goes.   Fruit f = pick(...)  gives  T <: Fruit
+- Argument: what you pass in.        Seq<Apple> into Seq<? extends T>  gives  Apple <: T
+- Bound:    <T extends Fruit>        gives  T <: Fruit
+
+If T has lower limits (something <: T), Java takes the lowest type that fits.
+If it has only upper limits, Java takes the highest.
+
+To erase: T becomes its bound (or Object), and Java adds casts where needed.
+'''
+task = '''
+Answer the questions in quiz.txt. When letters are listed, write every letter
+that fits, or X if none do. Fuji <: Apple <: Fruit, and Pear <: Fruit.
+'''
+hints = [
+  'Write the constraints in the form  A <: T <: B  before choosing.',
+  'Seq<? super Apple> includes Seq<Apple>, Seq<Fruit> and Seq<Object>.',
+  "In question 8, a name in <...> after a class name being declared, or before a method's return type, declares it. In \"extends Box<B>\" it is only used.",
+]
+
+[[questions]]
+name = "1"
+answer = 'Apple'
+ask = '''
+Questions 1 to 3 use this class. Each question gives one call.
+
+    class Seq<T> { }
+
+    static <T extends Fruit> T pick(Seq<? extends T> seq) { ... }
+    static <T> T fill(Seq<? super T> seq) { ... }
+
+What is T in  Fruit f = pick(new Seq<Apple>());
+'''
+why = 'Apple <: T and T <: Fruit. T has a lower limit, so Java takes the lowest: Apple.'
+by = "prints"
+proof = '''
+class Fruit { } class Apple extends Fruit { } class Fuji extends Apple { } class Pear extends Fruit { }
+class Seq<T> { }
+class T0 { static <T extends Fruit> String pick(Seq<? extends T> s, T... none) { return none.getClass().getComponentType().getSimpleName(); } }
+%%
+System.out.println(T0.pick(new Seq<Apple>()));
+'''
+
+[[questions]]
+name = "2"
+answer = 'Apple'
+ask = '''
+What is T in  Apple a = fill(new Seq<Fruit>());
+'''
+why = 'T <: Apple from the target and T <: Fruit from the argument. With only upper limits, Java takes the highest: Apple.'
+
+[[questions]]
+name = "3"
+answer = 'C'
+ask = '''
+Which calls do NOT compile? (T must satisfy every constraint.)
+
+A: Fruit f = pick(new Seq<Fuji>());
+B: Object o = pick(new Seq<Pear>());
+C: Apple a = pick(new Seq<Fruit>());
+D: Fuji f = fill(new Seq<Object>());
+'''
+why = 'C needs Fruit <: T and T <: Apple, which is impossible. In the others some T fits.'
+choose = true
+
+[[questions]]
+name = "4"
+answer = 'ABD'
+ask = '''
+Which assignments compile?
+
+A: Seq<? extends Fruit> s = new Seq<Fuji>();
+B: Seq<? super Apple> s = new Seq<Object>();
+C: Seq<? super Apple> s = new Seq<Fuji>();
+D: Seq<?> s = new Seq<Pear>();
+E: Seq<Fruit> s = new Seq<Apple>();
+'''
+why = 'C needs a supertype of Apple. E fails because generics are invariant: only the exact same type argument will do.'
+choose = true
+by = "compiles"
+proof = '''
+class Fruit { } class Apple extends Fruit { } class Fuji extends Apple { } class Pear extends Fruit { }
+class Seq<T> { }
+%%
+A: Seq<? extends Fruit> s = new Seq<Fuji>();
+B: Seq<? super Apple> s = new Seq<Object>();
+C: Seq<? super Apple> s = new Seq<Fuji>();
+D: Seq<?> s = new Seq<Pear>();
+E: Seq<Fruit> s = new Seq<Apple>();
+'''
+
+[[questions]]
+name = "5"
+answer = 'AD'
+ask = '''
+    class Box<T> { T get() { ... }   void set(T item) { ... } }
+    Box<? extends Apple> out = ...;
+    Box<? super Apple> in = ...;
+
+Which of these compile?
+
+A: Fruit f = out.get();
+B: out.set(new Fuji());
+C: Fruit f = in.get();
+D: in.set(new Fuji());
+E: in.set(new Fruit());
+'''
+why = 'Read from extends, write to super. in might be a Box<Object>, so get gives only an Object. in might also be a Box<Apple>, so a Fruit may not go in.'
+choose = true
+by = "compiles"
+proof = '''
+class Fruit { } class Apple extends Fruit { } class Fuji extends Apple { }
+class Box<T> { T t; T get() { return t; } void set(T item) { } }
+class V { static Box<? extends Apple> out = new Box<Fuji>(); static Box<? super Apple> in = new Box<Fruit>(); }
+%%
+A: Fruit f = V.out.get();
+B: V.out.set(new Fuji());
+C: Fruit f = V.in.get();
+D: V.in.set(new Fuji());
+E: V.in.set(new Fruit());
+'''
+
+[[questions]]
+name = "6"
+answer = 'Comparable max(Comparable, Object)'
+ask = '''
+    static <T extends Comparable<T>, U> T max(T first, U other)
+
+Write this method's descriptor after type erasure: RETURN_TYPE max(TYPE, TYPE)
+'''
+why = 'T becomes its bound, Comparable, and U has none so it becomes Object.'
+by = "prints"
+proof = '''
+class M { static <T extends Comparable<T>, U> T max(T first, U other) { return first; } }
+%%
+var m = M.class.getDeclaredMethods()[0]; System.out.println(m.getReturnType().getSimpleName() + " max(" + m.getParameterTypes()[0].getSimpleName() + ", " + m.getParameterTypes()[1].getSimpleName() + ")");
+'''
+
+[[questions]]
+name = "7"
+answer = 'C'
+ask = '''
+Box<T> is as in question 5. Which line throws a ClassCastException?
+
+    Box<Integer> box = new Box<>();          // A
+    Box raw = box;                           // (a raw type: only a warning)
+    raw.set("seven");                        // B
+    Integer n = box.get();                   // C
+'''
+why = 'After erasure the box holds an Object, so B works. The compiler added a cast to Integer at C, and that is where it fails.'
+by = "prints"
+proof = '''
+class Box<T> { T t; T get() { return t; } void set(T item) { t = item; } }
+%%
+String at = "A"; try { Box<Integer> box = new Box<>(); Box raw = box; at = "B"; raw.set("seven"); at = "C"; Integer n = box.get(); } catch (ClassCastException e) { System.out.println(at); }
+'''
+
+[[questions]]
+name = "8"
+answer = 'AC'
+ask = '''
+    class Shelf<A, B extends Comparable<B>> extends Box<B> {
+      <C> void swap(Box<C> other) { }
+    }
+
+Which type parameters are declared by the CLASS Shelf or its method, but are not
+bounded? Write every letter that fits.
+'''
+why = 'Shelf declares A and B, and swap declares C. B has a bound, so A and C are left.'
+choose = true

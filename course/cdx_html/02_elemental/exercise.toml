@@ -1,0 +1,40 @@
+title = "Codédex HTML 2: Elemental"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/02-elemental"]
+lesson = '''
+All that is visible goes inside the body element. Elements inside another one are indented,
+which HTML ignores but people like:
+
+    <body>
+      <p>Hello</p>
+    </body>
+'''
+task = '''
+Show the four elements of the ancient Greeks, Fire, Water, Earth and Air, in this order. Make
+a body with four p elements in it.
+'''
+hints = [
+  "Only one body, around everything.",
+  "Each element gets its own p.",
+  "<p>Fire</p>",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "$$(\"body\").length === 1"
+message = "Put everything in one body element."
+
+[[codedex.page]]
+code = "$$(\"body > p\").length === 4"
+message = "There should be four p elements directly in the body."
+
+[[codedex.page]]
+code = "[\"Fire\", \"Water\", \"Earth\", \"Air\"].every((name, i) => text($$(\"p\")[i]).toLowerCase() === name.toLowerCase())"
+message = "The paragraphs should say Fire, Water, Earth and Air, in this order."

@@ -1,0 +1,36 @@
+title = "Codédex GenAI 3: Patterns"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/03-patterns"]
+lesson = '''
+Two tokens in a row are a bigram. "the cat sat" has two: "the cat" and "cat sat". Bigrams show
+which words go together.
+'''
+task = '''
+Write a function get_bigrams(tokens) that returns a list of all bigrams, each as a text with a
+space in it. Print it for the tokens in the file.
+'''
+hints = [
+  "Go over the positions: for i in range(len(tokens) - 1)",
+  "The last token has no next one, which is why the range stops one early.",
+  "tokens[i] + \" \" + tokens[i + 1]",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\['the cat', 'cat sat', 'sat on', 'on the', 'the mat'\\]", message = "It should print the five bigrams."}]
+
+[[codedex.calls]]
+code = "get_bigrams([\"a\", \"b\", \"c\"])"
+gives = "['a b', 'b c']"
+
+[[codedex.calls]]
+code = "get_bigrams([\"alone\"])"
+gives = "[]"

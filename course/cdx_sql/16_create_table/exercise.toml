@@ -1,0 +1,31 @@
+title = "Codédex SQL 16: CREATE TABLE"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/16-create-table"]
+lesson = '''
+CREATE TABLE makes an empty table. Each column has a name and a type:
+
+    CREATE TABLE pets (
+      name TEXT,
+      age INTEGER
+    );
+'''
+task = '''
+Make a table called companies with four columns, in this order: id (a whole number), name
+(text), headquarters (text) and year (a whole number).
+'''
+hints = [
+  "INTEGER for whole numbers, TEXT for text.",
+  "Commas between the columns, but none after the last.",
+  "year INTEGER  is the last line, before  );",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = []
+state = ["SELECT name, CASE WHEN upper(type) LIKE '%INT%' THEN 'INTEGER' WHEN upper(type) LIKE '%CHAR%' OR upper(type) LIKE '%TEXT%' THEN 'TEXT' ELSE type END AS type FROM pragma_table_info('companies')"]
+state_after = "CREATE TABLE companies (id INTEGER, name TEXT, headquarters TEXT, year INTEGER)"

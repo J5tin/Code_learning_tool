@@ -1,0 +1,43 @@
+title = "Codédex React 28: Color Effects I"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/28-color-effects-i"]
+lesson = '''
+useEffect runs code after the component is drawn, for things outside of it: the title of the tab, a timer, a
+request.
+
+    useEffect(() => {
+      document.title = name;
+    }, [name]);
+
+The array says when: only if name has changed. With [] it runs once, at the start.
+'''
+task = '''
+Show a button  ZAP!  that puts a random color in the state color (start: #ffffff). An effect sets
+document.body.style.backgroundColor to it whenever it changes. Show the color in a p.
+'''
+hints = [
+  "import { useState, useEffect } from \"react\";",
+  "\"#\" + Math.floor(Math.random() * 16777216).toString(16).padStart(6, \"0\")",
+  "The effect depends on [color].",
+]
+needs = [
+  {pattern = "useEffect\\([\\s\\S]*backgroundColor[\\s\\S]*\\[\\s*color\\s*\\]", message = "Set the background in an effect that depends on [color]."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"p\") === \"#ffffff\" && document.body.style.backgroundColor === \"rgb(255, 255, 255)\""
+message = "At the start, the color should be #ffffff, in the p and in the background."
+
+[[codedex.page]]
+code = "(await click(button(\"ZAP\")), /^#[0-9a-f]{6}$/i.test(text(\"p\")) && text(\"p\") !== \"#ffffff\")"
+message = "A click should show a random color with 6 digits after the #."
+
+[[codedex.page]]
+code = "document.body.style.backgroundColor === \"rgb(\" + [1, 3, 5].map((i) => parseInt(text(\"p\").slice(i, i + 2), 16)).join(\", \") + \")\""
+message = "The background should be the color in the p."

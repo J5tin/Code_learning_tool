@@ -1,0 +1,45 @@
+title = "Codédex JS 38: Round Trip"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/38-round-trip"]
+lesson = '''
+A method can change the object it belongs to: this.open = true;
+'''
+task = '''
+Make an object ticket with name, from, to, businessClass (false), leaveTime and arriveTime
+(hours from 0 to 23), and two methods:
+
+- upgrade() sets businessClass to true and prints Ticket upgraded! If it was true already,
+  it prints Already business class!
+- flightTime() prints how many hours the flight takes, such as  7 hours. A flight that
+  leaves at 22 and arrives at 5 takes 7 hours.
+
+Call upgrade twice and flightTime once.
+'''
+hints = [
+  "Inside the methods, use this.businessClass, this.leaveTime and this.arriveTime.",
+  "If arriveTime - leaveTime is below 0, add 24.",
+  "if (this.businessClass) { ... } else { this.businessClass = true; ... }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\ATicket upgraded!\\nAlready business class!\\n\\d+ hours\\s*\\Z", message = "It should print Ticket upgraded!, Already business class!, and the hours."}]
+
+[[codedex.calls]]
+code = "ticket.leaveTime = 23; ticket.arriveTime = 4; ticket.flightTime()"
+prints = "5 hours"
+
+[[codedex.calls]]
+code = "ticket.leaveTime = 9; ticket.arriveTime = 12; ticket.flightTime()"
+prints = "3 hours"
+
+[[codedex.calls]]
+code = "ticket.businessClass = false; ticket.upgrade(); console.log(ticket.businessClass)"
+prints = "Ticket upgraded!\ntrue"

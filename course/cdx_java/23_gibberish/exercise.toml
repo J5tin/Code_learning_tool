@@ -1,0 +1,34 @@
+title = "Codédex 23: Gibberish"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/23-gibberish"]
+lesson = '''
+To look at every item, loop i from 0 while i < keys.length and use keys[i].
+'''
+task = '''
+One of these keys is golden: the one with the number 100. Loop over the array. When you
+find it, print:
+
+    You found the golden key!
+
+Use keys.length, not a number you counted yourself. (Codédex's array is longer. Use
+theirs when you paste.)
+'''
+hints = [
+  "The loop variable is a position; keys[i] is the key there.",
+  "Compare with ==",
+  "if (keys[i] == 100) { ... }",
+]
+needs = [
+  {pattern = "for\\s*\\([^)]*keys", message = "Loop over all of keys, using keys.length."},
+  {pattern = "\\b100\\b[\\s\\S]*\\b100\\b", message = "Compare each key with 100."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AYou found the golden key!\\s*\\Z", message = "It should print the message once."}]

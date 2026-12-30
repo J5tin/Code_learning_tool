@@ -1,0 +1,79 @@
+title = 'Unit 30: Variable capture'
+kind = "verdict"
+main = "Client"
+edit = "answers.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/30-nested-classes.html"]
+lesson = '''
+A local class, an anonymous class or a lambda can use local variables of the
+method around it. It captures them: it keeps a copy, because it may live longer
+than the method's stack frame.
+
+A copy would be confusing if the original changed later. So Java only allows it
+for variables that are final or effectively final: never changed after their
+first value.
+
+Fields are different. They are reached through the captured this (or an object),
+and may change.
+'''
+task = '''
+For each snippet write ok, error or crash in answers.txt.
+'''
+hints = [
+  'For each captured local variable ask: is it assigned a second time anywhere?',
+  'Changing it after the lambda, or inside the lambda, also counts.',
+  'In D, the variable box never changes, only the array it refers to.',
+]
+
+[[snippets]]
+name = "A"
+verdict = "ok"
+code = '''
+int x = 5;
+Runnable r = () -> System.out.println(x);
+r.run();
+'''
+why = 'x never changes, so it is effectively final.'
+
+[[snippets]]
+name = "B"
+verdict = "error"
+code = '''
+int x = 5;
+Runnable r = () -> System.out.println(x);
+x = 6;
+r.run();
+'''
+why = 'The later assignment means x is not effectively final.'
+
+[[snippets]]
+name = "C"
+verdict = "error"
+code = '''
+int count = 0;
+Runnable r = () -> count++;
+r.run();
+'''
+why = 'Changing it inside the lambda is also a change.'
+
+[[snippets]]
+name = "D"
+verdict = "ok"
+code = '''
+int[] box = {0};
+Runnable r = () -> box[0]++;
+r.run();
+'''
+why = 'box itself never changes. This compiles, but it is a side effect: avoid it.'
+
+[[snippets]]
+name = "E"
+verdict = "ok"
+code = '''
+for (int i = 0; i < 3; i++) {
+  int copy = i;
+  Runnable r = () -> System.out.println(copy);
+  r.run();
+}
+'''
+why = 'Every round has a new variable copy, which never changes.'

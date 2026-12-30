@@ -1,0 +1,47 @@
+title = "Codédex DSA 9: Selection Sort I"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/data-structures-and-algorithms/09-selection-sort-i"]
+lesson = '''
+Selection sort finds the smallest item and swaps it to the front. Then it does the same
+for the rest. This task is the first round.
+
+To swap two items, keep one safe first, or it is overwritten.
+'''
+task = '''
+1. Write swap(input_list, index_1, index_2). It swaps the two items and returns the list.
+2. For my_list = [8, 15, 4, 2], loop to find the position of the smallest item. Call it
+   lowest_index.
+3. Swap that item with the one at position 0, and print the list:
+
+    [2, 15, 4, 8]
+'''
+hints = [
+  "temp = input_list[index_1] keeps the first item safe.",
+  "Start with lowest_index = 0. Change it whenever my_list[i] is smaller than my_list[lowest_index].",
+  "my_list = swap(my_list, lowest_index, 0)",
+]
+needs = [
+  {pattern = "for\\s|while\\s", message = "Find the smallest with a loop."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\[2, 15, 4, 8\\]\\s*\\Z", message = "It should print [2, 15, 4, 8]"}]
+
+[[codedex.calls]]
+code = "swap([1, 2, 3], 0, 2)"
+gives = "[3, 2, 1]"
+
+[[codedex.calls]]
+code = "swap([1, 2, 3], 1, 1)"
+gives = "[1, 2, 3]"
+
+[[codedex.calls]]
+code = "lowest_index"
+gives = "3"

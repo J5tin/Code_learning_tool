@@ -1,0 +1,35 @@
+title = "Codédex Python 13: pH Levels"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/13-ph-levels"]
+lesson = '''
+elif is Python's "else if". It goes between if and else, and you can have several.
+'''
+task = '''
+Ask for a pH level from 0 to 14 (a whole number). Above 7 print Basic, below 7 print
+Acidic, and at exactly 7 print Neutral.
+'''
+hints = [
+  "Three cases: if, elif, else.",
+  "The last case needs no test: it is what is left.",
+  "if ph > 7:   elif ph < 7:   else:",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "8\n"
+match = [{pattern = "Basic\\s*\\Z", message = "8 is basic."}]
+
+[[codedex.checks]]
+stdin = "6\n"
+match = [{pattern = "Acidic\\s*\\Z", message = "6 is acidic."}]
+
+[[codedex.checks]]
+stdin = "7\n"
+match = [{pattern = "Neutral\\s*\\Z", message = "7 is neutral."}]

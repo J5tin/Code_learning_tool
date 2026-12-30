@@ -1,0 +1,73 @@
+Write each answer after "Answer N:" and save. Spaces do not matter, but capitals do.
+
+1. Questions 1 to 3 use this class. Each question gives one call.
+
+    class Seq<T> { }
+
+    static <T extends Fruit> T pick(Seq<? extends T> seq) { ... }
+    static <T> T fill(Seq<? super T> seq) { ... }
+
+What is T in  Fruit f = pick(new Seq<Apple>());
+
+Answer 1: Apple
+
+2. What is T in  Apple a = fill(new Seq<Fruit>());
+
+Answer 2: Apple
+
+3. Which calls do NOT compile? (T must satisfy every constraint.)
+
+A: Fruit f = pick(new Seq<Fuji>());
+B: Object o = pick(new Seq<Pear>());
+C: Apple a = pick(new Seq<Fruit>());
+D: Fuji f = fill(new Seq<Object>());
+
+Answer 3: C
+
+4. Which assignments compile?
+
+A: Seq<? extends Fruit> s = new Seq<Fuji>();
+B: Seq<? super Apple> s = new Seq<Object>();
+C: Seq<? super Apple> s = new Seq<Fuji>();
+D: Seq<?> s = new Seq<Pear>();
+E: Seq<Fruit> s = new Seq<Apple>();
+
+Answer 4: ABD
+
+5.     class Box<T> { T get() { ... }   void set(T item) { ... } }
+    Box<? extends Apple> out = ...;
+    Box<? super Apple> in = ...;
+
+Which of these compile?
+
+A: Fruit f = out.get();
+B: out.set(new Fuji());
+C: Fruit f = in.get();
+D: in.set(new Fuji());
+E: in.set(new Fruit());
+
+Answer 5: AD
+
+6.     static <T extends Comparable<T>, U> T max(T first, U other)
+
+Write this method's descriptor after type erasure: RETURN_TYPE max(TYPE, TYPE)
+
+Answer 6: Comparable max(Comparable, Object)
+
+7. Box<T> is as in question 5. Which line throws a ClassCastException?
+
+    Box<Integer> box = new Box<>();          // A
+    Box raw = box;                           // (a raw type: only a warning)
+    raw.set("seven");                        // B
+    Integer n = box.get();                   // C
+
+Answer 7: C
+
+8.     class Shelf<A, B extends Comparable<B>> extends Box<B> {
+      <C> void swap(Box<C> other) { }
+    }
+
+Which type parameters are declared by the CLASS Shelf or its method, but are not
+bounded? Write every letter that fits.
+
+Answer 8: zzz

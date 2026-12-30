@@ -1,0 +1,44 @@
+title = "Codédex React 13: Stopwatch"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/13-stopwatch"]
+lesson = '''
+State is data that a component remembers and that may change. useState gives the value and a function
+to change it:
+
+    const [count, setCount] = useState(0);
+
+After setCount(...), React draws the component again with the new value. Never change count itself.
+'''
+task = '''
+Write a stopwatch: an h2  Time Starts Now!  and a p that says  0 seconds  and counts up each second.
+Use setTimeout in the component, which adds 1 after 1000 milliseconds.
+
+(This is only a first try: every time the component is shown again, it starts another timer. The
+right place for a timer is useEffect, which comes in the chapter on hooks.)
+'''
+hints = [
+  "import { useState } from \"react\";",
+  "setTimeout(() => setSeconds(seconds + 1), 1000);  goes above the return.",
+  "Each change draws the component again, and that starts the next timeout.",
+]
+needs = [
+  {pattern = "useState\\(", message = "Keep the seconds in useState."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"h2\") === \"Time Starts Now!\" && text(\"p\") === \"0 seconds\""
+message = "At the start, show the h2 and  0 seconds"
+
+[[codedex.page]]
+code = "(await wait(1000), text(\"p\")) === \"1 seconds\""
+message = "After a second, it should say  1 seconds"
+
+[[codedex.page]]
+code = "(await wait(4000), text(\"p\")) === \"5 seconds\""
+message = "After five seconds, it should say  5 seconds"

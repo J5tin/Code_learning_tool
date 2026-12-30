@@ -1,0 +1,36 @@
+title = "Codédex Python 40: Solar System"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/40-solar-system"]
+lesson = '''
+You can import just what you need:
+
+    from math import pi
+    from random import choice
+'''
+task = '''
+Pick a random planet out of Mercury, Venus, Earth, Mars and Saturn. Work out its surface,
+4 * pi * radius * radius, from these radiuses, and print it:
+
+    Mercury 2440    Venus 6052    Earth 6371    Mars 3390    Saturn 58232
+
+    Area of Earth: 510064471.90978825
+'''
+hints = [
+  "choice(planets) picks one name from a list.",
+  "An if / elif chain sets radius for the planet.",
+  "print(f'Area of {planet}: {4 * pi * radius * radius}')",
+]
+needs = [
+  {pattern = "\\bpi\\b", message = "Take pi from the math module."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+times = 60
+match = [{pattern = "\\AArea of (Mercury: 748151\\d\\d|Venus: 460264\\d{3}|Earth: 510064\\d{3}|Mars: 14441[34]\\d{3}|Saturn: 42612\\d{6})\\b", message = "That is not the area of that planet."}]
+some = ["Mercury", "Venus", "Earth", "Mars", "Saturn"]

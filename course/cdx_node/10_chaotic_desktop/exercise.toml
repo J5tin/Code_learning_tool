@@ -1,0 +1,35 @@
+title = "Codédex Node 10: Chaotic Desktop"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/10-chaotic-desktop"]
+lesson = '''
+path.extname("cat.png") gives ".png", and path.join("a", "b.txt") puts a path together.
+find gives the first item of an array for which a function returns true, or undefined.
+'''
+task = '''
+Find the first picture in the list files: a name that ends in .png, .jpg or .gif, in capital
+or small letters. Print the path to it, joined with desktop:
+
+    First picture: /home/mei/Desktop/screenshot.PNG
+
+If there is none, print  No pictures found
+'''
+hints = [
+  "path.extname(file).toLowerCase() makes the comparison easy.",
+  "[\".png\", \".jpg\", \".gif\"].includes(...)",
+  "const first = files.find((file) => ...);",
+]
+needs = [
+  {pattern = "extname\\(", message = "Get the ending with path.extname."},
+  {pattern = "path\\.join\\(|\\bjoin\\(", message = "Put the path together with path.join."},
+  {pattern = "No pictures found", message = "Also handle a list without pictures."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AFirst picture: /home/mei/Desktop/screenshot\\.PNG\\s*\\Z", message = "The first picture is screenshot.PNG, on the desktop."}]

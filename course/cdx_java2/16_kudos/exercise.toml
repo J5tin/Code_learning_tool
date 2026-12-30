@@ -1,0 +1,53 @@
+title = "Codédex Java+ 16: Kudos"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-java/16-kudos"]
+lesson = '''
+The chapter on polymorphism in one task.
+'''
+task = '''
+Write a class Kudos with a private String to, a constructor, a method message() that
+returns  Well done, Mei!  and a method points() that returns 1.
+
+Write two subclasses that override what differs:
+- TeamKudos also takes an int size. points() returns the size; message() returns
+      Well done, team Blue!
+- SilentKudos: message() returns an empty text, and points() stays 1
+
+A static method Main.sum(Kudos[] all) returns the total points. Add a small main.
+'''
+hints = [
+  "Keep to private, and give Kudos a protected getter for it: getTo().",
+  "TeamKudos keeps its own size. SilentKudos overrides only message().",
+  "return \"Well done, team \" + getTo() + \"!\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\S", message = "Print something from main."}]
+
+[[codedex.calls]]
+code = "new Kudos(\"Mei\").message()"
+gives = "Well done, Mei!"
+
+[[codedex.calls]]
+code = "java.lang.reflect.Modifier.isPrivate(Kudos.class.getDeclaredField(\"to\").getModifiers())"
+gives = "true"
+
+[[codedex.calls]]
+code = "new TeamKudos(\"Blue\", 4).message()"
+gives = "Well done, team Blue!"
+
+[[codedex.calls]]
+code = "new SilentKudos(\"Sam\").message().isEmpty()"
+gives = "true"
+
+[[codedex.calls]]
+code = "Main.sum(new Kudos[] {new Kudos(\"a\"), new TeamKudos(\"b\", 4), new SilentKudos(\"c\")})"
+gives = "6"

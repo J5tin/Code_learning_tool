@@ -1,0 +1,34 @@
+title = "Comments: predict the output"
+kind = "predict"
+main = "Robot"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/java/04-runescape-logs"]
+lesson = """
+A comment is a note for people. Java ignores it.
+
+    // everything after two slashes, up to the end of the line
+    /* everything between these marks,
+       even across several lines */
+
+Programmers also "comment out" code to switch it off without deleting it.
+Inside double quotes, // is ordinary text and not a comment.
+
+println() with nothing in the brackets just ends the current line.
+"""
+task = """
+Read Robot.java, in the same folder. Do not run it. Work out what it prints
+and write that in prediction.txt. You will be told which lines are wrong.
+"""
+hints = [
+  "First cross out everything that is a comment. What is left?",
+  "print stays on the same line, so some output lines come from several statements.",
+  "There are three lines. The last statement prints two slashes, because they are inside quotes.",
+]
+
+[[cases]]
+stdout = """
+Beep boop
+Battery: 80%
+// Ready
+"""

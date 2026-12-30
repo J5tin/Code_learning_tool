@@ -1,0 +1,26 @@
+title = "Codédex 16: Rainbow Nums"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/16-rainbow-nums"]
+lesson = '''
+A while loop repeats as long as its condition is true. Something must change along the way, or it never ends.
+'''
+task = '''
+Use a while loop to print the numbers 1 to 5, one on each line.
+'''
+hints = [
+  "Start with int num = 1; before the loop.",
+  "Print num, then make it one bigger.",
+  "while (num <= 5) { System.out.println(num); num++; }",
+]
+needs = [
+  {pattern = "while\\s*\\(", message = "Use a while loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A1\\n2\\n3\\n4\\n5\\s*\\Z", message = "It should print 1 to 5, one on each line."}]

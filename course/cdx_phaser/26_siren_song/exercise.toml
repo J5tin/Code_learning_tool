@@ -1,0 +1,42 @@
+title = "Codédex Phaser 26: Siren Song"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/26-siren-song"]
+lesson = '''
+Sounds are loaded in preload and played with one line. A longer piece can repeat:
+
+    this.load.audio("bell", "bell.mp3");
+    this.sound.play("bell");
+    this.sound.play("song", { loop: true, volume: 0.5 });
+
+Browsers play no sound before the first click or key.
+'''
+task = '''
+Load the two sounds from the addresses in the file, as coin and music. The music plays from the start, again and again, at a volume
+of 0.3. Each star plays coin once.
+'''
+hints = [
+  "this.load.audio works like this.load.image.",
+  "Start the music in create.",
+  "collect needs this for this.sound: the overlap has it as its last value.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.loaded.coin?.kind === \"audio\" && T.loaded.music?.kind === \"audio\""
+message = "Load coin and music with this.load.audio."
+
+[[codedex.page]]
+code = "T.sounds.length === 1 && T.sounds[0].name === \"music\" && T.sounds[0].loop === true && T.sounds[0].volume === 0.3"
+message = "Play the music from the start, with loop true and a volume of 0.3."
+
+[[codedex.page]]
+code = "player.setPosition(300, 500), T.frames(5), T.sounds.filter((s) => s.name === \"coin\").length === 1"
+message = "Each star should play coin once."

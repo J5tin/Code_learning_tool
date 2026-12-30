@@ -1,0 +1,30 @@
+title = "Codédex Python 22: Grocery List"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/22-grocery"]
+lesson = '''
+A list holds several values in order: colours = ['red', 'blue']. Unlike a Java array it
+can grow, and printing it shows everything inside.
+'''
+task = '''
+Make a list called grocery with at least five things to buy, and print the list.
+'''
+hints = [
+  "Square brackets, with commas between the items.",
+  "Each item is text in quotes.",
+  "print(grocery)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "^\\[.+\\]", message = "Print the whole list at once."}]
+
+[[codedex.calls]]
+code = "isinstance(grocery, list) and len(grocery) >= 5"
+gives = "True"

@@ -1,0 +1,26 @@
+title = "Codédex C++ 23: Fizz Buzz"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/23-fizz-buzz"]
+lesson = '''
+You know this one from Python. The logic is the same in every language.
+'''
+task = '''
+For 1 to 100 print FizzBuzz if the number can be divided by 3 and 5, Fizz if only by 3,
+Buzz if only by 5, and otherwise the number.
+'''
+hints = [
+  "Test for both first.",
+  "i % 3 == 0 && i % 5 == 0",
+  "if ... else if ... else if ... else std::cout << i << \"\\n\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A1\\n2\\nFizz\\n4\\nBuzz\\nFizz\\n7\\n8\\nFizz\\nBuzz\\n11\\nFizz\\n13\\n14\\nFizzBuzz\\n16\\n", message = "The first 16 lines are not right yet."}, {pattern = "97\\n98\\nFizz\\nBuzz\\s*\\Z", message = "It should end with 97, 98, Fizz, Buzz."}]

@@ -1,0 +1,40 @@
+title = 'A loop around a system call'
+kind = "output"
+main = "countdown.s"
+edit = "countdown.s"
+starter_fails = "output"
+links = []
+lesson = '''
+Characters are numbers too: '0' is 48, '1' is 49, and so on. Adding '0' to a
+digit from 0 to 9 gives its character.
+
+To print a character you worked out, store it in memory first. Square brackets
+mean "the memory at this address", and byte ptr says how much of it:
+
+    mov  byte ptr digit[rip], bl
+
+syscall destroys rcx and r11. A loop counter must live elsewhere, such as in
+rbx. (A program that starts at _start has no caller, so rbx is free here.)
+'''
+task = '''
+Print 5, 4, 3, 2, 1 on separate lines, then exit with code 0. The program now
+prints only the first line.
+'''
+hints = [
+  'After the system call, make rbx one smaller.',
+  'Jump back to .Lnext while rbx is above 0.',
+  'dec rbx sets the flags itself, so jnz .Lnext can follow directly.',
+]
+
+[[needs]]
+pattern = '\bj\w+\s+\.?\w+'
+message = 'Print the lines with a loop: jump back to .Lnext.'
+
+[[cases]]
+stdout = '''
+5
+4
+3
+2
+1
+'''

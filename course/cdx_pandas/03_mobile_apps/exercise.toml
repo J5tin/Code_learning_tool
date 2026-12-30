@@ -1,0 +1,38 @@
+title = "Codédex pandas 3: Mobile Apps"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/pandas/03-mobile-apps"]
+lesson = '''
+Get to know a table:
+
+    df.head(3)       the first rows (5 without a number)
+    df.tail()        the last rows
+    df.info()        the columns, their types, and how many values are not missing
+    df.describe()    count, mean, min, max and more of the number columns
+'''
+task = '''
+Print the first 3 rows of apps, call info(), and print describe(). Then store the average
+number of downloads in average_downloads, and the number of missing ratings in missing_ratings.
+Find both in the output.
+'''
+hints = [
+  "info prints by itself, so it needs no print.",
+  "The average is called mean. The count of rating shows how many are there.",
+  "You may also calculate them: apps[\"downloads\"].mean() and apps[\"rating\"].isna().sum()",
+]
+needs = [
+  {pattern = "\\.head\\(\\s*(n\\s*=\\s*)?3\\s*\\)", message = "Print the first 3 rows with head."},
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "Chatty[\\s\\S]*MapIt[\\s\\S]*RangeIndex[\\s\\S]*Non-Null[\\s\\S]*mean", message = "Print head(3), call info(), and print describe()."}]
+
+[[codedex.calls]]
+code = "float(average_downloads), int(missing_ratings)"
+gives = "(400.0, 2)"

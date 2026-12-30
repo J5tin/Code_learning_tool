@@ -1,0 +1,31 @@
+title = "Codédex Lua 8: Ready Mode"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/08-ready-mode"]
+lesson = '''
+while has do after its condition and end at the bottom. Lua has no ++, so write
+turns = turns + 1.
+'''
+task = '''
+Make boss_ready (false) and turns (0). While the boss is not ready, print the first line and
+count a turn. After 5 turns, set boss_ready to true. After the loop, print the second line.
+
+    The boss is preparing...
+    The boss has appeared!
+'''
+hints = [
+  "while not boss_ready do ... end",
+  "Inside the loop: print, add 1, and then an if with its own end.",
+  "if turns == 5 then boss_ready = true end",
+]
+needs = [
+  {pattern = "while\\b", message = "Use a while loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(The boss is preparing\\.\\.\\.\\n){5}The boss has appeared!\\s*\\Z", message = "It should print five times that the boss is preparing, and then that it has appeared."}]

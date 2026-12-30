@@ -1,0 +1,38 @@
+title = "Codédex Python+ 8: Uncharted Files"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-python/08-uncharted-files"]
+lesson = '''
+Mode 'r' reads a file: text = file.read(). Mode 'w' replaces everything in it. ('a' adds at
+the end, and 'r+' both reads and writes.)
+'''
+task = '''
+Unsend a message.
+1. Write  This is a secret.  to message.txt.
+2. Open it again, read it into a variable original, and print that.
+3. Replace the contents with  This message was unsent.
+4. Read the file once more and print it.
+'''
+hints = [
+  "You open the file four times: 'w', 'r', 'w', 'r'.",
+  "original = file.read()",
+  "print(file.read()) works inside the with block.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "This is a secret\\.\\n.*This message was unsent\\.\\s*\\Z", message = "Print the old message, then the new one."}]
+
+[[codedex.calls]]
+code = "open('message.txt').read().strip()"
+gives = "'This message was unsent.'"
+
+[[codedex.calls]]
+code = "original.strip()"
+gives = "'This is a secret.'"

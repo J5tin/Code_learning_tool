@@ -1,0 +1,36 @@
+title = "Codédex CLI 1: In the Beginning"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/command-line/01-in-the-beginning"]
+lesson = '''
+The command line runs one command at a time. A command has a name, then what it should
+work on:
+
+    echo Good morning
+
+Here, write your commands in commands.sh, one on each line. They run in a
+copy of some practice folders, shut off from your own files.
+
+For Codédex, you type commands in your own terminal. There they work on your real files, so
+read twice before you press Enter, above all with rm.
+'''
+task = '''
+Use echo to print this, with your own name:
+
+    Hi! My name is Mei
+'''
+hints = [
+  "echo prints whatever comes after it.",
+  "You need no quotes here.",
+  "echo Hi! My name is Mei",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "^Hi! My name is \\w", message = "It should print  Hi! My name is ..."}]

@@ -1,0 +1,50 @@
+title = "Codédex Python 31: Calculator"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/31-calculator"]
+lesson = '''
+return hands a value back, so that the caller can use it. A function that only prints
+gives back None.
+'''
+task = '''
+Write five functions with two parameters a and b, which return the answer:
+
+    add    subtract    multiply    divide    exp (a to the power b)
+
+Then print add(3, 5), subtract(7, 2), multiply(4, 8), divide(9, 3) and exp(2, 3).
+'''
+hints = [
+  "return, not print, inside the functions.",
+  "def add(a, b):  then  return a + b",
+  "exp uses **",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A8\\n5\\n32\\n3\\.0\\n8\\s*\\Z", message = "It should print 8, 5, 32, 3.0 and 8."}]
+
+[[codedex.calls]]
+code = "add(-1, 1)"
+gives = "0"
+
+[[codedex.calls]]
+code = "subtract(2, 5)"
+gives = "-3"
+
+[[codedex.calls]]
+code = "multiply(3, 0)"
+gives = "0"
+
+[[codedex.calls]]
+code = "divide(1, 4)"
+gives = "0.25"
+
+[[codedex.calls]]
+code = "exp(3, 2)"
+gives = "9"

@@ -1,0 +1,28 @@
+title = "Codédex Node 3: Average Joe"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/03-average-joe"]
+lesson = '''
+Everything you know from JavaScript works here too. console.log can print several values,
+with commas between them.
+'''
+task = '''
+You drank 2, 2, 2, 2, 2, 1 and 1 cups of coffee in a week. Work out the average, and print:
+
+    Average cups of coffee per day: 1.7142857142857142
+'''
+hints = [
+  "Add them up, then divide by 7.",
+  "const averageCups = totalCups / 7;",
+  "console.log(\"Average cups of coffee per day:\", averageCups);",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AAverage cups of coffee per day: 1\\.71\\d*\\s*\\Z", message = "The average is about 1.71."}]

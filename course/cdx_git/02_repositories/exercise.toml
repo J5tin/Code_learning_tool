@@ -1,0 +1,59 @@
+title = "Codédex Git 2: Repositories"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/git-github/02-repositories"]
+lesson = '''
+A repository (repo) is a project folder with its whole history. On GitHub, it belongs to a
+person or an organization, and its address looks like this:
+
+    https://github.com/codedex-io/first-repo.git
+
+The part before the slash is the owner, the part after it the name of the repo.
+
+For Codédex, make an account on GitHub and create an empty repository there.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "An address on GitHub goes: site, owner, name.",
+  ".git at the end is not part of the name.",
+  "Git is the program on your computer, GitHub is the website.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Who is the owner of  https://github.com/mei-tan/chess-bot.git ?
+'''
+answer = "mei-tan"
+also = []
+why = "The owner comes right after github.com."
+
+[[questions]]
+name = "2"
+ask = '''
+And what is that repo called?
+'''
+answer = "chess-bot"
+also = ["chess-bot.git"]
+why = "The name is the last part, without .git."
+
+[[questions]]
+name = "3"
+ask = '''
+Which of the two works without the internet?
+A: Git
+B: GitHub
+'''
+answer = "A"
+also = []
+why = "Git keeps the whole history in your own folder. GitHub is a website."
+choose = true
+
+[codedex]
+seen = "page"

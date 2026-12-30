@@ -1,0 +1,42 @@
+title = "Codédex Git 5: Local Push"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/git-github/05-local-push"]
+lesson = '''
+git status shows what has changed and what is on the stage. git push sends your commits to
+GitHub:
+
+    git push -u origin main
+
+-u remembers where to push, so that next time git push is enough.
+'''
+task = '''
+terminal-game has a commit that is not on GitHub yet. Go into the folder, look at the
+status, and push main to origin.
+'''
+hints = [
+  "The status comes before the push.",
+  "git status  needs nothing after it.",
+  "git push -u origin main",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+setup = "git init -q --bare .github/mei-tan/terminal-game.git; git init -q terminal-game; cd terminal-game; git remote add origin https://github.com/mei-tan/terminal-game.git; echo 'print(\"Ready?\")' > game.py; git add .; git commit -qm \"Add the game\""
+
+[[codedex.checks]]
+match = [{pattern = "On branch main", message = "Show the status."}]
+
+[[codedex.after]]
+code = "git --git-dir .github/mei-tan/terminal-game.git log --format=%s main"
+pattern = "^Add the game$"
+message = "The commit has not reached GitHub yet."
+
+[[codedex.after]]
+code = "git -C terminal-game config branch.main.remote"
+pattern = "^origin$"
+message = "Use -u, so that Git remembers where to push."

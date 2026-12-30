@@ -1,0 +1,38 @@
+title = 'Unit 40: Composing asynchronous work'
+kind = "test"
+main = "TripTest"
+edit = "Trip.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/40-async.html"]
+lesson = '''
+Threads give no results and are clumsy to chain. A CompletableFuture<T> is a value
+that will arrive later, and it is a monad:
+
+    CompletableFuture.supplyAsync(() -> slow())     start slow() elsewhere
+    cf.thenApply(f)          map: f gives a plain value
+    cf.thenCompose(f)        flatMap: f gives another CompletableFuture
+    cf.thenCombine(other, f) when both have arrived, combine them
+    cf.join()                wait for the value
+
+Start independent tasks first, and join only at the end. Joining after each start
+makes everything one after another again.
+'''
+task = '''
+Service has three slow calls: flight(city) and hotel(city), which do not depend on
+each other, and pay(amount), which returns a CompletableFuture.
+
+    cost(city)       a future of flight plus hotel, both running at the same time
+    book(city)       a future of pay(cost), giving the receipt
+
+Do not call join or get: return the futures.
+'''
+hints = [
+  'Start both with supplyAsync, and store the two futures before combining them.',
+  'cost: flight.thenCombine(hotel, (a, b) -> a + b)',
+  'pay already returns a future, so book needs thenCompose, not thenApply.',
+]
+
+[[needs]]
+pattern = '\.join\(|\.get\('
+message = 'Do not wait inside Trip. Return futures, and let the caller decide when to wait.'
+absent = true

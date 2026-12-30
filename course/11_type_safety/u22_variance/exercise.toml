@@ -1,0 +1,83 @@
+title = 'Unit 22: Arrays are covariant'
+kind = "verdict"
+main = "Client"
+edit = "answers.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/22-variance.html"]
+lesson = '''
+Suppose S <: T. How are the complex types C(S) and C(T) related?
+
+    covariant        C(S) <: C(T)
+    contravariant    C(T) <: C(S)
+    invariant        neither
+
+Java arrays are covariant: Integer[] <: Object[]. That was a design choice with a
+price. The compiler lets you store a String through an Object[] variable, and only
+at run time does Java notice that the array really is an Integer[]. It then throws
+ArrayStoreException.
+
+Primitive arrays do not take part: int[] is not a subtype of long[] or Object[].
+'''
+task = '''
+For each snippet write ok, error or crash in answers.txt.
+'''
+hints = [
+  'For an array assignment, compare the element types.',
+  'When storing, the compiler sees the declared type, and Java checks the real array.',
+  'In C and D the array was created as Integer[]. What may go in?',
+]
+
+[[snippets]]
+name = "A"
+verdict = "ok"
+code = '''
+Integer[] numbers = {1, 2};
+Object[] things = numbers;
+System.out.println(things[0]);
+'''
+why = 'Integer <: Object, and arrays are covariant. Reading is always safe.'
+
+[[snippets]]
+name = "B"
+verdict = "error"
+code = '''
+Object[] things = {1, 2};
+Integer[] numbers = things;
+'''
+why = 'Object[] is not a subtype of Integer[].'
+
+[[snippets]]
+name = "C"
+verdict = "crash"
+code = '''
+Object[] things = new Integer[2];
+things[0] = "hello";
+'''
+why = 'The types pass, but the real array takes only Integers: ArrayStoreException.'
+
+[[snippets]]
+name = "D"
+verdict = "ok"
+code = '''
+Number[] numbers = new Integer[2];
+numbers[0] = 5;
+'''
+why = '5 is boxed to an Integer, which the real array accepts.'
+
+[[snippets]]
+name = "E"
+verdict = "error"
+code = '''
+int[] small = {1, 2};
+long[] big = small;
+'''
+why = 'int <: long, but int[] and long[] are not related.'
+
+[[snippets]]
+name = "F"
+verdict = "error"
+code = '''
+Integer[] numbers = new Integer[2];
+numbers[0] = "hello";
+'''
+why = 'Here the compile-time type is known to be Integer[], so the mistake is caught.'

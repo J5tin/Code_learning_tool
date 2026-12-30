@@ -1,0 +1,57 @@
+title = 'Making decisions'
+kind = "output"
+main = "Height"
+edit = "Height.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/11-oatmeal"]
+lesson = '''
+if runs code only when a condition is true:
+
+    if (age >= 18) {
+      System.out.println("Adult");
+    } else {
+      System.out.println("Child");
+    }
+
+Comparisons: < > <= >= and == (equal), != (not equal). Note the double ==. A
+single = stores a value.
+'''
+task = '''
+Riders must be at least 120 cm tall. Exactly 120 is allowed. Fix the condition
+and add the missing else, so shorter riders see:
+
+    Sorry, too short
+
+and everyone else sees:
+
+    Enjoy the ride
+'''
+hints = [
+  'What should happen for exactly 120? Try each comparison with that number.',
+  'The word else goes after the closing } of the if, with its own { }.',
+  'if (height >= 120) { ... } else { System.out.println("Sorry, too short"); }',
+]
+
+[[cases]]
+stdin = '''
+150
+'''
+stdout = '''
+Enjoy the ride
+'''
+
+[[cases]]
+stdin = '''
+120
+'''
+stdout = '''
+Enjoy the ride
+'''
+
+[[cases]]
+stdin = '''
+119
+'''
+stdout = '''
+Sorry, too short
+'''

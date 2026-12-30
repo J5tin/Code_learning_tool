@@ -1,0 +1,3 @@
+interface Swims {
+  void swim();
+}

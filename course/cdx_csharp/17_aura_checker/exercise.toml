@@ -1,0 +1,31 @@
+title = "Codédex C# 17: Aura Checker"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/17-aura-checker"]
+lesson = '''
+Input, a condition and two outcomes: small, but a whole program.
+'''
+task = '''
+Ask for a number from 1 to 10 with  Enter a number from 1 to 10:  From 8 on, print
+Immaculate vibes  and otherwise  I'm detecting some dark energy
+'''
+hints = [
+  "Three steps: print, read, decide.",
+  "if (number >= 8)",
+  "Do not forget int.Parse.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "8\n"
+match = [{pattern = "\\AEnter a number from 1 to 10:\\s*Immaculate vibes\\s*\\Z", message = "8 should have immaculate vibes, after the question."}]
+
+[[codedex.checks]]
+stdin = "7\n"
+match = [{pattern = "dark energy\\s*\\Z", message = "7 should have dark energy."}]

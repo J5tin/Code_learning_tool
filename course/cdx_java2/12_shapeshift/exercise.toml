@@ -1,0 +1,44 @@
+title = "Codédex Java+ 12: Shapeshift"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-java/12-shapeshift"]
+lesson = '''
+Polymorphism: a variable of type Animal can hold a Dog or a Cat. Which method runs depends
+on the object, not on the variable:
+
+    Animal a = new Dog();
+    a.speak();              Dog's version
+'''
+task = '''
+Shape has a method area() that returns 0. Write two subclasses that override it:
+
+- Square, whose constructor takes a side (double)
+- Circle, whose constructor takes a radius (double); use Math.PI
+
+In main, keep one of each in variables of type Shape, and print both areas.
+'''
+hints = [
+  "Both constructors only store their value.",
+  "Shape first = new Square(3);",
+  "return Math.PI * radius * radius;",
+]
+needs = [
+  {pattern = "Shape\\s+\\w+\\s*=\\s*new[\\s\\S]*Shape\\s+\\w+\\s*=\\s*new", message = "Keep both in variables of type Shape."},
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\d+\\.\\d+\\n[\\s\\S]*\\d+\\.\\d+", message = "Print both areas."}]
+
+[[codedex.calls]]
+code = "((Shape) new Square(4)).area()"
+gives = "16.0"
+
+[[codedex.calls]]
+code = "((Shape) new Circle(3)).area()"
+gives = "28.274333882308138"

@@ -1,0 +1,53 @@
+title = "Codédex Python 37: Bank Accounts"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/37-bank-accounts"]
+lesson = '''
+A method is a function inside a class. It takes self first, but you leave that out when
+you call it: account.deposit(100)
+'''
+task = '''
+Write a class BankAccount. The constructor takes and stores, in this order:
+
+    first_name, last_name, account_id, account_type, pin, balance
+
+Methods:
+- deposit(amount) adds to the balance and returns the new balance
+- withdraw(amount) takes from the balance and returns the new balance
+- display_balance() prints it with a dollar sign, such as $300.0
+
+Make an account with a balance of 250.00, deposit 100, display it, withdraw 50, and
+display it again.
+'''
+hints = [
+  "Inside a method, the balance is self.balance.",
+  "deposit has two lines: change self.balance, then return self.balance.",
+  "print(f'${self.balance}')",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\$350(\\.00?)?\\n.*\\$300(\\.00?)?\\s*\\Z", message = "It should print $350.0 and then $300.0"}]
+
+[[codedex.calls]]
+code = "BankAccount('a', 'b', 1, 'c', 2, 10).deposit(5)"
+gives = "15"
+
+[[codedex.calls]]
+code = "BankAccount('a', 'b', 1, 'c', 2, 10).withdraw(4)"
+gives = "6"
+
+[[codedex.calls]]
+code = "BankAccount('a', 'b', 1, 'c', 2, 10).account_type"
+gives = "'c'"
+
+[[codedex.calls]]
+code = "b = BankAccount('a', 'b', 1, 'c', 2, 10); b.deposit(1); b.withdraw(3); b.display_balance()"
+match = "\\$8(\\.00?)?\\s*\\Z"
+message = "should print $8."

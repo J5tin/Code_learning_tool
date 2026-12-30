@@ -1,0 +1,27 @@
+title = "Codédex CLI 2: Filesystem"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/command-line/02-filesystem"]
+lesson = '''
+You are always "in" some folder, called the working directory. pwd (print working
+directory) shows which one.
+'''
+task = '''
+Show the folder you are in.
+'''
+hints = [
+  "It is a command of three letters.",
+  "print working directory",
+  "pwd",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+place = "home"
+
+[[codedex.checks]]
+match = [{pattern = "^/home/you\\s*$", message = "Show the working directory."}]

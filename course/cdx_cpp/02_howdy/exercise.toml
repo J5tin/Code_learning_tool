@@ -1,0 +1,27 @@
+title = "Codédex C++ 2: Howdy"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/02-howdy"]
+lesson = '''
+cout prints text exactly as it stands between the double quotes.
+'''
+task = '''
+Print today's date as month/day/year, such as:
+
+    12/30/2026
+'''
+hints = [
+  "Put the date in double quotes.",
+  "Without the quotes, C++ would divide the numbers.",
+  "std::cout << \"12/30/2026\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "^\\d{1,2}/\\d{1,2}/\\d{4}", message = "Print the date like 12/30/2026"}]

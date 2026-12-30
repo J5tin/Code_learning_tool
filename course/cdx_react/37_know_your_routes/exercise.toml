@@ -1,0 +1,47 @@
+title = "Codédex React 37: Know Your Routes"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/37-know-your-routes"]
+lesson = '''
+react-router-dom shows another component for each address, without loading a new page:
+
+    import { Routes, Route, Link } from "react-router-dom";
+
+    <Link to="/tea">Tea</Link>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/tea" element={<Tea />} />
+    </Routes>
+
+Around it all belongs a <BrowserRouter>, in index.js. On Codédex it is there already, and so it is here.
+'''
+task = '''
+Write Home, Tea and Coffee, each with an h1 that has its name, and the routes /, /tea and /coffee for them. Above the
+routes, show a nav with three links: Home, Tea and Coffee.
+'''
+hints = [
+  "The element of a Route is JSX: element={<Tea />}",
+  "Use Link, not a: with a, the browser would load everything again.",
+  "The nav stands outside of Routes, so it is always there.",
+]
+needs = [
+  {pattern = "<Link\\s", message = "Use Link for the links."},
+]
+
+[codedex]
+seen = "solution"
+router = true
+
+[[codedex.page]]
+code = "text(\"h1\") === \"Home\" && $$(\"nav a\").map((a) => text(a)).join() === \"Home,Tea,Coffee\""
+message = "At the start, show Home and a nav with the links Home, Tea and Coffee."
+
+[[codedex.page]]
+code = "(await click(button(\"Tea\")), text(\"h1\")) === \"Tea\" && $$(\"h1\").length === 1"
+message = "The link Tea should show the page Tea, and only that."
+
+[[codedex.page]]
+code = "(await click(button(\"Coffee\")), text(\"h1\")) === \"Coffee\" && (await click(button(\"Home\")), text(\"h1\")) === \"Home\""
+message = "The links Coffee and Home should work too."

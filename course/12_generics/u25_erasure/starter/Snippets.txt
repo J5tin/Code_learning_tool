@@ -1,0 +1,31 @@
+Each snippet is separate. Will it compile and run (ok), fail to compile
+(error), or compile but throw an exception when run (crash)?
+
+A:
+    void f(List<String> x) { }
+    void f(List<Integer> x) { }
+
+B:
+    static class Box<T> {
+      T[] items = new T[10];
+    }
+
+C:
+    static class Box<T> {
+      T[] items;
+    }
+
+D:
+    static class Box<T> {
+      static T last;
+    }
+
+E:
+    static class Box<T> {
+      static <T> T same(T t) { return t; }
+    }
+
+F:
+    boolean f(Object o) {
+      return o instanceof List<String>;
+    }

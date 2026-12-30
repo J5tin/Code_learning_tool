@@ -1,0 +1,58 @@
+title = "Codédex Lua 7: Boss Battle"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/07-boss-battle"]
+lesson = '''
+Conditions are joined with the words and, or and not. Use brackets to group them.
+'''
+task = '''
+The battle begins if the player is alive, is not stunned, has more than 10 health, and has
+the key or has completed the quest. Use the variables in the file. Print one of:
+
+    Your boss battle has begun!
+    You cannot enter the boss battle.
+'''
+hints = [
+  "\"Is not stunned\" is  not isStunned",
+  "The part with or needs brackets around it.",
+  "isAlive and not isStunned and health > 10 and (hasKey or completedQuest)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AYour boss battle has begun!\\s*\\Z", message = "With these values, the battle should begin."}]
+
+[[codedex.swaps]]
+set = {isAlive = "false"}
+match = [{pattern = "\\AYou cannot enter the boss battle\\.\\s*\\Z", message = "The player may not enter."}]
+
+[[codedex.swaps]]
+set = {isStunned = "true"}
+match = [{pattern = "\\AYou cannot enter the boss battle\\.\\s*\\Z", message = "The player may not enter."}]
+
+[[codedex.swaps]]
+set = {health = "10"}
+match = [{pattern = "\\AYou cannot enter the boss battle\\.\\s*\\Z", message = "The player may not enter."}]
+
+[[codedex.swaps]]
+set = {health = "11"}
+match = [{pattern = "\\AYour boss battle has begun!\\s*\\Z", message = "The battle should begin."}]
+
+[[codedex.swaps]]
+set = {hasKey = "false", completedQuest = "false"}
+match = [{pattern = "\\AYou cannot enter the boss battle\\.\\s*\\Z", message = "The player may not enter."}]
+
+[[codedex.swaps]]
+set = {hasKey = "true", completedQuest = "false"}
+match = [{pattern = "\\AYour boss battle has begun!\\s*\\Z", message = "The battle should begin."}]
+
+[[codedex.swaps]]
+set = {isAlive = "false", hasKey = "true"}
+match = [{pattern = "\\AYou cannot enter the boss battle\\.\\s*\\Z", message = "The player may not enter."}]

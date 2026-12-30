@@ -1,0 +1,34 @@
+title = 'Giving a method information'
+kind = "test"
+main = "BannerTest"
+edit = "Banner.java"
+starter_fails = "tests"
+links = ["https://www.codedex.io/java/28-tv-channels"]
+lesson = '''
+Parameters are variables filled in by whoever calls the method:
+
+    public static void greet(String name, int times) {
+      for (int i = 0; i < times; i++) {
+        System.out.println("Hi " + name);
+      }
+    }
+
+    greet("Mei", 2);
+
+The values must be given in the same order as the parameters. Parameters and
+variables made inside a method exist only inside that method.
+'''
+task = '''
+line(symbol, width) should print the symbol width times on one line, then end
+the line. line("=", 5) prints:
+
+    =====
+
+box(title) should print a line of = as long as the title, the title, and the
+same line again. title.length() tells you how long some text is.
+'''
+hints = [
+  'In line, use print inside the loop and one println() after it.',
+  'box can call line. You do not need another loop.',
+  'line("=", title.length()); System.out.println(title); line("=", title.length());',
+]

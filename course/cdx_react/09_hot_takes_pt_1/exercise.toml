@@ -1,0 +1,35 @@
+title = "Codédex React 9: Hot Takes Pt. 1"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/09-hot-takes-pt-1"]
+lesson = '''
+A page often has the same three parts: a header, the content and a footer. Each becomes a
+component, and App only puts them together.
+'''
+task = '''
+Write the components Header and Footer, and show both in App.
+- Header: a header with an h1  Hot Takes  and a nav with a ul of three links or texts
+- Footer: a footer with at least two li elements in a ul
+'''
+hints = [
+  "Three functions in all. Only App has export default.",
+  "The names of components start with a capital: Header is yours, header is HTML.",
+  "<Header /> and <Footer /> in a div",
+]
+needs = [
+  {pattern = "<Header\\s*/?>", message = "Show the component Header in App."},
+  {pattern = "<Footer\\s*/?>", message = "Show the component Footer in App."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"header h1\") === \"Hot Takes\" && $$(\"header nav ul > li\").length === 3"
+message = "The header needs an h1  Hot Takes  and a nav with three li elements in a ul."
+
+[[codedex.page]]
+code = "$$(\"footer ul > li\").length >= 2"
+message = "The footer needs a ul with at least two li elements."

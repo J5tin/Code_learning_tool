@@ -1,0 +1,41 @@
+title = "Codédex Lua 10: Final Battle"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/10-final-battle"]
+lesson = '''
+The chapter in one task: if, while and for.
+'''
+task = '''
+Start with heroHealth 40, potions 3 and level 1.
+1. Print a line about the hero: strong at 100 health, weak below 50, or in between. The line
+   for below 50 has the word weak in it.
+2. While there are potions and the health is below 100, use one: 25 more health. Print
+       Used a potion. Health is now 65
+3. Go up 5 levels with a for loop, and print each:   Level up! Now at level 2
+4. If the health is at least 100 and the level above 5, print
+       The hero is ready for the final battle!
+'''
+hints = [
+  "while potions > 0 and heroHealth < 100 do",
+  "In the loop, change both variables: more health, one potion less.",
+  "for i = 1, 5 do level = level + 1 ... end",
+]
+needs = [
+  {pattern = "while\\b[\\s\\S]*for\\b", message = "Use a while loop for the potions and a for loop for the levels."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "Used a potion\\. Health is now 65\\nUsed a potion\\. Health is now 90\\nUsed a potion\\. Health is now 115\\n", message = "From 40 health, three potions give 65, 90 and 115."}, {pattern = "Level up! Now at level 2\\n(.*\\n){3}Level up! Now at level 6\\n.*ready for the final battle!\\s*\\Z", message = "Then the hero goes from level 2 to 6 and is ready."}, {pattern = "\\A[^\\S\\n]*\\S.*\\nUsed", message = "Start with a line about the hero."}, {pattern = "\\A.*[Ww](eak|EAK).*\\nUsed", message = "With 40 health, the line about the hero should say weak."}]
+
+[[codedex.calls]]
+code = "potions"
+gives = "0"
+
+[[codedex.calls]]
+code = "level"
+gives = "6"

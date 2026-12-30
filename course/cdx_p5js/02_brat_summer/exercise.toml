@@ -1,0 +1,31 @@
+title = "Codédex p5.js 2: Brat Summer"
+kind = "output"
+main = "sketch"
+edit = "sketch.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/p5js/02-brat-summer"]
+lesson = '''
+background(red, green, blue) paints the whole canvas. Each number goes from 0 to 255.
+'''
+task = '''
+Make a canvas that is 400 pixels wide and 600 high, and paint it in the green of the album Brat:
+138, 206, 0.
+'''
+hints = [
+  "createCanvas takes the width first.",
+  "background goes in draw (or in setup, after createCanvas).",
+  "background(138, 206, 0);",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.page]]
+code = "T.size + \"\" === \"400,600\""
+message = "The canvas should be 400 wide and 600 high."
+
+[[codedex.page]]
+code = "T.frames(1), T.back === \"138,206,0\""
+message = "The background should be 138, 206, 0."

@@ -1,0 +1,55 @@
+title = 'Unit 27: PECS'
+kind = "test"
+main = "CrateTest"
+edit = "Crate.java"
+starter_fails = "compile"
+lint = "unchecked,rawtypes"
+links = ["https://nus-cs2030s.github.io/2627-s1/27-wildcard.html"]
+lesson = '''
+Generics are invariant: Crate<Dog> is not a subtype of Crate<Animal>. Otherwise
+you could put a Cat into it. But that makes methods stricter than necessary.
+Wildcards relax them:
+
+    Crate<? extends T>    a crate of some subtype of T. You can take Ts out,
+                          but put nothing in
+    Crate<? super T>      a crate of some supertype of T. You can put Ts in,
+                          but only take Objects out
+
+PECS: Producer Extends, Consumer Super. If the parameter gives you Ts, use
+extends. If it receives Ts, use super.
+'''
+task = '''
+Change only the parameter types of these three methods, so that the test
+compiles. Warnings count as errors here:
+
+    copyFrom(source)     source produces items for this crate
+    copyTo(target)       target consumes items from this crate
+    countIf(condition)   condition consumes an item and answers yes or no
+'''
+hints = [
+  'For each parameter ask: do Ts come out of it, or go into it?',
+  'A condition that works on any Object can certainly test a T. It consumes the T.',
+  'Crate<? extends T> source, Crate<? super T> target, BooleanCondition<? super T> condition',
+]
+
+[[rejects]]
+error = 'incompatible types|cannot be converted'
+code = '''
+class Client {
+  void wrong(Crate<Integer> ints, Crate<Number> numbers) {
+    ints.copyFrom(numbers);
+  }
+}
+'''
+message = 'Numbers must not end up in a crate of Integers.'
+
+[[rejects]]
+error = 'incompatible types|cannot be converted'
+code = '''
+class Client {
+  void wrong(Crate<Integer> ints, Crate<Number> numbers) {
+    numbers.copyTo(ints);
+  }
+}
+'''
+message = 'Numbers must not end up in a crate of Integers.'

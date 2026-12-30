@@ -1,0 +1,32 @@
+title = 'Unit 10: Stack and heap: predict the output'
+kind = "predict"
+main = "Memory"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/10-heap-stack.html"]
+lesson = '''
+- Each method call gets a stack frame holding its parameters and local
+  variables. The frame disappears when the method returns.
+- Every object made with new lives on the heap. Variables hold references to it.
+
+Arguments are always copied into the new frame. For an object, the reference is
+copied, so the method can change the object, but cannot change which object the
+caller's variable refers to.
+'''
+task = '''
+Draw the stack and heap for Memory.java, step by step. Then write its output in
+prediction.txt.
+'''
+hints = [
+  'Draw a new box for every new, and an arrow for every reference.',
+  "In swap, only the two local arrows are exchanged. The caller's arrows stay.",
+  'In grow, the first line changes the shared box. After b = new Box(0), b is a different box.',
+]
+
+[[cases]]
+stdout = '''
+1 2
+2 1
+12 13
+50 13
+'''

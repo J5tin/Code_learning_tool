@@ -1,0 +1,70 @@
+title = "Codédex JS+ 1: Introduction"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/intermediate-javascript/01-introduction"]
+lesson = '''
+This course is about ECMAScript, the official standard of JavaScript. Its 2015 version,
+ES6, brought let and const, arrow functions, template literals, and much more. Before it,
+there was only var, which ignores the curly brackets of an if or a loop.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "let and const stay inside the block { } where they are declared.",
+  "A const cannot get a new value, but an array in a const can still change.",
+  "Template literals use backticks.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Which word declares a variable that cannot get a new value later?
+'''
+answer = "const"
+also = []
+why = "let can get a new value, const cannot."
+
+[[questions]]
+name = "2"
+ask = '''
+What does this do?
+    const list = [1, 2];
+    list.push(3);
+A: it stops with an error, because list is a const
+B: list is now [1, 2, 3]
+'''
+answer = "B"
+also = []
+why = "const protects the name, not the contents of the array."
+choose = true
+
+[[questions]]
+name = "3"
+ask = '''
+What does this do?
+    if (true) { let x = 5; }
+    console.log(x);
+A: it prints 5
+B: it stops with an error, because x does not exist there
+'''
+answer = "B"
+also = []
+why = "let stays inside its block. With var it would print 5."
+choose = true
+
+[[questions]]
+name = "4"
+ask = '''
+What does  console.log(`${3 + 4}`);  print?
+'''
+answer = "7"
+also = []
+why = "The code inside ${ } runs, and its result goes into the text."
+
+[codedex]
+seen = "none"

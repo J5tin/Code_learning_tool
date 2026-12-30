@@ -1,0 +1,39 @@
+title = 'Exam practice: from a call graph to futures'
+kind = "test"
+main = "TripTest"
+edit = "Trip.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/40-async.html"]
+lesson = '''
+Given ordinary code, first draw which result needs which:
+
+    int a = Work.a(x);
+    int b = Work.b(a);          a -> b
+    int c = Work.c(a);          a -> c       b and c could run together
+    return Work.d(b, c);        b, c -> d
+
+Then translate each arrow:
+
+    needs nothing yet     CompletableFuture.supplyAsync(() -> ...)
+    needs one future      f.thenApplyAsync(result -> ...)
+    needs two futures     f.thenCombine(g, (r, s) -> ...)
+
+Do not call join in the middle: it makes everything wait. Return the future,
+and let the caller join once at the end.
+'''
+task = '''
+Write Trip.plan so that it gives the same answer as Trip.planSlowly, without
+waiting. Work.flight and Work.hotel must be able to run at the same time, and
+so must the two lookups that need nothing. Do not use join or get:
+plan must return before the work is done.
+'''
+hints = [
+  'Work.dates and Work.budget need nothing, so both start with supplyAsync.',
+  'flight needs dates and budget. So does hotel. That is two thenCombine calls on the same two futures; use thenCombineAsync so they can overlap.',
+  'total needs flight and hotel: flight.thenCombine(hotel, (f, h) -> Work.total(f, h)).',
+]
+
+[[needs]]
+pattern = '\.\s*join\s*\('
+message = 'Do not wait inside plan: return a future and let the caller join it.'
+absent = true

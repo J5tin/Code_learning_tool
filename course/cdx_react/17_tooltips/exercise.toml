@@ -1,0 +1,37 @@
+title = "Codédex React 17: Tooltips"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/17-tooltips"]
+lesson = '''
+There are events for the mouse too: onMouseOver when it comes, onMouseLeave when it goes.
+
+An element that is only sometimes there: {visible && <p>Hi</p>}
+'''
+task = '''
+Show a div with the class target and the text  Hover over me. While the mouse is on it, show a div with
+the class tooltip and a text of your own in it.
+'''
+hints = [
+  "A state showTooltip, false at first.",
+  "onMouseOver={() => setShowTooltip(true)} on the target.",
+  "{showTooltip && <div className=\"tooltip\">...</div>}",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\".target\") === \"Hover over me\" && !$(\".tooltip\")"
+message = "At first, show only the text  Hover over me"
+
+[[codedex.page]]
+code = "(await over(\".target\"), text(\".tooltip\")) !== \"\""
+message = "With the mouse on it, the tooltip should appear."
+
+[[codedex.page]]
+code = "(await out(\".target\"), $(\".tooltip\")) === null"
+message = "When the mouse leaves, the tooltip should go away."

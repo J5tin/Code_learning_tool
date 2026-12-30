@@ -1,0 +1,30 @@
+title = "Codédex JS 5: Receipt"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/05-receipt"]
+lesson = '''
+To make columns, fill up with spaces, so that every line has the same shape.
+'''
+task = '''
+Print a receipt with:
+- the name of the store
+- a line with Order Details
+- a line with the column names Item, Quantity and Price
+- at least two items
+- the total
+'''
+hints = [
+  "One console.log for each line.",
+  "Lines of dashes make it look like a real receipt.",
+  "console.log(\"Item       Quantity   Price\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A[\\W_]*(?!Order Details)[^\\W_]", message = "Start with the name of the store, above Order Details."}, {pattern = "Order Details[\\s\\S]*Item\\s+Quantity\\s+Price[\\s\\S]*\\d[\\s\\S]*\\n.*\\d.*\\n[\\s\\S]*[Tt](otal|OTAL).*\\d", message = "Print Order Details, then Item  Quantity  Price, then two items, then the total."}]

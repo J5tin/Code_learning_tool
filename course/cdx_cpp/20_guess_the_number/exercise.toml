@@ -1,0 +1,33 @@
+title = "Codédex C++ 20: Guess the Number"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/20-guess-the-number"]
+lesson = '''
+A loop can count too: how many rounds did it take?
+'''
+task = '''
+The secret number is 64. Ask until the guess is right. After each wrong guess, print
+Too low  or  Too high.  At the end print:
+
+    Correct! It took you 3 guesses
+'''
+hints = [
+  "Count the guesses in an int, starting at 1 for the first one.",
+  "Inside the loop: an if for low and high, then read again and add 1.",
+  "while (guess != 64) { ... guesses++; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "50\n70\n64\n"
+match = [{pattern = "Too low[\\s\\S]*Too high[\\s\\S]*took you 3 guesses", message = "50, 70, 64: too low, too high, then 3 guesses."}]
+
+[[codedex.checks]]
+stdin = "64\n"
+match = [{pattern = "\\A(?![\\s\\S]*Too)[\\s\\S]*took you 1 guess", message = "64 at once takes 1 guess."}]

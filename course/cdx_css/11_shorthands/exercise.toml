@@ -1,0 +1,34 @@
+title = "Codédex CSS 11: Shorthands"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/11-shorthands"]
+lesson = '''
+A shorthand sets several properties at once:
+
+    border: 1px solid black;         width, style, color
+    font: 700 16px Arial, serif;     weight, size, family
+'''
+task = '''
+Give the h1 a border that is 2px wide, solid and blue, in one line. Give the p, also in one
+line with font: weight 800, size 12px, family Georgia, serif.
+'''
+hints = [
+  "The order for font matters: weight, size, family.",
+  "Spaces go between the values, and commas only between the fonts.",
+  "font: 800 12px Georgia, serif;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "css(\"h1\", \"border\") !== \"\" && css(\"h1\", \"border-top-width\") === \"2px\" && css(\"h1\", \"border-top-style\") === \"solid\" && css(\"h1\", \"border-top-color\") === \"blue\""
+message = "Give the h1 the border  2px solid blue"
+
+[[codedex.page]]
+code = "css(\"p\", \"font\") !== \"\" && css(\"p\", \"font-weight\") === \"800\" && css(\"p\", \"font-size\") === \"12px\" && css(\"p\", \"font-family\") === \"georgia, serif\""
+message = "Give the p the font  800 12px Georgia, serif"

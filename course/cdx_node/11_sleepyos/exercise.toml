@@ -1,0 +1,51 @@
+title = "Codédex Node 11: SleepyOS"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/11-sleepyos"]
+lesson = '''
+os.uptime() gives the number of seconds since the computer started. % and Math.floor turn
+seconds into hours and minutes.
+'''
+task = '''
+Write a function uptimeMessage(seconds) that returns a text like this:
+
+    I have been awake for 1 hours, 1 minutes and 5 seconds.
+
+Print it for os.uptime(). If that is more than a week, also print  I am so sleepy...
+'''
+hints = [
+  "Hours: Math.floor(seconds / 3600)",
+  "Minutes: Math.floor((seconds % 3600) / 60), and seconds: Math.floor(seconds % 60)",
+  "A week has 60 * 60 * 24 * 7 seconds.",
+]
+needs = [
+  {pattern = "uptime\\(\\s*\\)", message = "Use os.uptime()."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AI have been awake for \\d+ hours, \\d+ minutes and \\d+ seconds\\.", message = "Print the message for the uptime of this computer."}]
+
+[[codedex.swaps]]
+before = "require(\"os\").uptime = () => 604800;\n"
+match = [{pattern = "\\AI have been awake for 168 hours, 0 minutes and 0 seconds\\.\\s*\\Z", message = "With an uptime of exactly a week (604800 seconds), only the first line should come."}]
+
+[[codedex.swaps]]
+before = "require(\"os\").uptime = () => 604801;\n"
+match = [{pattern = "\\AI have been awake for 168 hours, 0 minutes and 1 seconds\\.\\s*\\nI am so sleepy\\.\\.\\.\\s*\\Z", message = "With an uptime of more than a week (604801 seconds), it should also print  I am so sleepy..."}]
+
+[[codedex.calls]]
+code = "uptimeMessage(3665)"
+gives = "'I have been awake for 1 hours, 1 minutes and 5 seconds.'"
+
+[[codedex.calls]]
+code = "uptimeMessage(59.9)"
+gives = "'I have been awake for 0 hours, 0 minutes and 59 seconds.'"
+
+[[codedex.calls]]
+code = "uptimeMessage(90000)"
+gives = "'I have been awake for 25 hours, 0 minutes and 0 seconds.'"

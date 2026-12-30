@@ -1,0 +1,28 @@
+title = "Codédex SQL 11: Old & New"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/11-old-&-new"]
+lesson = '''
+MIN(column) and MAX(column) give the smallest and largest value. In SQLite, which Codédex
+seems to use, other columns next to one MIN or one MAX come from that same row. Most other
+databases refuse that.
+'''
+task = '''
+Write two statements:
+1. title, artist and year of the oldest song
+2. the same for the newest song
+'''
+hints = [
+  "The oldest song has the smallest year.",
+  "MIN(year) takes the place of year in the list of columns.",
+  "SELECT title, artist, MIN(year) FROM playlist;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["playlist"]
+wants = ["SELECT title, artist, MIN(year) FROM playlist", "SELECT title, artist, MAX(year) FROM playlist"]

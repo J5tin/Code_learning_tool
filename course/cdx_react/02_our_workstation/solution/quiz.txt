@@ -1,0 +1,16 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+What is the id of the element that React fills?
+
+Answer 1: root
+
+----- 2 -----
+On Codédex, index.js says createRoot() with empty brackets. Which variable belongs in them?
+
+Answer 2: container
+
+----- 3 -----
+In which file is the component App?
+
+Answer 3: App.js

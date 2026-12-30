@@ -1,0 +1,55 @@
+title = "Codédex 30: Voicemail"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/30-voicemail"]
+lesson = '''
+return; leaves a void method early. That suits checks: deal with one problem and leave.
+Useful String methods: length(), startsWith("800"), and matches("\\d+"), which is true
+if the text is only digits.
+'''
+task = '''
+Write a void method willCallBack that takes a phone number as a String and prints one
+line. Check in this order:
+
+- not 10 characters:    Unfortunately, 987 is not a valid phone number.
+- not only digits:      You have invalid characters in 12345abcd1
+- starts with 800:      The number 8005551234 might be a spam call.
+- otherwise:            There is one voicemail message from 1234567890.
+
+Call it from main with at least these four kinds of number.
+'''
+hints = [
+  "Each check is an if that prints one line and then does return;",
+  "Not only digits:  !phoneNum.matches(\"\\\\d+\")",
+  "if (phoneNum.length() != 10) { System.out.println(...); return; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = ".+\\n.+\\n.+\\n.+", message = "Call the method at least four times from main."}]
+
+[[codedex.calls]]
+code = "Main.willCallBack(\"987\")"
+prints = "Unfortunately, 987 is not a valid phone number."
+
+[[codedex.calls]]
+code = "Main.willCallBack(\"800a\")"
+prints = "Unfortunately, 800a is not a valid phone number."
+
+[[codedex.calls]]
+code = "Main.willCallBack(\"800abcd123\")"
+prints = "You have invalid characters in 800abcd123"
+
+[[codedex.calls]]
+code = "Main.willCallBack(\"8001112223\")"
+prints = "The number 8001112223 might be a spam call."
+
+[[codedex.calls]]
+code = "Main.willCallBack(\"1800111222\")"
+prints = "There is one voicemail message from 1800111222."

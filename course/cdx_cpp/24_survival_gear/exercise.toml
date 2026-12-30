@@ -1,0 +1,33 @@
+title = "Codédex C++ 24: Survival Gear"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/24-survival-gear"]
+lesson = '''
+A vector is a list that can grow, like Java's ArrayList:
+
+    #include <vector>
+    std::vector<int> numbers = {3, 1, 4};
+
+numbers.size() is how many there are.
+'''
+task = '''
+Make a vector of strings called gear with at least five things for a night in the woods.
+Print how many there are.
+'''
+hints = [
+  "Include <string> and <vector>.",
+  "The type of the items goes between < and >.",
+  "std::vector<std::string> gear = {\"tent\", \"axe\", ...};",
+]
+needs = [
+  {pattern = "vector\\s*<\\s*(std::)?string\\s*>\\s*gear", message = "Make a vector of strings called gear."},
+  {pattern = "gear\\.size\\(\\s*\\)", message = "Print gear.size()."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "^([5-9]|\\d\\d+)\\s*$", message = "There should be at least five things."}]

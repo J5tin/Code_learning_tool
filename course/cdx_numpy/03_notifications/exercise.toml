@@ -1,0 +1,41 @@
+title = "Codédex NumPy 3: Notifications"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/numpy/03-notifications"]
+lesson = '''
+The heart of NumPy is the array. You make one from a list:
+
+    temperatures = np.array([31, 33, 30])
+'''
+task = '''
+Make an array notifications with the number of notifications you got on each of the last 7
+days (make them up if you like), and print it.
+'''
+hints = [
+  "Import NumPy first.",
+  "There are round brackets outside and square ones inside.",
+  "notifications = np.array([156, 197, 162, 292, 258, 276, 288])",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\[[\\s\\d]+\\]", message = "Print the array."}]
+
+[[codedex.calls]]
+code = "type(notifications).__name__"
+gives = "'ndarray'"
+
+[[codedex.calls]]
+code = "notifications.shape"
+gives = "(7,)"
+
+[[codedex.calls]]
+code = "shown_(notifications)"
+match = "True"
+message = "Print the whole array."

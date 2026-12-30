@@ -1,0 +1,36 @@
+title = 'Your own type'
+kind = "test"
+main = "PetTest"
+edit = "Pet.java"
+starter_fails = "compile"
+links = ["https://www.codedex.io/java/32-neopet"]
+lesson = '''
+A class describes a kind of thing. An object is one actual thing. Fields are the
+variables each object owns:
+
+    public class Dog {
+      String name;
+      int age;
+    }
+
+    Dog a = new Dog();     make an object
+    a.name = "Rex";        reach a field with a dot
+    Dog b = new Dog();     a separate dog with its own name
+
+Methods without static belong to an object and can use its fields directly:
+
+      void birthday() {
+        age++;             this dog's age
+      }
+'''
+task = '''
+Give Pet the fields name (String) and hunger (int), and two methods:
+
+    feed()        lowers hunger by 1, but never below 0
+    describe()    returns text such as "Milo: hunger 3"
+'''
+hints = [
+  'Fields go directly inside the class, outside every method. Do not use static.',
+  'feed needs an if, so that hunger stops at 0.',
+  'describe: String describe() { return name + ": hunger " + hunger; }',
+]

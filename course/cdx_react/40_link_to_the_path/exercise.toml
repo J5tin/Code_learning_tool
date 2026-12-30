@@ -1,0 +1,46 @@
+title = "Codédex React 40: Link to the Path"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/40-link-to-the-path"]
+lesson = '''
+A path can have a gap, written with a colon. useParams tells what was in it:
+
+    <Route path="/pet/:name" element={<Pet />} />
+
+    const { name } = useParams();
+
+What it gives is always a text.
+'''
+task = '''
+Show a page for each game in the file with a single route /game/:year. The page has the title in an h1 and  Released in
+1986  in a p. If there is no game for the year, the h1 says  Unknown game. The front page / shows a Link for each game,
+and one to /game/1999 with the text  Lost game.
+'''
+hints = [
+  "games.find((game) => game.year === Number(year))",
+  "find gives undefined if there is none.",
+  "<Link to={`/game/${game.year}`}>",
+]
+needs = [
+  {pattern = "path=[\"']/?game/:\\w+", message = "Use one route with a gap: /game/:year"},
+  {pattern = "useParams\\(\\s*\\)", message = "Read the year with useParams."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+router = true
+
+[[codedex.page]]
+code = "$$(\"a\").map((a) => text(a)).join() === \"The Legend of Zelda,Ocarina of Time,Breath of the Wild,Lost game\""
+message = "The front page should have a link for each game, and then  Lost game"
+
+[[codedex.page]]
+code = "(await click(button(\"Ocarina\")), text(\"h1\") + \"|\" + text(\"p\")) === \"Ocarina of Time|Released in 1998\""
+message = "The link Ocarina of Time should show its title and  Released in 1998"
+
+[[codedex.page]]
+code = "(await restart(), await click(button(\"Lost game\")), text(\"h1\")) === \"Unknown game\""
+message = "For a year without a game, show  Unknown game"

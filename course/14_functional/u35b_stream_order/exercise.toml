@@ -1,0 +1,40 @@
+title = 'Unit 35: Lazy streams: predict the output'
+kind = "predict"
+main = "Pipeline"
+edit = "prediction.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/35-stream.html"]
+lesson = '''
+A stream does not run one operation over all elements and then the next. Each
+element travels through the whole pipeline before the following one starts. A
+short-circuiting operation such as limit or anyMatch can stop early, so later
+elements are never looked at.
+
+Without a terminal operation, nothing happens at all.
+
+(peek runs an action on each element as it passes by. It is meant for looking
+inside a pipeline like this.)
+'''
+task = '''
+Read Pipeline.java and write its output in prediction.txt.
+'''
+hints = [
+  'The first pipeline has no terminal operation.',
+  'In the second one, follow 1, then 2, and so on. Only even numbers pass the filter.',
+  'limit(2) is satisfied when 4 gets through, so 5 is never seen. anyMatch stops at the first true.',
+]
+
+[[cases]]
+stdout = '''
+start
+see 1
+see 2
+keep 2
+see 3
+see 4
+keep 4
+6
+a
+bb
+true
+'''

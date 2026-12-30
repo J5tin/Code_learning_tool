@@ -1,0 +1,38 @@
+title = "Codédex ML 26: Text Processing"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/26-text-processing"]
+lesson = '''
+CountVectorizer turns texts into counts of words, one column for each word. With a classifier behind
+it, you have a spam filter. MultinomialNB is a simple one that works well with counts.
+
+    model = make_pipeline(CountVectorizer(), MultinomialNB())
+'''
+task = '''
+Train such a pipeline on the messages in the file. Store the predictions for the two new messages in
+predictions, and print them.
+'''
+hints = [
+  "The texts themselves are the X here.",
+  "model.fit(messages, labels)",
+  "model.predict(new) takes a list of texts.",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\['spam' 'ok'\\]", message = "The first new message is spam, the second is ok."}]
+
+[[codedex.calls]]
+code = "[type(step).__name__ for _, step in model.steps]"
+gives = "['CountVectorizer', 'MultinomialNB']"
+
+[[codedex.calls]]
+code = "[str(p) for p in model.predict([\"win a prize\", \"the library\"])]"
+gives = "['spam', 'ok']"

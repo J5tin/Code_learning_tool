@@ -1,0 +1,34 @@
+title = "Codédex Node 6: Built-in Modules"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/06-built-in-modules"]
+lesson = '''
+Node.js comes with modules: collections of ready-made functions. require fetches one:
+
+    const os = require("os");
+    console.log(os.platform());
+
+Some of them: fs (files), path (names of files), os (your computer), http (servers).
+'''
+task = '''
+Fetch the modules os and path. Print the platform of your computer, and then the last part
+of the path below, with path.basename:
+
+    /home/mei/notes/todo.txt
+'''
+hints = [
+  "const path = require(\"path\");",
+  "os.platform() needs its brackets.",
+  "path.basename(\"/home/mei/notes/todo.txt\")",
+]
+needs = [
+  {pattern = "basename\\(", message = "Use path.basename."},
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*(linux|darwin|win32).*\\n.*todo\\.txt\\s*\\Z", message = "Print the platform, and then todo.txt."}]

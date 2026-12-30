@@ -1,0 +1,38 @@
+title = "Codédex 27: 222"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/27-222"]
+lesson = '''
+A method can take several parameters. Calling it needs a value for each, in order.
+'''
+task = '''
+Write a method isEqual222 that takes three ints and returns whether their sum is 222.
+In main, print:
+
+    The first method is true          for 47, 85, 90
+    The second method is false        for 90, 10, 47
+    The third method is false         for 30, 80, 82
+'''
+hints = [
+  "The return type is boolean.",
+  "Add the three numbers and compare the sum with ==",
+  "System.out.println(\"The first method is \" + isEqual222(47, 85, 90));",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "first method is true\\n.*second method is false\\n.*third method is false", message = "It should print true, false, false, each with its text."}]
+
+[[codedex.calls]]
+code = "Main.isEqual222(222, 0, 0)"
+gives = "true"
+
+[[codedex.calls]]
+code = "Main.isEqual222(300, -80, 3)"
+gives = "false"

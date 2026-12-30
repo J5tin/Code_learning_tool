@@ -1,0 +1,43 @@
+title = "Codédex React 11: Giving Props"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/11-giving-props"]
+lesson = '''
+map turns an array of data into an array of elements:
+
+    {pets.map((pet) => <li key={pet.name}>{pet.name}</li>)}
+'''
+task = '''
+Show each of the people in the file in a div: the name in an h2, the job in
+an h3 with Specialty: in front, such as  Specialty: Developer, and an a with the text  Learn more  that leads to the website.
+'''
+hints = [
+  "people.map((person) => ( ... )) in curly brackets.",
+  "The key goes on the outermost element: <div key={person.name}>",
+  "<a href={person.website}>Learn more</a>",
+]
+needs = [
+  {pattern = "people\\s*\\.map\\(", message = "Go over the people with map."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "$$(\"h2\").map((h) => text(h)).join() === \"Dan,Fatima,Juan\""
+message = "Show the three names, each in an h2."
+
+[[codedex.page]]
+code = "$$(\"h3\").map((h) => text(h)).join() === \"Specialty: Developer,Specialty: Doctor,Specialty: Teacher\""
+message = "Show the job in an h3, as  Specialty: Developer"
+
+[[codedex.page]]
+code = "$$(\"a\").map((a) => a.getAttribute(\"href\") + text(a)).join() === \"https://example.com/danLearn more,https://example.com/fatimaLearn more,https://example.com/juanLearn more\""
+message = "Each link should say  Learn more  and lead to the website of the person."
+
+[[codedex.page]]
+code = "!warned.some((line) => /key/.test(line))"
+message = "Give the outermost element in map a key."

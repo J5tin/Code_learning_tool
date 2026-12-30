@@ -1,0 +1,15 @@
+        .intel_syntax noprefix
+        .globl  is_on, toggle
+is_on:
+        mov     rcx, rsi
+        mov     rax, rdi
+        shr     rax, cl
+        nop
+        ret
+
+toggle:
+        mov     rcx, rsi
+        mov     rax, 1
+        shl     rax, cl
+        xor     rax, rdi
+        ret

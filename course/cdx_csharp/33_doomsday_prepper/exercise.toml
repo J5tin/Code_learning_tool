@@ -1,0 +1,33 @@
+title = "Codédex C# 33: Doomsday Prepper"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/33-doomsday-prepper"]
+lesson = '''
+Arrays, a loop and a total together.
+'''
+task = '''
+The arrays in the file belong together. Leave them as they are, and below them, set the number
+of batteries to 32 with an assignment. Then print each
+supply with its quantity, and at the end the total:
+
+    Water bottles - 24
+    ...
+    Total supplies: 92
+'''
+hints = [
+  "Batteries are at position 2.",
+  "int total = 0; before the loop, and total += quantities[i]; in it.",
+  "Print the total after the loop.",
+]
+needs = [
+  {pattern = "quantities\\[2\\]\\s*(\\+?=)|quantities\\[2\\]\\+\\+", message = "Change the batteries with an assignment to position 2."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AWater bottles - 24\\nCanned food - 18\\nBatteries - 32\\nFirst aid kits - 8\\nFlashlights - 10\\nTotal supplies: 92\\s*\\Z", message = "Print the five supplies, with 32 batteries, and the total of 92."}]

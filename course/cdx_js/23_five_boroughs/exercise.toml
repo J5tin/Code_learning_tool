@@ -1,0 +1,35 @@
+title = "Codédex JS 23: Five Boroughs"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/23-five-boroughs"]
+lesson = '''
+An array is a list in square brackets. console.log shows all of it:
+
+    let pets = ["cat", "dog"];
+'''
+task = '''
+Make an array myDestinations with five places you would like to see, as texts. Print it.
+'''
+hints = [
+  "Commas go between the items.",
+  "Each text has its own quotes.",
+  "let myDestinations = [\"...\", \"...\", \"...\", \"...\", \"...\"];",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A\\[[\\s\\S]+\\]\\s*\\Z", message = "Print the whole array."}]
+
+[[codedex.calls]]
+code = "myDestinations.length"
+gives = "5"
+
+[[codedex.calls]]
+code = "myDestinations.every((place) => typeof place === \"string\")"
+gives = "true"

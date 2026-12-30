@@ -1,0 +1,69 @@
+title = "Codédex DSA 18: Best and average case"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/data-structures-and-algorithms/18-best-case-and-average-runtimes"]
+lesson = '''
+The same algorithm can be lucky or unlucky. Linear search finds the first item at once
+(best case) and the last one after n looks (worst case). People usually mean the worst
+case when they say Big O.
+'''
+task = '''
+Answer the questions in quiz.txt. Write O(1), O(log n), O(n) or O(n^2).
+'''
+hints = [
+  "Best case: imagine the luckiest input of size n.",
+  "Selection sort always searches the whole rest of the list, even if it is sorted already.",
+  "Insertion sort on a sorted list compares each item only once.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+Linear search, best case
+'''
+answer = "O(1)"
+also = []
+why = "The first item is the target."
+
+[[questions]]
+name = "2"
+ask = '''
+Linear search, average case (the target is in the list once, and every place is equally likely)
+'''
+answer = "O(n)"
+also = []
+why = "About n / 2 looks, which is still O(n)."
+
+[[questions]]
+name = "3"
+ask = '''
+Binary search, best case
+'''
+answer = "O(1)"
+also = []
+why = "The middle item is the target."
+
+[[questions]]
+name = "4"
+ask = '''
+Selection sort, best case
+'''
+answer = "O(n^2)"
+also = ["O(n²)", "O(n**2)"]
+why = "It compares everything with everything that follows, whatever the order."
+
+[[questions]]
+name = "5"
+ask = '''
+Insertion sort, best case (the list is already sorted)
+'''
+answer = "O(n)"
+also = []
+why = "Each item stays where it is after one comparison."
+
+[codedex]
+seen = "none"

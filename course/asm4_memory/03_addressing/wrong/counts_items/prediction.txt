@@ -1,0 +1,5 @@
+first 20
+second 40
+low 2
+next 1
+gap 5

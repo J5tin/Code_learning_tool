@@ -1,0 +1,26 @@
+title = "Codédex Python 43: The Zen of Python"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/43-zen-of-python"]
+lesson = '''
+Python has its principles built in, as a module called this. Importing it prints them.
+'''
+task = '''
+Print the Zen of Python. Then add a comment with your favourite line from it.
+'''
+hints = [
+  "You need no print for the poem.",
+  "import this",
+  "Start a line with # and copy one sentence.",
+]
+needs = [
+  {pattern = "#\\s*\\w+ \\w+", message = "Add your favourite line as a comment.", raw = true},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "Beautiful is better than ugly", message = "import this prints the poem."}]

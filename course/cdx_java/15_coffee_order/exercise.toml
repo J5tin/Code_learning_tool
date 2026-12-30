@@ -1,0 +1,43 @@
+title = "Codédex 15: Coffee Order"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/15-coffee-order"]
+lesson = '''
+Separate if statements are asked independently. An if / else if chain picks only one.
+'''
+task = '''
+Print instructions for a coffee order, starting from these variables:
+
+    boolean isLatte = true;       int itemsOrdered = 1;
+    boolean isIced = false;       int vanillaPumps = 3;
+    boolean withMatcha = true;
+
+First, pick one drink, asking in this order:
+- an iced latte:          espresso, milk, ice, syrup
+- a latte with matcha:    matcha, oat milk, ice, vanilla
+- any other latte:        espresso, steamed milk
+- not a latte:            Select a drink to get started!
+
+Then, separately:
+- more than 1 item:             provide cup holder
+- at least 2 vanilla pumps:     charge $1 for extra vanilla
+'''
+hints = [
+  "The drink is one chain: if, else if, else if, else.",
+  "The last two are separate ifs after the chain, because both can apply.",
+  "if (isLatte && isIced) ... else if (isLatte && withMatcha) ... else if (isLatte) ... else ...",
+]
+needs = [
+  {pattern = "itemsOrdered\\s*(>\\s*1|>=\\s*2)\\b", message = "The cup holder is for more than 1 item."},
+  {pattern = "vanillaPumps\\s*(>=\\s*2|>\\s*1)\\b", message = "The charge starts at 2 pumps."},
+  {pattern = "syrup[\\s\\S]*matcha, oat[\\s\\S]*steamed milk[\\s\\S]*Select a drink", message = "Include all four drink messages, in the order given."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\Amatcha, oat milk, ice, vanilla\\.?\\s*\\ncharge \\$1 for extra vanilla\\.?\\s*\\Z", message = "This order needs the matcha line and the extra charge, and nothing else."}]

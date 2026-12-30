@@ -1,0 +1,32 @@
+title = 'A function that calls itself'
+kind = "test"
+main = "paths.s"
+edit = "paths.s"
+starter_fails = "crash"
+links = []
+lesson = '''
+Recursion needs nothing new. Each call has its own frame on the stack, exactly as
+you drew them for Java. Whatever a call still needs after the inner call must be
+in its own frame:
+
+    push rdi        # keep my n
+    ...
+    call fact       # this changes rdi
+    pop  rdi        # my n is back
+
+The simplest case must return without calling, or the stack fills up until the
+program crashes.
+'''
+task = '''
+fact(n) should return 1 * 2 * ... * n, and 1 for n of 1 or less. It has two bugs:
+it never stops, and it forgets its own n. Keep it recursive.
+'''
+hints = [
+  'Before anything else: if rdi is 1 or less, return 1.',
+  'rdi is changed by dec and by the inner call. Push it first, and pop it afterwards.',
+  'cmp rdi, 1 / jle .Lsimple ... push rdi / dec rdi / call fact / pop rdi / imul rax, rdi / ret, and .Lsimple: mov eax, 1 / ret',
+]
+
+[[needs]]
+pattern = '\bcallq?\s+fact\b'
+message = 'Keep it recursive: fact should call itself.'

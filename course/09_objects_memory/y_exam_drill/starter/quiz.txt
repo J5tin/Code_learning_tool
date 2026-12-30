@@ -1,0 +1,96 @@
+Write each answer after "Answer N:" and save. Spaces do not matter, but capitals do.
+
+1. Questions 1 to 3 use this program. Java has just reached Line A.
+
+    class Counter {
+      private int total = 0;
+
+      public void add(int n) {
+        this.total += n;
+        this.log();
+      }
+
+      private void log() {
+        // Line A
+      }
+    }
+
+    // inside  public static void main(String[] args):
+    Counter c = new Counter();
+    Counter d = c;
+    d.add(5);
+
+How many frames are on the stack?
+
+Answer 1: 
+
+2. At Line A, how many variables on the stack point to the Counter object?
+
+Answer 2: 
+
+3. At Line A, how many variables are on the stack altogether? Count args and every this.
+
+Answer 3: 
+
+4. What does this print?
+
+    class Purse {
+      private final int coins;
+      Purse(int coins) { this.coins = coins; }
+      Purse plus(int more) { return new Purse(this.coins + more); }
+      int count() { return this.coins; }
+    }
+
+    // inside main:
+    Purse purse = new Purse(10);
+    purse.plus(5);
+    purse.plus(5);
+    System.out.println(purse.count());
+
+Answer 4: 
+
+5. Which of these compile? Consider each one alone.
+
+A: int x = 5.0;
+B: double d = 5;
+C: String s = null; s.length();
+D: Object o = "tea"; o.length();
+
+Answer 5: 
+
+6.     class Safe {
+      private int code;
+      Safe(int code) { this.code = code; }
+      boolean sameAs(Safe other) { return this.code == other.code; }
+    }
+
+Which of these compile inside the main method of another class?
+
+A: new Safe(1).sameAs(new Safe(2));
+B: int c = new Safe(1).code;
+C: Safe s = new Safe();
+
+Answer 6: 
+
+7.     class Shop {
+      static int shops = 0;
+      int stock = 0;
+      static void open() { shops++; }
+      void refill() { stock++; shops++; }
+    }
+
+Which of these compile inside the main method of another class?
+
+A: Shop.refill();
+B: Shop.open();
+C: Shop.stock = 3;
+D: new Shop().refill();
+
+Answer 7: 
+
+8.     Number n = 3;
+    Object o = (Number) n;
+
+What is the run-time type of o?
+
+Answer 8: 

@@ -1,0 +1,38 @@
+title = "Codédex Git 8: Branch Out"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/git-github/08-branch-out"]
+lesson = '''
+A branch is a line of work of its own. You can try something there, while main stays as it
+is:
+
+    git branch NAME            makes a branch
+    git checkout NAME          goes to it
+    git checkout -b NAME       does both
+
+git branch without a name lists them all.
+'''
+task = '''
+In the repo sandbox, make a branch called mei-tan/edit and go to it. Then list the branches.
+'''
+hints = [
+  "Go into the folder first.",
+  "A slash in the name of a branch is fine.",
+  "git checkout -b mei-tan/edit",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+setup = "git init -q sandbox; cd sandbox; echo \"# Sandbox\" > README.md; git add .; git commit -qm \"Start\""
+
+[[codedex.checks]]
+match = [{pattern = "\\* mei-tan/edit", message = "List the branches. The one you are on has a star."}]
+
+[[codedex.after]]
+code = "git -C sandbox symbolic-ref --short HEAD"
+pattern = "^mei-tan/edit$"
+message = "You should be on the branch mei-tan/edit."

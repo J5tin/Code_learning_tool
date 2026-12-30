@@ -1,0 +1,48 @@
+title = "Codédex Java+ 17: Blueprint"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-java/17-blueprint"]
+lesson = '''
+An abstract class is only a plan: you cannot make objects of it. An abstract method has no
+body, and an ordinary subclass must write it, unless it inherits a finished version.
+
+    abstract class Animal {
+      abstract String sound();
+    }
+'''
+task = '''
+Write an abstract class Building with a private String name, set by a constructor, an
+abstract method int floors(), and an ordinary method describe() that returns, for example:
+
+    Library has 3 floors
+
+Write two subclasses whose constructors take only a name: House (2 floors) and Tower (40
+floors). Print describe() of one of each.
+'''
+hints = [
+  "describe can call floors(), although Building does not know the answer itself.",
+  "abstract int floors();  ends with a semicolon and has no brackets { }.",
+  "return name + \" has \" + floors() + \" floors\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "has 2 floors[\\s\\S]*has 40 floors|has 40 floors[\\s\\S]*has 2 floors", message = "Print describe() of a House and of a Tower."}]
+
+[[codedex.calls]]
+code = "java.lang.reflect.Modifier.isAbstract(Building.class.getModifiers())"
+gives = "true"
+
+[[codedex.calls]]
+code = "new Building(\"Library\") { int floors() { return 3; } }.describe()"
+gives = "Library has 3 floors"
+
+[[codedex.calls]]
+code = "new House(\"A\") instanceof Building"
+gives = "true"

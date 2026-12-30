@@ -1,0 +1,40 @@
+title = "Codédex C++ 39: Pet Rescue"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/39-pet-rescue"]
+lesson = '''
+Everything about classes in one task.
+'''
+task = '''
+Write a class Pet with public members name (string), species (string) and adopted (bool).
+The constructor takes a name and a species; adopted starts as false. Add:
+
+- void adopt() sets adopted to true
+- std::string status() returns, for example,  Kiko the cat is waiting  or, once
+  adopted,  Kiko the cat has a home
+
+In main, make two pets, adopt one, and print both statuses.
+'''
+hints = [
+  "Set adopted = false; in the constructor.",
+  "status builds text with + and returns it.",
+  "return name + \" the \" + species + \" is waiting\";",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+
+[[codedex.checks]]
+match = [{pattern = "is waiting[\\s\\S]*has a home|has a home[\\s\\S]*is waiting", message = "Print one pet that waits and one that has a home."}]
+
+[[codedex.calls]]
+code = "Pet p(\"A\", \"owl\"); std::cout << p.status()"
+prints = "A the owl is waiting"
+
+[[codedex.calls]]
+code = "Pet p(\"A\", \"owl\"); p.adopt(); std::cout << p.status()"
+prints = "A the owl has a home"

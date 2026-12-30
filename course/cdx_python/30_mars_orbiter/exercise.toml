@@ -1,0 +1,34 @@
+title = "Codédex Python 30: Mars Orbiter"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/30-mars-orbiter"]
+lesson = '''
+A parameter is a value the function receives: def double(x): ...  double(4)
+
+Units matter: a spacecraft to Mars was once lost because one program gave its numbers in
+American units and the other expected metric ones.
+'''
+task = '''
+Write a function distance_to_miles(distance) that turns kilometres into miles and prints
+the result: divide by 1.609. Call it with 10000.
+'''
+hints = [
+  "Work out miles inside the function, then print it there.",
+  "miles = distance / 1.609",
+  "distance_to_miles(10000)  at the bottom, not indented.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A6215\\.0\\d*\\s*\\Z", message = "10000 km should be about 6215.04 miles."}]
+
+[[codedex.calls]]
+code = "distance_to_miles(16.09)"
+match = "\\A\\D*(10(\\.0+\\d*)?|9\\.99999999\\d*)\\D*\\Z"
+message = "should print 10 miles."

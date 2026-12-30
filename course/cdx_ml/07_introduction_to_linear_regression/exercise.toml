@@ -1,0 +1,37 @@
+title = "Codédex ML 7: Introduction to Linear Regression"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/07-introduction-to-linear-regression"]
+lesson = '''
+Linear regression draws the straight line that fits the points best. For each point, take how far
+the line is above or below it (in y, straight up or down) and square that. Best means: the sum of
+these squares is as small as possible.
+'''
+task = '''
+Write a function squared_error(points, m, b) that returns this sum of squares for
+the line y = m * x + b. Print it for both lines in the file. Which one fits better?
+'''
+hints = [
+  "The line says m * x + b, the point says y. The distance is y minus that.",
+  "Square it with ** 2 and add everything up.",
+  "for x, y in points:",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\b1(\\.0)?\\n.*\\b11(\\.0)?\\s*\\Z", message = "It should print 1 for the first line and 11 for the second."}]
+
+[[codedex.calls]]
+code = "squared_error([(0, 0), (1, 4)], 1, 1)"
+gives = "5"
+
+[[codedex.calls]]
+code = "squared_error([(2, 7)], 3, 1)"
+gives = "0"

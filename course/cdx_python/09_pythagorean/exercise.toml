@@ -1,0 +1,39 @@
+title = "Codédex Python 9: Pythagorean Theorem"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/09-pythagorean"]
+lesson = '''
+input() shows a question and gives the answer as text. int() turns it into a number:
+
+    a = int(input('Enter a: '))
+
+A square root is a power of one half: x ** 0.5
+'''
+task = '''
+Ask for the two short sides of a right triangle, a and b, as whole numbers. Print the
+long side c, which is the square root of a² + b²:
+
+    Enter a: 3
+    Enter b: 4
+    5.0
+'''
+hints = [
+  "Without int(), a and b are text and ** fails.",
+  "Put brackets around the sum before taking the root.",
+  "c = (a ** 2 + b ** 2) ** 0.5",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "3\n4\n"
+match = [{pattern = "5\\.0\\s*\\Z", message = "For 3 and 4, the answer is 5.0"}]
+
+[[codedex.checks]]
+stdin = "5\n12\n"
+match = [{pattern = "13\\.0\\s*\\Z", message = "For 5 and 12, the answer is 13.0"}]

@@ -1,0 +1,44 @@
+title = "Codédex HTML 12: Lorem Ipsum"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/12-lorem-ipsum"]
+lesson = '''
+div is a box that groups things. An id names one element, a class many:
+
+    <h2 id="chapter-1" class="heading">Chapter 1</h2>
+
+A link to #chapter-1 jumps to that place on the page. Lorem ipsum is meaningless text, used
+to fill a page.
+'''
+task = '''
+Make a page with two chapters. Each is a div with the class section, with an h2 and at least
+one p in it. Give the h2 elements ids of their own. At the top, add a link to each chapter.
+'''
+hints = [
+  "The two ids must be different: heading-1 and heading-2.",
+  "Both div elements have the same class: class=\"section\"",
+  "<a href=\"#heading-1\">Chapter 1</a>",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "$$(\"div.section\").length >= 2"
+message = "Make two div elements with the class section."
+
+[[codedex.page]]
+code = "$$(\"div.section\").every((div) => text(div.querySelector(\"h2\")) && div.querySelectorAll(\"p\").some((p) => text(p)))"
+message = "Each section needs an h2 and a p, with a text in both."
+
+[[codedex.page]]
+code = "new Set($$(\"div.section h2\").map((h2) => h2.id).filter(Boolean)).size >= 2"
+message = "Give each h2 an id of its own."
+
+[[codedex.page]]
+code = "$$(\"div.section h2\").every((h2) => $$(\"a\").some((a) => a.href === \"#\" + h2.id))"
+message = "Add a link to each h2: the href is # and then the id."

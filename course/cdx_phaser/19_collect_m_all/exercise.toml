@@ -1,0 +1,49 @@
+title = "Codédex Phaser 19: Collect 'Em All"
+kind = "output"
+main = "game"
+edit = "game.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/phaser/19-collect-m-all"]
+lesson = '''
+overlap notices that two things touch, but does not stop them. A function says what happens then:
+
+    this.physics.add.overlap(player, coins, collect);
+
+    function collect(player, coin) {
+      coin.disableBody(true, true);      gone, and out of the game
+    }
+
+A group for things that move or fall is this.physics.add.group(). Turn off gravity for one with
+coin.body.allowGravity = false.
+'''
+task = '''
+Make a group stars with three stars, at 300, 500, at 500, 500 and at 600, 370, which do not fall. When the hero touches one, it
+disappears.
+'''
+hints = [
+  "stars = this.physics.add.group();",
+  "stars.create(300, 500, \"star\").body.allowGravity = false;",
+  "The second value of collect is the star that was touched.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "T.seen(\"star\").map((s) => s.x + \",\" + s.y).sort().join(\" \") === \"300,500 500,500 600,370\""
+message = "Show three stars, at 300, 500, at 500, 500 and at 600, 370."
+
+[[codedex.page]]
+code = "T.frames(60), T.seen(\"star\").every((s) => s.y === 500 || s.y === 370)"
+message = "The stars should not fall."
+
+[[codedex.page]]
+code = "T.press(\"right\"), T.frames(90), T.release(), T.seen(\"star\").length === 2 && !T.seen(\"star\").some((s) => s.x === 300)"
+message = "When the hero walks over the first star, only that one should disappear."
+
+[[codedex.page]]
+code = "stars.countActive(true) === 2"
+message = "Keep the stars in the group stars, and take a star out of the game with disableBody(true, true)."

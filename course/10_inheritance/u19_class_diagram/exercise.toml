@@ -1,0 +1,60 @@
+title = 'Unit 19: From a class diagram to code'
+kind = "test"
+main = "MediaTest"
+edit = "Media.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/19-diagram.html"]
+lesson = '''
+In a class diagram:
+
+    + public      - private      # protected
+    italics or <<abstract>>      abstract
+    A ──▷ B                      A extends B (solid line, hollow arrow)
+    A - -▷ B                     A implements B (dashed line, hollow arrow)
+    A ◆── B                      A has B as a part (composition)
+'''
+task = '''
+Turn this diagram into code:
+
+    <<interface>> Playable            <<abstract>> Media
+    + play(): String                  - title: String
+          △                           + Media(title: String)
+          ¦                           + title(): String
+          ¦                           + minutes(): int  <<abstract>>
+          ¦                                  △
+          ¦                                  │
+          └ - - - - - - - - - - - - - - -  Song
+                                      - minutes: int
+                                      + Song(title: String, minutes: int)
+                                      + minutes(): int
+                                      + play(): String
+
+play() returns the text "Playing " followed by the title.
+'''
+hints = [
+  'Three types: an interface, an abstract class, and one concrete class.',
+  'class Song extends Media implements Playable',
+  'title is private in Media, so Song must use this.title().',
+]
+
+[[rejects]]
+error = 'private access'
+code = '''
+class Client {
+  String peek(Media m) {
+    return m.title;
+  }
+}
+'''
+message = 'title must be private in Media.'
+
+[[rejects]]
+error = 'does not override abstract method minutes'
+code = '''
+class Client extends Media {
+  Client() {
+    super("x");
+  }
+}
+'''
+message = 'minutes() must be abstract in Media.'

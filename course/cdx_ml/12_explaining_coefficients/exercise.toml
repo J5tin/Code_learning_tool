@@ -1,0 +1,35 @@
+title = "Codédex ML 12: Explaining Coefficients"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/12-explaining-coefficients"]
+lesson = '''
+After fit, the weights are in model.coef_ (one for each feature) and the intercept in
+model.intercept_. A weight of 12 for size means: one square meter more, 12 dollars more, if all
+else stays the same.
+'''
+task = '''
+The prices in the file were made with a hidden rule. Let a LinearRegression learn them, and print
+each feature with its weight, rounded to whole numbers, and then the intercept:
+
+    size: 12
+    age: -3
+    intercept: 100
+'''
+hints = [
+  "zip(X.columns, model.coef_) gives the names with their weights.",
+  "round(weight) makes a whole number.",
+  "A negative weight means: more of it, less price.",
+]
+needs = [
+  {pattern = "coef_", message = "Take the weights from model.coef_."},
+  {pattern = "intercept_", message = "Take the intercept from model.intercept_."},
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\Asize: 12\\nage: -3\\nintercept: 100\\s*\\Z", message = "It should print the three lines of the task."}]

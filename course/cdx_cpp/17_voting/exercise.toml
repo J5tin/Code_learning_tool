@@ -1,0 +1,44 @@
+title = "Codédex C++ 17: Voting"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/17-voting"]
+lesson = '''
+&& is "and", || is "or" and ! is "not", as in Java. With cin, you type a bool as 1 or 0.
+'''
+task = '''
+Read an age (int), whether someone is a citizen (bool) and whether they are registered
+(bool). Print one of these, testing in this order:
+
+- under 18:           You are not old enough to vote.
+- not a citizen:      You are not eligible to vote.
+- not registered:     You need to register first.
+- otherwise:          You can vote!
+'''
+hints = [
+  "Read all three first: std::cin >> age >> citizen >> registered;",
+  "!citizen is true for someone who is not a citizen.",
+  "if (age < 18) ... else if (!citizen) ... else if (!registered) ... else ...",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "18\n1\n1\n"
+match = [{pattern = "You can vote!", message = "18, a citizen and registered: they can vote."}]
+
+[[codedex.checks]]
+stdin = "17\n0\n0\n"
+match = [{pattern = "not old enough", message = "Age is tested first."}]
+
+[[codedex.checks]]
+stdin = "30\n0\n0\n"
+match = [{pattern = "not eligible", message = "Being a citizen comes before being registered."}]
+
+[[codedex.checks]]
+stdin = "30\n1\n0\n"
+match = [{pattern = "register first", message = "A citizen of 30 who is not registered must register first."}]

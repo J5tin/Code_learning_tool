@@ -1,0 +1,55 @@
+title = "Codédex Python 16: Sorting Hat"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/16-sorting-hat"]
+lesson = '''
+x += 2 adds 2 to x, as in Java. (Python has no x++.) \n in text starts a new line.
+'''
+task = '''
+Sort a wizard into a house. Start four variables at 0: gryffindor, ravenclaw, hufflepuff
+and slytherin. Ask three questions; each answer is a number:
+
+    Q1) Do you like Dawn or Dusk?
+        1 Dawn: gryffindor and ravenclaw +1    2 Dusk: hufflepuff and slytherin +1
+    Q2) When I'm dead, I want people to remember me as:
+        1 The Good: hufflepuff +2    2 The Great: slytherin +2
+        3 The Wise: ravenclaw +2     4 The Bold: gryffindor +2
+    Q3) Which kind of instrument most pleases your ear?
+        1 The violin: slytherin +4   2 The trumpet: hufflepuff +4
+        3 The piano: ravenclaw +4    4 The drum: gryffindor +4
+
+For any other number print Wrong input. At the end print the four scores, one on each
+line, in this order: gryffindor, ravenclaw, hufflepuff, slytherin.
+'''
+hints = [
+  "Each question is some prints, then int(input(...)), then an if / elif chain with an else.",
+  "You can use the same variable, answer, for all three.",
+  "if answer == 1:  then  gryffindor += 1  and  ravenclaw += 1  indented below it.",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "1\n4\n4\n"
+match = [{pattern = "\\b7\\n1\\n0\\n0\\b", message = "Answers 1, 4, 4 should give 7, 1, 0 and 0."}]
+
+[[codedex.checks]]
+stdin = "2\n1\n2\n"
+match = [{pattern = "0\\n0\\n7\\n1\\b", message = "Answers 2, 1, 2 should give 0, 0, 7 and 1."}]
+
+[[codedex.checks]]
+stdin = "2\n2\n1\n"
+match = [{pattern = "0\\n0\\n1\\n7\\b", message = "Answers 2, 2, 1 should give 0, 0, 1 and 7."}]
+
+[[codedex.checks]]
+stdin = "1\n3\n3\n"
+match = [{pattern = "1\\n7\\n0\\n0\\b", message = "Answers 1, 3, 3 should give 1, 7, 0 and 0."}]
+
+[[codedex.checks]]
+stdin = "9\n1\n1\n"
+match = [{pattern = "Wrong input", message = "9 is not an answer: print  Wrong input."}]

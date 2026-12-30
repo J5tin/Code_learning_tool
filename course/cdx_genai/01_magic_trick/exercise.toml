@@ -1,0 +1,60 @@
+title = "Codédex GenAI 1: The Magic Trick"
+kind = "quiz"
+main = "quiz"
+edit = "quiz.txt"
+starter_fails = "missing"
+links = ["https://www.codedex.io/gen-ai/01-magic-trick"]
+lesson = '''
+A language model does one thing: it guesses the next word, again and again. It learned from a
+lot of text which words tend to follow which.
+
+On Codédex you try this in a chat with a model called Lumi. Here you answer a few questions,
+and in the next tasks you build a small model of your own.
+'''
+task = '''
+Answer the questions in quiz.txt.
+'''
+hints = [
+  "Think of the suggestions above the keyboard of a phone.",
+  "The model picks what is likely, not what is true.",
+  "It learned from text, so what is common in text is likely.",
+]
+needs = [
+]
+
+[[questions]]
+name = "1"
+ask = '''
+What does a language model do, at its core?
+A: it looks up answers in a database
+B: it predicts what comes next in a text
+C: it understands you like a person does
+'''
+answer = "B"
+also = []
+why = "All it does is predict the next piece of text, over and over."
+choose = true
+
+[[questions]]
+name = "2"
+ask = '''
+"Life is like a box of ____" Which word would a model that read a lot of English put there?
+'''
+answer = "chocolates"
+also = ["chocolate"]
+why = "The sentence is from a famous film, so that word follows very often."
+
+[[questions]]
+name = "3"
+ask = '''
+You ask the same thing twice and get two different answers. Why?
+A: the model learned something in between
+B: it picks among several likely words, partly by chance
+'''
+answer = "B"
+also = []
+why = "There is some chance in the choice of each word."
+choose = true
+
+[codedex]
+seen = "page"

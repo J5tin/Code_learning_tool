@@ -1,0 +1,29 @@
+title = "Codédex C++ 27: Roadtrip Playlist"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/27-roadtrip-playlist"]
+lesson = '''
+Go over a vector with positions, or with C++'s for-each, which looks like Java's:
+
+    for (std::string song : playlist)
+'''
+task = '''
+Make a vector called playlist with at least five songs, each like "Artist - Song". Print
+them with a loop, one on each line.
+'''
+hints = [
+  "With positions: i from 0 while i < playlist.size().",
+  "Or for (std::string song : playlist) { ... }",
+  "std::cout << song << \"\\n\";",
+]
+needs = [
+  {pattern = "for\\s*\\([^)]*playlist", message = "Loop over playlist."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(.*\\S - \\S.*\\n){4,}.*\\S - \\S", message = "Print at least five songs, like  Artist - Song"}]

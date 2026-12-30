@@ -1,0 +1,41 @@
+title = "Codédex ML 2: Supervised Regression"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/machine-learning/02-supervised-regression"]
+lesson = '''
+Supervised means that the examples have answers. If the answer is an amount, such as a rent, it
+is regression. (A number that only stands for a kind, such as 0 and 1 for the tumors, is not an
+amount.) Every model of sklearn that predicts works in the same three steps:
+
+    model = LinearRegression()
+    model.fit(X, y)              learn from the features X and the targets y
+    model.predict(new)           guess for new examples
+
+X is a table with one row for each example, y a column.
+'''
+task = '''
+Learn the rent from size, floor and bedrooms, and predict it for an apartment of 950 square
+feet, on the 5th floor, with 2 bedrooms. Store the result in prediction, and print it.
+'''
+hints = [
+  "X = data[[\"size\", \"floor\", \"bedrooms\"]] with two pairs of brackets, y = data[\"price\"]",
+  "The new apartment is a DataFrame with the same columns and one row.",
+  "prediction = model.predict(new_apartment)",
+]
+needs = [
+  {pattern = "\\.fit\\(", message = "Let the model learn with fit."},
+  {pattern = "\\.predict\\(", message = "Use predict."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "19\\d\\d", message = "The prediction is a little above 1900."}]
+
+[[codedex.calls]]
+code = "abs(float(LinearRegression().fit(data[[\"size\", \"floor\", \"bedrooms\"]], data[\"price\"]).predict(new_apartment)[0]) - float(list(getattr(prediction, \"flat\", [prediction]))[0])) < 0.01"
+gives = "True"

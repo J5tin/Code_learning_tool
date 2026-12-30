@@ -1,0 +1,37 @@
+title = "Codédex React 5: Social Post"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/05-social-post"]
+lesson = '''
+Components can hold components that hold components. And you can use the same one more than
+once: each copy has its own data.
+'''
+task = '''
+App returns nothing yet. Show two Post components in a div, and change the name in the post to
+one of your own.
+'''
+hints = [
+  "A component returns one element, so put both posts in a div.",
+  "<Post /> twice",
+  "Click one like button: the other should stay at 0.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.page]]
+code = "$$(\".post\").length === 2"
+message = "Show two posts."
+
+[[codedex.page]]
+code = "$$(\".post\").every((post) => post.querySelector(\"p\") && text(post.querySelector(\"p\")) && text(post.querySelector(\"p\")) !== \"Hip the hippo\")"
+message = "Change the name in the p of the post."
+
+[[codedex.page]]
+code = "(await click($$(\".post button\")[0]), $$(\".post button\").map((b) => text(b)).join()) === \"Likes: 1,Likes: 0\""
+message = "Each post should count its own likes."

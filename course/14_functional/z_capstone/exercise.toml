@@ -1,0 +1,32 @@
+title = 'Stage review: the full InfiniteList'
+kind = "test"
+main = "InfiniteListTest"
+edit = "InfiniteList.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/33-lazy.html", "https://nus-cs2030s.github.io/2627-s1/34-infinitelist.html"]
+lesson = '''
+filter is the hard one. To know the head of a filtered list, you may have to
+search through many elements, and filter itself must not search at all.
+
+The trick is a list with gaps: each head is a Lazy<Maybe<T>>. If an element fails
+the condition, its place holds none. filter then only marks gaps, lazily. head()
+and tail() skip them:
+
+    head()    if my head is some value, that is it. Otherwise ask my tail's head
+    tail()    if my head is some value, my tail. Otherwise my tail's tail
+
+Lazy also ensures that nothing is worked out twice.
+'''
+task = '''
+Complete the class. Lazy and Maybe are given: read what they offer.
+
+    iterate(x, f)      map(f)      filter(c)      head()      tail()
+    take(n)            an ArrayList of the first n elements
+
+iterate, map and filter must not work out any element.
+'''
+hints = [
+  'head: this.head.get().orElseGet(() -> this.tail.get().head())',
+  'tail: this.head.get().map(x -> this.tail.get()).orElseGet(() -> this.tail.get().tail())',
+  'filter: new InfiniteList<>(Lazy.of(() -> this.head.get().filter(c)), Lazy.of(() -> this.tail.get().filter(c))). map has the same shape. Use the fields here, not head(), so gaps stay gaps.',
+]

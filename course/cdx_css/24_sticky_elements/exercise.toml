@@ -1,0 +1,39 @@
+title = "Codédex CSS 24: Sticky Elements"
+kind = "output"
+main = "styles"
+edit = "styles.css"
+starter_fails = "output"
+links = ["https://www.codedex.io/css/24-sticky-elements"]
+lesson = '''
+position: sticky is a mix: the box flows like the others, until it would scroll out of the
+window. Then it sticks at the place you give with top. Because it stays in the flow, it covers
+nothing at the start.
+'''
+task = '''
+Make the header sticky in place of fixed, and take away the  top: 133px  of main, which is not
+needed any more. Make each h2 directly in a section sticky too, with top 133px, so that it
+stops below the header.
+'''
+hints = [
+  "sticky needs a top, or it does nothing.",
+  "section > h2 { ... }",
+  "position: sticky; top: 133px;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.page]]
+code = "css(\"header\", \"position\") === \"sticky\" && /^0(px)?$/.test(css(\"header\", \"top\"))"
+message = "Make the header sticky, with top 0."
+
+[[codedex.page]]
+code = "[\"\", \"0\", \"0px\", \"auto\"].includes(css(\"main\", \"top\"))"
+message = "main should not be moved any more: take away its top."
+
+[[codedex.page]]
+code = "$$(\"section > h2\").every((h2) => css(h2, \"position\") === \"sticky\" && css(h2, \"top\") === \"133px\")"
+message = "Make the h2 in each section sticky, with top 133px."

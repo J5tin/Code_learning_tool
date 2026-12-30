@@ -1,0 +1,40 @@
+title = "Codédex Python 18: Guess Number"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/18-guess-number"]
+lesson = '''
+A loop can have two reasons to stop: while wrong and tries < 5.
+'''
+task = '''
+The secret number is 6, and the player has 5 tries. Ask for guesses until one is right
+or the tries run out. Then print one of:
+
+    You got it!
+    You ran out of tries.
+
+A right answer at the fifth try still counts.
+'''
+hints = [
+  "Count the tries in a variable and add 1 for each guess.",
+  "After the loop, look at the guess, not at the number of tries.",
+  "while guess != 6 and tries < 5:",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "3\n6\n"
+match = [{pattern = "You got it!\\s*\\Z", message = "The second guess was right."}]
+
+[[codedex.checks]]
+stdin = "1\n2\n3\n4\n6\n"
+match = [{pattern = "You got it!\\s*\\Z", message = "The fifth guess was right, so they got it."}]
+
+[[codedex.checks]]
+stdin = "1\n2\n3\n4\n5\n6\n"
+match = [{pattern = "You ran out of tries\\.\\s*\\Z", message = "After five wrong guesses, it is over."}]

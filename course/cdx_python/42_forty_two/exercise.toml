@@ -1,0 +1,30 @@
+title = "Codédex Python 42: Forty Two"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/42-forty-two"]
+lesson = '''
+Many modules come from other people. You install them once with pip. wikipedia is one of
+them, and its search function gives a list of page titles.
+
+Here you have a small stand-in for it that works without the internet. On Codédex you use
+the real one, so the results there will differ.
+'''
+task = '''
+Import wikipedia, and print the result of searching for Philosophy of life.
+'''
+hints = [
+  "import wikipedia  goes at the top.",
+  "search takes the text to look for.",
+  "print(wikipedia.search('Philosophy of life'))",
+]
+needs = [
+  {pattern = "wikipedia\\.search\\(", message = "Use wikipedia.search."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A\\['Philosophy of life', 'Meaning of life', 'Life'\\]\\s*\\Z", message = "Print the list for  Philosophy of life"}]

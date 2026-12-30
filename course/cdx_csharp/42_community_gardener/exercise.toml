@@ -1,0 +1,32 @@
+title = "Codédex C# 42: Community Gardener"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/42-community-gardener"]
+lesson = '''
+From one class you can make as many objects as you like.
+'''
+task = '''
+Write a class Plant with the public fields name (string), height (int, in cm) and edible
+(bool). Make four plants, and print each like this:
+
+    Garlic is 30 cm tall. Edible: True
+'''
+hints = [
+  "Four times: new Plant(), three assignments and one line to print.",
+  "Put the plants in variables plant1 to plant4.",
+  "Console.WriteLine($\"{plant1.name} is {plant1.height} cm tall. Edible: {plant1.edible}\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(.+ is \\d+ cm tall\\. Edible: (True|False)\\s*){4}\\Z", message = "Print four plants, each as in the task."}]
+
+[[codedex.calls]]
+code = "var p = new Plant(); p.name = \"Fig\"; p.height = 2; p.edible = true; Console.WriteLine(p.name + p.height + p.edible)"
+prints = "Fig2True"

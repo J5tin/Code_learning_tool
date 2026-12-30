@@ -1,0 +1,31 @@
+title = 'Give back what you borrow'
+kind = "test"
+main = "average.s"
+edit = "average.s"
+starter_fails = "tests"
+links = []
+lesson = '''
+The calling convention splits the registers in two groups:
+
+    yours to change       rax rcx rdx rsi rdi r8 r9 r10 r11
+    belong to the caller  rbx rbp r12 r13 r14 r15 (and rsp)
+
+You may use the second group, but only if you put the old values back. Push them
+at the start, and pop them in the OPPOSITE order before ret.
+
+Breaking this rule is nasty. Your own function works, and its caller goes wrong
+much later.
+'''
+task = '''
+midpoint(a, b, c) gives the right answer, but it spoils two registers that belong
+to its caller. Keep using rbx and r12, and repair it.
+'''
+hints = [
+  'Which two registers from the second group does it write to?',
+  'Save them before the first change: push rbx and push r12.',
+  'Before ret: pop r12, then pop rbx.',
+]
+
+[[needs]]
+pattern = '\brbx\b[\s\S]*\br12\b'
+message = 'Keep using rbx and r12: the point is to save them.'

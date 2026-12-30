@@ -1,0 +1,40 @@
+title = "Codédex pandas 12: Partiful Responses"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/pandas/12-partiful-responses"]
+lesson = '''
+Texts often need cleaning. After .str you can use the methods of a text on a whole column:
+
+    df["city"].str.strip()        without spaces at the ends
+    df["city"].str.lower()        small letters
+    df["city"].replace({"SG": "Singapore"})
+'''
+task = '''
+People answered an invitation in many ways. Change the column answer of responses, so that it
+has only yes, no and maybe: without spaces, in small letters, y as yes and n as no. Then store
+the number of people who come in coming, and print it.
+'''
+hints = [
+  "One after the other: .str.strip().str.lower()",
+  ".replace({\"y\": \"yes\", \"n\": \"no\"})  only changes values that are exactly that.",
+  "(responses[\"answer\"] == \"yes\").sum()",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\b3\\s*\\Z", message = "Three people come."}]
+
+[[codedex.calls]]
+code = "list(responses[\"answer\"])"
+gives = "['yes', 'yes', 'no', 'yes', 'maybe', 'no']"
+
+[[codedex.calls]]
+code = "int(coming)"
+gives = "3"

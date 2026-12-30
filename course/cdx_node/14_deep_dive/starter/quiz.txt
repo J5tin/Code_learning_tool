@@ -1,0 +1,23 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+You ask for a page that does not exist. Which status code do you get?
+
+Answer 1: 
+
+----- 2 -----
+And which one if all is well?
+
+Answer 2: 
+
+----- 3 -----
+A server sends <h1>Hi</h1> with the type text/plain. What does the browser show?
+A: a large heading Hi
+B: the text <h1>Hi</h1>, with the tags
+
+Answer 3: 
+
+----- 4 -----
+http.createServer((a, b) => ...) What is the usual name of a?
+
+Answer 4: 

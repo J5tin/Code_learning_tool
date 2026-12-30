@@ -1,0 +1,33 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#outside-wrapper {
+  width: 90%;
+  background-color: lightblue;
+  text-align: center;
+  margin: auto;
+}
+
+#top-img {
+  width: 10em;
+  height: 10em;
+  border: 12px solid green;
+  border-radius: 50%;
+}
+
+.post-wrapper {
+  background-color: whitesmoke;
+  border: 2px solid grey;
+  border-radius: 5px;
+  padding: 50px 50px 0 50px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+#post-list {
+  padding-right: 40px;
+  padding-left: 40px;
+}

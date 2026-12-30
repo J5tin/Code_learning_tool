@@ -1,0 +1,35 @@
+title = "Codédex Java+ 2: Override"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-java/02-override"]
+lesson = '''
+A subclass can replace a method it inherits. @Override above it asks Java to check that
+there really is such a method, which catches spelling mistakes.
+'''
+task = '''
+FeaturedSong should print a line of its own. Override play() in it, with @Override, so
+that main prints:
+
+    Now playing: Espresso by Sabrina Carpenter from Today's Top Hits
+'''
+hints = [
+  "The first line of the method must be the same as in Song: void play()",
+  "title and artist are inherited, so you can just use them.",
+  "\"Now playing: \" + title + \" by \" + artist + \" from \" + playlist",
+]
+needs = [
+  {pattern = "@Override\\s+(public\\s+)?void\\s+play", message = "Put @Override above the method."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*Now playing: Espresso by Sabrina Carpenter from .*Today's Top Hits\\s*\\Z", message = "Compare the line with the one in the task."}]
+
+[[codedex.calls]]
+code = "new Song().play()"
+prints = "Now playing a song..."

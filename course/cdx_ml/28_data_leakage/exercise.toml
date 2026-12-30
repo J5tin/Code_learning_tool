@@ -1,0 +1,41 @@
+title = "Codédex ML 28: Data Leakage"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/machine-learning/28-data-leakage"]
+lesson = '''
+Leakage means that the model sees something it could not know in real life. Then its score is too
+good. Two common ways:
+
+- you scale or fill gaps before the split, so the test part has a say in the numbers
+- a column gives the answer away, like the date of a repayment, when you predict who will repay
+'''
+task = '''
+The code in the file scales before it splits. Repair it: split first (test_size 0.3, random_state
+1), fit the scaler only on the training part, and use transform for the test part. Print the score.
+'''
+hints = [
+  "The split comes right after load_wine.",
+  "X_train = scaler.fit_transform(X_train)",
+  "X_test = scaler.transform(X_test), without fit.",
+]
+needs = [
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\d\\.\\d+", message = "Print the score."}]
+
+[[codedex.calls]]
+code = "print(int(scaler.n_samples_seen_))"
+match = "^124$"
+message = "The scaler should learn only from the training part (124 wines)."
+
+[[codedex.calls]]
+code = "print(abs(float(X_train.mean())) < 1e-6, 1e-6 < abs(float(X_test.mean())) < 1)"
+match = "True True"
+message = "Scale both parts with the scaler: fit_transform for the training part, transform for the test part."

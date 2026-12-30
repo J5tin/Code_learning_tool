@@ -1,0 +1,35 @@
+title = "Codédex HTML 11: Wiki Article"
+kind = "output"
+main = "index"
+edit = "index.html"
+starter_fails = "output"
+links = ["https://www.codedex.io/html/11-wiki-article"]
+lesson = '''
+target="_blank" opens a link in a new tab, so that your own page stays open.
+'''
+task = '''
+Write a short article about a person you admire, as a complete page: an h1 with the name, a
+picture with an alt, and a paragraph with a link that opens in a new tab.
+'''
+hints = [
+  "alt describes the picture, for people who cannot see it.",
+  "target goes into the a tag, next to href.",
+  "<a href=\"https://...\" target=\"_blank\">Ada Lovelace</a>",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"title\") !== \"\" && text(\"h1\") !== \"\""
+message = "Give the page a title, and an h1 with the name."
+
+[[codedex.page]]
+code = "$$(\"img\").some((img) => img.src && img.alt)"
+message = "Show a picture with a src and an alt."
+
+[[codedex.page]]
+code = "$$(\"p a\").some((a) => a.href && a.target === \"_blank\" && text(a))"
+message = "Put a link with a text in the paragraph, with target=\"_blank\"."

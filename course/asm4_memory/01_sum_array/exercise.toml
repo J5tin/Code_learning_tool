@@ -1,0 +1,25 @@
+title = 'Walking along an array'
+kind = "test"
+main = "total.s"
+edit = "total.s"
+starter_fails = "tests"
+links = []
+lesson = '''
+An array argument is only the address of its first element. A long takes 8 bytes,
+so element i sits at  start + i * 8:
+
+    mov rax, [rdi]              element 0
+    mov rax, [rdi + 8]          element 1
+    mov rax, [rdi + rcx * 8]    element number rcx
+
+Nothing checks the index. One step too far reads whatever happens to be there.
+'''
+task = '''
+Write total(numbers, count), which adds up an array of longs. For a count of 0,
+the answer is 0.
+'''
+hints = [
+  'Use rax for the sum and rcx for the index, both starting at 0.',
+  'Test the index at the top of the loop, so that a count of 0 works.',
+  'The body is add rax, [rdi + rcx * 8] and inc rcx.',
+]

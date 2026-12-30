@@ -1,0 +1,40 @@
+title = "Codédex React 4: Building Blocks"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/04-building-blocks"]
+lesson = '''
+A component is used like a tag of its own: <LikeButton /> with a slash at the end. Its name
+starts with a capital letter, or React takes it for HTML.
+
+On Codédex each component has its own file, with import and export. Here they can all stand in
+App.js.
+'''
+task = '''
+The file has a LikeButton and a FollowButton. Put both into the component Post, below the
+paragraph: first the FollowButton, then the LikeButton.
+'''
+hints = [
+  "Components go into the JSX, next to the p.",
+  "<FollowButton />",
+  "You do not need to understand useState yet.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.page]]
+code = "text(\".post p\") !== \"\" && Boolean($(\".post p\").compareDocumentPosition($(\".post button\") ?? $(\".post p\")) & 4)"
+message = "Keep the paragraph in the post, and put the buttons below it."
+
+[[codedex.page]]
+code = "$$(\".post button\").map((b) => text(b)).join() === \"Follow,Likes: 0\""
+message = "The post should have the FollowButton and then the LikeButton in it."
+
+[[codedex.page]]
+code = "(await click(button(\"Likes\")), text(button(\"Likes\"))) === \"Likes: 1\""
+message = "A click on the LikeButton should count."

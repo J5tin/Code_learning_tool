@@ -1,0 +1,67 @@
+title = 'Temperatures, from a blank file'
+kind = "output"
+main = "Weather"
+edit = "Weather.java"
+starter_fails = "missing"
+links = ["https://www.codedex.io/java/25-clue"]
+lesson = '''
+When the size is only known while running, create the array with new:
+
+    int n = input.nextInt();
+    int[] temps = new int[n];
+
+Then fill it with a loop: temps[i] = input.nextInt();
+
+To find the smallest value, start with the first element, not with 0. Zero might
+be smaller than everything in the array, or larger.
+'''
+task = '''
+Write the class Weather. It reads n, then n temperatures. It prints the lowest,
+then all of them in reverse order, one per line. For the input
+
+    3 -2 5 1
+
+it prints:
+
+    Lowest: -2
+    1
+    5
+    -2
+
+n is at least 1.
+'''
+hints = [
+  'You need the array because the reverse order can only start after reading them all.',
+  'Start with int lowest = temps[0]; and compare with every element.',
+  'Reverse loop: for (int i = n - 1; i >= 0; i--)',
+]
+
+[[cases]]
+stdin = '''
+3 -2 5 1
+'''
+stdout = '''
+Lowest: -2
+1
+5
+-2
+'''
+
+[[cases]]
+stdin = '''
+2 30 28
+'''
+stdout = '''
+Lowest: 28
+28
+30
+'''
+
+[[cases]]
+stdin = '''
+1 4
+'''
+stdout = '''
+Lowest: 4
+4
+'''

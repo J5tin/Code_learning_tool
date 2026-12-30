@@ -1,0 +1,37 @@
+title = "Codédex JS 44: Cap That"
+kind = "output"
+main = "script"
+edit = "script.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/44-cap-that"]
+lesson = '''
+The last task of the course puts it all together: arrays, random numbers, events and the
+DOM.
+'''
+task = '''
+Build a meme machine. Make an array with at least three picture names, such as "cat.png",
+and one with at least three captions. Each click on generator-button sets the src of
+random-meme and the text of random-caption, each picked at random and on its own.
+'''
+hints = [
+  "This is the previous task with a picture in place of a color.",
+  "Use a separate random number for the picture and for the caption.",
+  "randomMeme.src = memes[...];  randomCaption.innerText = captions[...];",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "($(\"#generator-button\").click(), $(\"#random-meme\").src !== \"\" && text(\"#random-caption\") !== \"\")"
+message = "A click should set the picture and the caption."
+
+[[codedex.page]]
+code = "(() => { const pictures = new Set(), texts = new Set(), pairs = new Set(); for (let i = 0; i < 500; i++) { $(\"#generator-button\").click(); const src = $(\"#random-meme\").src, words = text(\"#random-caption\"); pictures.add(src); texts.add(words); pairs.add(src + words); } window.pairs = pairs.size; window.most = Math.max(pictures.size, texts.size); return pictures.size >= 3 && texts.size >= 3 && !pictures.has(\"undefined\") && !texts.has(\"undefined\"); })()"
+message = "Many clicks should show at least three pictures and three captions."
+
+[[codedex.page]]
+code = "pairs > most"
+message = "The picture and the caption should be picked separately, so that every pair can come up."

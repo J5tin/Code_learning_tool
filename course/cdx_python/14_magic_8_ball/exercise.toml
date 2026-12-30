@@ -1,0 +1,37 @@
+title = "Codédex Python 14: Magic 8 Ball"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/14-magic-8-ball"]
+lesson = '''
+Set a variable in each branch and print once at the end. That keeps a long chain short.
+'''
+task = '''
+Build a Magic 8 Ball. Ask for a question, then give a random answer out of these nine:
+
+    Yes - definitely            It is decidedly so       Without a doubt
+    Reply hazy, try again       Ask again later          Better not tell you now
+    My sources say no           Outlook not so good      Very doubtful
+
+Print it like this:
+
+    Magic 8 Ball: Without a doubt
+'''
+hints = [
+  "random.randint(1, 9), then an if / elif chain with nine cases.",
+  "Store the text in answer in each branch.",
+  "print('Magic 8 Ball: ' + answer)",
+]
+needs = [
+  {pattern = "\\binput\\(", message = "Ask for a question with input."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+stdin = "Will I pass?\n"
+times = 90
+match = [{pattern = "Magic 8 Ball: +(Yes - definitely|It is decidedly so|Without a doubt|Reply hazy, try again|Ask again later|Better not tell you now|My sources say no|Outlook not so good|Very doubtful)\\s*\\Z", message = "It should end with  Magic 8 Ball:  and one of the nine answers."}]
+some = ["Yes - definitely", "Very doubtful"]

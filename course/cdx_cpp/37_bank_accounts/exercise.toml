@@ -1,0 +1,36 @@
+title = "Codédex C++ 37: Bank Accounts"
+kind = "output"
+main = "main"
+edit = "main.cpp"
+starter_fails = "output"
+links = ["https://www.codedex.io/cpp/37-bank-accounts"]
+lesson = '''
+Functions inside a class can use its members directly, as Java methods do.
+'''
+task = '''
+Write a class BankAccount with public members name (string), account_id (int),
+account_type (string) and balance (double), and these functions:
+
+- double deposit(double x) adds x and returns the new balance
+- double withdraw(double x) takes x off and returns the new balance
+- void display_balance() prints  The balance is $171.5
+
+In main, make an account with 100.5, deposit 96, withdraw 25, and display the balance.
+'''
+hints = [
+  "The functions go below the members, inside the class.",
+  "deposit: change balance, then return it.",
+  "double deposit(double x) { balance += x; return balance; }",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AThe balance is \\$171\\.5\\s*\\Z", message = "It should print  The balance is $171.5"}]
+
+[[codedex.calls]]
+code = "BankAccount a; a.balance = 10; std::cout << a.deposit(5) << \" \" << a.withdraw(1) << \" \"; a.display_balance()"
+prints = "15 14 The balance is $14"

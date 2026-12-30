@@ -1,0 +1,54 @@
+title = "Codédex pandas 11: Something's Fishy"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/pandas/11-somethings-fishy"]
+lesson = '''
+A value far away from the others is an outlier. It can be a mistake (a fish of 4000 kg), or
+real and important, so look before you delete. The usual rule: with the quartiles q1 and q3
+and iqr = q3 - q1, everything below q1 - 1.5 * iqr or above q3 + 1.5 * iqr is suspicious.
+
+    df["age"].quantile(0.25)
+'''
+task = '''
+For the weights of the fish, work out q1, q3 and iqr. Put the suspicious rows in fishy, and all
+others in clean. Print both.
+'''
+hints = [
+  "q1 = catch[\"weight\"].quantile(0.25), and q3 with 0.75",
+  "Make the two limits first: low and high.",
+  "catch[(catch[\"weight\"] < low) | (catch[\"weight\"] > high)]",
+]
+needs = [
+  {pattern = "quantile\\(", message = "Use quantile."},
+]
+
+[codedex]
+seen = "none"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "carp", message = "Print both tables."}]
+
+[[codedex.calls]]
+code = "list(clean[\"fish\"])"
+gives = "['cod', 'tuna', 'eel', 'perch', 'bass', 'pike']"
+
+[[codedex.calls]]
+code = "shown_(fishy)"
+match = "True"
+message = "Print fishy."
+
+[[codedex.calls]]
+code = "shown_(clean)"
+match = "True"
+message = "Print clean."
+
+[[codedex.calls]]
+code = "float(q1), float(q3), float(iqr)"
+gives = "(4.25, 5.75, 1.5)"
+
+[[codedex.calls]]
+code = "list(fishy[\"fish\"]), len(clean)"
+gives = "(['carp'], 6)"

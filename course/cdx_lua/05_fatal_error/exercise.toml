@@ -1,0 +1,35 @@
+title = "Codédex Lua 5: Fatal Error"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "compile"
+links = ["https://www.codedex.io/lua/05-fatal-error"]
+lesson = '''
+An error message has the line number after the name of the file:
+
+    lua: main.lua:3: unfinished string near '"Eldrin'
+
+Fix the first error, run again, and repeat.
+'''
+task = '''
+The program in the file has three mistakes. Fix them, so that it prints:
+
+    Name: Eldrin
+    Level: 10
+    Health: 85
+    Stats: Eldrin 10 85
+'''
+hints = [
+  "One mistake is a missing quote, one is a misspelled name, and one is a wrong operator.",
+  "A variable that does not exist has the value nil.",
+  "Text is joined with .. and not with +",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AName: Eldrin\\nLevel: 10\\nHealth: 85\\nStats: Eldrin 10 85\\s*\\Z", message = "Compare the four lines with those in the task."}]

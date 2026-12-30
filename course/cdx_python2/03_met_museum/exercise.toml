@@ -1,0 +1,43 @@
+title = "Codédex Python+ 3: Met Museum"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-python/03-met-museum"]
+lesson = '''
+A dictionary keeps values under keys: art['artist']. art.keys() and art.values() give all
+keys and all values. A value can itself be a list or a dictionary.
+'''
+task = '''
+Describe a work of art in a dictionary called art with these keys:
+
+    artist (text)    date (text)    culture (a list)
+    dimensions (a dictionary with the keys height and width)
+
+Print the dictionary, its keys and its values. Then print the height, taken from it.
+'''
+hints = [
+  "Curly brackets, with key: value pairs.",
+  "'dimensions': {'height': '12 cm', 'width': '9 cm'}",
+  "print(art['dimensions']['height'])",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A\\{.+\\}\\ndict_keys\\(.+\\)\\ndict_values\\(.+\\)\\n[^{].*\\s*\\Z", message = "Print the dictionary, its keys, its values, and the height."}]
+
+[[codedex.calls]]
+code = "{'artist', 'date', 'culture', 'dimensions'} <= set(art)"
+gives = "True"
+
+[[codedex.calls]]
+code = "type(art['culture']).__name__"
+gives = "'list'"
+
+[[codedex.calls]]
+code = "{'height', 'width'} <= set(art['dimensions'])"
+gives = "True"

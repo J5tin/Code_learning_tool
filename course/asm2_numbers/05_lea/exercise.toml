@@ -1,0 +1,33 @@
+title = 'Stage review: arithmetic with lea'
+kind = "test"
+main = "price.s"
+edit = "price.s"
+starter_fails = "tests"
+links = ["https://www.felixcloutier.com/x86/lea"]
+lesson = '''
+An address may be written as  [base + index * scale + number], where scale is 1,
+2, 4 or 8. lea works out that address without touching memory, so compilers love
+it for ordinary sums:
+
+    lea rax, [rdi + rsi]            rax = rdi + rsi
+    lea rax, [rdi + rdi * 4 + 7]    rax = 5 * rdi + 7
+
+Unlike add, it leaves its inputs and the flags alone.
+'''
+task = '''
+Write price.s from the first line, with one function:
+
+    price(cups) = 9 * cups + 2
+
+Use one lea and ret, and nothing else.
+'''
+hints = [
+  '9 * cups is cups + 8 * cups.',
+  'base and index may be the same register.',
+  'lea rax, [rdi + rdi * 8 + 2]',
+]
+
+[[needs]]
+pattern = '\b(imul|mul|add|sub|mov|shl)\b|\blea\b[\s\S]*\blea\b'
+message = 'Only one lea and ret, please.'
+absent = true

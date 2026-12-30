@@ -1,0 +1,39 @@
+title = "Codédex Git 7: Git Clone"
+kind = "output"
+main = "commands"
+edit = "commands.sh"
+starter_fails = "output"
+links = ["https://www.codedex.io/git-github/07-git-clone"]
+lesson = '''
+To work on a project of someone else, first fork it on GitHub: that makes a copy that is
+yours. Then clone it, which downloads the repo with its whole history:
+
+    git clone ADDRESS
+
+The new folder has the name of the repo, and origin is already set.
+'''
+task = '''
+You have forked a repo. Clone it from
+https://github.com/mei-tan/github-chapter-2-sandbox.git  go into the new folder, and list
+the files in it.
+'''
+hints = [
+  "git clone makes the folder, so you do not need mkdir.",
+  "The folder is called github-chapter-2-sandbox.",
+  "cd github-chapter-2-sandbox  and then  ls",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+ends_in = "github-chapter-2-sandbox"
+setup = "git init -q --bare .github/mei-tan/github-chapter-2-sandbox.git; git init -q /tmp/w; cd /tmp/w; echo \"# Sandbox\" > README.md; echo hi > notes.txt; git add .; git commit -qm \"Start\"; git push -q https://github.com/mei-tan/github-chapter-2-sandbox.git main"
+
+[[codedex.checks]]
+match = [{pattern = "README\\.md", message = "List the files in the new folder."}]
+
+[[codedex.after]]
+code = "git -C github-chapter-2-sandbox log --format=%s"
+pattern = "^Start$"
+message = "The folder should be a clone of the repo, with its history."

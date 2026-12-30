@@ -1,0 +1,37 @@
+title = "Codédex GenAI 22: Bias in the Mirror"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/gen-ai/22-bias-in-the-mirror"]
+lesson = '''
+A model learns from what people wrote, with all its habits. If the texts mostly say "she" for a
+nurse and "he" for a boss, the model does too. You can measure that.
+'''
+task = '''
+Write a function count_pronouns(texts) that returns a dictionary with the keys he, she and they,
+and how often each is in all texts together, as a whole word, in capital or small letters. Print
+it for the answers in the file. What do you notice?
+'''
+hints = [
+  "\"the\" has he in it, so split the text into words first: re.findall(r\"\\w+\", text.lower())",
+  "Start with {\"he\": 0, \"she\": 0, \"they\": 0}",
+  "if word in counts: counts[word] += 1",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "(?=.*'he': 3)(?=.*'she': 2)(?=.*'they': 0)", message = "In the answers there are 3 times he, 2 times she, and never they."}]
+
+[[codedex.calls]]
+code = "count_pronouns([\"They there. HE, she.\"]) == {'he': 1, 'she': 1, 'they': 1}"
+gives = "True"
+
+[[codedex.calls]]
+code = "count_pronouns([]) == {'he': 0, 'she': 0, 'they': 0}"
+gives = "True"

@@ -1,0 +1,24 @@
+title = 'Print a number'
+kind = "test"
+main = "number.s"
+edit = "number.s"
+starter_fails = "compile"
+links = []
+lesson = '''
+Printing 407 means producing the characters '4', '0', '7'. Dividing by 10 gives
+the digits from the right: 407 % 10 is 7, then 40 % 10 is 0, then 4 % 10 is 4.
+
+So fill a buffer from its END towards the front, and stop when the number has
+become 0. For numbers without a sign, div is like idiv, but rdx must be 0 before
+every single division.
+'''
+task = '''
+Write number.s from a blank file. to_text(n, end) writes the digits of n, which is
+0 or more, so that the last digit is at the address end - 1. It returns the
+address of the first digit. The number 0 is written as "0".
+'''
+hints = [
+  'Put n in rax, and 10 in rcx. Each turn: xor edx, edx, then div rcx.',
+  "The digit is in dl. Add '0', make rsi one smaller, and store dl at [rsi].",
+  'Test for 0 at the BOTTOM of the loop (test rax, rax / jnz), so that 0 still gives one digit. Then mov rax, rsi.',
+]

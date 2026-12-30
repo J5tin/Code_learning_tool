@@ -1,0 +1,41 @@
+title = "Codédex Matplotlib 9: Health vs. Wealth"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/09-health-vs-wealth"]
+lesson = '''
+A scatter plot has a point for each row. It shows whether two numbers go together:
+
+    plt.scatter(x, y)
+'''
+task = '''
+Read countries.csv (columns country, life_expectancy and gdp_per_capita). Draw a scatter plot
+with the life expectancy on the x axis and the wealth on the y axis, with a title and labels.
+'''
+hints = [
+  "Use plt.scatter in place of plt.plot.",
+  "The first value is the x axis.",
+  "plt.scatter(df[\"life_expectancy\"], df[\"gdp_per_capita\"])",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.calls]]
+code = "print(len(plt.gca().collections))"
+match = "[1-9]"
+message = "Draw it with plt.scatter."
+
+[[codedex.calls]]
+code = "print(sorted([int(x), int(y)] for x, y in plt.gca().collections[0].get_offsets()) == [[60, 1500], [65, 3200], [71, 9000], [74, 14000], [79, 31000], [83, 52000]])"
+match = "True"
+message = "There should be a point for each of the six countries, with the life expectancy on the x axis and the wealth on the y axis."
+
+[[codedex.calls]]
+code = "ax = plt.gca(); print(bool(ax.get_title() and ax.get_xlabel() and ax.get_ylabel()))"
+match = "True"
+message = "Give the plot a title and labels for both axes: plt.title, plt.xlabel, plt.ylabel."

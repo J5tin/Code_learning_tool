@@ -1,0 +1,53 @@
+title = "Codédex Lua 19: Healing Action"
+kind = "output"
+main = "main"
+edit = "main.lua"
+starter_fails = "output"
+links = ["https://www.codedex.io/lua/19-healing-action"]
+lesson = '''
+This is how a class is usually written in Lua:
+
+    Enemy = {}
+    Enemy.__index = Enemy
+
+    function Enemy:new(name)
+      local obj = {name = name}
+      setmetatable(obj, Enemy)
+      return obj
+    end
+
+    goblin = Enemy:new("Goblin")
+'''
+task = '''
+Write a class Enemy. new takes a name and a health (100 if it is left out).
+
+- takeDamage(amount) takes from the health and prints  Goblin took 30 damage!
+- heal() adds 10, but never above 100, and prints  Goblin's health is now 80
+
+Make a goblin with 100 health, let it take 30 damage, and heal it once.
+'''
+hints = [
+  "A default value:  health = health or 100",
+  "Both methods use a colon and self.",
+  "self.health = math.min(100, self.health + 10)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AGoblin took 30 damage!\\nGoblin's health is now 80\\s*\\Z", message = "It should print  Goblin took 30 damage!  and  Goblin's health is now 80"}]
+
+[[codedex.calls]]
+code = "Enemy:new(\"Orc\").health"
+gives = "100"
+
+[[codedex.calls]]
+code = "local a, b = Enemy:new(\"A\", 50), Enemy:new(\"B\", 60); a:takeDamage(5); print(a.health .. \" \" .. b.health)"
+prints = "A took 5 damage!\n45 60"
+
+[[codedex.calls]]
+code = "Enemy:new(\"Orc\", 95):heal()"
+prints = "Orc's health is now 100"

@@ -1,0 +1,20 @@
+Write each answer after its colon, then save.
+
+----- 1 -----
+A model for skin diseases learned almost only from pictures of light skin. What will happen?
+A: it will probably do worse on dark skin
+B: it will do equally well on all skin
+
+Answer 1: A
+
+----- 2 -----
+A model gets 100% right on its own examples, and 60% on new ones. What is that called?
+
+Answer 2: overfitting
+
+----- 3 -----
+Ice cream sales and sunburns rise together. What follows?
+A: ice cream causes sunburns
+B: nothing about the cause: the sun may be behind both
+
+Answer 3: B

@@ -1,0 +1,28 @@
+title = 'Stage review: count the steps'
+kind = "test"
+main = "steps.s"
+edit = "steps.s"
+starter_fails = "compile"
+links = []
+lesson = '''
+A loop with an if inside needs several labels. Write it first in Java, then
+translate line by line:
+
+    int steps = 0;
+    while (n != 1) {
+      if (n % 2 == 0) { n = n / 2; } else { n = 3 * n + 1; }
+      steps++;
+    }
+
+test rdi, 1  sets the zero flag when the lowest bit is 0, so when n is even. It
+works like and, but keeps rdi unchanged.
+'''
+task = '''
+Write steps.s from a blank file. steps(n) returns how many steps the loop above
+takes, for n from 1 to a million. Watch out: 1 takes no steps.
+'''
+hints = [
+  'Three labels are enough: the start of the loop, the odd case, and the end.',
+  'Halve with shr rdi, 1. For the odd case, lea rdi, [rdi + rdi * 2 + 1].',
+  'After halving, jump over the odd case. Both paths then reach inc rax and jmp back.',
+]

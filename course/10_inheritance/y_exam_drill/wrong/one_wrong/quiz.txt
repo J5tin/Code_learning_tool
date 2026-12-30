@@ -1,0 +1,77 @@
+Write each answer after "Answer N:" and save. Spaces do not matter, but capitals do.
+
+1. Questions 1 to 5 use these classes. Kitten <: Cat <: Animal.
+
+    class Keeper {
+      void feed(Object x) { System.out.println("1"); }
+      void feed(Animal x) { System.out.println("2"); }
+    }
+
+    class CatKeeper extends Keeper {
+      void feed(Animal x) { System.out.println("3"); }
+      void feed(Cat x)    { System.out.println("4"); }
+      void feed(Kitten x) { System.out.println("5"); }
+    }
+
+    // inside main:
+    Keeper k = new CatKeeper();
+    Kitten kitten = new Kitten();
+    Object thing = kitten;
+
+For  k.feed(kitten)  which method is chosen while compiling?
+Answer in the form feed(TYPE).
+
+Answer 1: feed(Animal)
+
+2. What does  k.feed(kitten)  print?
+
+Answer 2: 3
+
+3. What does  k.feed(thing)  print?
+
+Answer 3: 1
+
+4. What does  ((CatKeeper) k).feed(kitten)  print?
+
+Answer 4: 5
+
+5. What does  new Keeper().feed((Animal) kitten)  print?
+
+Answer 5: 2
+
+6.     class Pair {
+      void put(Integer a, Object b) { }
+      void put(Object a, Integer b) { }
+    }
+
+Which of these compile?
+
+A: new Pair().put(1, 2);
+B: new Pair().put(1, "x");
+C: new Pair().put("x", 2);
+D: new Pair().put("x", "y");
+
+Answer 6: BC
+
+7. A Timer promises: "set(n) accepts any n from 1 to 60. Afterwards, left() returns n."
+Which subclasses break Liskov's principle?
+
+A: LongTimer accepts any n from 1 to 600.
+B: ShortTimer throws an exception when n is above 30.
+C: KindTimer adds a minute, so left() returns n + 1.
+D: LoudTimer also prints n when it is set.
+
+Answer 7: BC
+
+8.     class Loader {
+      Number load() throws java.io.IOException { return 0; }
+    }
+
+Which of these may appear in a subclass as an override of load?
+
+A: Integer load() { return 1; }
+B: Object load() throws java.io.IOException { return 1; }
+C: Number load() throws java.io.FileNotFoundException { return 1; }
+D: Number load() throws Exception { return 1; }
+
+Answer 8: zzz

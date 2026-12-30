@@ -1,0 +1,33 @@
+title = "Codédex 1: First Program"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/01-first-program"]
+lesson = '''
+You now do the matching task from Codédex. When it passes here, press y to copy your
+code and o to open the page, then paste it there.
+
+On Codédex the class is called Main. If the editor there starts with another class
+name, such as HelloWorld, keep the name it has.
+'''
+task = '''
+Print exactly this line:
+
+    Your coffee is ready! ☕️
+
+The whole program is about five lines. Type it, do not paste it: it is good practice.
+'''
+hints = [
+  "You need one System.out.println with the text in double quotes.",
+  "You can leave the emoji out here if it is hard to type.",
+  "System.out.println(\"Your coffee is ready! ☕️\");",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "^Your coffee is ready!", message = "It should say that your coffee is ready."}]

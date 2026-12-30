@@ -1,0 +1,39 @@
+title = "Codédex React 19: Noise Levels"
+kind = "output"
+main = "App"
+edit = "App.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/react/19-noise-levels"]
+lesson = '''
+Handlers get an event with details. For keys, event.key has the name: "ArrowUp", "Enter", "a".
+'''
+task = '''
+Show an input in which the arrow keys change a volume. The volume starts at 50, goes up by 5 with ArrowUp
+and down by 5 with ArrowDown, and stays between 0 and 100. Show it in a p:  Volume: 50
+'''
+hints = [
+  "onKeyDown={handleKeyDown} on the input.",
+  "if (event.key === \"ArrowUp\") { ... } else if (event.key === \"ArrowDown\") { ... }",
+  "Math.min(volume + 5, 100) and Math.max(volume - 5, 0)",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.page]]
+code = "text(\"p\") === \"Volume: 50\""
+message = "At the start, show  Volume: 50"
+
+[[codedex.page]]
+code = "(await key(\"input\", \"ArrowUp\"), await key(\"input\", \"ArrowUp\"), await key(\"input\", \"ArrowDown\"), await key(\"input\", \"x\"), text(\"p\")) === \"Volume: 55\""
+message = "Twice up and once down should give 55. Other keys do nothing."
+
+[[codedex.page]]
+code = "(await (async () => { for (let i = 0; i < 12; i++) await key(\"input\", \"ArrowUp\"); })(), text(\"p\")) === \"Volume: 100\""
+message = "The volume should stop at 100."
+
+[[codedex.page]]
+code = "(await (async () => { for (let i = 0; i < 23; i++) await key(\"input\", \"ArrowDown\"); })(), text(\"p\")) === \"Volume: 0\""
+message = "The volume should stop at 0."

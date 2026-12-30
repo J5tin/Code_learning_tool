@@ -1,0 +1,54 @@
+title = "Codédex Python 6: Data Types"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/06-data-types"]
+lesson = '''
+A Python variable needs no type and no semicolon; the value decides:
+
+    score = 30            int, a whole number
+    price = 5.6           float, with a decimal point
+    name = 'Mei'          str, text
+    is_open = True        bool: True or False, with a capital
+
+Names use small_letters_with_underscores.
+'''
+task = '''
+Make four variables about you or a friend, one of each type, and print them in this
+order, one on each line:
+
+    name          text
+    age           whole number
+    height        in metres, with a decimal point
+    is_student    True or False
+'''
+hints = [
+  "name = 'Mei'  and then  print(name)",
+  "height needs a decimal point: 1.7",
+  "is_student = True  without quotes.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.+\\n\\d+\\n\\d+\\.\\d+\\n(True|False)\\s*\\Z", message = "Print name, age, height and is_student, one on each line."}]
+
+[[codedex.calls]]
+code = "type(name).__name__"
+gives = "'str'"
+
+[[codedex.calls]]
+code = "type(age).__name__"
+gives = "'int'"
+
+[[codedex.calls]]
+code = "type(height).__name__"
+gives = "'float'"
+
+[[codedex.calls]]
+code = "type(is_student).__name__"
+gives = "'bool'"

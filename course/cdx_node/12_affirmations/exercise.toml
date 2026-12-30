@@ -1,0 +1,34 @@
+title = "Codédex Node 12: Affirmations"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/nodejs/12-affirmations"]
+lesson = '''
+os.homedir() gives your home folder. Together with path.join, a program can write to the
+right place on any computer. (Here, the checker's home folder is the folder of the task.)
+'''
+task = '''
+Make an array of at least three affirmations. Pick one at random, and write it to the file
+daily-affirmation.txt in the home folder. When it is written, print  Saved to  and the path.
+'''
+hints = [
+  "path.join(os.homedir(), \"daily-affirmation.txt\")",
+  "Pick a random position with Math.floor(Math.random() * affirmations.length).",
+  "Print inside the function that you give to writeFile.",
+]
+needs = [
+  {pattern = "homedir\\(\\s*\\)", message = "Find the home folder with os.homedir()."},
+  {pattern = "Math\\.random", message = "Pick one at random."},
+]
+
+[codedex]
+seen = "solution"
+own_home = true
+
+[[codedex.checks]]
+match = [{pattern = "\\ASaved to .*daily-affirmation\\.txt\\s*\\Z", message = "It should print  Saved to  and the path of the file."}]
+
+[[codedex.calls]]
+code = "affirmations.length >= 3 && affirmations.includes(require(\"fs\").readFileSync(\"daily-affirmation.txt\", \"utf8\").trim())"
+gives = "true"

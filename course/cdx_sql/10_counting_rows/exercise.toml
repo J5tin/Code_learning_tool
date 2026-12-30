@@ -1,0 +1,24 @@
+title = "Codédex SQL 10: Counting Rows"
+kind = "output"
+main = "query"
+edit = "query.sql"
+starter_fails = "output"
+links = ["https://www.codedex.io/sql/10-counting-rows"]
+lesson = '''
+Aggregate functions turn many rows into one answer. COUNT(*) counts rows.
+'''
+task = '''
+How many songs are in playlist?
+'''
+hints = [
+  "COUNT(*) goes where the columns usually go.",
+  "The answer is one row with one number.",
+  "SELECT COUNT(*) FROM playlist;",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+tables = ["playlist"]
+wants = ["SELECT COUNT(*) FROM playlist"]

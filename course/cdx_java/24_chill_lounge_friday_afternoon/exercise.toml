@@ -1,0 +1,35 @@
+title = "Codédex 24: Chill Lounge"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/24-chill-lounge-friday-afternoon"]
+lesson = '''
+java.util.Arrays has helpers: Arrays.sort(a) puts an array in order, and
+Arrays.equals(a, b) says whether two arrays hold the same values in the same order.
+'''
+task = '''
+Two playlists may hold the same songs in a different order. Find out: sort both, then
+compare them. Print one of these:
+
+    This is the same playlist!
+    No match was found.
+
+(Codédex's arrays are longer. Use theirs when you paste.)
+'''
+hints = [
+  "Add import java.util.Arrays; at the top.",
+  "playlistA == playlistB asks if they are one and the same array. That is not what you want.",
+  "Arrays.sort(playlistA); Arrays.sort(playlistB); then if (Arrays.equals(playlistA, playlistB))",
+]
+needs = [
+  {pattern = "Arrays\\.equals", message = "Compare with Arrays.equals."},
+  {pattern = "No match was found", message = "Also say what to print when they differ."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AThis is the same playlist!\\s*\\Z", message = "These two playlists hold the same songs."}]

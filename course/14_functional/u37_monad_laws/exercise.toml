@@ -1,0 +1,33 @@
+title = 'Unit 37: The monad laws'
+kind = "test"
+main = "CountedTest"
+edit = "Counted.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/37-monad.html"]
+lesson = '''
+Maybe, Lazy, Loggable and Stream share a pattern: a value with some context, an
+of that wraps a value, and a flatMap that chains functions. A type like this is a
+monad if it obeys three laws, for every value x, function f and g, and monad m:
+
+    left identity     of(x).flatMap(f)            equals  f(x)
+    right identity    m.flatMap(x -> of(x))       equals  m
+    associative       m.flatMap(f).flatMap(g)     equals
+                      m.flatMap(x -> f(x).flatMap(g))
+
+In words: of adds nothing extra, and grouping the steps differently changes
+nothing. Then you can split and join pipelines safely.
+
+A functor has only map, which must keep identity (x -> x) and composition.
+'''
+task = '''
+Counted<T> is a value that counts how many steps were taken. It breaks the laws in
+two places. The tests check each law. Work out which part of the code is
+responsible for each failure, and fix it.
+
+A step is made with Counted.step(value), which counts 1.
+'''
+hints = [
+  'Which law fails if of already counts something? What number adds nothing?',
+  'For associativity, how should two counts be combined? Taking the larger one plus 1 depends on the grouping, or on empty steps.',
+  'of starts at 0, and flatMap adds: this.steps + result.steps',
+]

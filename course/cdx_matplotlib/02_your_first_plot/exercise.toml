@@ -1,0 +1,39 @@
+title = "Codédex Matplotlib 2: Your First Plot"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "tests"
+links = ["https://www.codedex.io/matplotlib/02-your-first-plot"]
+lesson = '''
+plt.plot(x, y) draws a line through the points, and plt.show() shows the picture. Both arrays
+need the same length. The x values may be texts.
+'''
+task = '''
+Make an array days with the seven days of the week, and an array screen_time with your minutes
+on the phone (made up, if you like). Draw them as a line.
+'''
+hints = [
+  "Import matplotlib.pyplot as plt and numpy as np.",
+  "days = np.array([\"Mon\", \"Tue\", ...])",
+  "plt.plot(days, screen_time)",
+]
+needs = [
+  {pattern = "plt\\.show\\(", message = "End with plt.show()."},
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.calls]]
+code = "len(days), len(screen_time)"
+gives = "(7, 7)"
+
+[[codedex.calls]]
+code = "print(len(plt.gca().lines), list(plt.gca().lines[0].get_ydata()) == list(screen_time))"
+match = "^1 True"
+message = "Draw screen_time as one line."
+
+[[codedex.calls]]
+code = "print([str(x) for x in plt.gca().lines[0].get_xdata(orig=True)] == [str(d) for d in days])"
+match = "True"
+message = "The x axis should show the days."

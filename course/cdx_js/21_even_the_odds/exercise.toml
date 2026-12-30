@@ -1,0 +1,28 @@
+title = "Codédex JS 21: Even the Odds"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/21-even-the-odds"]
+lesson = '''
+continue skips the rest of this round. break ends the loop.
+'''
+task = '''
+Loop from 1 to 50. Skip the odd numbers with continue. Print the even ones, but stop the
+loop with break after printing 42.
+'''
+hints = [
+  "i % 2 === 1 is true for odd numbers.",
+  "Print, and then test whether i is 42.",
+  "if (i === 42) { break; }",
+]
+needs = [
+  {pattern = "\\bcontinue\\b", message = "Skip the odd numbers with continue."},
+  {pattern = "\\bbreak\\b", message = "Stop with break."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A2\\n4\\n6\\n8\\n10\\n12\\n14\\n16\\n18\\n20\\n22\\n24\\n26\\n28\\n30\\n32\\n34\\n36\\n38\\n40\\n42\\s*\\Z", message = "It should print the even numbers from 2 to 42."}]

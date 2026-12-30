@@ -1,0 +1,31 @@
+title = "Codédex C# 27: Array of Sunshine"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/27-array-of-sunshine"]
+lesson = '''
+Arrays are written as in Java:
+
+    string[] pets = { "cat", "dog" };
+    Console.WriteLine(pets[0]);
+'''
+task = '''
+Make a string array movies with four films that cheer you up, and an int array ratings with
+their scores from 0 to 100. Print all four as  Up - 98
+'''
+hints = [
+  "The film at position 0 belongs to the score at position 0.",
+  "The last position is 3.",
+  "Console.WriteLine(movies[0] + \" - \" + ratings[0]);",
+]
+needs = [
+  {pattern = "string\\[\\]\\s+movies", message = "Make a string array called movies."},
+  {pattern = "int\\[\\]\\s+ratings", message = "Make an int array called ratings."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A(.+ - \\d+\\s*){4}\\Z", message = "Print four lines, each with a film, a dash and its score."}, {pattern = "\\A(.+ - (100|\\d\\d?)\\s*\\n?){4}\\Z", message = "The scores go from 0 to 100."}]

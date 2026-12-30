@@ -1,0 +1,45 @@
+title = 'Stage review: a safe parcel service'
+kind = "test"
+main = "DepotTest"
+edit = "Depot.java"
+starter_fails = "compile"
+links = ["https://nus-cs2030s.github.io/2627-s1/18-interface.html", "https://nus-cs2030s.github.io/2627-s1/21-casting.html", "https://nus-cs2030s.github.io/2627-s1/23-exception.html"]
+lesson = '''
+Design first: which types are needed, how are they related, and what may go
+wrong? Write the smallest version that compiles, then fill it in.
+'''
+task = '''
+From a blank file, write:
+
+    interface Parcel            int weight()
+    class Letter                always weighs 1
+    class Crate                 new Crate(int weight). Anything below 1 throws
+                                IllegalArgumentException
+    interface Fragile           String warning()
+    class Vase                  a Parcel and Fragile. new Vase() weighs 5, and
+                                its warning is "Do not drop"
+    class DepotFullException    a checked exception
+    class Depot
+        new Depot(int maxWeight)
+        store(Parcel p)         throws DepotFullException if the total would
+                                exceed maxWeight. Then nothing is stored
+        weight()                the total weight stored
+        warnings()              an ArrayList<String> of the warnings of all
+                                fragile parcels, in order
+'''
+hints = [
+  'Store the parcels in an ArrayList<Parcel>. weight() can add them up every time.',
+  'warnings() is a fair place for instanceof Fragile, since not every Parcel is fragile.',
+  'store: if (this.weight() + p.weight() > this.maxWeight) { throw new DepotFullException(); }',
+]
+
+[[rejects]]
+error = 'unreported exception'
+code = '''
+class Client {
+  void send(Depot depot) {
+    depot.store(new Letter());
+  }
+}
+'''
+message = 'DepotFullException must be checked.'

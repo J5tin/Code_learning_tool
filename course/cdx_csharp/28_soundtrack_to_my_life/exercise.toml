@@ -1,0 +1,33 @@
+title = "Codédex C# 28: Soundtrack to My Life"
+kind = "output"
+main = "Program"
+edit = "Program.cs"
+starter_fails = "output"
+links = ["https://www.codedex.io/c-sharp/28-soundtrack-to-my-life"]
+lesson = '''
+Positions start at 0, so the third element is at position 2.
+'''
+task = '''
+Make an array songs with five songs. Then print a scene and a song for each of these, taken
+from the array:
+
+    Driving:        the first song
+    Sad scene:      the third song
+    Credits:        the last song
+
+Each scene and its song are on one line, like  Driving: Drive
+'''
+hints = [
+  "The positions are 0, 2 and 4.",
+  "Console.WriteLine(\"Driving: \" + songs[0]);",
+  "songs[songs.Length - 1] also gives the last one.",
+]
+needs = [
+  {pattern = "songs\\[0\\][\\s\\S]*songs\\[2\\][\\s\\S]*songs\\[(4|\\^1|songs\\.Length\\s*-\\s*1)\\]", message = "Take the first, the third and the last song from the array."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\ADriving: .+\\nSad scene: .+\\nCredits: .+\\s*\\Z", message = "Print the three lines of the task, with your songs."}]

@@ -1,0 +1,33 @@
+title = "Codédex JS 24: Grocery Trip"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/24-grocery-trip"]
+lesson = '''
+Positions start at 0. An array can change, even one made with const, and it can grow:
+
+    list[1] = "tea";
+'''
+task = '''
+Make an array groceryList with "Milk", "Avocado", "Eggs" and "Bread". Replace "Eggs" by
+"Butter", and put "Soap" at position 4. Print the array.
+'''
+hints = [
+  "Eggs are at position 2.",
+  "Position 4 does not exist yet. Setting it adds an item.",
+  "groceryList[4] = \"Soap\";",
+]
+needs = [
+  {pattern = "\"Eggs\"|'Eggs'", message = "Start with Eggs in the array, and replace it afterwards."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\[\\s*'Milk',\\s*'Avocado',\\s*'Butter',\\s*'Bread',\\s*'Soap'\\s*\\]\\s*\\Z", message = "Print the whole array at the end."}]
+
+[[codedex.calls]]
+code = "groceryList"
+gives = "[ 'Milk', 'Avocado', 'Butter', 'Bread', 'Soap' ]"

@@ -1,0 +1,33 @@
+title = "Codédex 34: Under Construction"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/34-under-construction"]
+lesson = '''
+A constructor runs when an object is made. It has the class's name and no return type.
+'''
+task = '''
+Give Neopet three more fields of type double: strength, defense and movement. Add a
+constructor without parameters that sets all three to 0.0. In main, print them for a new
+Neopet:
+
+    S: 0.0
+    D: 0.0
+    M: 0.0
+'''
+hints = [
+  "The constructor starts with  Neopet() {",
+  "Inside it, just give the fields their values.",
+  "strength = 0.0;",
+]
+needs = [
+  {pattern = "(?<!new )\\bNeopet\\s*\\(\\s*\\)\\s*\\{[^}]*=[^}]*=[^}]*=[^}]*\\}", message = "Write a constructor Neopet() { ... } that sets the three fields."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AS: 0\\.0\\nD: 0\\.0\\nM: 0\\.0\\s*\\Z", message = "It should print S, D and M, each 0.0"}]

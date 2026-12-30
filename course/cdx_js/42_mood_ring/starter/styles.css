@@ -1,0 +1,14 @@
+#ring {
+  width: 140px;
+  height: 140px;
+  border: 12px solid silver;
+  border-radius: 50%;
+}
+
+#stone {
+  width: 100px;
+  height: 100px;
+  margin: 20px;
+  border-radius: 50%;
+  background-color: white;
+}

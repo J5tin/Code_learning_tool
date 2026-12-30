@@ -1,0 +1,27 @@
+Each snippet is separate. Will it compile and run (ok), fail to compile
+(error), or compile but throw an exception when run (crash)?
+
+A:
+    Integer[] numbers = {1, 2};
+    Object[] things = numbers;
+    System.out.println(things[0]);
+
+B:
+    Object[] things = {1, 2};
+    Integer[] numbers = things;
+
+C:
+    Object[] things = new Integer[2];
+    things[0] = "hello";
+
+D:
+    Number[] numbers = new Integer[2];
+    numbers[0] = 5;
+
+E:
+    int[] small = {1, 2};
+    long[] big = small;
+
+F:
+    Integer[] numbers = new Integer[2];
+    numbers[0] = "hello";

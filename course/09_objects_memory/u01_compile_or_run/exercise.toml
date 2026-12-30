@@ -1,0 +1,73 @@
+title = 'Unit 1: Which errors does the compiler catch?'
+kind = "verdict"
+main = "Client"
+edit = "answers.txt"
+starter_fails = "missing"
+links = ["https://nus-cs2030s.github.io/2627-s1/01-compiler.html"]
+lesson = '''
+javac translates source code to bytecode (.class files). The Java Virtual
+Machine then runs the bytecode.
+
+- A compile-time error means javac refuses, and nothing runs.
+- A run-time error (an exception) happens later, while the program runs.
+
+The compiler checks types and names. It does not run your code, so it generally
+cannot know what values the variables will have.
+
+Three rules you need here:
+
+- A local variable must be given a value before it is used. The compiler checks.
+- Dividing an int by the int 0 throws an exception.
+- Dividing a double by 0 does not. It gives the special value Infinity.
+'''
+task = '''
+Snippets.txt has five snippets. For each one write ok, error or crash in
+answers.txt.
+'''
+hints = [
+  'Ask first: do the types and names fit? If not, the answer is error.',
+  'Dividing two ints always has valid types, whatever the values are.',
+  'The compiler does not follow the value in a variable, so B and D get past it.',
+]
+
+[[snippets]]
+name = "A"
+verdict = "error"
+code = 'int x = "5";'
+why = 'A String is never an int. Types are checked before anything runs.'
+
+[[snippets]]
+name = "B"
+verdict = "crash"
+code = '''
+int zero = 0;
+System.out.println(10 / zero);
+'''
+why = 'The types fit, so it compiles. Dividing by zero throws ArithmeticException.'
+
+[[snippets]]
+name = "C"
+verdict = "error"
+code = '''
+int count;
+System.out.println(count);
+'''
+why = 'Java insists that a local variable has definitely been given a value.'
+
+[[snippets]]
+name = "D"
+verdict = "crash"
+code = '''
+String s = null;
+System.out.println(s.length());
+'''
+why = 'null fits any class type. Calling a method on it throws NullPointerException.'
+
+[[snippets]]
+name = "E"
+verdict = "ok"
+code = '''
+double d = 10;
+System.out.println(d / 0);
+'''
+why = 'Dividing doubles by zero is allowed. It gives Infinity.'

@@ -1,0 +1,40 @@
+title = 'Print a message'
+kind = "output"
+main = "hello.s"
+edit = "hello.s"
+starter_fails = "output"
+links = ["https://man7.org/linux/man-pages/man2/write.2.html"]
+lesson = '''
+System call 1 is write. It takes three arguments, always in the same registers:
+
+    rax  1                   which system call
+    rdi  1                   where to: 1 is the screen
+    rsi  address of the text
+    rdx  how many bytes
+
+The text sits in the data section, with a label in front. A label is a name for
+an address. lea puts an address in a register:
+
+    lea rsi, msg[rip]
+
+Nothing marks the end of the text for write, so the count must be right. The
+assembler can count: . means "here", so  . - msg  is the distance from msg.
+'''
+task = '''
+The program prints only part of the message. Make it print the whole line,
+including the line ending \n, without counting by hand.
+'''
+hints = [
+  'len is worked out by the assembler, but nothing uses it yet.',
+  'rdx should hold the length.',
+  'mov rdx, len',
+]
+
+[[needs]]
+pattern = '(?m)^(?!.*\.equ).*\blen\b'
+message = 'Use len, so that the assembler does the counting.'
+
+[[cases]]
+stdout = '''
+Hello from assembly!
+'''

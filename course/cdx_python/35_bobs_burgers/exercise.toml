@@ -1,0 +1,46 @@
+title = "Codédex Python 35: Bob's Burgers"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/35-bobs-burgers"]
+lesson = '''
+Python makes an object without new: bobs = Restaurant(). Reach a field with a dot.
+vars(bobs) shows all the fields that were set on the object.
+'''
+task = '''
+Write the Restaurant class with name, category, rating and delivery. Make three objects,
+fill in all four fields of each, and print vars() of each:
+
+    bobs_burgers     Bob's Burgers    American Diner    4.2    no delivery
+    katz_deli        Katz's Deli      Kosher Deli       4.5    delivery
+    baekjeong        Baekjeong NYC    Korean BBQ        4.4    no delivery
+
+(Codédex's sample calls the second field type. Look at the name on its page.)
+'''
+hints = [
+  "bobs_burgers = Restaurant()  then  bobs_burgers.name = \"Bob's Burgers\"",
+  "delivery is True or False, without quotes.",
+  "print(vars(bobs_burgers))",
+]
+needs = [
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\A\\{.*Bob's Burgers.*\\}\\n\\{.*Katz's Deli.*\\}\\n\\{.*Baekjeong NYC.*\\}\\s*\\Z", message = "Print vars() of the three restaurants, in order."}]
+
+[[codedex.calls]]
+code = "sorted(map(str, vars(bobs_burgers).values()))"
+gives = "['4.2', 'American Diner', \"Bob's Burgers\", 'False']"
+
+[[codedex.calls]]
+code = "sorted(map(str, vars(katz_deli).values()))"
+gives = "['4.5', \"Katz's Deli\", 'Kosher Deli', 'True']"
+
+[[codedex.calls]]
+code = "sorted(map(str, vars(baekjeong).values()))"
+gives = "['4.4', 'Baekjeong NYC', 'False', 'Korean BBQ']"

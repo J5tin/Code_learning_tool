@@ -1,0 +1,32 @@
+title = "Codédex Python 1: Setting Up"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/python/01-setting-up"]
+lesson = '''
+Python runs a file from top to bottom. There is no class, no main and no semicolon:
+
+    print('Hi')
+
+Single and double quotes both make text. As before, press y to copy your code when it
+passes, and o to open the Codédex page.
+'''
+task = '''
+Print this line:
+
+    Hi
+'''
+hints = [
+  "print is a function, so it needs round brackets.",
+  "The text goes in quotes.",
+  "print('Hi')",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+
+[[codedex.checks]]
+match = [{pattern = "\\AHi\\s*\\Z", message = "It should print  Hi"}]

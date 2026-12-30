@@ -1,0 +1,56 @@
+title = "Codédex p5.js 6: Breakout"
+kind = "output"
+main = "sketch"
+edit = "sketch.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/p5js/06-breakout"]
+lesson = '''
+A ball has a position and a speed in both directions. In each frame, add the speed to the position. To bounce,
+turn the sign of the speed around: ball.ySpeed *= -1;
+'''
+task = '''
+The paddle works. Finish the ball and the bricks:
+1. the ball moves by its speeds, and bounces off the left, right and top edge as soon as its rim (ball.r away from
+   the middle) is over it
+2. it bounces up when it is on the paddle: ball.y + ball.r at least paddle.y, and ball.x over the paddle
+3. if it touches a brick (ball.x and ball.y inside it), that brick disappears and the ball turns around
+'''
+hints = [
+  "Edge: if (ball.x < ball.r || ball.x > width - ball.r) ball.xSpeed *= -1;",
+  "On the paddle: ball.ySpeed = -Math.abs(ball.ySpeed), so that it always goes up.",
+  "bricks = bricks.filter((brick) => ...) keeps those that were not hit.",
+]
+needs = [
+]
+
+[codedex]
+seen = "page"
+given = true
+
+[[codedex.page]]
+code = "T.frames(5), ball.x === 215 && ball.y === 280"
+message = "In 5 frames, the ball should move by 5 times its speeds."
+
+[[codedex.page]]
+code = "Object.assign(ball, { x: 385, y: 200, xSpeed: 4, ySpeed: 0 }), T.frames(3), ball.xSpeed < 0"
+message = "The ball should bounce off the right edge."
+
+[[codedex.page]]
+code = "Object.assign(ball, { x: 15, y: 200, xSpeed: -4, ySpeed: 0 }), T.frames(3), ball.xSpeed > 0"
+message = "The ball should bounce off the left edge."
+
+[[codedex.page]]
+code = "Object.assign(ball, { x: 200, y: 335, xSpeed: 0, ySpeed: 5 }), T.frames(6), ball.ySpeed < 0 && ball.y < 360"
+message = "The ball should bounce up from the paddle."
+
+[[codedex.page]]
+code = "Object.assign(ball, { x: 20, y: 335, xSpeed: 0, ySpeed: 5 }), T.frames(8), ball.ySpeed > 0"
+message = "Next to the paddle, the ball should fall on."
+
+[[codedex.page]]
+code = "bricks.length === 8 && (Object.assign(ball, { x: 120, y: 70, xSpeed: 0, ySpeed: -5 }), T.frames(4), bricks.length === 7 && !bricks.some((b) => b.x === 100) && ball.ySpeed > 0)"
+message = "When the ball hits a brick, only that one should disappear, and the ball should come back."
+
+[[codedex.page]]
+code = "bricks = [], Object.assign(ball, { x: 200, y: 16, xSpeed: 0, ySpeed: -4 }), T.frames(3), ball.ySpeed > 0"
+message = "The ball should bounce off the top edge."

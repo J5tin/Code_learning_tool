@@ -1,0 +1,37 @@
+title = "Codédex JS 27: Where's Waldo"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/27-wheres-waldo"]
+lesson = '''
+includes(x) says whether an array has x, and indexOf(x) gives its position (or -1).
+'''
+task = '''
+Use the array in the file. If Waldo is in it, print where. If not, print Not Found.
+
+    Found Waldo at index 5
+'''
+hints = [
+  "if (characters.includes(\"Waldo\"))",
+  "Ask for the position with indexOf, and do not count yourself.",
+  "console.log(\"Found Waldo at index \" + characters.indexOf(\"Waldo\"));",
+]
+needs = [
+  {pattern = "indexOf\\(|findIndex\\(|for\\s*\\(", message = "Let the program find the position."},
+]
+
+[codedex]
+seen = "solution"
+given = true
+
+[[codedex.checks]]
+match = [{pattern = "\\AFound Waldo at index 5\\s*\\Z", message = "It should print  Found Waldo at index 5"}]
+
+[[codedex.swaps]]
+set = {characters = "[\"Waldo\", \"Wilma\"]"}
+match = [{pattern = "\\AFound Waldo at index 0\\s*\\Z", message = "It should print  Found Waldo at index 0"}]
+
+[[codedex.swaps]]
+set = {characters = "[\"Wilma\", \"Odlaw\"]"}
+match = [{pattern = "\\ANot Found\\s*\\Z", message = "It should print  Not Found"}]

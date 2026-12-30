@@ -1,0 +1,33 @@
+title = "Codédex 13: Dog Owner"
+kind = "output"
+main = "Main"
+edit = "Main.java"
+starter_fails = "output"
+links = ["https://www.codedex.io/java/13-dog-owner"]
+lesson = '''
+else if adds more choices. Java tries them from the top and runs only the first match.
+'''
+task = '''
+The shop now has an offer for dogs too. Make two booleans: isCatOwner, set to true,
+and isDogOwner, set to false.
+
+- Cat owners:       Use the code MEOW for 20% off cat items.
+- Dog owners:       Use the code WOOF for 20% off dog items.
+- Everyone else:    Welcome to the Pets Pets Pets store!
+
+Someone with both sees only the cat offer. Try the other values too.
+'''
+hints = [
+  "The chain is if, else if, else.",
+  "Ask about cats first, so that it wins when both are true.",
+  "} else if (isDogOwner) {",
+]
+needs = [
+  {pattern = "if\\s*\\(\\s*isCatOwner\\s*\\)[\\s\\S]*else\\s+if\\s*\\(\\s*isDogOwner\\s*\\)[\\s\\S]*else\\s*\\{", message = "Use if for cats, else if for dogs, and else for the rest."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\AUse the code MEOW for 20% off cat items.\\s*\\Z", message = "For a cat owner, only the cat offer should be printed."}]

@@ -1,0 +1,46 @@
+title = "Codédex Python+ 10: Packing List"
+kind = "output"
+main = "main"
+edit = "main.py"
+starter_fails = "output"
+links = ["https://www.codedex.io/intermediate-python/10-packing-list"]
+lesson = '''
+try runs code that may fail, and except says what to do if it does:
+
+    try:
+      with open('a.txt') as file: ...
+    except FileNotFoundError:
+      print('No such file')
+'''
+task = '''
+Try to open packing_list.csv and print each row. If the file does not exist, print a
+message that says so, and create it with these rows:
+
+    Item,Quantity
+    Mugs,2
+    Hangers,30
+
+The first run makes the file. (Here every check starts without it.)
+'''
+hints = [
+  "The reading goes in try, the writing in except.",
+  "except FileNotFoundError:",
+  "writer.writerows([['Item', 'Quantity'], ['Mugs', 2], ['Hangers', 30]]) writes all rows at once.",
+]
+needs = [
+  {pattern = "except\\s+(FileNotFoundError|OSError|IOError)", message = "Catch FileNotFoundError."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+match = [{pattern = "\\A.*\\w.*\\s*\\Z", message = "On the first run, print one message."}]
+
+[[codedex.calls]]
+code = "open('packing_list.csv').read().split()"
+gives = "['Item,Quantity', 'Mugs,2', 'Hangers,30']"
+
+[[codedex.calls]]
+code = "exec(open('main.py').read())"
+prints = "['Item', 'Quantity']\n['Mugs', '2']\n['Hangers', '30']"

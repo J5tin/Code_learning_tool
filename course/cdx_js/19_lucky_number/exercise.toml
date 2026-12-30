@@ -1,0 +1,39 @@
+title = "Codédex JS 19: Lucky Number"
+kind = "output"
+main = "index"
+edit = "index.js"
+starter_fails = "output"
+links = ["https://www.codedex.io/javascript/19-lucky-number"]
+lesson = '''
+A template literal has backticks, and ${ } puts a value inside the text:
+
+    console.log(`You have ${lives} lives`);
+'''
+task = '''
+Make a const luckyNumber from 1 to 10. Let the computer guess random numbers from 1 to 10
+until it is right. After each wrong guess print the first line, and at the end the second:
+
+    Nope, it isn't 3
+    My lucky number is 7!
+'''
+hints = [
+  "Pick a guess before the loop, and a new one inside it.",
+  "The loop runs while guess !== luckyNumber.",
+  "console.log(`Nope, it isn't ${guess}`);",
+]
+needs = [
+  {pattern = "while\\s*\\(|for\\s*\\(", message = "Keep guessing in a loop."},
+]
+
+[codedex]
+seen = "solution"
+
+[[codedex.checks]]
+times = 10
+match = [{pattern = "\\A(?:Nope, it isn't (?:[1-9]|10)\\n)*My lucky number is (\\d+)!\\s*\\Z", message = "Compare the lines with those in the task. The guesses go from 1 to 10."}, {pattern = "\\A(?![\\s\\S]*isn't (\\d+)\\n[\\s\\S]*number is \\1!)", message = "It said \"it isn't\" about the lucky number itself."}]
+some = ["Nope"]
+
+[[codedex.swaps]]
+set = {luckyNumber = "7"}
+before = "const draws_ = [0.01, 0.99, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85]; let at_ = 0;\nMath.random = () => draws_[at_++ % 10];\n"
+match = [{pattern = "\\ANope, it isn't 1\\nNope, it isn't 10\\n(Nope.*\\n)*My lucky number is 7!\\s*\\Z", message = "The guesses should go from 1 to 10."}]

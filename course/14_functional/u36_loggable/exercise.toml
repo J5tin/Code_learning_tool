@@ -1,0 +1,28 @@
+title = 'Unit 36: A value with a log'
+kind = "test"
+main = "LoggableTest"
+edit = "Loggable.java"
+starter_fails = "tests"
+links = ["https://nus-cs2030s.github.io/2627-s1/36-logger.html"]
+lesson = '''
+Suppose every function should also report what it did. If half(x) returns a
+Loggable (a value plus some text), then half(half(x)) no longer fits: half wants
+an int and gets a Loggable.
+
+flatMap repairs composition. It takes the value out, applies the function, and
+joins the two logs:
+
+    Loggable.of(12).flatMap(x -> half(x)).flatMap(x -> half(x))
+
+    map(f)        for a plain f: T -> R. The log stays the same
+    flatMap(f)    for an f: T -> Loggable<R>. The logs are joined
+'''
+task = '''
+Complete map and flatMap. The older log comes first. The class is immutable, so
+return new objects.
+'''
+hints = [
+  'map only changes the value: new Loggable<>(f.transform(this.value), this.log)',
+  'In flatMap, call f once and store the result in a variable.',
+  'Its type is Loggable<? extends R>. The new log is this.log + result.log.',
+]

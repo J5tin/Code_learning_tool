@@ -1,0 +1,62 @@
+PRACTICAL 1, PAPER B: THE TRAINING PLAN               90 minutes, 20 marks
+
+Write your classes in this folder, one class in each file. Each question names
+the classes its tests use. No file is started for you except Plan.java.
+
+Marks are taken off for style (up to 4), for compiler warnings, and for using
+instanceof or getClass outside an equals method.
+
+
+Question 1 (4 marks): activities
+
+  new Run(String name, int km)      takes 6 minutes for each km
+  new Swim(String name, int laps)   takes 2 minutes for each lap
+
+Both are kinds of Activity, which other code can extend by giving a name to its
+constructor and overriding  public int minutes().
+
+    jshell> new Run("Park", 5)
+    $.. ==> Park (30 min)
+    jshell> new Swim("Lanes", 10)
+    $.. ==> Lanes (20 min) wet
+
+
+Question 2 (4 marks): a plan with a limit
+
+  Plan(int limit)              at most limit minutes. The tests never add more
+                               than 20 activities to one plan.
+  void add(Activity a)         throws TooLongException if a does not fit
+  int minutes()                the total so far
+
+TooLongException is a CHECKED exception that you write. Its message is
+"<name> needs <minutes> min, but only <left> min are left". A plan that refuses
+an activity does not change. Filling the plan exactly is allowed.
+
+
+Question 3 (3 marks): showing a plan
+
+  String toString()    "<total>/<limit> min", then for each activity
+                       "\n- " and the activity
+
+    50/60 min
+    - Park (30 min)
+    - Lanes (20 min) wet
+
+
+Question 4 (5 marks): circuits
+
+  new Circuit(String name, Activity first, Activity second, int rounds)
+
+A circuit is itself an activity: it repeats two others, one after the other.
+Either of them may be a circuit too. It is shown as
+
+    Legs (150 min) = 3 x [Park (30 min), Lanes (20 min) wet]
+
+
+Question 5 (4 marks): the same activity
+
+Two activities are equal when they are of exactly the same class and have the
+same name and the same number of minutes. Override equals (and hashCode, which
+may simply use the name). Then add to Plan:
+
+  boolean has(Activity a)    is there an equal activity in the plan?
